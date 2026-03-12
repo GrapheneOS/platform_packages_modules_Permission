@@ -19,6 +19,7 @@ package com.android.role.controller.behavior.v38;
 import android.app.admin.DevicePolicyManager;
 import android.app.role.RoleManager;
 import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.util.Log;
@@ -27,6 +28,7 @@ import androidx.annotation.NonNull;
 
 import com.android.role.controller.model.RoleBehavior;
 import com.android.role.controller.model.Role;
+import com.android.role.controller.util.PackageUtils;
 import com.android.role.controller.util.UserUtils;
 
 import java.util.List;
@@ -73,5 +75,17 @@ public class DeviceControllerRoleBehavior implements RoleBehavior {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public boolean shouldAllowRevocationAsUser(@NonNull Role role, @NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        ApplicationInfo applicationInfo =
+            PackageUtils.getApplicationInfoAsUser(packageName, user, context);
+        if (applicationInfo == null) {
+            Log.w(LOG_TAG, "Package not found for revocation: " + packageName);
+            return false;
+        }
+        return (applicationInfo.flags & ApplicationInfo.FLAG_TEST_ONLY) != 0;
     }
 }

@@ -112,6 +112,14 @@ public interface RoleBehavior {
             @NonNull UserHandle user, @NonNull Context context) {}
 
     /**
+     * @see Role#shouldAllowRevocationAsUser(String, UserHandle, Context)
+     */
+    default boolean shouldAllowRevocationAsUser(@NonNull Role role, @NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        return true;
+    }
+
+    /**
      * @see Role#revokeAsUser(String, boolean, boolean, UserHandle, Context)
      */
     default void revokeAsUser(@NonNull Role role, @NonNull String packageName,

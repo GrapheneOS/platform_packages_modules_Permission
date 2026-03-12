@@ -980,6 +980,21 @@ public class Role {
     }
 
     /**
+     * Check whether this role should allow revocation as user.
+     *
+     * @param packageName the package name of the application to be granted this role to
+     * @param user the user of the application
+     * @param context the {@code Context} to retrieve system services
+     */
+    public boolean shouldAllowRevocationAsUser(@NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        if (mBehavior == null) {
+            return true;
+        }
+        return mBehavior.shouldAllowRevocationAsUser(this, packageName, user, context);
+    }
+
+    /**
      * Revoke this role from an application.
      *
      * @param packageName the package name of the application to be granted this role to
