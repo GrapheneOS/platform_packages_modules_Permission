@@ -2173,6 +2173,7 @@
                 name="android.permission.MANAGE_DEVICE_POLICY_LOCKSCREEN_MESSAGE"
                 featureFlag="android.app.admin.flags.Flags.lockscreenInfoCoexistence" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ORGANIZATION_IDENTITY" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SAFE_BOOT" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
