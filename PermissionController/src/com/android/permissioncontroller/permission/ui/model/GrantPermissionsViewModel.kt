@@ -1141,7 +1141,7 @@ class GrantPermissionsViewModel(
                         if (data?.getStringExtra(EXTRA_RESULT_PERMISSION_INTERACTED) == null) {
                             // User didn't interact, count against rate limit
                             val group = groupStates[groupName]?.group ?: return@Consumer
-                            if (group.background.isUserSet) {
+                            if (group.background.isUserDenied) {
                                 KotlinUtils.setGroupFlags(
                                     app,
                                     group,
