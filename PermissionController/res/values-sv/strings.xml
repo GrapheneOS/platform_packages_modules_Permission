@@ -131,7 +131,7 @@
     <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Inga agenter har installerats"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen åtkomst senaste dygnet"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen åtkomst senaste veckan"</string>
-    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktivitet för <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g>-aktivitet"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"Under de senaste 24 timmarna"</string>
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"Den senaste veckan"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"I dag"</string>
@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Användes senast: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Visa"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Ingen åtkomst"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Denna agent kom åt dessa appar i informations- eller åtgärdssyfte. Du kan alltid ändra åtkomsten i <xliff:g id="APP_NAME">%1$s</xliff:g>-inställningarna."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Denna agent kom åt dessa appar för att hämta information eller utföra åtgärder åt dig. Du kan alltid ändra åtkomsten i <xliff:g id="APP_NAME">%1$s</xliff:g>-inställningarna."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Integritetsöversikten visas bara när appar öppnas med Android-funktioner för agenter."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Enhetshjälp"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Visa vilka appar som nyligen har använt behörigheter"</string>

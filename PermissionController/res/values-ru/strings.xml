@@ -140,7 +140,7 @@
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Посмотреть"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Не было попыток доступа"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Агент использовал эти приложения, чтобы найти сведения или выполнить действия по вашему запросу. Параметры доступа можно изменить в настройках приложения \"<xliff:g id="APP_NAME">%1$s</xliff:g>\"."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Панель управления разрешениями показывается, когда приложения используются с помощью функций Android для агентов."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Информация на панели управления доступом появляется, только если к приложениям обращаются через функции Android для агентов."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Помощь с устройством"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Посмотреть, какие приложения недавно использовали разрешения"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Использование разрешения \"<xliff:g id="PERMGROUP">%1$s</xliff:g>\""</string>

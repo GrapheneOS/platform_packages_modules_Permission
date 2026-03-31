@@ -136,7 +136,7 @@
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"U zadnjih 7 dana"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Danas"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Jučer"</string>
-    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Posljednji pristup <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Posljednji pristup: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Pregled"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nema pristupa"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Ovaj agent je pristupio ovim aplikacijama da dobije informacije ili poduzme radnje za vas. Možete promijeniti ovaj pristup bilo kada u postavkama aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>

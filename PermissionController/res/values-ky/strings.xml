@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Акыркы жолу качан колдонулду: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Көрүү"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Мүмкүнчүлүк жок"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Маалымат алуу же атыңыздан аракет кылуу үчүн бул агент ушул колдонмолорго кирди. Кирүүнү <xliff:g id="APP_NAME">%1$s</xliff:g>Параметрлерден каалаган убакта өзгөртө аласыз."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Агент маалымат табуу же сиз айткан нерсени жасоо үчүн ушул колдонмолорго кирди. Кирүү мүмкүнчүлүгүн <xliff:g id="APP_NAME">%1$s</xliff:g> колдонмосунун Параметрлеринен каалаган убакта өзгөртө аласыз."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Купуялык тактасы колдонмолор агенттерге арналган Android функциялары аркылуу ачылганда гана көрсөтүлөт."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Түзмөк боюнча жардам"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Уруксаттарды жакында кайсы колдонмолор колдонгонун көрө аласыз"</string>

@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acesso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sem acessos"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Este agente acedeu a estas apps p/ ver info./realizar ações por si. Altere este acesso quando quiser nas defin. de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"O painel privac. só aparece ao aceder às apps através das func. do Android p/ agentes."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Este agente acedeu a estas apps para ver informação/realizar ações por si. Altere este acesso quando quiser nas definições de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"O painel de privacidade só aparece acedendo às apps através das funcionalidades do Android para agentes."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Assistência do dispositivo"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Veja que apps utilizaram autorizações recentemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Utilização de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Permitir apenas o acesso ao conteúdo multimédia"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Permitir sempre"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Permitir apenas enquanto uso a app"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Permitir para manter a app a funcionar"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Permitir sempre tudo"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Perguntar sempre"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Perguntar sempre ou permitir quando partilhar"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Não permitidas"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> no dispositivo <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Veja mais apps que podem aceder a todos os ficheiros"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Permitir para manter a app a funcionar&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para uma app continuar a funcionar, pode ser-lhe permitido aceder à sua rede local e ligar-se apenas a dispositivos nesta rede.&lt;br&gt;&lt;br&gt;A app não pode ligar-se a dispositivos através de Bluetooth e outras tecnologias, a menos que lhe permita encontrar e ligar-se a todos os dispositivos próximos."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Permitido para manter a app a funcionar&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para uma app continuar a funcionar, pode ser-lhe permitido aceder à sua rede local e ligar-se apenas a dispositivos nesta rede.&lt;br&gt;&lt;br&gt;A app não pode ligar-se a dispositivos através de Bluetooth e outras tecnologias, a menos que lhe permita encontrar e ligar-se a todos os dispositivos próximos."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dia}many{# dias}other{# dias}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# hora}many{# horas}other{# horas}}"</string>

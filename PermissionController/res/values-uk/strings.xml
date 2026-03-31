@@ -138,7 +138,7 @@
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Учора"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Останній доступ: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Переглянути"</string>
-    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Без спроб доступу"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Не було спроб доступу"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Цей агент отримував інформацію або виконував потрібні вам дії в цих додатках. Такий доступ можна будь-коли змінити в налаштуваннях додатка <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Панель керування дозволами відображається лише тоді, коли додатки відкриваються за допомогою функцій Android для агентів."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Допомога з пристроєм"</string>

@@ -131,13 +131,13 @@
     <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Nuk është instaluar asnjë agjent"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nuk ka pasur qasje në 24 orët e fundit"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nuk ka pasur qasje në 7 ditët e fundit"</string>
-    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktiviteti i (<xliff:g id="APP_NAME">%1$s</xliff:g>)"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktiviteti i <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"Në 24 orët e fundit"</string>
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"Në 7 ditët e fundit"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Sot"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Dje"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Qasja e fundit: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
-    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Pamja"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Shiko"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nuk ka qasje"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Ky agjent u qas në këto aplikacione për të marrë informacione ose për të ndërmarrë veprime për ty. Këtë qasje mund ta ndryshosh në çdo kohë te cilësimet e <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Paneli i privatësisë shfaqet vetëm kur qasja në aplikacione kryhet duke përdorur veçoritë e Android për agjentët."</string>
