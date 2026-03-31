@@ -28,7 +28,7 @@ import static android.permission.cts.PermissionUtils.uninstallApp;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assume.assumeTrue;
 
-import android.bluetooth.cts.EnableBluetoothRule;
+import android.bluetooth.test_utils.EnableBluetoothRule;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
