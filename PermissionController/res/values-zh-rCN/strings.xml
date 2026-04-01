@@ -88,8 +88,8 @@
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"已授权给 <xliff:g id="COUNT_0">%1$d</xliff:g> 个应用/共 <xliff:g id="COUNT_1">%2$d</xliff:g> 个"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"显示系统应用"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"隐藏系统应用"</string>
-    <string name="menu_show_7_days_data" msgid="8979611198508523706">"显示过去 7 天内的权限使用情况"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"显示过去 24 小时内的权限使用情况"</string>
+    <string name="menu_show_7_days_data" msgid="8979611198508523706">"显示过去 7 天内的访问记录"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"显示过去 24 小时内的访问记录"</string>
     <string name="manage_permission" msgid="2895385393037061964">"管理权限"</string>
     <string name="no_apps" msgid="2412612731628386816">"没有应用"</string>
     <string name="location_settings" msgid="3624412509133422562">"位置信息设置"</string>
@@ -138,8 +138,8 @@
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"昨天"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"上次访问时间：<xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"查看"</string>
-    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"无访问权限"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"此代理访问了这些应用，以便为您获取信息或执行操作。您随时可以在“<xliff:g id="APP_NAME">%1$s</xliff:g>设置中更改此访问权限。"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"无访问记录"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"此代理访问了这些应用，以便为您获取信息或执行操作。您可随时前往“<xliff:g id="APP_NAME">%1$s</xliff:g>”设置更改此访问权限。"</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"只有在使用 Android 代理功能访问应用时，隐私信息中心才会显示。"</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"设备协助"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"查看最近使用过权限的应用"</string>

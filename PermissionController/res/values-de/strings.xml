@@ -133,13 +133,13 @@
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Keine Zugriffe in den letzten 7 Tagen"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g>-Aktivität"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"In den letzten 24 Stunden"</string>
-    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"in den letzten 7 Tagen"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"In den letzten 7 Tagen"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Heute"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Gestern"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Letzter Zugriff: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ansehen"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Keine Zugriffe"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Der Agent hat auf die Apps zugegriffen, um für dich Infos abzurufen oder Aktionen auszuführen. Du kannst den Zugriff jederzeit in den <xliff:g id="APP_NAME">%1$s</xliff:g>-Einstellungen ändern."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Der Agent hat auf die folgenden Apps zugegriffen, um für dich Infos abzurufen oder Aktionen auszuführen. Du kannst den Zugriff jederzeit in den <xliff:g id="APP_NAME">%1$s</xliff:g>-Einstellungen ändern."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Das Privatsphäre-Dashboard zeigt nur an, wann über Android-Funktionen für KI-Agenten auf Apps zugegriffen wird."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Gerätesteuerung"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Ansehen, welche Apps zuletzt Berechtigungen genutzt haben"</string>

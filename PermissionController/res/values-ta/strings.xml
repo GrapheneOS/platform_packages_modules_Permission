@@ -89,7 +89,7 @@
     <string name="menu_show_system" msgid="4254021607027872504">"சிஸ்டம் ஆப்ஸைக் காட்டு"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"சிஸ்டம் ஆப்ஸை மறை"</string>
     <string name="menu_show_7_days_data" msgid="8979611198508523706">"7 நாட்களைக் காட்டு"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24 மணிநேரத்தில் காட்டு"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24 மணிநேரத்தைக் காட்டு"</string>
     <string name="manage_permission" msgid="2895385393037061964">"அனுமதியை நிர்வகி"</string>
     <string name="no_apps" msgid="2412612731628386816">"எந்த ஆப்ஸிற்கும் தேவையில்லை"</string>
     <string name="location_settings" msgid="3624412509133422562">"இருப்பிட அமைப்புகள்"</string>
@@ -140,7 +140,7 @@
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"காட்டு"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"அணுகல்கள் இல்லை"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"உங்களுக்காகத் தகவல்களைப் பெறவோ செயல்களைச் செய்யவோ ஏஜெண்ட் இந்த ஆப்ஸை அணுகியுள்ளது. அணுகலை <xliff:g id="APP_NAME">%1$s</xliff:g> அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றிக்கொள்ளலாம்."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"ஏஜெண்ட்டுகளுக்கான Android அம்சங்கள் மூலம் ஆப்ஸை அணுகும்போது மட்டுமே தனியுரிமை டாஷ்போர்டு காட்டப்படும்.ம்"</string>
+    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"ஏஜெண்ட்டுகளுக்கான Android அம்சங்கள் மூலம் ஆப்ஸை அணுகும்போது மட்டுமே தனியுரிமை டாஷ்போர்டு காட்டப்படும்."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"சாதன உதவி"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"சமீபத்தில் அனுமதிகளைப் பயன்படுத்திய ஆப்ஸைக் காட்டும்"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> உபயோகம்"</string>

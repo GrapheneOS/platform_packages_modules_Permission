@@ -88,8 +88,8 @@
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"<xliff:g id="COUNT_0">%1$d</xliff:g>లో<xliff:g id="COUNT_1">%2$d</xliff:g> యాప్‌లు అనుమతించబడ్డాయి"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"సిస్టమ్‌ను చూపు"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"సిస్టమ్‌ను దాచు"</string>
-    <string name="menu_show_7_days_data" msgid="8979611198508523706">"7 రోజులను చూపు"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24 గంటలను చూపు"</string>
+    <string name="menu_show_7_days_data" msgid="8979611198508523706">"7 రోజులను చూపండి"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24 గంటలను చూపండి"</string>
     <string name="manage_permission" msgid="2895385393037061964">"అనుమతిని మేనేజ్ చేయండి"</string>
     <string name="no_apps" msgid="2412612731628386816">"యాప్‌లు లేవు"</string>
     <string name="location_settings" msgid="3624412509133422562">"లొకేషన్ సెట్టింగ్‌లు"</string>
@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"చివరిసారి <xliff:g id="TIME_DATE">%1$s</xliff:g>‌కు యాక్సెస్ చేశారు"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"చూడండి"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"యాక్సెస్‌లు ఏవీ లేవు"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"సమాచారం లేదా చర్యల కోసం ఈ యాప్‌లను ఈ ఏజెంట్ యాక్సెస్ చేశారు. మీరు దీన్ని ఎప్పుడైనా <xliff:g id="APP_NAME">%1$s</xliff:g> సెట్టింగ్స్‌లో మార్చుకోవచ్చు."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"సమాచారం లేదా చర్యల కోసం ఈ యాప్‌లను ఈ ఏజెంట్ యాక్సెస్ చేసింది. మీరు దీన్ని ఎప్పుడైనా <xliff:g id="APP_NAME">%1$s</xliff:g> సెట్టింగ్స్‌లో మార్చుకోవచ్చు."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"ఏజెంట్‌ల కోసం Android ఫీచర్‌లను ఉపయోగించి యాప్‌లను యాక్సెస్ చేసినప్పుడే గోప్యతా డ్యాష్‌బోర్డ్ కనిపిస్తుంది."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"డివైజ్ సహాయం"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"ఇటీవల ఏ యాప్‌లు అనుమతులను ఉపయోగించాయో చూడండి"</string>
@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"మీడియాకు మాత్రమే యాక్సెస్‌ను అనుమతించండి"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"ఎల్లప్పుడూ అనుమతించండి"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"యాప్‌ను ఉపయోగిస్తున్నప్పుడు మాత్రమే అనుమతించండి"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"యాప్ రన్ కావడానికి అనుమతించండి"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"అన్నింటినీ ఎల్లవేళలా అనుమతించండి"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"ప్రతిసారి అడగాలి"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"ప్రతిసారీ అడగండి లేదా షేర్ చేసేటప్పుడు అనుమతించండి"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"అనుమతించబడలేదు"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>‌లో <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"అన్ని ఫైళ్లను యాక్సెస్ చేయగల మరిన్ని యాప్‌లను చూడండి"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;యాప్ పని చేస్తూనే ఉండటానికి అనుమతించండి&lt;/b&gt;&lt;br&gt;&lt;br&gt;యాప్ పని చేస్తూ ఉండటానికి, మీ లోకల్ నెట్‌వర్క్‌ను యాక్సెస్ చేయడానికి, ఈ నెట్‌వర్క్‌లోని డివైజ్‌లతో మాత్రమే కనెక్ట్ అవ్వడానికి దాన్ని అనుమతించవచ్చు.&lt;br&gt;&lt;br&gt;మీరు సమీపంలోని అన్ని డివైజ్‌లను కనుగొనడానికి, వాటికి కనెక్ట్ అవ్వడానికి మీరు అనుమతిస్తే తప్ప, ఈ యాప్ బ్లూటూత్, ఇంకా ఇతర టెక్నాలజీల ద్వారా డివైజ్‌లకు కనెక్ట్ అవ్వలేదు."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;యాప్ పని చేస్తూనే ఉండటానికి అనుమతించబడింది&lt;/b&gt;&lt;br&gt;&lt;br&gt;యాప్ పని చేస్తూ ఉండటానికి, మీ లోకల్ నెట్‌వర్క్‌ను యాక్సెస్ చేయడానికి, ఈ నెట్‌వర్క్‌లోని డివైజ్‌లతో మాత్రమే కనెక్ట్ అవ్వడానికి దాన్ని అనుమతించవచ్చు.&lt;br&gt;&lt;br&gt;మీరు సమీపంలోని అన్ని డివైజ్‌లను కనుగొనడానికి, కనెక్ట్ అవ్వడానికి దాన్ని అనుమతించకపోతే, బ్లూటూత్, ఇతర టెక్నాలజీలను ఉపయోగించి యాప్ డివైజ్‌లకు కనెక్ట్ అవ్వలేదు."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 రోజు}other{# రోజులు}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# గంట}other{# గంటలు}}"</string>

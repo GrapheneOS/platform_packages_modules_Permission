@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Poslednji pristup: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Prikaži"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nema pristupa"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Agent je pristupio aplikacijama radi informacija ili radnji za vas. Taj pristup možete u svakom trenutku da promenite u podešavanjima aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Ovaj agent je pristupio aplikacijama radi informacija ili radnji za vas. Taj pristup možete u svakom trenutku da promenite u podešavanjima aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Tablu za privatnost vidite samo za pristup aplikacijama uz Android funkcije za agente."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Pomoć za uređaj"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Pregledajte koje su aplikacije nedavno koristile dozvole"</string>
@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Dozvoli samo pristup medijima"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Dozvoli uvek"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Dozv. samo dok se apl. koristi"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Dozvoli da bi aplikacija nastavila da radi"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Uvek dozvoli sve"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Pitaj svaki put"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Pitaj svaki put ili dozvoli kada deliš"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Nije dozvoljeno"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> na uređaju <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Pogledajte još aplikacija koje imaju pristup svim fajlovima"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Dozvoli da bi aplikacija nastavila da radi&lt;/b&gt;&lt;br&gt;&lt;br&gt;Da bi aplikacija nastavila da radi, može joj biti dozvoljeno da pristupa lokalnoj mreži i povezuje se samo sa uređajima na toj mreži.&lt;br&gt;&lt;br&gt;Aplikacija ne može da se povezuje sa uređajima pomoću Bluetooth-a i drugih tehnologija ako joj ne dozvolite da pronalazi sve uređaje u blizini i povezuje se sa njima."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Dozvoljeno je da bi aplikacija nastavila da radi&lt;/b&gt;&lt;br&gt;&lt;br&gt;Da bi aplikacija nastavila da radi, može joj biti dozvoljeno da pristupa lokalnoj mreži i povezuje se samo sa uređajima na toj mreži.&lt;br&gt;&lt;br&gt;Aplikacija ne može da se povezuje sa uređajima pomoću Bluetooth-a i drugih tehnologija ako joj ne dozvolite da pronalazi sve uređaje u blizini i povezuje se sa njima."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dan}one{# dan}few{# dana}other{# dana}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# sat}one{# sat}few{# sata}other{# sati}}"</string>

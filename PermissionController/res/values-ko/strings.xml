@@ -88,8 +88,8 @@
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"앱 <xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g>개에 권한 부여됨"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"시스템 표시"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"시스템 숨기기"</string>
-    <string name="menu_show_7_days_data" msgid="8979611198508523706">"7일 이내에 사용한 권한 표시"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24시간 이내에 사용한 권한 표시"</string>
+    <string name="menu_show_7_days_data" msgid="8979611198508523706">"7일 보기"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"24시간 보기"</string>
     <string name="manage_permission" msgid="2895385393037061964">"권한 관리"</string>
     <string name="no_apps" msgid="2412612731628386816">"앱 없음"</string>
     <string name="location_settings" msgid="3624412509133422562">"위치 설정"</string>
@@ -133,13 +133,13 @@
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"지난 7일 동안 액세스 없음"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g> 활동"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"지난 24시간"</string>
-    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"지난 7일 동안"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"지난 7일"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"오늘"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"어제"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"마지막 액세스: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"보기"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"액세스 기록 없음"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"이 에이전트가 정보 확인 또는 작업 수행 목적으로 앱에 액세스했습니다. <xliff:g id="APP_NAME">%1$s</xliff:g> 설정에서 언제든지 변경할 수 있습니다."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"이 에이전트가 정보 확인 또는 작업 수행 목적으로 앱에 액세스했습니다. <xliff:g id="APP_NAME">%1$s</xliff:g> 설정에서 언제든지 이 액세스 권한을 변경할 수 있습니다."</string>
     <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"개인 정보 대시보드는 에이전트용 Android 기능을 사용하여 앱에 액세스할 때만 표시됩니다"</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"기기 지원"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"최근에 권한을 사용한 앱 보기"</string>

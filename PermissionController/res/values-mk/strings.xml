@@ -133,14 +133,14 @@
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Нема пристапи минатите 7 д."</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Активност во <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"Во минатите 24 часа"</string>
-    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"Минатите 7 дена"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"Во минатите 7 дена"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Денес"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Вчера"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Последен пристап: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Прегледајте"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Нема пристапи"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Агентов пристапил до апликацииве за да добие податоци или да преземе дејства за вас. Ова може да го промените во секое време во поставките на <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Контролната табла за приватност се прикажува само кога до аплик. се пристапува со функциите на Android за агенти."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Агентов пристапил до апликацииве за да добие податоци или да преземе дејства во ваше име. Ова може да го промените во секое време во поставките на <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Контролната табла за приватност се прикажува само кога до апликацијата се пристапува со функциите на Android за агенти."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Помош со уредот"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"да прегледува кои апликации користеле дозволи неодамна"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Користење <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>

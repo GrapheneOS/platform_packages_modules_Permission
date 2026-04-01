@@ -133,14 +133,14 @@
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sin accesos en los últimos 7 d"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Actividad de <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"En las últimas 24 horas"</string>
-    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"En los últimos 7 d"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"En los últimos 7 días"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Hoy"</string>
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Ayer"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acceso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sin accesos"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"El agente accedió a estas apps para obtener datos o actuar por ti. Puedes cambiarlo cuando quieras en los ajustes de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"El panel de privacidad aparece al acceder a apps con funciones de Android para agentes."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"El agente accedió a estas aplicaciones para obtener datos o actuar por ti. Puedes cambiarlo cuando quieras en los ajustes de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"El panel de privacidad aparece al acceder a aplicaciones con funciones de Android para agentes."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Asistencia para dispositivos"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Consulta qué aplicaciones han usado permisos recientemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Uso de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
