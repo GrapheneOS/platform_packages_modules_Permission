@@ -25,6 +25,7 @@ import android.util.Log
 import androidx.test.filters.LargeTest
 import androidx.test.filters.SdkSuppress
 import androidx.test.uiautomator.By
+import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.After
@@ -171,14 +172,21 @@ class AllowedForCompatibilityCategoryTest : BaseUsePermissionTest() {
     private fun verifyDisplayOrderOfCollection(items: List<String>) {
         val indexes =
             items.map { text ->
-                var node = waitFindObject(By.text(text), SCROLL_TIMEOUT_MILLIS)
-                while (node != null && node.accessibilityNodeInfo.collectionItemInfo == null) {
-                    node = node.parent
-                }
-                assertThat(node).isNotNull()
-                node.accessibilityNodeInfo.collectionItemInfo.rowIndex.also {
-                    Log.d(TAG, "Found '$text' at rowIndex $it")
-                }
+                getEventually(
+                    {
+                        var node = waitFindObject(By.text(text), SCROLL_TIMEOUT_MILLIS)
+                        while (
+                            node != null && node.accessibilityNodeInfo.collectionItemInfo == null
+                        ) {
+                            node = node.parent
+                        }
+                        assertThat(node).isNotNull()
+                        node.accessibilityNodeInfo.collectionItemInfo.rowIndex.also {
+                            Log.d(TAG, "Found '$text' at rowIndex $it")
+                        }
+                    },
+                    SCROLL_TIMEOUT_MILLIS,
+                )
             }
         assertWithMessage("Items $items should be in increasing order of row indices $indexes")
             .that(indexes)
