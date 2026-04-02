@@ -9810,12 +9810,10 @@
         <p>This permission is only granted to system applications.
         <p>Protection level: signature|privileged
         @SystemApi
-        @FlaggedApi(com.android.devicelock.flags.Flags.FLAG_GET_ENROLLMENT_TYPE)
         @hide
     -->
     <permission android:name="android.permission.GET_DEVICE_LOCK_ENROLLMENT_TYPE"
         android:protectionLevel="signature|privileged"
-        android:featureFlag="com.android.devicelock.flags.get_enrollment_type"
         android:permissionFlags="allowedInPrivateComputeCore" />
 
     <!-- @SystemApi Required by a WearableSensingService to
