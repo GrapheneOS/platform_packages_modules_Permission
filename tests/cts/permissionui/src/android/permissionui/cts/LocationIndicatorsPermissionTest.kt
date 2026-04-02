@@ -95,6 +95,7 @@ class LocationIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
     private var isScreenOn = false
     private var screenTimeoutBeforeTest: Long = 0L
     private var locationEnabledBeforeTest: Boolean = false
+    private var testAppInstalled = false
 
     @get:Rule val disableAnimationRule = DisableAnimationRule()
 
@@ -115,6 +116,7 @@ class LocationIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
     private fun install() {
         val output = runShellCommandOrThrow("pm install -g $APK_PATH").trim()
         assertEquals("Success", output)
+        testAppInstalled = true
     }
 
     @Before
@@ -152,7 +154,9 @@ class LocationIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
 
     @After
     fun tearDown() {
-        uninstall()
+        if (testAppInstalled) {
+            uninstall()
+        }
         runWithShellPermissionIdentity {
             Settings.System.putLong(
                 context.contentResolver,
