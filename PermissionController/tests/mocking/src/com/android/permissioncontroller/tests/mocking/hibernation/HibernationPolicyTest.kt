@@ -37,10 +37,12 @@ import android.provider.DeviceConfig
 import android.provider.Settings
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import androidx.arch.core.executor.ArchTaskExecutor
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
+import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.Constants
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.hibernation.HibernationBroadcastReceiver
@@ -51,8 +53,13 @@ import com.android.permissioncontroller.hibernation.PREF_KEY_SYSTEM_TIME_SNAPSHO
 import com.android.permissioncontroller.hibernation.SNAPSHOT_UNINITIALIZED
 import com.android.permissioncontroller.hibernation.getStartTimeOfUnusedAppTracking
 import com.android.permissioncontroller.hibernation.isPackageHibernationExemptBySystem
+import com.android.permissioncontroller.permission.data.UsersLiveData
+import com.android.permissioncontroller.permission.domain.usecase.v31.isPermissionGroupUserSensitive
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 import com.android.permissioncontroller.permission.utils.ContextCompat
+import com.android.permissioncontroller.permission.utils.Utils
+import com.android.permissioncontroller.permission.utils.getInitializedValue
+import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.google.common.truth.Truth.assertThat
 import java.io.File
 import kotlinx.coroutines.runBlocking
@@ -112,9 +119,18 @@ class HibernationPolicyTest {
                 .mockStatic(DeviceConfig::class.java)
                 .mockStatic(Settings.Secure::class.java)
                 .mockStatic(Settings.Global::class.java)
+                .mockStatic(UserManager::class.java)
+                .mockStatic(SdkLevel::class.java)
+                .mockStatic(Utils::class.java)
+                .mockStatic(com.android.permissioncontroller.flags.Flags::class.java)
+                .mockStatic(ArchTaskExecutor::class.java)
                 .strictness(Strictness.LENIENT)
                 .startMocking()
         `when`(PermissionControllerApplication.get()).thenReturn(application)
+
+        val archTaskExecutor = Mockito.mock(ArchTaskExecutor::class.java)
+        `when`(ArchTaskExecutor.getInstance()).thenReturn(archTaskExecutor)
+        `when`(archTaskExecutor.isMainThread).thenReturn(true)
         `when`(Settings.Secure.getInt(any(), eq(Settings.Secure.USER_SETUP_COMPLETE), anyInt()))
             .thenReturn(USER_SETUP_COMPLETE)
         `when`(Settings.Secure.getUriFor(any())).thenReturn(Mockito.mock(Uri::class.java))
@@ -267,6 +283,70 @@ class HibernationPolicyTest {
             .apply()
         assertThat(getStartTimeOfUnusedAppTracking(sharedPreferences))
             .isNotEqualTo(systemTimeSnapshot)
+    }
+
+    @Test
+    fun isHeadlessSystemUser_systemUserInHSUM_returnsTrue() {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastS() }
+        ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
+
+        // Use the real Utils.isHeadlessSystemUser here
+        ExtendedMockito.doCallRealMethod().`when` {
+            Utils.isHeadlessSystemUser(any(UserHandle::class.java))
+        }
+
+        assertThat(Utils.isHeadlessSystemUser(UserHandle.SYSTEM)).isTrue()
+    }
+
+    @Test
+    fun isHeadlessSystemUser_systemUserNotInHSUM_returnsFalse() {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastS() }
+        ExtendedMockito.doReturn(false).`when` { UserManager.isHeadlessSystemUserMode() }
+
+        ExtendedMockito.doCallRealMethod().`when` {
+            Utils.isHeadlessSystemUser(any(UserHandle::class.java))
+        }
+
+        assertThat(Utils.isHeadlessSystemUser(UserHandle.SYSTEM)).isFalse()
+    }
+
+    @Test
+    fun onUpdate_hsuAppManagementEnabled_includesSystemUser() = runBlocking {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastC() }
+        ExtendedMockito.doReturn(true).`when` {
+            com.android.permissioncontroller.flags.Flags.hsuAppManagement()
+        }
+        ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
+        `when`(userManager.userProfiles).thenReturn(listOf(userHandle))
+
+        UsersLiveData.update()
+
+        assertThat(UsersLiveData.getInitializedValue()).contains(UserHandle.SYSTEM)
+    }
+
+    @Test
+    fun isPermissionGroupUserSensitive_hsuUser_returnsFalse() = runBlocking {
+        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastC() }
+        ExtendedMockito.doReturn(true).`when` {
+            com.android.permissioncontroller.flags.Flags.hsuAppManagement()
+        }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
+
+        val isSensitive =
+            isPermissionGroupUserSensitive(
+                "pkg",
+                "group",
+                UserHandle.SYSTEM.identifier,
+                Mockito.mock(
+                    com.android.permissioncontroller.permission.data.repository.v31
+                            .PermissionRepository::class
+                        .java
+                ),
+                Mockito.mock(PackageRepository::class.java),
+            )
+
+        assertThat(isSensitive).isFalse()
     }
 
     @Test
