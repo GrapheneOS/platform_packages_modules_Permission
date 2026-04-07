@@ -119,7 +119,7 @@ class HibernationPolicyTest {
                 .mockStatic(DeviceConfig::class.java)
                 .mockStatic(Settings.Secure::class.java)
                 .mockStatic(Settings.Global::class.java)
-                .mockStatic(UserManager::class.java)
+                .spyStatic(UserManager::class.java)
                 .mockStatic(SdkLevel::class.java)
                 .mockStatic(Utils::class.java)
                 .mockStatic(com.android.permissioncontroller.flags.Flags::class.java)
@@ -129,7 +129,7 @@ class HibernationPolicyTest {
         `when`(PermissionControllerApplication.get()).thenReturn(application)
 
         val archTaskExecutor = Mockito.mock(ArchTaskExecutor::class.java)
-        `when`(ArchTaskExecutor.getInstance()).thenReturn(archTaskExecutor)
+        ExtendedMockito.doReturn(archTaskExecutor).`when` { ArchTaskExecutor.getInstance() }
         `when`(archTaskExecutor.isMainThread).thenReturn(true)
         `when`(Settings.Secure.getInt(any(), eq(Settings.Secure.USER_SETUP_COMPLETE), anyInt()))
             .thenReturn(USER_SETUP_COMPLETE)
@@ -157,10 +157,16 @@ class HibernationPolicyTest {
 
     @After
     fun cleanup() {
-        mockitoSession.finishMocking()
-        sharedPreferences.edit().clear().commit()
-        val logFile = File(filesDir, Constants.LOGS_TO_DUMP_FILE)
-        logFile.delete()
+        if (::mockitoSession.isInitialized) {
+            mockitoSession.finishMocking()
+        }
+        if (::sharedPreferences.isInitialized) {
+            sharedPreferences.edit().clear().commit()
+        }
+        if (::filesDir.isInitialized) {
+            val logFile = File(filesDir, Constants.LOGS_TO_DUMP_FILE)
+            logFile.delete()
+        }
     }
 
     @Test
