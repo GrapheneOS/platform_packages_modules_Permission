@@ -59,7 +59,7 @@ suspend fun isPermissionGroupUserSensitive(
 ): Boolean {
     if (
         SdkLevel.isAtLeastC() &&
-            com.android.permissioncontroller.flags.Flags.hsuAppManagement() &&
+            com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement() &&
             Utils.isHeadlessSystemUser(UserHandle.of(userId))
     ) {
         return false

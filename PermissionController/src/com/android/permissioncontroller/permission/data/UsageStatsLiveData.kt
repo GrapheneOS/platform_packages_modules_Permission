@@ -61,7 +61,8 @@ private constructor(
             // In HSUM, ignore system user for usage stats because it's for unused apps.
             if (
                 SdkLevel.isAtLeastC() &&
-                    com.android.permissioncontroller.flags.Flags.hsuAppManagement() &&
+                    com.android.permissioncontroller.flags.Flags
+                        .permissionSettingsHsuAppManagement() &&
                     Utils.isHeadlessSystemUser(user)
             ) {
                 continue

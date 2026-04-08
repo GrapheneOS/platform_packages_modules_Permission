@@ -51,7 +51,7 @@ object UsersLiveData : SmartUpdateMediatorLiveData<List<UserHandle>>() {
         // In HSUM, include system user so its apps are loaded and can be displayed.
         if (
             SdkLevel.isAtLeastC() &&
-                com.android.permissioncontroller.flags.Flags.hsuAppManagement() &&
+                com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement() &&
                 Utils.isHeadlessSystemUser(UserHandle.SYSTEM)
         ) {
             if (!users.contains(UserHandle.SYSTEM)) {

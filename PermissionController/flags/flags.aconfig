@@ -23,8 +23,8 @@ flag {
 }
 
 flag {
-    name: "hsu_app_management"
+    name: "permission_settings_hsu_app_management"
     namespace: "permissions"
     description: "Enables managing apps installed on the headless system user in privacy dashboard"
-    bug: "369617679"
+    bug: "500576871"
 }
