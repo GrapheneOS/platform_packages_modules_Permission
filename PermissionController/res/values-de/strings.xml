@@ -34,8 +34,8 @@
     <string name="grant_dialog_button_no_upgrade_one_time" msgid="5125892775684968694">"\"Nur dieses Mal\" aktiviert lassen"</string>
     <string name="grant_dialog_button_more_info" msgid="213350268561945193">"Weitere Infos"</string>
     <string name="grant_dialog_button_allow_all" msgid="5939066403732409516">"Vollen Zugriff erlauben"</string>
-    <string name="grant_dialog_button_always_allow_all" msgid="1719900027660252167">"Immer vollen Zugriff erlauben"</string>
-    <string name="grant_dialog_button_allow_limited_access" msgid="5713551784422137594">"Eingeschränkten Zugriff erlauben"</string>
+    <string name="grant_dialog_button_always_allow_all" msgid="1719900027660252167">"Immer vollen Zugriff zulassen"</string>
+    <string name="grant_dialog_button_allow_limited_access" msgid="5713551784422137594">"Eingeschränkten Zugriff zulassen"</string>
     <string name="grant_dialog_button_allow_selected_photos" msgid="5497042471576153842">"Fotos und Videos auswählen"</string>
     <string name="grant_dialog_button_allow_more_selected_photos" msgid="5145657877588697709">"Mehr auswählen"</string>
     <string name="grant_dialog_button_dont_select_more" msgid="6643552729129461268">"Keine weiteren auswählen"</string>
@@ -127,7 +127,7 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Unbekannt"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatsphäre-Dashboard"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"App-Berechtigungen"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Aktivitäten von Gemini Agent"</string>
+    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Aktivitäten des KI-Agenten"</string>
     <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Keine Agenten installiert"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Keine Zugriffe in den letzten 24 Stunden"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Keine Zugriffe in den letzten 7 Tagen"</string>
@@ -206,19 +206,18 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Zugriff nur auf Mediendateien zulassen"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Immer zulassen"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Zugriff nur während der Nutzung der App zulassen"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
-    <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Immer vollen Zugriff erlauben"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Erlauben, damit die App weiter ausgeführt werden kann"</string>
+    <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Immer vollen Zugriff zulassen"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Jedes Mal fragen"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Jedes Mal fragen oder beim Teilen zulassen"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"Nicht zulassen"</string>
-    <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Eingeschränkten Zugriff erlauben"</string>
+    <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Eingeschränkten Zugriff zulassen"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Auf genauen Standort zugreifen"</string>
     <string name="approximate_image_description" msgid="938803699637069884">"Ungefährer Standort"</string>
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Genauen Standort verwenden"</string>
     <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Wenn der genaue Standort deaktiviert ist, können Apps auf deinen ungefähren Standort zugreifen"</string>
     <string name="app_permission_title" msgid="2090897901051370711">"Berechtigung: <xliff:g id="PERM">%1$s</xliff:g>"</string>
-    <string name="app_permission_header" msgid="2951363137032603806">"Dieser App Zugriff auf <xliff:g id="PERM">%1$s</xliff:g> erlauben?"</string>
+    <string name="app_permission_header" msgid="2951363137032603806">"Zulassen, dass diese App auf <xliff:g id="PERM">%1$s</xliff:g> zugreifen kann?"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"<xliff:g id="PERM">%1$s</xliff:g>-Zugriff für diese App auf dem <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"Alle Berechtigungen der App „<xliff:g id="APP">%1$s</xliff:g>“ anzeigen"</string>
     <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"Alle Apps mit dieser Berechtigung anzeigen"</string>
@@ -282,9 +281,8 @@
     <string name="denied_header" msgid="903209608358177654">"Nicht zugelassen"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> auf dem <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Weitere Apps anzeigen, die auf alle Dateien zugreifen können"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
-    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;App darf weiter ausgeführt werden&lt;/b&gt;&lt;br&gt;&lt;br&gt;Damit eine App weiter ausgeführt werden kann, darf sie möglicherweise auf dein lokales Netzwerk zugreifen und nur mit Geräten in diesem Netzwerk eine Verbindung herstellen.&lt;br&gt;&lt;br&gt;Die App kann über Bluetooth und andere Technologien nur dann eine Verbindung mit Geräten herstellen, wenn du ihr die Berechtigung erteilst, alle Geräte in der Nähe zu finden und eine Verbindung mit ihnen herzustellen."</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Erlauben, damit die App weiter ausgeführt werden kann&lt;/b&gt;&lt;br&gt;&lt;br&gt;Damit eine App weiter ausgeführt werden kann, kann ihr erlaubt werden, auf dein lokales Netzwerk zuzugreifen und eine Verbindung ausschließlich mit Geräten in diesem Netzwerk herzustellen.&lt;br&gt;&lt;br&gt;Die App kann sich nicht über Bluetooth und andere Technologien mit Geräten verbinden, es sei denn, du erlaubst ihr, alle Geräte in der Nähe zu finden und sich mit ihnen zu verbinden."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;App darf weiter ausgeführt werden&lt;/b&gt;&lt;br&gt;&lt;br&gt;Damit eine App weiter ausgeführt werden kann, kann ihr erlaubt werden, auf dein lokales Netzwerk zuzugreifen und eine Verbindung ausschließlich mit Geräten in diesem Netzwerk herzustellen.&lt;br&gt;&lt;br&gt;Die App kann über Bluetooth und andere Technologien nur dann eine Verbindung mit Geräten herstellen, wenn du ihr die Berechtigung erteilst, alle Geräte in der Nähe zu finden und eine Verbindung mit ihnen herzustellen."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 Tag}other{# Tage}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# Stunde}other{# Stunden}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{# Minute}other{# Minuten}}"</string>
@@ -661,7 +659,7 @@
     <string name="camera_toggle_title" msgid="1251201397431837666">"Kamerazugriff"</string>
     <string name="mic_toggle_title" msgid="2649991093496110162">"Mikrofonzugriff"</string>
     <string name="perm_toggle_description" msgid="7801326363741451379">"Für Apps und Dienste"</string>
-    <string name="mic_toggle_description" msgid="9163104307990677157">"Für Apps und Dienste. Wenn du eine Notrufnummer wählst, können Mikrofondaten weitergegeben werden, auch wenn diese Berechtigung deaktiviert ist."</string>
+    <string name="mic_toggle_description" msgid="9163104307990677157">"Für Apps und Dienste; wenn du eine Notrufnummer wählst, können Mikrofondaten weitergegeben werden, auch wenn diese Berechtigung deaktiviert ist"</string>
     <string name="location_settings_subtitle" msgid="2328360561197430695">"Apps und Dienste sehen, die Zugriff auf den Standort haben"</string>
     <string name="show_clip_access_notification_title" msgid="5168467637351109096">"Zugriff auf Zwischenablage anzeigen"</string>
     <string name="show_clip_access_notification_summary" msgid="3532020182782112687">"Eine Meldung wird angezeigt, wenn Apps auf Text, Bilder oder andere Inhalte zugreifen, die du kopiert hast"</string>

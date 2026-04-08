@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Luba juurdepääs ainult meediale"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Luba alati"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Luba ainult rakenduse kasutamise ajal"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Luba rakenduse töös hoidmiseks"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Luba alati kõik"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Küsi iga kord"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Küsi iga kord või luba jagamisel"</string>
@@ -215,7 +214,7 @@
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Luba piiratud juurdepääs"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Täpne asukoht"</string>
     <string name="approximate_image_description" msgid="938803699637069884">"Ligikaudne asukoht"</string>
-    <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Täpse asukoha kasutamine"</string>
+    <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Kasuta täpset asukohta"</string>
     <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Kui täpne asukoht on välja lülitatud, pääsevad rakendused juurde teie ligikaudsele asukohale"</string>
     <string name="app_permission_title" msgid="2090897901051370711">"Funktsiooni <xliff:g id="PERM">%1$s</xliff:g> luba"</string>
     <string name="app_permission_header" msgid="2951363137032603806">"Rakenduse juurdepääs funktsioonile <xliff:g id="PERM">%1$s</xliff:g>"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Pole lubatud"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> seadmes <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Kuva rohkem rakendusi, mis kõigile failidele juurde pääsevad"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Lubatakse rakenduse töö jätkamiseks&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rakenduse töö jätkamiseks võidakse lubada juurdepääs teie kohalikule võrgule ja ühenduse loomine ainult selles võrgus olevate seadmetega.&lt;br&gt;&lt;br&gt;Rakendus ei saa Bluetoothi ja muude tehnoloogiate abil seadmetega ühendust luua, kui te ei luba sellel kõiki läheduses olevaid seadmeid leida ja nendega ühendust luua."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Lubatud rakenduse töös hoidmiseks&lt;/b&gt;&lt;br&gt;&lt;br&gt;Rakenduse töös hoidmiseks võib olla lubatud juurdepääs teie kohalikule võrgule ja ühenduse loomine ainult selles võrgus olevate seadmetega.&lt;br&gt;&lt;br&gt;Rakendus ei saa Bluetoothi ja muude tehnoloogiate abil seadmetega ühendust luua, kui te ei luba sellel kõiki läheduses olevaid seadmeid leida ja nendega ühendust luua."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 päev}other{# päeva}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# tund}other{# tundi}}"</string>
@@ -689,7 +687,7 @@
     <string name="app_location_permission_rationale_title" msgid="925420340572401350">"Asukohaandmeid võidakse jagada"</string>
     <string name="app_location_permission_rationale_subtitle" msgid="6986985722752868692">"See rakendus andis teada, et võib jagada teie asukohaandmeid kolmandate osapooltega."</string>
     <string name="data_sharing_updates_title" msgid="7996933386875213859">"Andmete jagamise värskendused asukoha kohta"</string>
-    <string name="data_sharing_updates_summary" msgid="764113985772233889">"Vaadake üle rakendused, mis on muutnud teie asukohaandmete jagamise viisi"</string>
+    <string name="data_sharing_updates_summary" msgid="764113985772233889">"Vaadake üle rakendused, mis on muutnud teie asukohaandmete jagamise viisi."</string>
     <string name="data_sharing_updates_subtitle" msgid="6311537708950632329">"Need rakendused on muutnud teie asukohaandmete jagamise viisi. Võib-olla ei jaganud nad neid varem või hakkasid neid nüüd jagama reklaami- või turunduseesmärgil."</string>
     <string name="data_sharing_updates_footer_message" msgid="1582711655172892107">"Nende rakenduste arendajad on esitanud rakenduste poele teavet oma andmejagamistavade kohta. Nad võivad neid aja jooksul muuta.\n\nAndmejagamistavad võivad oleneda teie piirkonnast ja vanusest ning rakenduse versioonist ja kasutusest."</string>
     <string name="learn_about_data_sharing" msgid="4200480587079488045">"Teave andmete jagamise kohta"</string>

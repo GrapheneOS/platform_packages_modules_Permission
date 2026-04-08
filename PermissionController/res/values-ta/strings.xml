@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"மீடியா ஃபைல்களை மட்டும் அணுக அனுமதி"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"எப்போதும் அனுமதி"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"ஆப்ஸை உபயோகிக்கும்போது மட்டும் அனுமதி"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"ஆப்ஸ் தொடர்ந்து இயங்க அனுமதித்தல்"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"எப்போதும் அனைத்தையும் அனுமதி"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"ஒவ்வொரு முறையும் கேள்"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"ஒவ்வொரு முறையும் கேள் அல்லது பகிரும்போது அனுமதி"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"அனுமதிக்கப்படாதவை"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> சாதனத்தில் <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"அனைத்து ஃபைல்களையும் அணுகக்கூடிய கூடுதல் ஆப்ஸைப் பாருங்கள்"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ஆப்ஸ் தொடர்ந்து இயங்க அனுமதித்தல்&lt;/b&gt;&lt;br&gt;&lt;br&gt;ஆப்ஸ் தொடர்ந்து இயங்க, உங்கள் லோக்கல் நெட்வொர்க்கை அணுகவும் இந்த நெட்வொர்க்கில் உள்ள சாதனங்களுடன் மட்டுமே இணைக்கவும் அதற்கு அனுமதி வழங்கப்படலாம்.&lt;br&gt;&lt;br&gt;அருகிலுள்ள அனைத்துச் சாதனங்களையும் கண்டறிந்து அவற்றுடன் இணைக்க நீங்கள் ஆப்ஸை அனுமதிக்காத வரை புளூடூத்தையும் பிற தொழில்நுட்பங்களையும் பயன்படுத்திச் சாதனங்களுடன் ஆப்ஸால் இணைக்க முடியாது."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ஆப்ஸ் தொடர்ந்து இயங்க அனுமதிக்கப்பட்டது&lt;/b&gt;&lt;br&gt;&lt;br&gt;ஆப்ஸ் தொடர்ந்து இயங்க, உங்கள் லோக்கல் நெட்வொர்க்கை அணுகவும் இந்த நெட்வொர்க்கில் உள்ள சாதனங்களுடன் மட்டுமே இணைக்கவும் அதற்கு அனுமதி வழங்கப்படலாம்.&lt;br&gt;&lt;br&gt;அருகிலுள்ள அனைத்துச் சாதனங்களையும் கண்டறிந்து அவற்றுடன் இணைக்க நீங்கள் ஆப்ஸை அனுமதிக்காத வரை புளூடூத்தையும் பிற தொழில்நுட்பங்களையும் பயன்படுத்திச் சாதனங்களுடன் ஆப்ஸால் இணைக்க முடியாது."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 நாள்}other{# நாட்கள்}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# மணிநேரம்}other{# மணிநேரம்}}"</string>

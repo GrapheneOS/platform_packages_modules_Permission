@@ -127,9 +127,9 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Desconocida"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Panel de privacidad"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Permisos de apps"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Actividad de Agent"</string>
+    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Actividad del agente"</string>
     <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"No hay agentes instalados"</string>
-    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Sin accesos en últimas 24 h"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Sin accesos en las últimas 24 horas"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sin accesos en los últimos 7 d"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Actividad en <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"En las últimas 24 horas"</string>
@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Solo permitir acceso al contenido multimedia"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Permitir todo el tiempo"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Permitir solo con la app en uso"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Permitir que la app siga funcionando"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Permitir todo siempre"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Preguntar siempre"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Preguntar siempre o permitir cuando compartas"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Sin permiso"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> en <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Ver más apps que pueden acceder a todos los archivos"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Permite que la app siga funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que una app siga funcionando, es posible que se le permita acceder a tu red local y conectarse solo con los dispositivos de esta red.&lt;br&gt;&lt;br&gt;La app no puede conectarse a dispositivos a través de Bluetooth ni otras tecnologías, a menos que le permitas encontrar todos los dispositivos cercanos y conectarse a ellos."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Permite que la app siga funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que una app siga funcionando, es posible que se le permita acceder a tu red local y conectarse solo con los dispositivos de esta red.&lt;br&gt;&lt;br&gt;La app no puede conectarse a dispositivos a través de Bluetooth ni otras tecnologías, a menos que le permitas encontrar todos los dispositivos cercanos y conectarse a ellos."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 día}many{# de días}other{# días}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# hora}many{# de horas}other{# horas}}"</string>

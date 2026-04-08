@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"미디어 액세스만 허용"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"항상 허용"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"앱 사용 중에만 허용"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"앱이 계속 작동하도록 허용"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"항상 모두 허용"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"항상 확인"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"항상 확인 또는 공유 시 허용"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"허용되지 않음"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>의 <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"모든 파일에 액세스할 수 있는 앱 더보기"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;앱이 계속 작동하도록 허용&lt;/b&gt;&lt;br&gt;&lt;br&gt;앱이 계속 작동하기 위해 로컬 네트워크에 액세스하고 이 네트워크의 기기에만 연결하도록 허용될 수 있습니다.&lt;br&gt;&lt;br&gt;앱이 모든 근처 기기를 찾고 연결하도록 허용하지 않는 한, 앱은 블루투스 및 기타 기술을 사용하여 기기에 연결할 수 없습니다."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;앱이 계속 작동하도록 허용됨&lt;/b&gt;&lt;br&gt;&lt;br&gt;앱이 계속 작동하도록 하기 위해 로컬 네트워크에 액세스하고 이 네트워크의 기기에만 연결하도록 허용될 수 있습니다.&lt;br&gt;&lt;br&gt;앱이 모든 근처 기기를 찾고 연결하도록 허용해야 블루투스 및 기타 기술을 사용하여 기기에 연결할 수 있습니다."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1일}other{#일}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{#시간}other{#시간}}"</string>
@@ -605,7 +603,7 @@
     <string name="safety_center_rescan_button" msgid="4517514567809409596">"기기 스캔"</string>
     <string name="safety_center_issue_card_dismiss_button" msgid="5113965506144222402">"닫기"</string>
     <string name="safety_center_issue_card_dismiss_confirmation_title" msgid="2734809473425036382">"이 알림을 닫으시겠습니까?"</string>
-    <string name="safety_center_issue_card_dismiss_confirmation_message" msgid="3775418736671093563">"언제든지 보안 및 개인 정보 보호 설정을 검토하고 보안을 추가하세요."</string>
+    <string name="safety_center_issue_card_dismiss_confirmation_message" msgid="3775418736671093563">"언제든지 보안 및 개인 정보 보호 설정을 검토하고 보안 기능을 추가하세요."</string>
     <string name="safety_center_issue_card_confirm_dismiss_button" msgid="5884137843083634556">"닫기"</string>
     <string name="safety_center_issue_card_cancel_dismiss_button" msgid="2874578798877712346">"취소"</string>
     <string name="safety_center_entries_category_title" msgid="34356964062813115">"설정"</string>
@@ -690,7 +688,7 @@
     <string name="app_location_permission_rationale_subtitle" msgid="6986985722752868692">"앱에서 위치 데이터를 서드 파티와 공유할 수 있다고 명시했습니다."</string>
     <string name="data_sharing_updates_title" msgid="7996933386875213859">"위치 데이터 공유 방법 업데이트"</string>
     <string name="data_sharing_updates_summary" msgid="764113985772233889">"위치 데이터 공유 방법을 변경한 앱 검토"</string>
-    <string name="data_sharing_updates_subtitle" msgid="6311537708950632329">"다음 앱에서 위치 데이터 공유 방법을 변경했습니다. 이전에 위치 데이터를 공유하지 않았던 앱이거나, 이제 광고 또는 마케팅 목적으로 데이터를 공유하는 앱일 수 있습니다."</string>
+    <string name="data_sharing_updates_subtitle" msgid="6311537708950632329">"다음 앱에서 위치 데이터 공유 방법을 변경했습니다. 이전에 위치 데이터를 공유하지 않았거나, 이제 광고 또는 마케팅 목적으로 데이터를 공유하는 앱일 수 있습니다."</string>
     <string name="data_sharing_updates_footer_message" msgid="1582711655172892107">"이 앱의 개발자가 앱 스토어에 데이터 공유 관행에 관한 정보를 제공했습니다. 추후 업데이트될 수 있습니다.\n\n데이터 공유 관행은 앱 버전, 데이터 사용 방식, 사용자의 지역과 연령에 따라 다를 수 있습니다."</string>
     <string name="learn_about_data_sharing" msgid="4200480587079488045">"데이터 공유에 관해 알아보기"</string>
     <string name="shares_location_with_third_parties" msgid="2278051743742057767">"이제 위치 데이터가 서드 파티와 공유됩니다."</string>
