@@ -829,6 +829,11 @@ class SafetyCenterTestConfigs(private val context: Context) {
                     setTitleForPrivateProfileResId(android.R.string.unknownName)
                 }
             }
+            .apply {
+                if (SdkLevel.isAtLeastU()) {
+                    setNotificationsAllowed(true)
+                }
+            }
 
     private fun staticSafetySource(id: String) = staticSafetySourceBuilder(id).build()
 
