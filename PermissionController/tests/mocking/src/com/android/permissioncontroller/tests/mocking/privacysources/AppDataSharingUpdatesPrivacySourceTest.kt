@@ -54,6 +54,7 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.anyBoolean
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mock
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when` as whenever
@@ -190,6 +191,30 @@ class AppDataSharingUpdatesPrivacySourceTest {
                 .build()
         verify(mockSafetyCenterManager)
             .setSafetySourceData(APP_DATA_SHARING_UPDATES_SOURCE_ID, null, expectedSafetyEvent)
+    }
+
+    @Test
+    fun rescanAndPushSafetyCenterData_throwsIllegalArgumentException_doesNotCrash() {
+        doThrow(IllegalArgumentException::class.java)
+            .`when`(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(APP_DATA_SHARING_UPDATES_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+
+        appDataSharingUpdatesPrivacySource.rescanAndPushSafetyCenterData(
+            context,
+            Intent(ACTION_BOOT_COMPLETED),
+            EVENT_DEVICE_REBOOTED,
+        )
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(APP_DATA_SHARING_UPDATES_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
     }
 
     /** Companion object for [AppDataSharingUpdatesPrivacySourceTest]. */

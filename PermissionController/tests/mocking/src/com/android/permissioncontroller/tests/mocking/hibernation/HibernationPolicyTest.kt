@@ -35,6 +35,8 @@ import android.os.UserManager
 import android.preference.PreferenceManager
 import android.provider.DeviceConfig
 import android.provider.Settings
+import android.safetycenter.SafetyCenterManager
+import android.safetycenter.SafetyEvent
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import androidx.arch.core.executor.ArchTaskExecutor
@@ -53,6 +55,7 @@ import com.android.permissioncontroller.hibernation.PREF_KEY_SYSTEM_TIME_SNAPSHO
 import com.android.permissioncontroller.hibernation.SNAPSHOT_UNINITIALIZED
 import com.android.permissioncontroller.hibernation.getStartTimeOfUnusedAppTracking
 import com.android.permissioncontroller.hibernation.isPackageHibernationExemptBySystem
+import com.android.permissioncontroller.hibernation.rescanAndPushDataToSafetyCenter
 import com.android.permissioncontroller.permission.data.UsersLiveData
 import com.android.permissioncontroller.permission.domain.usecase.v31.isPermissionGroupUserSensitive
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
@@ -76,6 +79,7 @@ import org.mockito.ArgumentMatchers.anyString
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mock
 import org.mockito.Mockito
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.`when`
@@ -396,6 +400,32 @@ class HibernationPolicyTest {
 
             assertThat(isPackageHibernationExemptBySystem(pkgInfo, userHandle)).isTrue()
         }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.TIRAMISU)
+    fun rescanAndPushDataToSafetyCenter_throwsIllegalArgumentException_doesNotCrash() {
+        val mockSafetyCenterManager = Mockito.mock(SafetyCenterManager::class.java)
+        `when`(context.getSystemService(SafetyCenterManager::class.java))
+            .thenReturn(mockSafetyCenterManager)
+        doThrow(IllegalArgumentException::class.java)
+            .`when`(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID),
+                any(), // Can be null or a SafetySourceData object depending on SharedPreferences
+                any(SafetyEvent::class.java),
+            )
+
+        val safetyEvent =
+            SafetyEvent.Builder(SafetyEvent.SAFETY_EVENT_TYPE_SOURCE_STATE_CHANGED).build()
+        rescanAndPushDataToSafetyCenter(context, 12345L, safetyEvent)
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+    }
 
     private fun assertAdjustedTime(systemTimeSnapshot: Long, realtimeSnapshot: Long) {
         val newStartTimeOfUnusedAppTracking =

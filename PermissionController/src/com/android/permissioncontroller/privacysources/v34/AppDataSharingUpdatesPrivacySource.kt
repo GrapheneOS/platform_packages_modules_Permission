@@ -40,6 +40,7 @@ import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.Refr
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent.EVENT_DEVICE_REBOOTED
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent.EVENT_REFRESH_REQUESTED
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent.UNKNOWN
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 
 /**
  * Privacy source providing the App Data Sharing Updates page entry to Safety Center.
@@ -88,7 +89,7 @@ class AppDataSharingUpdatesPrivacySource : PrivacySource {
                 null
             }
 
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             APP_DATA_SHARING_UPDATES_SOURCE_ID,
             safetySourceData,
             createSafetyEventForDataSharingUpdates(refreshEvent, intent),

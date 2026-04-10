@@ -76,6 +76,7 @@ import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.permission.utils.Utils.getSystemServiceSafe
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import java.lang.System.currentTimeMillis
 import java.util.Random
 import java.util.concurrent.TimeUnit.DAYS
@@ -706,7 +707,7 @@ class NotificationListenerCheckInternal(
         val safetySourceData = dataBuilder.build()
         val safetyCenterManager =
             getSystemServiceSafe(parentUserContext, SafetyCenterManager::class.java)
-        safetyCenterManager.setSafetySourceData(SC_NLS_SOURCE_ID, safetySourceData, safetyEvent)
+        safetyCenterManager.trySetSafetySourceData(SC_NLS_SOURCE_ID, safetySourceData, safetyEvent)
     }
 
     /**

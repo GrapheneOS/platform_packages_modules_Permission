@@ -55,6 +55,7 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mock
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.Mockito.`when`
@@ -230,6 +231,30 @@ class AppFunctionAccessPrivacySourceTest {
         val expectedSafetyEvent = SafetyEvent.Builder(SAFETY_EVENT_TYPE_DEVICE_REBOOTED).build()
         verify(mockSafetyCenterManager)
             .setSafetySourceData(APP_FUNCTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
+    }
+
+    @Test
+    fun rescanAndPushSafetyCenterData_throwsIllegalArgumentException_doesNotCrash() {
+        doThrow(IllegalArgumentException::class.java)
+            .`when`(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(APP_FUNCTION_ACCESS_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
+
+        appFunctionAccessPrivacySource.rescanAndPushSafetyCenterData(
+            context,
+            Intent(ACTION_BOOT_COMPLETED),
+            EVENT_DEVICE_REBOOTED,
+        )
+
+        verify(mockSafetyCenterManager)
+            .setSafetySourceData(
+                eq(APP_FUNCTION_ACCESS_SOURCE_ID),
+                any(),
+                any(SafetyEvent::class.java),
+            )
     }
 
     /** Companion object for [AppFunctionAccessPrivacySourceTest]. */
