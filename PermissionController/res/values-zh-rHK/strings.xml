@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"僅允許存取媒體"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"一律允許"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"僅在使用此應用程式時允許"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"允許以保持應用程式運作"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"一律全部允許"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"每次都詢問"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"每次都詢問，或你分享就允許"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"不允許"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>上的<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"顯示更多可存取所有檔案的應用程式"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;允許以保持應用程式運作&lt;/b&gt;&lt;br&gt;&lt;br&gt;為了讓應用程式保持運作，系統可能會允許應用程式存取你的區域網絡，並只與此網絡上的裝置連接。&lt;br&gt;&lt;br&gt;除非你允許應用程式尋找並連接所有附近的裝置，否則應用程式無法使用藍牙和其他技術連接裝置。"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;允許以保持應用程式運作&lt;/b&gt;&lt;br&gt;&lt;br&gt;為了讓應用程式保持運作，系統可能會允許應用程式存取你的區域網絡，並只與此網絡上的裝置連接。&lt;br&gt;&lt;br&gt;除非你允許應用程式尋找並連接所有附近的裝置，否則應用程式無法使用藍牙和其他技術連接裝置。"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 天}other{# 天}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# 小時}other{# 小時}}"</string>
@@ -605,7 +603,7 @@
     <string name="safety_center_rescan_button" msgid="4517514567809409596">"掃瞄裝置"</string>
     <string name="safety_center_issue_card_dismiss_button" msgid="5113965506144222402">"關閉"</string>
     <string name="safety_center_issue_card_dismiss_confirmation_title" msgid="2734809473425036382">"要關閉此警示嗎？"</string>
-    <string name="safety_center_issue_card_dismiss_confirmation_message" msgid="3775418736671093563">"隨時查看安全性和私隱設定以加強保護"</string>
+    <string name="safety_center_issue_card_dismiss_confirmation_message" msgid="3775418736671093563">"你可隨時查看安全性和私隱設定以加強保護"</string>
     <string name="safety_center_issue_card_confirm_dismiss_button" msgid="5884137843083634556">"關閉"</string>
     <string name="safety_center_issue_card_cancel_dismiss_button" msgid="2874578798877712346">"取消"</string>
     <string name="safety_center_entries_category_title" msgid="34356964062813115">"設定"</string>

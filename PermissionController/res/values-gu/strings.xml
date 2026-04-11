@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"માત્ર મીડિયાના ઍક્સેસની મંજૂરી આપો"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"હંમેશાં મંજૂરી આપો"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"ઍપનો ઉપયોગ કરતી વખતે જ મંજૂરી આપો"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"ઍપને કામ કરતી રાખવાની મંજૂરી આપો"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"હંમેશાં માટે બધાને મંજૂરી આપો"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"દર વખતે પૂછો"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"દર વખતે પૂછો અથવા જ્યારે તમે શેર કરો ત્યારે મંજૂરી આપો"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"મંજૂરી નથી"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> પર <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"બધી ફાઇલોને ઍક્સેસ કરી શકે તેવી વધુ ઍપ જુઓ"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ઍપને કામ કરતી રાખવાની મંજૂરી આપો&lt;/b&gt;&lt;br&gt;&lt;br&gt;ઍપને કામ કરતી રાખવા માટે, તેને તમારા સ્થાનિક નેટવર્કને ઍક્સેસ કરવાની અને માત્ર આ નેટવર્ક પરના ડિવાઇસ સાથે કનેક્ટ કરવાની મંજૂરી આપવામાં આવી શકે છે.&lt;br&gt;&lt;br&gt;જ્યાં સુધી તમે ઍપને નજીકના બધા ડિવાઇસ શોધવાની અને તેની સાથે કનેક્ટ કરવાની મંજૂરી ન આપો, ત્યાં સુધી ઍપને બ્લૂટૂથ અને અન્ય ટેક્નોલોજીનો ઉપયોગ કરીને ડિવાઇસ સાથે કનેક્ટ કરી શકાતી નથી."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ઍપને કામ કરતી રાખવાની મંજૂરી આપવામાં આવી&lt;/b&gt;&lt;br&gt;&lt;br&gt;ઍપને કામ કરતી રાખવા માટે, તેને તમારા સ્થાનિક નેટવર્કને ઍક્સેસ કરવાની અને માત્ર આ નેટવર્ક પરના ડિવાઇસ સાથે કનેક્ટ કરવાની મંજૂરી આપવામાં આવી શકે છે.&lt;br&gt;&lt;br&gt;જ્યાં સુધી તમે ઍપને નજીકના બધા ડિવાઇસ શોધવાની અને તેની સાથે કનેક્ટ કરવાની મંજૂરી ન આપો, ત્યાં સુધી ઍપ બ્લૂટૂથ અને અન્ય ટેક્નોલોજીનો ઉપયોગ કરીને ડિવાઇસ સાથે કનેક્ટ કરી શકશે નહીં."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 દિવસ}one{# દિવસ}other{# દિવસ}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# કલાક}one{# કલાક}other{# કલાક}}"</string>

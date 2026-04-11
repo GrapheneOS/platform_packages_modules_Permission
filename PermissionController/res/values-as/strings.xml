@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"কেৱল মিডিয়ালৈ এক্সেছৰ অনুমতি দিয়ক"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"সকলো সময়ৰ বাবে অনুমতি দিয়ক"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"কেৱল এপ্ ব্যৱহাৰ হৈ থাকোঁতে অনুমতি দিয়ক"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"এপ্‌টোক কাম কৰি থাকিবলৈ অনুমতি দিয়ক"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"আটাইবোৰকে সদায় অনুমতি দিয়ক"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"প্ৰতিবাৰতে সোধক"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"প্ৰতিবাৰেই সোধক বা আপুনি শ্বেয়াৰ কৰাৰ সময়ত অনুমতি দিয়ক"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"অনুমতি নাই"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>ত <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"আটাইবোৰ ফাইল এক্সেছ কৰিব পৰা অধিক এপ্‌ চাওক"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;এপ্‌টোক কাম কৰি থাকিবলৈ অনুমতি দিয়ক&lt;/b&gt;&lt;br&gt;&lt;br&gt;কোনো এপে কাম কৰি থাকিবলৈ, ইয়াক আপোনাৰ স্থানীয় নেটৱৰ্ক এক্সেছ কৰিবলৈ আৰু কেৱল এই নেটৱৰ্কৰ ডিভাইচসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি দিয়া হ’ব পাৰে।&lt;br&gt;&lt;br&gt;আপুনি এপ্‌টোক আটাইবোৰ নিকটৱৰ্তী ডিভাইচ বিচাৰি উলিয়াবলৈ আৰু সেইসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি নিদিয়া পৰ্যন্ত এপ্‌টোৱে ব্লুটুথ আৰু অন্য প্ৰযুক্তি ব্যৱহাৰ কৰি ডিভাইচসমূহৰ সৈতে সংযোগ কৰিব নোৱাৰে।"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;এপ্‌টোক কাম কৰি থাকিবলৈ অনুমতি দিয়া হৈছে&lt;/b&gt;&lt;br&gt;&lt;br&gt;কোনো এপে কাম কৰি থাকিবলৈ, ইয়াক আপোনাৰ স্থানীয় নেটৱৰ্ক এক্সেছ কৰিবলৈ আৰু কেৱল এই নেটৱৰ্কৰ ডিভাইচসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি দিয়া হ’ব পাৰে।&lt;br&gt;&lt;br&gt;আপুনি এপ্‌টোক আটাইবোৰ নিকটৱৰ্তী ডিভাইচ বিচাৰি উলিয়াবলৈ আৰু সেইসমূহৰ সৈতে সংযোগ কৰিবলৈ অনুমতি নিদিয়া পৰ্যন্ত এপ্‌টোৱে ব্লুটুথ আৰু অন্য প্ৰযুক্তি ব্যৱহাৰ কৰি ডিভাইচসমূহৰ সৈতে সংযোগ কৰিব নোৱাৰে।"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{১ দিন}one{# দিন}other{# দিন}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# ঘণ্টা}one{# ঘণ্টা}other{# ঘণ্টা}}"</string>

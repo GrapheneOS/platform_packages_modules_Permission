@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Autoriser à accéder aux éléments multimédias seulement"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Toujours autoriser"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Autoriser uniquement lorsque l\'appli est utilisée"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Autoriser pour maintenir le fonctionnement de l\'appli"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Toujours tout autoriser"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Toujours demander"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Demander chaque fois ou autoriser lors du partage"</string>
@@ -218,9 +217,9 @@
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Utiliser la position exacte"</string>
     <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Si la position exacte est désactivée, les applis ont accès à votre position approximative"</string>
     <string name="app_permission_title" msgid="2090897901051370711">"Autorisation – <xliff:g id="PERM">%1$s</xliff:g>"</string>
-    <string name="app_permission_header" msgid="2951363137032603806">"Accès pour cette appli : <xliff:g id="PERM">%1$s</xliff:g>"</string>
+    <string name="app_permission_header" msgid="2951363137032603806">"<xliff:g id="PERM">%1$s</xliff:g> : accès pour cette appli"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"Accès <xliff:g id="PERM">%1$s</xliff:g> pour cette appli sur <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
-    <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"Afficher toutes les autorisations pour <xliff:g id="APP">%1$s</xliff:g>"</string>
+    <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"<xliff:g id="APP">%1$s</xliff:g> : afficher toutes les autorisations"</string>
     <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"Afficher toutes les applis qui possèdent cette autorisation"</string>
     <string name="app_permission_info_button" msgid="8973692370208562556">"Renseignements"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"Paramètres"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Non autorisées"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> sur <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Afficher d\'autres applis pouvant accéder à tous les fichiers"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Autoriser pour maintenir le fonctionnement de l\'appli&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pour qu\'une appli continue de fonctionner, elle peut être autorisée à accéder à votre réseau local et à se connecter uniquement aux appareils de ce réseau.&lt;br&gt;&lt;br&gt;L\'appli ne peut pas se connecter aux appareils à l\'aide du Bluetooth et d\'autres technologies, à moins que vous l\'autorisiez à détecter tous les appareils à proximité et à s\'y connecter."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Autorisé pour maintenir le fonctionnement de l\'appli&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pour qu\'une appli continue de fonctionner, elle peut être autorisée à accéder à votre réseau local et à se connecter uniquement aux appareils de ce réseau.&lt;br&gt;&lt;br&gt;L\'appli ne peut pas se connecter aux appareils à l\'aide du Bluetooth et d\'autres technologies, à moins que vous l\'autorisiez à détecter tous les appareils à proximité et à s\'y connecter."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 jour}one{# jour}many{# de jours}other{# jours}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# heure}one{# heure}many{# d\'heures}other{# heures}}"</string>
@@ -580,7 +578,7 @@
     <string name="additional_permissions_description" msgid="2186611950890732112">"Autorisations définies par les applis."</string>
     <string name="privdash_label_camera" msgid="1426440033626198096">"Appareil photo"</string>
     <string name="privdash_label_microphone" msgid="8415035835803511693">"Microphone"</string>
-    <string name="privdash_label_location" msgid="6882400763866489291">"Position"</string>
+    <string name="privdash_label_location" msgid="6882400763866489291">"Localisation"</string>
     <string name="privdash_label_other" msgid="3710394147423236033">"Autre"</string>
     <string name="privdash_label_none" msgid="5991866260360484858">"Aucun"</string>
     <string name="privdash_label_24h" msgid="1512532123865375319">"Dernières\n24 heures"</string>

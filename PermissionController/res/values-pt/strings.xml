@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Permitir acesso apenas a arquivos de mídia"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Permitir o tempo todo"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Permitir durante o uso do app"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Permitir para manter o app funcionando"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Sempre permitir tudo"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Perguntar sempre"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Perguntar sempre ou permitir quando você compartilhar"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Sem permissão"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> no <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Veja mais apps que têm acesso a todos os arquivos"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Permitir para manter o app funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que um app continue funcionando, ele pode ter permissão para acessar sua rede local e se conectar apenas a dispositivos dessa rede.&lt;br&gt;&lt;br&gt;O app não pode se conectar a dispositivos via Bluetooth e outras tecnologias, a menos que você permita que ele encontre e se conecte a todos os dispositivos próximos."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Permitido para manter o app funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que um app continue funcionando, ele pode ter permissão para acessar sua rede local e se conectar apenas a dispositivos dessa rede.&lt;br&gt;&lt;br&gt;O app não pode se conectar a dispositivos via Bluetooth e outras tecnologias, a menos que você permita que ele encontre e se conecte a todos os dispositivos próximos."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dia}one{# dia}many{# dias}other{# dias}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# hora}one{# hora}many{# de horas}other{# horas}}"</string>

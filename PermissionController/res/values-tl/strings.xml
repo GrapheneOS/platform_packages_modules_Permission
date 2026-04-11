@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Payagan lang ang pag-access ng media"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Payagan sa lahat ng oras"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Payagan lang habang ginagamit ang app"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Payagan para mapanatiling gumagana ang app"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Palaging pahintulutan lahat"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Magtanong palagi"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Magtanong sa bawat pagkakataon o payagan kapag nag-share ka"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Hindi pinapayagan"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> noong <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Tumingin pa ng mga app na puwedeng mag-access ng lahat ng file"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Payagan para mapanatiling gumagana ang app&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para patuloy na gumana ang isang app, posibleng payagan itong i-access ang iyong lokal na network at kumonekta lang sa mga device sa network na ito.&lt;br&gt;&lt;br&gt;Hindi makakonekta ang app sa mga device gamit ang Bluetooth at iba pang teknolohiya maliban na lang kung papayagan mo itong hanapin at ikonekta ang lahat ng kalapit na device."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Pinapayagang manatiling gumagana ang app&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para patuloy na gumana ang isang app, posibleng payagan itong i-access ang iyong lokal na network at kumonekta lang sa mga device sa network na ito.&lt;br&gt;&lt;br&gt;Hindi makakonekta ang app sa mga device gamit ang Bluetooth at iba pang teknolohiya maliban na lang kung papayagan mo itong hanapin at ikonekta ang lahat ng kalapit na device."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 araw}one{# araw}other{# na araw}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# oras}one{# oras}other{# na oras}}"</string>

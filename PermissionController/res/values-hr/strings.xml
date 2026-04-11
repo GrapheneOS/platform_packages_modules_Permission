@@ -206,8 +206,7 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Omogući pristup samo medijima"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Dopusti cijelo vrijeme"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Dopusti samo dok se aplikacija koristi"</string>
-    <!-- no translation found for app_permission_button_allow_for_compatibility (3337157819467626432) -->
-    <skip />
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Dopusti da bi aplikacija nastavila raditi"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Uvijek dopusti sve"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Pitaj svaki put"</string>
     <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Pitaj svaki put ili dopusti kad dijelim"</string>
@@ -282,8 +281,7 @@
     <string name="denied_header" msgid="903209608358177654">"Nije dopušteno"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>, <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Pogledajte koje još aplikacije imaju pristup svim datotekama"</string>
-    <!-- no translation found for allow_for_compatibility_nearby_devices_footer (4788336711372843546) -->
-    <skip />
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Dopusti da bi aplikacija nastavila raditi&lt;/b&gt;&lt;br&gt;&lt;br&gt;Da bi aplikacija nastavila raditi, možete joj dopustiti pristup svojoj lokalnoj mreži i povezivanje samo s uređajima na toj mreži.&lt;br&gt;&lt;br&gt;Aplikacija se ne može povezati s uređajima putem Bluetootha i drugih tehnologija ako joj ne dopustite da pronađe sve uređaje u blizini i poveže se s njima."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Dopušteno da bi aplikacija nastavila raditi&lt;/b&gt;&lt;br&gt;&lt;br&gt;Da bi aplikacija nastavila raditi, možete joj dopustiti pristup svojoj lokalnoj mreži i povezivanje samo s uređajima na toj mreži.&lt;br&gt;&lt;br&gt;Aplikacija se ne može povezati s uređajima putem Bluetootha i drugih tehnologija ako joj ne dopustite da pronađe sve uređaje u blizini i poveže se s njima."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dan}one{# dan}few{# dana}other{# dana}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# sat}one{# sat}few{# sata}other{# sati}}"</string>
