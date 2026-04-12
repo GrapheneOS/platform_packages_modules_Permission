@@ -886,7 +886,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     }
 
     protected fun findPermissionRequestAllowButton(timeoutMillis: Long = 20000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             waitFindObject(
                 By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId),
                 timeoutMillis,
@@ -900,7 +900,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         timeoutMillis: Long = 20000,
         isHealthPermission: Boolean = false,
     ) {
-        if (isAutomotive || isWatch || isHealthPermission) {
+        if (isAutomotive || isWatch || isTv || isHealthPermission) {
             click(
                 By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId),
                 timeoutMillis,
@@ -932,7 +932,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
                     1000,
                 )
             if (notificationPermissionRequestVisible) {
-                if (isAutomotive) {
+                if (isAutomotive || isTv || isWatch) {
                     click(
                         By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT))
                             .displayId(displayId)
@@ -985,7 +985,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     }
 
     protected fun findPermissionRequestAllowForegroundButton(timeoutMillis: Long = 20000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             waitFindObject(
                 By.text(getPermissionControllerString(ALLOW_FOREGROUND_BUTTON_TEXT))
                     .displayId(displayId),
@@ -997,7 +997,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     }
 
     protected fun clickPermissionRequestAllowForegroundButton(timeoutMillis: Long = 20_000) {
-        if (isAutomotive || isWatch) {
+        if (isAutomotive || isWatch || isTv) {
             click(
                 By.text(getPermissionControllerString(ALLOW_FOREGROUND_BUTTON_TEXT))
                     .displayId(displayId),
