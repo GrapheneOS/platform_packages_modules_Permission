@@ -63,6 +63,7 @@ private constructor(private val app: Application, private val groupName: String)
      * Initializes this permission group from scratch. Resets the groupInfo, PermissionInfos, and
      * PackageInfoLiveDatas, then re-adds them.
      */
+    // LINT.IfChange
     override fun onUpdate() {
         val permissionInfos = mutableMapOf<String, LightPermInfo>()
         groupInfo =
@@ -119,6 +120,8 @@ private constructor(private val app: Application, private val groupName: String)
         val permGroup = PermGroup(LightPermGroupInfo(groupInfo), permissionInfos)
         value = permGroup
     }
+
+    // LINT.ThenChange(./LightAppPermGroupUtils.kt)
 
     override fun onInactive() {
         super.onInactive()

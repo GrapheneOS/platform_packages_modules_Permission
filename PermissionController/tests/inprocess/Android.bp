@@ -58,6 +58,7 @@ android_test {
 
     data: [
         ":AppThatUsesCameraPermission",
+        ":HibernationTestApp",
     ],
     per_testcase_directory: true,
 

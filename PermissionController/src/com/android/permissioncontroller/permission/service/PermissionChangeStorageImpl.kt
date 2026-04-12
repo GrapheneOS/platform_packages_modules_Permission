@@ -75,8 +75,14 @@ class PermissionChangeStorageImpl(
 
         @Volatile private var INSTANCE: PermissionEventStorage<PermissionChange>? = null
 
+        @JvmStatic
         fun getInstance(): PermissionEventStorage<PermissionChange> =
             INSTANCE ?: synchronized(this) { INSTANCE ?: createInstance().also { INSTANCE = it } }
+
+        @androidx.annotation.VisibleForTesting
+        fun setInstanceForTesting(instance: PermissionEventStorage<PermissionChange>?) {
+            INSTANCE = instance
+        }
 
         private fun createInstance(): PermissionEventStorage<PermissionChange> {
             return PermissionChangeStorageImpl(PermissionControllerApplication.get())

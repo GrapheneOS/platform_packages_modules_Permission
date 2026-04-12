@@ -28,3 +28,13 @@ flag {
     description: "Enables managing apps installed on the headless system user in privacy dashboard"
     bug: "500576871"
 }
+
+flag {
+    name: "auto_revoke_and_hibernation_live_data_refactor"
+    namespace: "permissions"
+    description: "Refactor Auto Revoke and Hibernation jobs to use modern Coroutines and Repositories instead of LiveData"
+    bug: "344461182"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}

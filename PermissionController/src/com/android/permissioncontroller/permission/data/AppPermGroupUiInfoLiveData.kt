@@ -35,6 +35,7 @@ import com.android.permissioncontroller.permission.model.livedatatypes.LightPack
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPermGroupInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPermInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.PermState
+import com.android.permissioncontroller.permission.utils.LightAppPermGroupUtils
 import com.android.permissioncontroller.permission.utils.LocationUtils
 import com.android.permissioncontroller.permission.utils.PermissionMapping.isPlatformPermissionGroup
 import com.android.permissioncontroller.permission.utils.Utils
@@ -70,7 +71,7 @@ private constructor(
 
     init {
         isSpecialLocation =
-            LightAppPermGroupLiveData.isSpecialLocationGranted(
+            LightAppPermGroupUtils.isSpecialLocationGranted(
                 app,
                 packageName,
                 permGroupName,
@@ -185,7 +186,7 @@ private constructor(
         }
     }
 
-    // LINT.ThenChange(./LightAppPermGroupLiveData.kt)
+    // LINT.ThenChange(./LightAppPermGroupUtils.kt)
 
     /**
      * Determines if a package permission group is able to be granted, and whether or not it is a
@@ -298,14 +299,9 @@ private constructor(
         pkg: LightPackageInfo,
     ): PermGrantState {
         val specialLocationState =
-            LightAppPermGroupLiveData.isSpecialLocationGranted(
-                app,
-                packageName,
-                permGroupName,
-                user,
-            )
+            LightAppPermGroupUtils.isSpecialLocationGranted(app, packageName, permGroupName, user)
         val specialFixedStorage =
-            LightAppPermGroupLiveData.isSpecialFixedStorageGranted(
+            LightAppPermGroupUtils.isSpecialFixedStorageGranted(
                 app,
                 packageName,
                 permGroupName,
