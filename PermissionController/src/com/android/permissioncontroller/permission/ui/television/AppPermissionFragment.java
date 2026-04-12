@@ -168,6 +168,7 @@ public class AppPermissionFragment extends SettingsWithHeader
         // Skip notification group on tv
         if (mPermGroupName.equals(NOTIFICATIONS)) {
             getActivity().finish();
+            return;
         }
 
         mIsStorageGroup = Objects.equals(mPermGroupName, STORAGE);
