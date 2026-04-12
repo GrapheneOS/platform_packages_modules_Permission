@@ -712,7 +712,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     protected inline fun requestAppPermissions(
         vararg permissions: String?,
         askTwice: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         inNewTask: Boolean = false,
         crossinline block: () -> Unit,
     ): Instrumentation.ActivityResult {
@@ -786,7 +786,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         permissionAndExpectedGrantResults: Array<out Pair<String?, Boolean>>,
         askTwice: Boolean = false,
         inNewTask: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         crossinline block: () -> Unit,
     ) {
         var shouldWaitForWindowTransition = waitForWindowTransition
@@ -854,7 +854,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         vararg permissionAndExpectedGrantResults: Pair<String?, Boolean>,
         askTwice: Boolean = false,
         inNewTask: Boolean = false,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
         crossinline block: () -> Unit,
     ) {
         requestAppPermissionsAndAssertResult(
@@ -1290,7 +1290,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     @Suppress("DEPRECATION")
     protected fun startManageAppPermissionsActivity(
         packageName: String,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
     ) {
         val action = {
             runWithShellPermissionIdentity {
@@ -1313,7 +1313,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
     @Suppress("DEPRECATION")
     protected fun startManagePermissionAppsActivity(
         groupName: String,
-        waitForWindowTransition: Boolean = !isWatch,
+        waitForWindowTransition: Boolean = !isWatch && !isTv,
     ) {
         val action = {
             runWithShellPermissionIdentity {
@@ -1701,7 +1701,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
-    protected fun clickECMAlertDialogOKButton(waitForWindowTransition: Boolean = !isWatch) {
+    protected fun clickECMAlertDialogOKButton(waitForWindowTransition: Boolean = !isWatch && !isTv) {
         var action = { click(By.res(ALERT_DIALOG_OK_BUTTON).displayId(displayId), TIMEOUT_MILLIS) }
         if (isWatch) {
             val okButtonText =
