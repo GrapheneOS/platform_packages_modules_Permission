@@ -64,6 +64,7 @@ import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.permission.utils.Utils.getSystemServiceSafe
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import java.util.Random
 import java.util.concurrent.TimeUnit
 import java.util.function.BooleanSupplier
@@ -439,7 +440,7 @@ class AccessibilitySourceService(val context: Context, val random: Random = Rand
         pendingIssues.forEach { dataBuilder.addIssue(it) }
         val safetySourceData = dataBuilder.build()
         Log.d(LOG_TAG, "a11y source sending ${pendingIssues.size} issue to sc")
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             SC_ACCESSIBILITY_SOURCE_ID,
             safetySourceData,
             safetyEvent,

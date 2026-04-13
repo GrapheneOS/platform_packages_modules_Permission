@@ -30,6 +30,7 @@ import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.PrivacySource
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 
 /**
  * Privacy source providing the App Functions Access page entry to Safety Center.
@@ -68,7 +69,7 @@ class AppFunctionAccessPrivacySource : PrivacySource {
                 null
             }
 
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             APP_FUNCTION_ACCESS_SOURCE_ID,
             safetySourceData,
             createSafetyEvent(refreshEvent, intent),

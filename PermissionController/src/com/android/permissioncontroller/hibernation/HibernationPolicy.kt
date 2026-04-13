@@ -111,6 +111,7 @@ import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.StringUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.permission.utils.forEachInParallel
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import java.util.Date
 import java.util.Random
 import java.util.concurrent.TimeUnit
@@ -225,13 +226,13 @@ fun rescanAndPushDataToSafetyCenter(context: Context, sessionId: Long, safetyEve
                 .build()
 
         val safetySourceData = SafetySourceData.Builder().addIssue(issue).build()
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             safetySourceData,
             safetyEvent,
         )
     } else {
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             /* safetySourceData= */ null,
             safetyEvent,

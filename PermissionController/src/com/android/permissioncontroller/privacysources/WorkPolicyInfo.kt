@@ -30,6 +30,7 @@ import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import com.android.settingslib.utils.WorkPolicyUtils
 
 /**
@@ -74,7 +75,7 @@ class WorkPolicyInfo(private val workPolicyUtils: WorkPolicyUtils) : PrivacySour
         val safetyEvent: SafetyEvent = createSafetyEventForWorkPolicy(refreshEvent, intent)
         val safetySourceData: SafetySourceData? = createSafetySourceDataForWorkPolicy(context)
 
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             WORK_POLICY_INFO_SOURCE_ID,
             safetySourceData,
             safetyEvent,

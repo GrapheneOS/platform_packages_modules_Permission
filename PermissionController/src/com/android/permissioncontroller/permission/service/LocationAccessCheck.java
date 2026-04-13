@@ -134,6 +134,7 @@ import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.model.AppPermissionGroup;
 import com.android.permissioncontroller.permission.utils.KotlinUtils;
 import com.android.permissioncontroller.permission.utils.Utils;
+import com.android.permissioncontroller.safetycenter.SafetyCenterExtensionsKt;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -957,7 +958,8 @@ public class LocationAccessCheck {
             userContext = mContext.createContextAsUser(user, 0);
         }
         if (userContext != null) {
-            getSystemServiceSafe(userContext, SafetyCenterManager.class).setSafetySourceData(
+            SafetyCenterExtensionsKt.trySetSafetySourceData(
+                    getSystemServiceSafe(userContext, SafetyCenterManager.class),
                     BG_LOCATION_SOURCE_ID,
                     safetySourceDataBuilder.build(),
                     safetyEvent
