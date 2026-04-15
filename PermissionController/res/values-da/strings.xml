@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Ukendt"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatlivspanel"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptilladelser"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Agentaktivitet"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Ingen installerede agenter"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitet for AI-assistent"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Der er ikke installeret nogen AI-assistenter"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen adgang i seneste 24 t."</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen adgang i seneste 7 dage"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g>-aktivitet"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Seneste adgang: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Se"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Ingen adgang"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Denne agent tilgik disse apps for at hente oplysninger eller foretage handlinger for dig. Du kan til enhver tid ændre denne adgang i indstillingerne for <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Privatlivspanelet vises kun, når apps tilgås ved hjælp af Android-funktioner til agenter."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Denne AI-assistent tilgik disse apps for at hente oplysninger eller foretage handlinger for dig. Du kan til enhver tid ændre denne adgang i indstillingerne for <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Privatlivspanelet vises kun, når apps tilgås ved hjælp af Android-funktioner til AI-assistenter."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Enhedshjælp"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Se, hvilke apps der har brugt tilladelser for nylig"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Brug af <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -479,7 +479,7 @@
     <string name="home_confirmation_message" msgid="248811491851505593">"Dette erstatter din startskærm og kan påvirke adgangen til funktioner på din enhed.&lt;br&gt;&lt;br&gt;Du kan til enhver tid ændre dette valg i indstillingerne for &lt;b&gt;Standardstartapp&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Bemærk! Hvis du genstarter din enhed og har indstillet en skærmlås, kan denne app ikke starte, før du låser enheden op."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"Assistenten kan læse oplysninger om, hvilke apps der bruges i dit system, bl.a. oplysninger, der er synlige på din skærm eller tilgængelige i dine apps."</string>
-    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Vil du ændre appen for din digitale assistent til Google &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Vil du ændre appen for din digitale assistent til &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Denne assistent kan tilgå oplysninger såsom dine beskeder samt data, som apps har valgt at dele med din assistent."</string>
     <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Denne assistent kan tilgå oplysninger som f.eks. dine beskeder og data, som apps har valgt at dele med din assistent.&lt;br&gt;&lt;br&gt;Da du tidligere har aktiveret skærm- og appdata for <xliff:g id="APP_NAME">%1$s</xliff:g>, har den også tilladelse til at tilgå indhold fra den app, der er åben på din skærm."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Del fejlretningsdata"</string>

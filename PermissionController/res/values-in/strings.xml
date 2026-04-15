@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Tak dikenal"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Dasbor privasi"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Izin aplikasi"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Aktivitas agen"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Tidak ada agen yang diinstal"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitas asisten AI"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Tidak ada asisten AI terinstal"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Tak ada akses 24 jam terakhir"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Tak ada akses 7 hari terakhir"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktivitas <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Akses terakhir: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Lihat"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Tidak ada akses"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Agen ini mengakses aplikasi tersebut untuk mendapatkan info atau mengambil tindakan untuk Anda. Anda dapat mengubahnya kapan saja di setelan <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Dasbor privasi hanya ditampilkan saat aplikasi diakses menggunakan fitur Android untuk agen."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Asisten AI ini mengakses aplikasi berikut untuk mendapatkan info atau mengambil tindakan untuk Anda. Anda dapat mengubah akses ini kapan saja di setelan <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Dasbor privasi hanya ditampilkan saat aplikasi diakses menggunakan fitur Android untuk asisten AI."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Bantuan Perangkat"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Lihat aplikasi yang baru saja menggunakan izin"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Penggunaan <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -466,7 +466,7 @@
     <string name="default_app_system_default" msgid="6218386768175513760">"(Default sistem)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Tidak ada aplikasi"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Ubah"</string>
-    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Tetap gunakan apl ini"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Jangan ubah"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Layanan NFC lainnya"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"Dipilih"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"Dipilih - <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -479,9 +479,9 @@
     <string name="home_confirmation_message" msgid="248811491851505593">"Tindakan ini akan mengganti layar utama dan dapat memengaruhi akses ke fitur di perangkat Anda.&lt;br&gt;&lt;br&gt;Anda dapat mengubah pilihan ini kapan saja di setelan &lt;b&gt;Aplikasi layar utama default&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Catatan: Jika Anda memulai ulang perangkat dan menyetel kunci layar, aplikasi ini tidak dapat dimulai hingga Anda membuka kunci perangkat Anda."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"Asisten dapat membaca informasi tentang aplikasi yang sedang digunakan di sistem, termasuk informasi yang terlihat di layar atau dapat diakses dalam aplikasi."</string>
-    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Ubah aplikasi asisten digital Anda menjadi &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Asisten ini akan dapat mengakses info seperti pesan Anda, dan data yang dipilih aplikasi untuk dibagikan kepada asisten Anda."</string>
-    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Asisten ini akan dapat mengakses info seperti pesan Anda, dan data yang telah dipilih aplikasi untuk dibagikan kepada asisten Anda.&lt;br&gt;&lt;br&gt;Selain itu, karena Anda telah mengaktifkan data layar dan aplikasi untuk <xliff:g id="APP_NAME">%1$s</xliff:g> sebelumnya, asisten akan diizinkan mengakses konten dari aplikasi yang terbuka di layar Anda."</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Ubah aplikasi asisten digital menjadi &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Asisten ini akan dapat mengakses info seperti pesan, dan data yang dipilih aplikasi untuk dibagikan kepada asisten."</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Asisten ini akan dapat mengakses info seperti pesan, dan data yang telah dipilih aplikasi untuk dibagikan kepada asisten.&lt;br&gt;&lt;br&gt;Selain itu, karena Anda telah mengaktifkan data layar dan aplikasi untuk <xliff:g id="APP_NAME">%1$s</xliff:g> sebelumnya, asisten akan diizinkan mengakses konten dari aplikasi yang terbuka di layar."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Bagikan Data Proses Debug"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"Bagikan data proses debug yang mendetail?"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"<xliff:g id="APP_NAME">%1$s</xliff:g> ingin mengupload informasi proses debug."</string>
@@ -764,8 +764,8 @@
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Izinkan"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Jangan izinkan"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gunakan data layar dan aplikasi"</string>
-    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Izinkan asisten mengakses info dan konten dari aplikasi yang terbuka di layar Anda"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Izinkan <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> mengakses info dan konten dari aplikasi yang terbuka di layar Anda"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Izinkan asisten mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Izinkan <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Izinkan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Jangan izinkan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Izinkan &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; mengakses lokasi presisi saat Anda memilih untuk membagikannya?"</string>

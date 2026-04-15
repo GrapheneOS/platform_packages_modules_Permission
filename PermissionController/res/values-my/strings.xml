@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"အမည်မသိ"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"ကိုယ်ရေးဒေတာ ဒက်ရှ်ဘုတ်"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"အက်ပ်ခွင့်ပြုချက်များ"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"အေးဂျင့် လုပ်ဆောင်ချက်"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"အေးဂျင့် ထည့်သွင်းမထားပါ"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI လက်ထောက် လုပ်ဆောင်ချက်"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI လက်ထောက် ထည့်သွင်းမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ပြီးခဲ့သော ၂၄ နာရီအတွင်း သုံးမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ပြီးခဲ့သော ၇ ရက်အတွင်း သုံးမထားပါ"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g> လုပ်ဆောင်ချက်"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"နောက်ဆုံး အသုံးပြုချိန် <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"ကြည့်ရန်"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"သုံးမထားပါ"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"အေးဂျင့်သည် သင့်အတွက် အချက်အလက်ရယူရန်/လုပ်ဆောင်ရန် ဤအက်ပ်များ သုံးထားသည်။ ၎င်းကို <xliff:g id="APP_NAME">%1$s</xliff:g> ဆက်တင်များတွင် အချိန်မရွေးပြောင်းနိုင်သည်။"</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"ကိုယ်ရေးအချက်အလက်လုံခြုံမှုဒက်ရှ်ဘုတ်ကို အေးဂျင့်အတွက် Android တူးလ်သုံး၍ အက်ပ်သုံးသည့်အခါ၌သာ ပြသည်။"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"ဤ AI လက်ထောက်သည် သင့်အတွက် အချက်အလက်ရယူရန်/လုပ်ဆောင်ရန် ဤအက်ပ်များ သုံးထားသည်။ ၎င်းကို <xliff:g id="APP_NAME">%1$s</xliff:g> ဆက်တင်၌ အချိန်မရွေးပြောင်းနိုင်သည်။"</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"ကိုယ်ရေးအချက်အလက်လုံခြုံမှုဒက်ရှ်ဘုတ်ကို AI လက်ထောက်အတွက် Android အင်္ဂါရပ်သုံး၍ အက်ပ်သုံးချိန်၌သာပြသည်။"</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"စက်ပစ္စည်း အကူအညီ"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"ခွင့်ပြုချက်များ လတ်တလောသုံးထားသည့် အက်ပ်ကိုကြည့်နိုင်သည်"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> အသုံးပြုမှု"</string>
@@ -479,8 +479,8 @@
     <string name="home_confirmation_message" msgid="248811491851505593">"၎င်းသည် သင့်ပင်မစာမျက်နှာကို အစားထိုးမည်ဖြစ်ပြီး သင့်စက်ရှိ ဝန်ဆောင်မှုများ သုံးခွင့်ပေါ် သက်ရောက်နိုင်သည်။&lt;br&gt;&lt;br&gt;ဤရွေးချယ်မှုကို &lt;b&gt;မူရင်းပင်မအက်ပ်&lt;/b&gt; ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။"</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"မှတ်ချက်- သင်၏စက်ပစ္စည်းကို ပြန်လည်စတင်ပြီး မျက်နှာပြင်လော့ခ်ချထားလျှင် ၎င်းကို လော့ခ်မဖွင့်မချင်း ဤအက်ပ်ကို အသုံးပြု၍မရပါ။"</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"ဤ assistant သည် သင်၏ မျက်နှာပြင်ပေါ်တွင် မြင်ရသည့် သို့မဟုတ် အက်ပ်များအတွင်း ရယူအသုံးပြုနိုင်သည့် အချက်အလက်များအပါအဝင် သင်၏ စနစ်ထဲတွင် အသုံးပြုနေသည့် အက်ပ်များနှင့် ပတ်သက်သည့် အချက်အလက်များကို ဖတ်ရှုနိုင်မည်ဖြစ်သည်။"</string>
-    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"သင်၏ ဒစ်ဂျစ်တယ်အထောက်အကူအက်ပ်ကို &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; သို့ ပြောင်းမလား"</string>
-    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"ဤအထောက်အကူသည် သင်၏မက်ဆေ့ဂျ်များကဲ့သို့သော အချက်အလက်များ၊ အက်ပ်များက သင့်အထောက်အကူနှင့် မျှဝေရန် ရွေးထားသော ဒေတာတို့ကို သုံးနိုင်ပါမည်။"</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို သင်၏ ဒစ်ဂျစ်တယ် အထောက်အကူအက်ပ် အဖြစ် သတ်မှတ်မလား"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"ဤအထောက်အကူသည် သင်၏မက်ဆေ့ဂျ်များ၊ အက်ပ်များက သင့်အထောက်အကူနှင့် မျှဝေရန် ရွေးထားသော ဒေတာများကို သုံးနိုင်ပါမည်။"</string>
     <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"ဤအထောက်အကူသည် သင်၏မက်ဆေ့ဂျ်များကဲ့သို့သော အချက်အလက်များ၊ အက်ပ်များက သင့်အထောက်အကူနှင့် မျှဝေရန် ရွေးထားသော ဒေတာတို့ကို သုံးနိုင်ပါမည်။&lt;br&gt;&lt;br&gt;<xliff:g id="APP_NAME">%1$s</xliff:g> အတွက် စခရင်နှင့် အက်ပ်ဒေတာကို သင် ယခင်က ဖွင့်ထားသဖြင့် ၎င်းအား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အကြောင်းအရာကိုလည်း ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါမည်။"</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"အမှားရှာပြင်သည့် ဒေတာ မျှဝေခြင်း"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"အမှားရှာပြင်သည့် ဒေတာ အသေးစိတ်ကို မျှဝေလိုသလား။"</string>
