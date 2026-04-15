@@ -19,4 +19,6 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_function_access_settings_title" msgid="2755147062089099851">"Агент"</string>
     <string name="app_function_access_settings_summary" msgid="6409382291361390766">"Апп дахь мэдээлэлд хандах, үйлдэл хийх боломжтой агентууд"</string>
+    <!-- no translation found for permission_usage_summary (5178155152906671751) -->
+    <skip />
 </resources>
