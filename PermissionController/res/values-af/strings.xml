@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Onbekend"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Privaatheidkontroleskerm"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptoestemmings"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Agentaktiwiteit"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Geen agente geïnstalleer nie"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"KI-assistentaktiwiteit"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Geen KI-assistente geïnstalleer nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Geen toegang die afgelope 24 uur nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Geen toegang die laaste 7 dae nie"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g>-aktiwiteit"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Jongste toegang <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Bekyk"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Geen toegang nie"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Hierdie agent het toegang tot hierdie apps gekry om inligting te kry of handelinge vir jou uit te voer. Jy kan hierdie toegang enige tyd in <xliff:g id="APP_NAME">%1$s</xliff:g>-instellings verander."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Die privaatheidkontroleskerm wys net wanneer toegang tot apps gekry word deur Android-kenmerke vir agente te gebruik."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Hierdie KI-assistent het toegang tot hierdie apps gekry om inligting te kry of handelinge vir jou uit te voer. Jy kan hierdie toegang enige tyd in <xliff:g id="APP_NAME">%1$s</xliff:g>-instellings verander."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Privaatheidkontroleskerm wys net as toegang tot apps gekry word met Android-kenmerke vir KI-assistente."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Toestelhulp"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Bekyk watter programme onlangs toestemmings gebruik het"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g>-gebruik"</string>
@@ -479,7 +479,7 @@
     <string name="home_confirmation_message" msgid="248811491851505593">"Dit sal jou tuisskerm vervang en kan toegang tot kenmerke op jou toestel beïnvloed.&lt;br&gt;&lt;br&gt;Jy kan hierdie keuse enige tyd in die &lt;b&gt;verstekhuisapp&lt;/b&gt; se instellings verander."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Let wel: As jy jou toestel herbegin en \'n skermslot is gestel, kan hierdie app nie begin totdat jy jou toestel ontsluit nie."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"Die assistent sal inligting oor programme wat tans op jou stelsel gebruik word, kan lees, insluitend inligting wat op jou skerm sigbaar is of toeganklik is binne die programme."</string>
-    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Verander jou digitaleassistent-app na &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Verander jou digitaleassistentapp na &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Hierdie assistent sal toegang kan kry tot inligting soos jou boodskappe en data wat apps gekies het om met jou assistent te deel."</string>
     <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Hierdie assistent sal toegang kan kry tot inligting soos jou boodskappe en data wat apps gekies het om met jou assistent te deel.&lt;br&gt;&lt;br&gt;Omdat jy voorheen skerm- en appdata vir <xliff:g id="APP_NAME">%1$s</xliff:g> aangeskakel het, sal dit ook toegelaat word om toegang te kry tot inhoud uit die app wat op jou skerm oop is."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Deel ontfoutingsdata"</string>

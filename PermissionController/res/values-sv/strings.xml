@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Okänd"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Integritetsöversikt"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Appbehörigheter"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Agentaktivitet"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Inga agenter har installerats"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI-assistentaktivitet"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Inga AI-assistenter installerade"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen åtkomst senaste dygnet"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen åtkomst senaste veckan"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g>-aktivitet"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Användes senast: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Visa"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Ingen åtkomst"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Denna agent kom åt dessa appar för att hämta information eller utföra åtgärder åt dig. Du kan alltid ändra åtkomsten i <xliff:g id="APP_NAME">%1$s</xliff:g>-inställningarna."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Integritetsöversikten visas bara när appar öppnas med Android-funktioner för agenter."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Denna AI-assistent kom åt dessa appar för att hämta information eller utföra åtgärder åt dig. Du kan alltid ändra åtkomsten i <xliff:g id="APP_NAME">%1$s</xliff:g>-inställningarna."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Integritetsöversikten visas bara när appar öppnas med Android-funktioner för AI-assistenter."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Enhetshjälp"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Visa vilka appar som nyligen har använt behörigheter"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Användning av <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -479,7 +479,7 @@
     <string name="home_confirmation_message" msgid="248811491851505593">"Detta ersätter startskärmen och kan påverka åtkomsten till funktioner på enheten.&lt;br&gt;&lt;br&gt;Du kan ändra det här valet när som helst i inställningarna för &lt;b&gt;Standardstartapp&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Obs! Om du startar om mobilen och har ställt in ett skärmlås kan appen inte startas förrän du låser upp mobilen."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"Assistent kan läsa information om appar som används i systemet, inklusive information som visas på skärmen eller är åtkomlig i apparna."</string>
-    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Vill du ändra din digitala assistent till appen&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Vill du ändra din digitala assistent-app till &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Assistenten kan komma åt information, som dina meddelanden, och data som appar har delat med assistenten."</string>
     <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Assistenten får åtkomst till information som dina meddelanden och data som appar har delat med assistenten.&lt;br&gt;&lt;br&gt;Eftersom du har aktiverat skärm- och appdata för <xliff:g id="APP_NAME">%1$s</xliff:g> tidigare får den även åtkomst till innehåll från appen som är öppen på skärmen."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Dela felsökningsinformation"</string>

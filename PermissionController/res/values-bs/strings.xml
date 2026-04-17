@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Nepoznato"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Kontrolna tabla za privatnost"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Odobrenja za aplikaciju"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Aktivnost agenta"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Nema instaliranih agenata"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivnost AI asistenta"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nema instaliranih AI asistenata"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Bez pristupa u zadnja 24 sata"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Bez pristupa u zadnjih 7 dana"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktivnost aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Posljednji pristup: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Pregled"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nema pristupa"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Ovaj agent je pristupio ovim aplikacijama da dobije informacije ili poduzme radnje za vas. Možete promijeniti ovaj pristup bilo kada u postavkama aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Kontrolna tabla za privatnost se prikazuje samo kada se aplikacijama pristupa pomoću Androidovih funkcija za agente."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Ovaj AI asistent je pristupio ovim aplikacijama da dobije informacije ili poduzme radnje za vas. Možete promijeniti ovaj pristup bilo kada u postavkama aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Kontrolna tabla za privatnost se prikazuje samo kada se aplikacijama pristupa pomoću Androidovih funkcija za AI asistente."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Pomoć za uređaj"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Prikaz aplikacija koje su nedavno koristile odobrenja"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Korištenje odobrenja za: <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -763,7 +763,7 @@
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Ovaj asistent će moći pristupati informacijama i sadržaju iz aplikacije koja je otvorena na ekranu"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Dozvoli"</string>
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Nemoj dozvoliti"</string>
-    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Koristite podatke ekrana i aplikacija"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Koristi podatke ekrana i aplikacija"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Dozvolite asistentu da pristupa informacijama i sadržaju iz aplikacije koja je otvorena na ekranu"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Dozvolite aplikaciji <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> da pristupa informacijama i sadržaju iz aplikacije koja je otvorena na ekranu"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Dozvoli"</string>

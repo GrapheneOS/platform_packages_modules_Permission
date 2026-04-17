@@ -127,8 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Nepoznato"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Nadzorna ploča za privatnost"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Dopuštenja aplikacija"</string>
-    <string name="permission_usage_agent_activity_title" msgid="8169150514365050522">"Aktivnost agenta"</string>
-    <string name="empty_agent_activity_preference_title" msgid="7682932823345395104">"Nema instaliranih agenata"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivnost AI asistenta"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nije instaliran nijedan AI asistent"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Bez pristupa u zadnja 24 sata"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Bez pristupa u zadnjih 7 dana"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Aktivnost aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Zadnji pristup: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Prikaz"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nema pristupa"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="3996188348469089545">"Ovaj je agent pristupio tim aplikacijama da bi dobio podatke ili poduzeo radnje umjesto vas. Taj pristup možete u bilo kojem trenutku promijeniti u postavkama <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="6959375013990594999">"Nadzorna ploča za privatnost prikazuje se samo kad se aplikacijama pristupa pomoću Androidovih značajki za agente."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Ovaj AI asistent pristupio je tim aplikacijama da bi dobio podatke ili poduzeo radnje umjesto vas. Taj pristup možete u bilo kojem trenutku promijeniti u postavkama aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Nadzorna ploča za privatnost prikazuje se samo kad se aplikacijama pristupa pomoću Androidovih značajki za AI asistente."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Pomoć za uređaj"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Prikaz aplikacija koje su nedavno upotrebljavale dopuštenja"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Upotreba dopuštenja: <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -480,7 +480,7 @@
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Napomena: ako ponovo pokrenete uređaj, a na njemu je postavljeno zaključavanje zaslona, ova se aplikacija ne može pokrenuti dok ne otključate uređaj."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"Pomoćnik će moći čitati podatke o aplikacijama koje se upotrebljavaju na vašem sustavu, uključujući podatke vidljive na zaslonu ili podatke kojima se može pristupiti u aplikacijama."</string>
     <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Želite li aplikaciju <xliff:g id="APP_NAME">%1$s</xliff:g> postaviti kao aplikaciju digitalnog asistenta?"</string>
-    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Taj će asistent moći pristupati podacima kao što su vaše poruke i podaci koje su aplikacije odlučile podijeliti s vašim asistentom."</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Taj će asistent moći pristupati informacijama, kao što su vaše poruke, i podacima koje su aplikacije podijelile s njim."</string>
     <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Taj će asistent moći pristupati informacijama kao što su vaše poruke i podaci koje su aplikacije odlučile podijeliti s vašim asistentom.&lt;br&gt;&lt;br/&gt;Budući da ste prethodno uključili podatke o aktivnosti na zaslonu i podatke aplikacije za aplikaciju <xliff:g id="APP_NAME">%1$s</xliff:g>, moći će pristupati sadržaju iz aplikacije koja je otvorena na vašem zaslonu."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Dijeljenje podataka o otklanjanju pogrešaka"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"Dijeliti detaljne podatke o otklanjanju pogrešaka?"</string>
