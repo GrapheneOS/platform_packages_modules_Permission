@@ -59,8 +59,8 @@ class EnabledDreamServicesLiveData(private val app: Application, private val use
      * <p> Key value is a user, value is its corresponding LiveData.
      */
     companion object : DataRepositoryForPackage<UserHandle, EnabledDreamServicesLiveData>() {
-        /* Settings.Secure.ENABLED_NOTIFICATION_LISTENERS */
-        private const val SETTING = "enabled_notification_listeners"
+        /* Settings.Secure.SCREENSAVER_COMPONENTS */
+        private const val SETTING = "screensaver_components"
 
         override fun newValue(key: UserHandle): EnabledDreamServicesLiveData {
             return EnabledDreamServicesLiveData(PermissionControllerApplication.get(), key)
