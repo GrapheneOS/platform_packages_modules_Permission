@@ -1133,10 +1133,18 @@ class AppPermissionViewModel(
                             app,
                             newGroup,
                             PackageManager.FLAG_PERMISSION_ONE_TIME to false,
+                            PackageManager.FLAG_PERMISSION_TRUSTED_UI_SHOWN to false,
+                            PackageManager.FLAG_PERMISSION_TRUSTED_UI_CONSENTED to false,
                         )
                     } else {
                         // This clears one time flag for all permissions in the group.
-                        KotlinUtils.grantForegroundRuntimePermissions(app, newGroup)
+                        newGroup = KotlinUtils.grantForegroundRuntimePermissions(app, newGroup)
+                        KotlinUtils.setGroupFlags(
+                            app,
+                            newGroup,
+                            PackageManager.FLAG_PERMISSION_TRUSTED_UI_SHOWN to false,
+                            PackageManager.FLAG_PERMISSION_TRUSTED_UI_CONSENTED to false,
+                        )
                     }
 
                 if (!wasForegroundGranted) {
