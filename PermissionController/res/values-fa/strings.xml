@@ -89,7 +89,7 @@
     <string name="menu_show_system" msgid="4254021607027872504">"نمایش سیستم"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"پنهان کردن سیستم"</string>
     <string name="menu_show_7_days_data" msgid="8979611198508523706">"نمایش ۷ روز گذشته"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"نمایش ۲۴ ساعت گذشته"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"نشان دادن ۲۴ ساعت"</string>
     <string name="manage_permission" msgid="2895385393037061964">"مدیریت اجازه"</string>
     <string name="no_apps" msgid="2412612731628386816">"برنامه‌ای موجود نیست"</string>
     <string name="location_settings" msgid="3624412509133422562">"تنظیمات مکان"</string>

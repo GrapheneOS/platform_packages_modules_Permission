@@ -127,10 +127,8 @@
     <string name="app_name_unknown" msgid="1319665005754048952">"Ezezaguna"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Pribatutasun-panela"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Aplikazio-baimenak"</string>
-    <!-- no translation found for permission_usage_agent_activity_title (1638779122738460526) -->
-    <skip />
-    <!-- no translation found for empty_agent_activity_preference_title (8561407829155181686) -->
-    <skip />
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AA bidezko laguntzailearen jarduerak"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ez dago AA bidezko laguntzailerik instalatuta"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ez da atzitu azken 24 orduetan"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ez da atzitu azken 7 egunetan"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioaren jarduera"</string>
@@ -141,10 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Azken sarbidea: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ikusi"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Ez da atzitu"</string>
-    <!-- no translation found for agent_activity_timeline_top_intro_title (7546537264364923134) -->
-    <skip />
-    <!-- no translation found for agent_activity_timeline_footer_title (3409102224958679323) -->
-    <skip />
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"AA bidezko laguntzaile honek zure izenean informazioa lortzeko edo ekintzak gauzatzeko atzitu ditu aplikazio hauek. <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioko ezarpenetan alda dezakezu aukera hori."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Aplikazioak Android-en AA bidezko laguntzaileentzako eginbideen bidez atzitzean soilik agertzen da Pribatutasun-panela."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Gailuaren laguntza"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Ikusi zein aplikaziok erabili berri dituzten baimenak"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> erabiltzeko baimenaren erabilera"</string>
