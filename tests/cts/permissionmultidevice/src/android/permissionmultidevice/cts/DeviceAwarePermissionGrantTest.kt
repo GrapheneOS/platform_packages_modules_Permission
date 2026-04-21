@@ -51,6 +51,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.SystemUtil
+import com.android.compatibility.common.util.SystemUtil.eventually
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
@@ -92,11 +93,13 @@ open class DeviceAwarePermissionGrantTest {
         virtualDeviceManager =
             defaultDeviceContext.getSystemService(VirtualDeviceManager::class.java)!!
 
-        defaultDeviceName =
-            Settings.Global.getString(
-                defaultDeviceContext.contentResolver,
-                Settings.Global.DEVICE_NAME,
-            )
+        eventually {
+            defaultDeviceName =
+                Settings.Global.getString(
+                    defaultDeviceContext.contentResolver,
+                    Settings.Global.DEVICE_NAME,
+                )
+        }
     }
 
     @After
