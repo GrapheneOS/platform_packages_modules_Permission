@@ -61,7 +61,7 @@ class AllAppPermissionsFragmentTest : BasePermissionUiTest() {
 
     @Before
     fun wakeScreenUp() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
     }
 
     @Before

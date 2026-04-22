@@ -66,7 +66,7 @@ class PermissionUsageFragmentTest : PermissionHub2Test() {
 
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(context)
         install(APK)
         grantPermission(APP, CAMERA)
     }

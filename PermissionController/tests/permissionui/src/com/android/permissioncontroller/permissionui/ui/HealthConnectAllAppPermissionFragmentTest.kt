@@ -47,7 +47,7 @@ class HealthConnectAllAppPermissionFragmentTest : BasePermissionUiTest() {
 
     @Before
     fun wakeScreenUp() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
     }
 
     @After

@@ -74,7 +74,7 @@ abstract class PermissionAppsFragmentTest(
         startTimeMillis = System.currentTimeMillis()
         logCheckPoint("setUp: started")
         assumeFalse(isTelevision)
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
         if (definerApk != null) {
             install(definerApk)
         }

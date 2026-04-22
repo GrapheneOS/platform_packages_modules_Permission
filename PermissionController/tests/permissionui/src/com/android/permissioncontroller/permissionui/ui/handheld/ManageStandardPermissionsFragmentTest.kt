@@ -44,7 +44,7 @@ import org.junit.runner.RunWith
 class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
 
         runWithShellPermissionIdentity {
             removePackageIfInstalled()
