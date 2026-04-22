@@ -16,15 +16,25 @@
 
 package com.android.permissioncontroller.permissionui
 
+import android.app.KeyguardManager
+import android.content.Context
+import android.os.PowerManager
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import com.android.compatibility.common.util.CommonTestUtils
 
 /** Wake up screen */
-fun wakeUpScreen() {
+fun wakeUpScreen(context: Context) {
     val uiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    val powerManager = context.getSystemService(PowerManager::class.java)!!
+    val keyguardManager = context.getSystemService(KeyguardManager::class.java)!!
 
     uiDevice.executeShellCommand("input keyevent KEYCODE_WAKEUP")
     uiDevice.executeShellCommand("wm dismiss-keyguard")
+
+    CommonTestUtils.waitUntil<RuntimeException>("Device does not wake up after 5 seconds", 5) {
+        powerManager.isInteractive && !keyguardManager.isKeyguardLocked
+    }
 }
 
 /** Press the home button */

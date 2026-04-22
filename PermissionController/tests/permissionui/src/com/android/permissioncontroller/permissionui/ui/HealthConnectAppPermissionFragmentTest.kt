@@ -60,7 +60,7 @@ class HealthConnectAppPermissionFragmentTest : BasePermissionUiTest() {
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().context
 
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
     }
 
     @After

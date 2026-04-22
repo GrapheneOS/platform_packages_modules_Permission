@@ -22,9 +22,6 @@ import android.permission.cts.PermissionUtils.grantPermission
 import android.permission.cts.PermissionUtils.install
 import android.permission.cts.PermissionUtils.revokePermission
 import android.permission.cts.PermissionUtils.uninstallApp
-import android.permission.flags.Flags
-import android.platform.test.annotations.RequiresFlagsDisabled
-import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -64,7 +61,7 @@ class ManageCustomPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
 
         runWithShellPermissionIdentity {
             instrumentationContext.startActivity(
