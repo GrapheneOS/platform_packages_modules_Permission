@@ -101,7 +101,10 @@ class LocationButtonViewModel(
                                     LocationButtonRequestState.AUTO_DENIED
                                 }
                                 else -> {
-                                    if (group.isTrustedUiConsented) {
+                                    val coarsePermission = group.permissions[ACCESS_COARSE_LOCATION]
+                                    val hasCoarseForeground =
+                                        coarsePermission?.isGranted == true && !coarsePermission.isOneTime
+                                    if (group.isTrustedUiConsented && !hasCoarseForeground) {
                                         LocationButtonRequestState.CONSENTED
                                     } else {
                                         LocationButtonRequestState.SHOW_UI
