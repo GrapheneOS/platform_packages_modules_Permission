@@ -32,6 +32,7 @@ import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
 import com.android.safetycenter.internaldata.SafetyCenterIds
 import com.android.safetycenter.internaldata.SafetyCenterIssueId
 import com.android.safetycenter.internaldata.SafetyCenterIssueKey
+import java.util.regex.Pattern
 import org.junit.Assert
 import org.junit.Assume.assumeTrue
 
@@ -66,7 +67,8 @@ object SafetyCenterUtils {
     @JvmStatic
     fun assertSafetyCenterStarted() {
         // CollapsingToolbar title can't be found by text, so using description instead.
-        waitFindObject(By.desc("Security & privacy"))
+        // Title description can vary between "Security & privacy" and "Security and privacy".
+        waitFindObject(By.desc(Pattern.compile("Security (&|and) privacy")))
     }
 
     @JvmStatic
