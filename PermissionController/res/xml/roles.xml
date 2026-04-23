@@ -2144,7 +2144,8 @@
         exclusivity="none"
         visible="false">
         <required-components>
-            <service permission="android.permission.BIND_CONTENT_RESTRICTION_SERVICE">
+            <service permission="android.permission.BIND_CONTENT_RESTRICTION_SERVICE"
+                     privateComputeCore="true">
                 <intent-filter>
                     <action name="android.app.action.CONTENT_RESTRICTION_SERVICE" />
                 </intent-filter>
