@@ -194,7 +194,9 @@ class AllowedForCompatibilityCategoryTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        private const val SCROLL_TIMEOUT_MILLIS = 120_000L
+        // HSUM devices running in CF are very slow, taking longer to scroll through apps
+        // requesting INTERNET permission in the Nearby devices PermissionApps screen.
+        private const val SCROLL_TIMEOUT_MILLIS = 220_000L
 
         private val TAG = AllowedForCompatibilityCategoryTest::class.java.simpleName
 
