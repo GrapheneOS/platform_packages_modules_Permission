@@ -2138,7 +2138,7 @@
       ~ A role for the content restriction apps.
     -->
     <role
-        name="android.app.role.CONTENT_RESTRICTION"
+        name="android.app.role.CONTENT_SAFETY"
         featureFlag="android.permission.flags.Flags.contentRestrictionRoleEnabled"
         exclusive="false"
         exclusivity="none"

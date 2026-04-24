@@ -246,15 +246,15 @@ public final class RoleManager {
             "android.app.role.RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY";
 
     /**
-     * The name of the content restriction role.
+     * The name of the content safety role.
      *
      * This role enables the ability to view and restrict content for the user.
      *
      * @see android.app.contentrestriction.ContentRestrictionAppService
-     * @see android.app.contentrestriction.ContentRestrictionManager
+     * @see android.app.contentsafety.ContentSafetyManager
      */
     @FlaggedApi(Flags.FLAG_CONTENT_RESTRICTION_ROLE_ENABLED)
-    public static final String ROLE_CONTENT_RESTRICTION = "android.app.role.CONTENT_RESTRICTION";
+    public static final String ROLE_CONTENT_SAFETY = "android.app.role.CONTENT_SAFETY";
 
     /**
      * The name of the device controller role.
