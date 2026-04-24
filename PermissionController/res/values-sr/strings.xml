@@ -140,7 +140,7 @@
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Прикажи"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Нема приступа"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Овај AI помоћник је приступио апликацијама ради информација или радњи за вас. Тај приступ можете у сваком тренутку да промените у подешавањима апликације <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Контролна табла за приватност се приказује само за приступ апликацијама уз Android функције за AI помоћнике."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Контролна табла за приватност се приказује само када се апликацијама приступа помоћу Android функција за AI помоћнике."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Помоћ за уређај"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Прегледајте које су апликације недавно користиле дозволе"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Коришћење дозволе <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -205,11 +205,11 @@
     <string name="app_permission_button_allow_all_files" msgid="1792232272599018825">"Дозволи управљање свим датотекама"</string>
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Дозволи само приступ медијима"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Дозволи увек"</string>
-    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Дозв. само док се апл. користи"</string>
+    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Дозволи само док се апликација користи"</string>
     <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Дозволи да би апликација наставила да ради"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Увек дозволи све"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Питај сваки пут"</string>
-    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Питај сваки пут или дозволи када делиш"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Питај сваки пут или дозволи када делим"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"Не дозволи"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Дозволи ограничен приступ"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Прецизна локација"</string>

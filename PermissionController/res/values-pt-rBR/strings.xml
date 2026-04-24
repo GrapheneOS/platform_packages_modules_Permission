@@ -128,7 +128,7 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Painel de privacidade"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Permissões do app"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Atividade do assistente de IA"</string>
-    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nenhum assist. de IA instalado"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"0 assistente de IA instalado"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nenhum acesso nas últimas 24h"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sem acesso nos últimos 7 dias"</string>
     <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Atividade do app <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acesso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Nenhum acesso"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"O assistente de IA acessou estes apps para ver informações ou realizar ações para você. Você pode mudar essa seleção a qualquer momento nas configurações do app <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"O Painel de Privacidade só aparece quando os apps são acessados usando recursos do Android para assistentes de IA."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"O assistente de IA acessou estes apps para ver informações ou realizar ações para você. Se quiser, mude essa seleção a qualquer momento nas configurações do app <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"O painel de privacidade só aparece quando os apps são acessados usando recursos do Android para assistentes de IA."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Assistência do dispositivo"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Ver quais apps usaram as permissões recentemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Uso de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -215,7 +215,7 @@
     <string name="precise_image_description" msgid="6349638632303619872">"Local exato"</string>
     <string name="approximate_image_description" msgid="938803699637069884">"Local aproximado"</string>
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Usar local exato"</string>
-    <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Apps podem acessar a localização aproximada quando o local exato está desativado"</string>
+    <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Se o local exato estiver desativado, os apps usarão sua localização aproximada"</string>
     <string name="app_permission_title" msgid="2090897901051370711">"Permissões de <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_header" msgid="2951363137032603806">"Permitir que este app acesse: <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"Acesso de <xliff:g id="PERM">%1$s</xliff:g> para esse app no <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
