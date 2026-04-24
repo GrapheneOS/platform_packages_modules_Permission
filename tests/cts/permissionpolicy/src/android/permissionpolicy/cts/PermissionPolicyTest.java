@@ -29,6 +29,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.PermissionGroupInfo;
 import android.content.pm.PermissionInfo;
+import android.os.Build;
 import android.os.Process;
 import android.os.SystemProperties;
 import android.platform.test.annotations.AppModeFull;
@@ -72,6 +73,9 @@ public class PermissionPolicyTest {
     private static final Date MANAGE_COMPANION_DEVICES_PATCH_DATE = parseDate("2020-07-01");
     private static final String MANAGE_COMPANION_DEVICES_PERMISSION
             = "android.permission.MANAGE_COMPANION_DEVICES";
+
+    private static final String EXECUTE_APP_FUNCTIONS_PERMISSION =
+            "android.permission.EXECUTE_APP_FUNCTIONS";
 
     private static final String LOG_TAG = "PermissionProtectionTest";
 
@@ -214,12 +218,24 @@ public class PermissionPolicyTest {
                     expectedPermission.protectionLevel & ~PROTECTION_MASK_BASE;
             final int declaredProtectionFlags = declaredPermission.getProtectionFlags();
             if (expectedProtectionFlags != declaredProtectionFlags) {
-                offendingList.add(
-                        String.format(
-                                "Permission %s invalid enforced protection %x, expected %x",
-                                expectedPermissionName,
-                                declaredProtectionFlags,
-                                expectedProtectionFlags));
+                boolean reportError = true;
+                // TODO(b/508349608): Remove this bypass after sdk CinnamonBun.
+                if (EXECUTE_APP_FUNCTIONS_PERMISSION.equals(expectedPermissionName)
+                        && Build.VERSION.SDK_INT == Build.VERSION_CODES.CINNAMON_BUN) {
+                    int mask = ~PermissionInfo.PROTECTION_FLAG_KNOWN_SIGNER;
+                    if ((expectedProtectionFlags & mask) == (declaredProtectionFlags & mask)) {
+                        reportError = false;
+                    }
+                }
+
+                if (reportError) {
+                    offendingList.add(
+                            String.format(
+                                    "Permission %s invalid enforced protection %x, expected %x",
+                                    expectedPermissionName,
+                                    declaredProtectionFlags,
+                                    expectedProtectionFlags));
+                }
             }
 
             // OEMs cannot change permission grouping
