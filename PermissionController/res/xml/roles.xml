@@ -1556,6 +1556,7 @@
             <permission name="android.permission.QUERY_ADMIN_POLICY" />
             <permission name="android.permission.TRIGGER_LOST_MODE" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_EXEMPTIONS" minSdkVersion="34" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_RESTRICTIONS" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ACCOUNT_MANAGEMENT" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_AIRPLANE_MODE" minSdkVersion="34" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CAMERA" minSdkVersion="34" />
