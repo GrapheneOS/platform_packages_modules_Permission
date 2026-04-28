@@ -387,7 +387,7 @@
     <string name="role_browser_request_title" msgid="2895200507835937192">"Setezi <xliff:g id="APP_NAME">%1$s</xliff:g> ca aplicație browser prestabilită?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nu este nevoie de permisiuni"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Aplicația pentru telefon"</string>
-    <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplicația Telefon"</string>
+    <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplicația telefon"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplicații cu ajutorul cărora efectuezi și primești apeluri telefonice pe dispozitiv"</string>
     <string name="role_dialer_request_title" msgid="5959618560705912058">"Setezi <xliff:g id="APP_NAME">%1$s</xliff:g> ca aplicație prestabilită pentru telefon?"</string>
     <string name="role_dialer_request_description" msgid="6288839625724909320">"Aplicația va avea acces la Camera foto, Agendă, Microfon, Telefon și SMS"</string>
@@ -431,7 +431,7 @@
     <string name="role_notes_description" msgid="8496852798616883551">"Aplicații cu ajutorul cărora poți să iei notițe pe dispozitiv"</string>
     <string name="role_notes_search_keywords" msgid="7710756695666744631">"notițe"</string>
     <string name="role_wallet_label" msgid="3719419175656204207">"Aplicația portofel prestabilită"</string>
-    <string name="role_wallet_short_label" msgid="6521288403762457452">"Aplicație portofel"</string>
+    <string name="role_wallet_short_label" msgid="6521288403762457452">"Aplicația portofel"</string>
     <string name="role_wallet_description" msgid="3726535836165949838">"Aplicațiile portofel pot să stocheze carduri de credit și de fidelitate, chei de mașină și alte date, pentru a simplifica diferite tipuri de tranzacții."</string>
     <string name="role_wallet_request_title" msgid="4770217108262737093">"Setezi <xliff:g id="APP_NAME">%1$s</xliff:g> ca aplicație portofel prestabilită?"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"Nu sunt necesare permisiuni"</string>
