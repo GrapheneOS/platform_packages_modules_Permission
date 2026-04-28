@@ -193,14 +193,11 @@ android_library {
 
 android_app {
     name: "PermissionController",
+    defaults: ["mainline-module-lowest-min-sdk-version"],
     // Compiling against "module_current" would allow using non-APIs within the permission APEX
     // boundaries, which may be unsafe because PermissionController is also shipped as a standalone
     // artifact. See also b/209458854.
     sdk_version: "system_current",
-    min_sdk_version: select(release_flag("RELEASE_DEPRECATE_MAINLINE_R_SUPPORT"), {
-        true: "31",
-        default: "30",
-    }),
     updatable: true,
     privileged: true,
     certificate: "platform",
