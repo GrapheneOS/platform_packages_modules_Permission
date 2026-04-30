@@ -2145,10 +2145,10 @@
         exclusivity="none"
         visible="false">
         <required-components>
-            <service permission="android.permission.BIND_CONTENT_RESTRICTION_SERVICE"
+            <service permission="android.permission.BIND_CONTENT_SAFETY_SERVICE"
                      privateComputeCore="true">
                 <intent-filter>
-                    <action name="android.app.action.CONTENT_RESTRICTION_SERVICE" />
+                    <action name="android.app.action.CONTENT_SAFETY_SERVICE" />
                 </intent-filter>
             </service>
         </required-components>
