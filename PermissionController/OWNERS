@@ -5,6 +5,8 @@ per-file ROLE_OWNERS = set noparent
 per-file ROLE_OWNERS = file:/PermissionController/ROLE_OWNERS
 per-file res/xml/roles.xml = set noparent
 per-file res/xml/roles.xml = file:/PermissionController/ROLE_OWNERS
+per-file role-controller/java/com/android/role/controller/behavior/** = set noparent
+per-file role-controller/java/com/android/role/controller/behavior/** = file:/PermissionController/ROLE_OWNERS
 
 # For automotive related changes
 stenning@google.com
