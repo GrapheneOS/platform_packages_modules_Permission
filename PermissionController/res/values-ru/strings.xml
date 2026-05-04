@@ -709,7 +709,7 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"Функция заблокирована для защиты устройства и данных.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>Мошенники могут попросить вас установить из ненадежных источников незнакомые приложения, которые на самом деле окажутся вредоносным ПО."</string>
+</xliff:g>Мошенники могут попытаться установить вредоносное ПО, убедив вас скачать неизвестное приложение из нового источника."</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Мошенники могут попытаться завладеть устройством, попросив вас включить специальные возможности для приложения."</string>

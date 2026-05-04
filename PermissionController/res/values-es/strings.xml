@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acceso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sin accesos"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"El asistente de IA accedió a estas apps para obtener datos o actuar por ti. Puedes cambiarlo en los ajustes de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El panel de privacidad aparece al acceder a apps con funciones de Android para asistentes de IA."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"El asistente de IA accedió a estas aplicaciones para obtener datos o actuar por ti. Puedes cambiarlo en los ajustes de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El panel de privacidad aparece al acceder a aplicaciones con funciones de Android para asistentes de IA."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Asistencia para dispositivos"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Consulta qué aplicaciones han usado permisos recientemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Uso de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
