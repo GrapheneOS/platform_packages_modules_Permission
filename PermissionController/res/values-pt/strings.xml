@@ -705,7 +705,7 @@
     <string name="allow_restricted_settings" msgid="8073000189478396881">"Permitir configurações restritas"</string>
     <string name="enhanced_confirmation_dialog_title" msgid="7562437438040966351">"Configuração restrita"</string>
     <string name="enhanced_confirmation_dialog_desc" msgid="5921240234843839219">"Para sua segurança, essa configuração está indisponível no momento."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"Não é possível realizar a ação durante uma ligação"</string>
+    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"Essa ação não pode ser feita durante uma ligação"</string>
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"Esta configuração está bloqueada para proteger seu dispositivo e seus dados.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 

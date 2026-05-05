@@ -709,7 +709,7 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"기기 및 데이터 보호를 위해 이 설정이 차단되었습니다.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>사기범이 새로운 소스에서 알 수 없는 앱을 설치하도록 요청하여 유해한 앱을 설치하려고 할 수 있습니다."</string>
+</xliff:g>사기범이 새로운 소스에서 알 수 없는 앱을 가져와 설치하도록 요청하여 유해한 앱을 설치하려고 할 수 있습니다."</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>사기범이 앱에 대한 접근성 액세스를 허용해 달라고 요청하여 기기를 제어하려고 할 수 있습니다."</string>

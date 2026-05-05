@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"पिछली बार <xliff:g id="TIME_DATE">%1$s</xliff:g> पर ऐक्सेस किया गया"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"देखें"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"कोई ऐक्सेस नहीं दिया गया है"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"इस एआई असिस्टेंट ने जानकारी हासिल करने या आपकी तरफ़ से कार्रवाइयां करने के लिए, ये ऐप्लिकेशन ऐक्सेस किए. <xliff:g id="APP_NAME">%1$s</xliff:g> की सेटिंग में जाकर, इस ऐक्सेस को कभी भी बदला जा सकता है."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"इस एआई असिस्टेंट ने जानकारी हासिल करने या आपकी तरफ़ से कार्रवाइयां करने के लिए, ये ऐप्लिकेशन ऐक्सेस किए. <xliff:g id="APP_NAME">%1$s</xliff:g> की सेटिंग में जाकर, ऐक्सेस की इस अनुमति को कभी भी बदला जा सकता है."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"प्राइवसी डैशबोर्ड सिर्फ़ तब दिखता है, जब Android की सुविधाएं इस्तेमाल करके एआई असिस्टेंट के लिए ऐप्लिकेशन ऐक्सेस किए जाते हैं."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"डिवाइस से जुड़ी सहायता वाले ऐप"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"देखें कि हाल ही में, किन ऐप ने अनुमतियों का इस्तेमाल किया है"</string>
@@ -709,7 +709,7 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"आपके डिवाइस और डेटा को सुरक्षित रखने के लिए, यह सेटिंग ब्लॉक की गई है. <xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>धोखाधड़ी करने वाले लोग, आपके डिवाइस को नुकसान पहुंचाने वाले अनजान ऐप्लिकेशन, किसी नए सोर्स से इंस्टॉल कराने की कोशिश कर सकते हैं."</string>
+</xliff:g>धोखाधड़ी करने वाले लोग, आपसे किसी नए सोर्स से अनजान ऐप्लिकेशन इंस्टॉल कराने की कोशिश कर सकते हैं, ताकि आपके डिवाइस में नुकसान पहुंचाने वाले ऐप्लिकेशन इंस्टॉल किए जा सकें."</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>धोखाधड़ी करने वाले लोग, आपके डिवाइस में मौजूद किसी ऐप्लिकेशन को ऐक्सेस करने की अनुमति लेकर, आपके डिवाइस को कंट्रोल करने की कोशिश कर सकते हैं."</string>

@@ -138,9 +138,9 @@
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"أمس"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"تاريخ آخر وصول: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"عرض"</string>
-    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"ما مِن عمليات وصول"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"لا وصول"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"وصل هذا المساعد المستند إلى الذكاء الاصطناعي إلى هذه التطبيقات للحصول على معلومات أو اتّخاذ إجراءات نيابةً عنك. يمكنك تغيير ذلك متى شئت من إعدادات \"<xliff:g id="APP_NAME">%1$s</xliff:g>\"."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"‏تظهر \"لوحة بيانات الخصوصية\" فقط عند الوصول إلى التطبيقات بميزات Android للمساعد المستند إلى الذكاء الاصطناعي."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"‏لا تظهر \"لوحة بيانات الخصوصية\" إلاّ عند الوصول إلى التطبيقات باستخدام ميزات Android المخصّصة للمساعدين بالذكاء الاصطناعي."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"مساعدة بشأن الجهاز"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"الاطّلاع على التطبيقات التي استخدمت أذونات مؤخرًا"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"استخدام <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
