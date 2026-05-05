@@ -1455,6 +1455,8 @@
                 featureFlag="android.app.admin.flags.Flags.setApplicationRestrictionsCoexistence"/>
             <permission name="android.permission.MANAGE_SUPERVISION"
                 featureFlag="android.app.supervision.flags.Flags.enableSupervisionManagerPolicyApis" />
+            <permission name="android.permission.QUERY_APP_USAGE"
+                featureFlag="android.app.supervision.flags.Flags.enableSupervisionPackageUsageApis" />
         </permissions>
     </role>
 
@@ -1486,6 +1488,8 @@
             <permission name="android.permission.SUSPEND_APPS" />
             <permission name="android.permission.MANAGE_SUPERVISION"
                 featureFlag="android.app.supervision.flags.Flags.enableSupervisionManagerPolicyApis" />
+            <permission name="android.permission.QUERY_APP_USAGE"
+                featureFlag="android.app.supervision.flags.Flags.enableSupervisionPackageUsageApis" />
         </permissions>
     </role>
 
