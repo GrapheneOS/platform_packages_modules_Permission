@@ -131,7 +131,7 @@
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"未安裝 AI 助理"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"過去 24 小時內沒有存取記錄"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"過去 7 天內沒有存取記錄"</string>
-    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"「<xliff:g id="APP_NAME">%1$s</xliff:g>」活動"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"「<xliff:g id="APP_NAME">%1$s</xliff:g>」活動記錄"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"過去 24 小時內"</string>
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"過去 7 天"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"今天"</string>
@@ -140,7 +140,7 @@
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"查看"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"沒有存取權"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"此 AI 助理曾存取這些應用程式以取得資訊或代你採取行動。你可隨時前往「<xliff:g id="APP_NAME">%1$s</xliff:g>」設定變更此存取權。"</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"只有透過 Android AI 助理功能存取應用程式時，才會顯示私隱資訊主頁。"</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"私隱資訊主頁只顯示使用 Android AI 助理功能存取應用程式的記錄。"</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"裝置協助"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"查看最近曾使用權限的應用程式"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g>使用情況"</string>

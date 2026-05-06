@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Dernier accès : <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Afficher"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Aucun accès"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Assist. IA a accédé à ces applis pour obtenir des infos ou agir pour vous. Modifiez cela à tout moment dans paramètres de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Tableau de bord de conf. ne s\'affiche que quand applis accédées avec fonct. Android pour assist. IA."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"L\'assistant IA a accédé à ces applis pour obtenir des infos ou effectuer des actions pour vous. Vous pouvez modifier cet accès à tout moment dans les paramètres <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Le tableau de bord Confidentialité ne s\'affiche que lorsque les applis sont consultées via des fonctionnalités Android pour les assistants IA."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Assistance pour les appareils"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Voir les applis qui ont récemment utilisé des autorisations"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Utilisation de votre <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
@@ -578,7 +578,7 @@
     <string name="additional_permissions_description" msgid="2186611950890732112">"Autorisations définies par les applis."</string>
     <string name="privdash_label_camera" msgid="1426440033626198096">"Appareil photo"</string>
     <string name="privdash_label_microphone" msgid="8415035835803511693">"Microphone"</string>
-    <string name="privdash_label_location" msgid="6882400763866489291">"Localisation"</string>
+    <string name="privdash_label_location" msgid="6882400763866489291">"Position"</string>
     <string name="privdash_label_other" msgid="3710394147423236033">"Autre"</string>
     <string name="privdash_label_none" msgid="5991866260360484858">"Aucun"</string>
     <string name="privdash_label_24h" msgid="1512532123865375319">"Dernières\n24 heures"</string>

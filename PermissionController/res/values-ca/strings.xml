@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Darrer accés: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Mostra"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Cap accés"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"L\'assistent d\'IA ha accedit a les apps per obtenir informació o fer accions per tu. Pots canviar-ho a la configuració de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El tauler de privadesa només apareix quan s\'accedeix a apps a través de funcions d\'Android per a assistents d\'IA."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"L\'assistent d\'IA ha accedit a aquestes aplicacions per obtenir informació o fer accions per tu. Pots canviar-ho a la configuració de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El tauler de privadesa només apareix en accedir a aplicacions a través de funcions d\'Android per a assistents d\'IA."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Assistència per al dispositiu"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Mostra quines aplicacions han utilitzat permisos fa poc"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Ús de: <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>

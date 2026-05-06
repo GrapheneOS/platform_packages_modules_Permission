@@ -139,8 +139,8 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Akses terakhir pada <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Lihat"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Tiada akses"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"AI ini mengakses apl untuk maklumat/tindakan bagi anda. Ubah akses dalam tetapan <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
-    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Papan pemuka privasi hanya dipaparkan jika apl diakses melalui ciri AI Android."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Pembantu AI ini mengakses apl untuk mendapatkan maklumat atau mengambil tindakan untuk anda. Ubah akses dalam tetapan <xliff:g id="APP_NAME">%1$s</xliff:g> pada bila-bila masa."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Papan pemuka privasi hanya dipaparkan jika apl diakses menggunakan ciri Android untuk pembantu AI."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Bantuan Peranti"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Lihat apl yang menggunakan kebenaran baru-baru ini"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Penggunaan <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
