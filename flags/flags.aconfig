@@ -209,3 +209,10 @@ flag {
         purpose: PURPOSE_BUGFIX
     }
 }
+
+flag {
+    name: "minimize_location_pregrant_enabled"
+    namespace: "privacy_infra_policy"
+    description: "This flag removes fine location pregrant for carrier apps"
+    bug: "494658671"
+}
