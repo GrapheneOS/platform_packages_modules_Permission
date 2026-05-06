@@ -23,6 +23,8 @@ import androidx.compose.ui.text.font.DeviceFontFamilyName
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.CurvedTextStyle
 import androidx.wear.compose.material3.Typography
@@ -74,7 +76,12 @@ internal object WearComposeMaterial3Typography {
             fontFamily(context = context, id = fontRes, variationSettings = variationSettings)
         val fontSize = ResourceHelper.getDimen(context = context, id = fontSizeRes)?.sp ?: fontSize
 
-        return copy(fontFamily = fontFamily, fontSize = fontSize)
+        return copy(
+            fontFamily = fontFamily,
+            fontSize = fontSize,
+            hyphens = Hyphens.Auto,
+            lineHeight = 1.1.em,
+        )
     }
 
     fun dynamicTypography(context: Context): Typography {

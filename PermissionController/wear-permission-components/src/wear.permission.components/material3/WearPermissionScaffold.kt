@@ -33,10 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.wear.compose.foundation.ExpandableState
 import androidx.wear.compose.foundation.ScrollInfoProvider
 import androidx.wear.compose.foundation.expandableButton
@@ -370,7 +368,7 @@ private fun ListScopeWrapper.titleItem(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.optionalTestTag(testTag),
                     maxLines = Int.MAX_VALUE,
-                    style = style.copy(hyphens = Hyphens.Auto, lineHeight = 1.1.em),
+                    style = style,
                 )
             }
         }

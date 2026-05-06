@@ -23,14 +23,12 @@ import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonColors
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.LocalTextConfiguration
-import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
 import com.android.permissioncontroller.wear.permission.components.material2.Chip
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
@@ -112,7 +110,6 @@ internal fun WearPermissionButtonInternal(
                     text = label,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = labelMaxLines ?: LocalTextConfiguration.current.maxLines,
-                    style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto),
                 )
             }
         }
@@ -124,7 +121,6 @@ internal fun WearPermissionButtonInternal(
                     text = secondaryLabel,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = secondaryLabelMaxLines ?: LocalTextConfiguration.current.maxLines,
-                    style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto),
                 )
             }
         }
