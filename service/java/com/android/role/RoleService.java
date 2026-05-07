@@ -264,7 +264,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
                     int userId = getSendingUser().getIdentifier();
                     if (DEBUG) {
                         Log.i(LOG_TAG, "Device policy changed (" + intent.getAction()
-                            + ") - re-running initial grants for user " + userId);
+                                + ") - re-running initial grants for user " + userId);
                     }
                     maybeGrantDefaultRolesAsync(userId);
                 }
@@ -320,9 +320,10 @@ public class RoleService extends SystemService implements RoleUserState.Callback
     @MainThread
     private List<String> getLegacyFallbackDisabledRolesSync(@UserIdInt int userId) {
         AndroidFuture<List<String>> future = new AndroidFuture<>();
-        RoleController controller = new RemoteRoleController(UserHandle.of(userId), getContext());
-        controller.getLegacyFallbackDisabledRoles(ForegroundThread.getExecutor(), future::complete);
-        try {
+        try (RoleController controller = new RemoteRoleController(UserHandle.of(userId),
+                getContext())) {
+            controller.getLegacyFallbackDisabledRoles(ForegroundThread.getExecutor(),
+                    future::complete);
             return future.get(30, TimeUnit.SECONDS);
         } catch (InterruptedException | ExecutionException | TimeoutException e) {
             Log.e(LOG_TAG, "Failed to get the legacy role fallback disabled state for user "
@@ -442,6 +443,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
     private void onRemoveUser(@UserIdInt int userId) {
         RemoteCallbackList<IOnRoleHoldersChangedListener> listeners;
+        RoleController controller;
         RoleUserState userState;
         // UserManager still knows the user until ACTION_USER_REMOVED broadcasts are processed
         int profileParentId = UserUtils.getProfileParentIdOrSelf(userId, getContext());
@@ -450,6 +452,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
             mGrantDefaultRolesThrottledRunnables.remove(userId);
             listeners = mListeners.get(userId);
             mListeners.remove(userId);
+            controller = mControllers.get(userId);
             mControllers.remove(userId);
             userState = mUserStates.get(userId);
             mUserStates.remove(userId);
@@ -478,6 +481,9 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
         if (listeners != null) {
             listeners.kill();
+        }
+        if (controller != null) {
+            controller.close();
         }
         if (userState != null) {
             userState.destroy();

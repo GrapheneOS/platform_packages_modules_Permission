@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
-public interface RoleController {
+public interface RoleController extends AutoCloseable {
     /**
      * @see android.app.role.RoleControllerManager#grantDefaultRoles
      */
@@ -65,4 +65,7 @@ public interface RoleController {
      */
     void getLegacyFallbackDisabledRoles(@NonNull @CallbackExecutor Executor executor,
             @NonNull Consumer<List<String>> callback);
+
+    @Override
+    void close();
 }

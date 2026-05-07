@@ -35,7 +35,6 @@ import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 public class LocalRoleController implements RoleController {
-
     @NonNull
     private final RoleControllerServiceImpl mService;
     @NonNull
@@ -100,5 +99,10 @@ public class LocalRoleController implements RoleController {
     public void getLegacyFallbackDisabledRoles(@NonNull @CallbackExecutor Executor executor,
             @NonNull Consumer<List<String>> callback) {
         throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void close() {
+        mWorkerThread.quitSafely();
     }
 }
