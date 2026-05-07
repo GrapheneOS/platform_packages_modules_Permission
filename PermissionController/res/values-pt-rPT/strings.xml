@@ -139,7 +139,7 @@
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acesso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sem acessos"</string>
-    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Este assist. de IA acedeu a estas apps para ver info./realizar ações por si. Altere este acesso quando quiser nas def. de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Este assistente de IA acedeu a estas apps para ver informações ou realizar ações por si. Altere este acesso quando quiser nas definições de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"O painel de priv. só aparece acedendo às apps através das func. do Android p/ assist. de IA."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Assistência do dispositivo"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Veja que apps utilizaram autorizações recentemente"</string>
