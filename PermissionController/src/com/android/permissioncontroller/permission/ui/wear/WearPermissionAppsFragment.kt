@@ -162,6 +162,7 @@ class WearPermissionAppsFragment : Fragment(), PermissionsUsagesChangeCallback {
                         onAppClick,
                         onShowSystemClick,
                         logPermissionAppsFragmentCreated,
+                        this@WearPermissionAppsFragment.viewLifecycleOwner,
                     )
                 )
             }
