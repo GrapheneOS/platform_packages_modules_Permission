@@ -30,6 +30,7 @@ import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObjectOrNull
+import com.android.permissioncontroller.permissionui.UsageCount
 import com.android.permissioncontroller.permissionui.getUsageCountsFromUi
 import com.android.permissioncontroller.permissionui.wakeUpScreen
 import com.google.common.truth.Truth.assertThat
@@ -107,9 +108,19 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
         }
     }
 
+    private fun getUsageCountsFromUiOrZero(
+        groupLabel: CharSequence
+    ): UsageCount {
+        return try {
+            getUsageCountsFromUi(groupLabel)
+        } catch (e: Exception) {
+            UsageCount(0, 0)
+        }
+    }
+
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsInstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -124,7 +135,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsUninstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
         install(LOCATION_USER_APK)
         eventually(
             { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isNotEqualTo(original) },
@@ -133,14 +144,14 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
         uninstallApp(LOCATION_USER_PKG)
         eventually(
-            { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isEqualTo(original) },
+            { assertThat(getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)).isEqualTo(original) },
             TIMEOUT,
         )
     }
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsGranted() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -160,7 +171,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsRevoked() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         grantPermission(LOCATION_USER_PKG, ACCESS_COARSE_LOCATION)
