@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -110,26 +111,33 @@ private fun WearPermissionToggleControlInternal(
     enabled: Boolean = true,
     style: WearPermissionToggleControlStyle = WearPermissionToggleControlStyle.Default,
 ) {
-    val labelParam: (@Composable RowScope.() -> Unit) = {
-        Text(
-            text = label,
-            modifier = Modifier.fillMaxWidth(),
-            maxLines = labelMaxLines ?: LocalTextConfiguration.current.maxLines,
-        )
-    }
-
-    val secondaryLabelParam: (@Composable RowScope.() -> Unit)? =
-        secondaryLabel?.let {
+    val localMaxLines = LocalTextConfiguration.current.maxLines
+    val labelParam: (@Composable RowScope.() -> Unit) =
+        remember(label, labelMaxLines, localMaxLines) {
             {
                 Text(
-                    text = it,
+                    text = label,
                     modifier = Modifier.fillMaxWidth(),
-                    maxLines = secondaryLabelMaxLines ?: LocalTextConfiguration.current.maxLines,
+                    maxLines = labelMaxLines ?: localMaxLines,
                 )
             }
         }
 
-    val iconParam: (@Composable BoxScope.() -> Unit)? = iconBuilder?.let { { it.build() } }
+    val secondaryLabelParam: (@Composable RowScope.() -> Unit)? =
+        remember(secondaryLabel, secondaryLabelMaxLines, localMaxLines) {
+            secondaryLabel?.let {
+                {
+                    Text(
+                        text = it,
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = secondaryLabelMaxLines ?: localMaxLines,
+                    )
+                }
+            }
+        }
+
+    val iconParam: (@Composable BoxScope.() -> Unit)? =
+        remember(iconBuilder) { iconBuilder?.let { { it.build() } } }
     val toggleControlStateDescription =
         stringResource(
             if (checked) {

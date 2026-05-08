@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -252,10 +253,16 @@ private fun BoxScope.LazyColumnView(
 ) {
     val paddingDefaults = rememberPaddingDefaults()
     val scrollContentPadding =
-        if (showTimeText) {
-            paddingDefaults.scrollContentPadding
-        } else {
-            paddingDefaults.scrollContentPaddingForDialogs(imageBuilder == null)
+        remember(showTimeText, imageBuilder == null, paddingDefaults) {
+            if (showTimeText) {
+                paddingDefaults.scrollContentPadding
+            } else {
+                paddingDefaults.scrollContentPaddingForDialogs(imageBuilder == null)
+            }
+        }
+    val titlePaddingValues =
+        remember(subtitle == null, paddingDefaults) {
+            paddingDefaults.titlePaddingValues(subtitle == null)
         }
 
     fun BoxScope.scrollingViewContent(scopeWrapper: ListScopeWrapper) {
@@ -265,7 +272,7 @@ private fun BoxScope.LazyColumnView(
                 text = title,
                 testTag = titleTestTag,
                 asScalingList = true,
-                contentPaddingValues = paddingDefaults.titlePaddingValues(subtitle == null),
+                contentPaddingValues = titlePaddingValues,
             )
             subtitleItem(
                 text = subtitle,
