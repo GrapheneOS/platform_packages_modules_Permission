@@ -39,7 +39,7 @@ object BasicGrantBehavior : GrantBehavior() {
         if (prompt in noDenyButtonPrompts) {
             return DenyButton.NONE
         }
-        if (group.isUserSet) {
+        if (group.isUserDenied) {
             return DenyButton.DENY_DONT_ASK_AGAIN
         }
         return DenyButton.DENY

@@ -171,6 +171,9 @@ data class LightAppPermGroup(
     /** Whether any of this App Permission Group's permissions are set by the user */
     val isUserSet = foreground.isUserSet || background.isUserSet
 
+    /** Whether any permissions in this group are explicitly user denied */
+    val isUserDenied = foreground.isUserDenied || background.isUserDenied
+
     /**
      * Whether the trusted ui has been shown at least once to the user for this permission group.
      */
@@ -245,6 +248,9 @@ data class LightAppPermGroup(
 
         /** Whether any of this App Permission Subgroup's permissions are set by the user */
         val isUserSet = permissions.any { it.value.isUserSet }
+
+        /** Whether any of this App Permission Subgroup's permissions are explicitly user denied */
+        val isUserDenied = permissions.any { it.value.isUserSet && !it.value.isGranted }
 
         /** whether review is required or not for the permission group */
         val isReviewRequired = permissions.any { it.value.isReviewRequired }
