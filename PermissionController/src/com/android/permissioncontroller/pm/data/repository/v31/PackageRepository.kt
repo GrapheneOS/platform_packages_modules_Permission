@@ -18,6 +18,7 @@ package com.android.permissioncontroller.pm.data.repository.v31
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PackageInfoFlags
 import android.content.res.Resources
@@ -83,6 +84,12 @@ interface PackageRepository {
 
     /** Returns a list of packages holding permissions specified */
     fun getPackagesHoldingPermissions(permissions: List<String>, user: UserHandle): List<String>
+
+    /** Returns a list of [PackageInfoModel] for all installed packages for the given [user]. */
+    suspend fun getInstalledPackages(user: UserHandle, flags: Int): List<PackageInfoModel>
+
+    /** Returns a set of package names that have a launcher activity for the given [user]. */
+    suspend fun getLauncherPackages(user: UserHandle): Set<String>
 
     companion object {
         @Volatile private var instance: PackageRepository? = null
@@ -218,6 +225,40 @@ class PackageRepositoryImpl(
             it.packageName
         }
     }
+
+    override suspend fun getInstalledPackages(
+        user: UserHandle,
+        flags: Int,
+    ): List<PackageInfoModel> =
+        withContext(dispatcher) {
+            val pm = Utils.getUserContext(context, user).packageManager
+            pm.getInstalledPackages(flags).map { PackageInfoModel(it) }
+        }
+
+    override suspend fun getLauncherPackages(user: UserHandle): Set<String> =
+        withContext(dispatcher) {
+            val pm = Utils.getUserContext(context, user).packageManager
+            val launcherPkgs = mutableSetOf<String>()
+
+            val launcherIntent =
+                Intent(Intent.ACTION_MAIN, null).addCategory(Intent.CATEGORY_LAUNCHER)
+
+            val flags =
+                PackageManager.MATCH_DIRECT_BOOT_AWARE or PackageManager.MATCH_DIRECT_BOOT_UNAWARE
+
+            pm.queryIntentActivities(launcherIntent, flags).forEach {
+                launcherPkgs.add(it.activityInfo.packageName)
+            }
+
+            if (pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
+                val leanbackIntent =
+                    Intent(Intent.ACTION_MAIN, null).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                pm.queryIntentActivities(leanbackIntent, flags).forEach {
+                    launcherPkgs.add(it.activityInfo.packageName)
+                }
+            }
+            launcherPkgs
+        }
 
     companion object {
         private const val LOG_TAG = "PackageRepository"

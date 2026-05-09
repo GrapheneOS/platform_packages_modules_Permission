@@ -17,32 +17,29 @@
 package com.android.permissioncontroller.permission.data
 
 import android.content.pm.PackageManager
+import android.util.Log
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.utils.PermissionMapping
 import com.android.permissioncontroller.permission.utils.Utils
-import kotlinx.coroutines.Job
 
 /**
- * LiveData for a map of background permission name -> list of foreground permission names for every
- * installed, runtime permission in every platform permission group. This LiveData's value is
- * static, since the background/foreground permission relationships are defined by the system.
+ * A static map of background permission name -> list of foreground permission names for every
+ * installed, runtime permission in every platform permission group. This value is static, since the
+ * background/foreground permission relationships are defined by the system.
  */
-object ForegroundPermNamesLiveData : SmartAsyncMediatorLiveData<Map<String, List<String>>>(true) {
-    private val app = PermissionControllerApplication.get()
+object ForegroundPermNames {
+    private const val LOG_TAG = "ForegroundPermNames"
 
-    // Since the value will be static, initialize the value upon creating the LiveData.
-    init {
-        onUpdate()
-    }
-
-    override suspend fun loadDataAndPostValue(job: Job) {
+    val foregroundPermNames: Map<String, List<String>> by lazy {
         val systemGroups = PermissionMapping.getPlatformPermissionGroups()
+        val packageManager = PermissionControllerApplication.get().packageManager
         val permMap = mutableMapOf<String, MutableList<String>>()
         for (groupName in systemGroups) {
             val permInfos =
                 try {
-                    Utils.getInstalledRuntimePermissionInfosForGroup(app.packageManager, groupName)
+                    Utils.getInstalledRuntimePermissionInfosForGroup(packageManager, groupName)
                 } catch (e: PackageManager.NameNotFoundException) {
+                    Log.e(LOG_TAG, "Permission group `$groupName` not found.")
                     continue
                 }
             for (permInfo in permInfos) {
@@ -53,6 +50,6 @@ object ForegroundPermNamesLiveData : SmartAsyncMediatorLiveData<Map<String, List
                 }
             }
         }
-        postValue(permMap)
+        permMap
     }
 }

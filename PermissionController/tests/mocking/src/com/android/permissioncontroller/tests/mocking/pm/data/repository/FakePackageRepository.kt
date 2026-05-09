@@ -56,6 +56,13 @@ class FakePackageRepository(
         user: UserHandle,
     ): List<String> = agents
 
+    override suspend fun getInstalledPackages(
+        user: UserHandle,
+        flags: Int,
+    ): List<PackageInfoModel> = packages.values.toList()
+
+    override suspend fun getLauncherPackages(user: UserHandle): Set<String> = packages.keys
+
     companion object {
         const val TEST_UID = 100203
     }

@@ -17,10 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.content.ComponentName
 import android.os.UserHandle
-import android.provider.Settings
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -40,21 +39,9 @@ class EnabledNotificationListenersLiveData(
             return
         }
 
+        val userContext = Utils.getUserContext(app, user)
         val packageNames =
-            Settings.Secure.getString(
-                    Utils.getUserContext(app, user).contentResolver,
-                    /* Settings.Secure.ENABLED_NOTIFICATION_LISTENERS */
-                    "enabled_notification_listeners",
-                )
-                ?.split(":")
-                ?.map { pkgOrComponent ->
-                    if ('/' in pkgOrComponent) {
-                        ComponentName.unflattenFromString(pkgOrComponent)?.packageName
-                            ?: pkgOrComponent
-                    } else {
-                        pkgOrComponent
-                    }
-                } ?: emptyList()
+            EnabledServicesUtils.getEnabledNotificationListeners(userContext).toList()
 
         postValue(packageNames)
     }

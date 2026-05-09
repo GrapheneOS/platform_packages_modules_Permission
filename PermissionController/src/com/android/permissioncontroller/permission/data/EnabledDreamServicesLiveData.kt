@@ -17,10 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.content.ComponentName
 import android.os.UserHandle
-import android.provider.Settings
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -38,17 +37,8 @@ class EnabledDreamServicesLiveData(private val app: Application, private val use
             return
         }
 
-        val packageNames =
-            Settings.Secure.getString(Utils.getUserContext(app, user).contentResolver, SETTING)
-                ?.split(",")
-                ?.map { pkgOrComponent ->
-                    if ('/' in pkgOrComponent) {
-                        ComponentName.unflattenFromString(pkgOrComponent)?.packageName
-                            ?: pkgOrComponent
-                    } else {
-                        pkgOrComponent
-                    }
-                } ?: emptyList()
+        val userContext = Utils.getUserContext(app, user)
+        val packageNames = EnabledServicesUtils.getEnabledDreamServices(userContext).toList()
 
         postValue(packageNames)
     }
@@ -59,9 +49,6 @@ class EnabledDreamServicesLiveData(private val app: Application, private val use
      * <p> Key value is a user, value is its corresponding LiveData.
      */
     companion object : DataRepositoryForPackage<UserHandle, EnabledDreamServicesLiveData>() {
-        /* Settings.Secure.SCREENSAVER_COMPONENTS */
-        private const val SETTING = "screensaver_components"
-
         override fun newValue(key: UserHandle): EnabledDreamServicesLiveData {
             return EnabledDreamServicesLiveData(PermissionControllerApplication.get(), key)
         }

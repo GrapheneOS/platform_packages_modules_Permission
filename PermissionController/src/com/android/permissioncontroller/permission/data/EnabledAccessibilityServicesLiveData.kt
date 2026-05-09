@@ -16,13 +16,11 @@
 
 package com.android.permissioncontroller.permission.data
 
-import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Application
 import android.os.UserHandle
-import android.view.accessibility.AccessibilityManager
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
-import com.android.permissioncontroller.permission.utils.componentInfo
 import kotlinx.coroutines.Job
 
 /**
@@ -42,13 +40,9 @@ class EnabledAccessibilityServicesLiveData(
             return
         }
 
+        val userContext = Utils.getUserContext(app, user)
         val packageNames =
-            Utils.getUserContext(app, user)
-                .getSystemService(AccessibilityManager::class.java)!!
-                .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
-                .map { info: AccessibilityServiceInfo ->
-                    info.resolveInfo.componentInfo.packageName
-                }
+            EnabledServicesUtils.getEnabledAccessibilityServices(userContext).toList()
 
         postValue(packageNames)
     }

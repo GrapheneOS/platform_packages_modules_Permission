@@ -32,9 +32,9 @@ import com.android.permissioncontroller.hibernation.ExemptServicesLiveData
 import com.android.permissioncontroller.hibernation.HibernationEnabledLiveData
 import com.android.permissioncontroller.hibernation.isPackageHibernationExemptBySystem
 import com.android.permissioncontroller.hibernation.isPackageHibernationExemptByUser
-import com.android.permissioncontroller.permission.data.PackagePermissionsLiveData.Companion.NON_RUNTIME_NORMAL_PERMS
 import com.android.permissioncontroller.permission.model.livedatatypes.HibernationSettingState
 import com.android.permissioncontroller.permission.service.AUTO_REVOKE_EXEMPT_PERMISSIONS
+import com.android.permissioncontroller.permission.utils.LightAppPermGroupUtils.NON_RUNTIME_NORMAL_PERMS
 import kotlinx.coroutines.Job
 
 /**
