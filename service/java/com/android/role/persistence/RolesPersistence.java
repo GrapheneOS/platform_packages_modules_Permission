@@ -26,7 +26,6 @@ import android.os.UserHandle;
  * Persistence for roles.
  *
  * TODO(b/147914847): Remove @hide when it becomes the default.
- * @hide
  */
 @SystemApi(client = Client.SYSTEM_SERVER)
 public interface RolesPersistence {

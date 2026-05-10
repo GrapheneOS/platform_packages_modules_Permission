@@ -37,8 +37,6 @@ import java.util.Objects;
 
 /**
  * A group of conceptually related Safety Center entries.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

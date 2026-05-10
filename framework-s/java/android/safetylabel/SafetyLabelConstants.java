@@ -24,8 +24,6 @@ import androidx.annotation.RequiresApi;
 
 /**
  * Constants relating to the Safety Label feature.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(UPSIDE_DOWN_CAKE)
@@ -37,8 +35,6 @@ public final class SafetyLabelConstants {
      *
      * <p>When this flag is enabled, permission rationale messaging will be displayed in permission
      * settings and the runtime permissions grant dialog.
-     *
-     * @hide
      */
     @SystemApi
     @RequiresApi(UPSIDE_DOWN_CAKE)
@@ -51,8 +47,6 @@ public final class SafetyLabelConstants {
      * <p>When this flag is enabled, a system notification will be sent to users if any apps they
      * have installed have made recent updates to their data sharing policy in their app safety
      * labels.
-     *
-     * @hide
      */
     @SystemApi
     @RequiresApi(UPSIDE_DOWN_CAKE)

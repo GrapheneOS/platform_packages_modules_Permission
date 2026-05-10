@@ -32,7 +32,6 @@ import java.util.Set;
  * State of all roles for a user.
  *
  * TODO(b/147914847): Remove @hide when it becomes the default.
- * @hide
  */
 @SystemApi(client = Client.SYSTEM_SERVER)
 public final class RolesState {

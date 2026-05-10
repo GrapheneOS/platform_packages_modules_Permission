@@ -25,8 +25,6 @@ import androidx.annotation.RequiresApi;
 
 /**
  * Class holding initialization code for role in the permission module.
- *
- * @hide
  */
 @RequiresApi(Build.VERSION_CODES.S)
 @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)

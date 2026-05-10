@@ -41,8 +41,6 @@ import java.util.Objects;
  *
  * <p>Static entries have no changing severity level or associated issues. They provide simple links
  * or actions for safety-related features via {@link #getPendingIntent()}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

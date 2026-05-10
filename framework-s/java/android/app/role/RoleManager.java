@@ -157,24 +157,18 @@ public final class RoleManager {
 
     /**
      * The name of the system wellbeing role.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_SYSTEM_WELLBEING = "android.app.role.SYSTEM_WELLBEING";
 
     /**
      * The name of the system supervision role.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_SYSTEM_SUPERVISION = "android.app.role.SYSTEM_SUPERVISION";
 
     /**
      * The name of the supervision role.
-     *
-     * @hide
      */
     @FlaggedApi(Flags.FLAG_SUPERVISION_ROLE_ENABLED)
     @SystemApi
@@ -182,8 +176,6 @@ public final class RoleManager {
 
     /**
      * The name of the system activity recognizer role.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_SYSTEM_ACTIVITY_RECOGNIZER =
@@ -191,8 +183,6 @@ public final class RoleManager {
 
     /**
      * The name of the device policy management role.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_DEVICE_POLICY_MANAGEMENT =
@@ -204,8 +194,6 @@ public final class RoleManager {
      * A financed device is a device purchased through a creditor and typically paid back under an
      * installment plan.
      * The creditor has the ability to lock a financed device in case of payment default.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_FINANCED_DEVICE_KIOSK =
@@ -219,8 +207,6 @@ public final class RoleManager {
      * {@link #ROLE_FINANCED_DEVICE_KIOSK} role invokes the lock or unlock command on a
      * financed device, it is through the device lock controller that the accompanying policies
      * are enforced.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_SYSTEM_FINANCED_DEVICE_CONTROLLER =
@@ -228,8 +214,6 @@ public final class RoleManager {
 
     /**
      * The name of the system call streaming role.
-     *
-     * @hide
      */
     @SystemApi
     public static final String ROLE_SYSTEM_CALL_STREAMING =
@@ -237,8 +221,6 @@ public final class RoleManager {
 
     /**
      * The name of the role used for testing cross-user roles.
-     *
-     * @hide
      */
     @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @SystemApi
@@ -263,8 +245,6 @@ public final class RoleManager {
      *
      * @see android.app.admin.DevicePolicyManager
      * @see android.os.UserManager
-     *
-     * @hide
      */
     @FlaggedApi(Flags.FLAG_DEVICE_CONTROLLER_ROLE_API_ENABLED)
     @SystemApi
@@ -281,8 +261,6 @@ public final class RoleManager {
      * Flag parameter for {@link #addRoleHolderAsUser}, {@link #removeRoleHolderAsUser} and
      * {@link #clearRoleHoldersAsUser} to indicate that apps should not be killed when changing
      * their role holder status.
-     *
-     * @hide
      */
     @SystemApi
     public static final int MANAGE_HOLDERS_FLAG_DONT_KILL_APP = 1;
@@ -320,7 +298,6 @@ public final class RoleManager {
      * requires to be installed.
      *
      * @deprecated The automatic dependency installation feature is no longer supported.
-     * @hide
      */
     @SuppressWarnings("FlaggedApiLiteral")
     @Deprecated
@@ -332,8 +309,6 @@ public final class RoleManager {
     /**
      * The name of the role for the active watch face on Wear devices.
      * This role is managed from a Wear system component for the lifecycle of the active watch face.
-     *
-     * @hide
      */
     @FlaggedApi(android.permission.flags.Flags.FLAG_ACTIVE_WATCH_FACE_ROLE_ENABLED)
     @SystemApi
@@ -441,8 +416,6 @@ public final class RoleManager {
      * @return a list of package names of the role holders, or an empty list if none.
      *
      * @see #getRoleHoldersAsUser(String, UserHandle)
-     *
-     * @hide
      */
     @NonNull
     @RequiresPermission(anyOf = {Manifest.permission.MANAGE_ROLE_HOLDERS,
@@ -470,8 +443,6 @@ public final class RoleManager {
      * @see #addRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
      * @see #removeRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
      * @see #clearRoleHoldersAsUser(String, int, UserHandle, Executor, Consumer)
-     *
-     * @hide
      */
     @NonNull
     @RequiresPermission(anyOf = {Manifest.permission.MANAGE_ROLE_HOLDERS,
@@ -505,8 +476,6 @@ public final class RoleManager {
      * @see #getRoleHoldersAsUser(String, UserHandle)
      * @see #removeRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
      * @see #clearRoleHoldersAsUser(String, int, UserHandle, Executor, Consumer)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @SystemApi
@@ -543,8 +512,6 @@ public final class RoleManager {
      * @see #getRoleHoldersAsUser(String, UserHandle)
      * @see #addRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
      * @see #clearRoleHoldersAsUser(String, int, UserHandle, Executor, Consumer)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @SystemApi
@@ -580,8 +547,6 @@ public final class RoleManager {
      * @see #getRoleHoldersAsUser(String, UserHandle)
      * @see #addRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
      * @see #removeRoleHolderAsUser(String, String, int, UserHandle, Executor, Consumer)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @SystemApi
@@ -611,8 +576,6 @@ public final class RoleManager {
      * @return a package name of the role holder or {@code null} if not set.
      *
      * @see #setDefaultApplication(String, String, int, Executor, Consumer)
-     *
-     * @hide
      */
     @Nullable
     @RequiresPermission(Manifest.permission.MANAGE_DEFAULT_APPLICATIONS)
@@ -643,8 +606,6 @@ public final class RoleManager {
      * @param callback the callback for whether this call is successful
      *
      * @see #getDefaultApplication(String)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_DEFAULT_APPLICATIONS)
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -681,8 +642,6 @@ public final class RoleManager {
      * @return a {@link UserHandle} of the active user for the specified role
      *
      * @see #setActiveUserForRole(String, UserHandle, int)
-     *
-     * @hide
      */
     @RequiresPermission(allOf = {Manifest.permission.INTERACT_ACROSS_USERS_FULL,
             Manifest.permission.MANAGE_ROLE_HOLDERS,
@@ -720,8 +679,6 @@ public final class RoleManager {
      * @param flags optional behavior flags
      *
      * @see #getActiveUserForRole(String)
-     *
-     * @hide
      */
     @RequiresPermission(allOf = {Manifest.permission.INTERACT_ACROSS_USERS_FULL,
             Manifest.permission.MANAGE_ROLE_HOLDERS,
@@ -772,8 +729,6 @@ public final class RoleManager {
      * @param user the user to add the listener for
      *
      * @see #removeOnRoleHoldersChangedListenerAsUser(OnRoleHoldersChangedListener, UserHandle)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.OBSERVE_ROLE_HOLDERS)
     @SuppressLint("SamShouldBeLast") // TODO(b/190240500): remove this
@@ -818,8 +773,6 @@ public final class RoleManager {
      *
      * @see #addOnRoleHoldersChangedListenerAsUser(Executor, OnRoleHoldersChangedListener,
      *                                             UserHandle)
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.OBSERVE_ROLE_HOLDERS)
     @SuppressLint("SamShouldBeLast") // TODO(b/190240500): remove this
@@ -860,8 +813,6 @@ public final class RoleManager {
      * The bypass state will not be persisted across reboot.
      *
      * @return whether role qualification should be bypassed
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
@@ -882,8 +833,6 @@ public final class RoleManager {
      * The bypass state will not be persisted across reboot.
      *
      * @param bypassRoleQualification whether role qualification should be bypassed
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @RequiresPermission(Manifest.permission.BYPASS_ROLE_QUALIFICATION)
@@ -904,8 +853,6 @@ public final class RoleManager {
      * @param roleName the name of the role being queried
      *
      * @return whether fallback is enabled for the provided role
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
@@ -926,8 +873,6 @@ public final class RoleManager {
      *
      * @param roleName the name of the role being queried.
      * @param fallbackEnabled whether to enable fallback holders for this role.
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
@@ -954,8 +899,6 @@ public final class RoleManager {
      *
      * @deprecated This is only usable by the role controller service, which is an internal
      *             implementation detail inside role.
-     *
-     * @hide
      */
     @Deprecated
     @RequiresPermission(PERMISSION_MANAGE_ROLES_FROM_CONTROLLER)
@@ -990,8 +933,6 @@ public final class RoleManager {
      *
      * @deprecated This is only usable by the role controller service, which is an internal
      *             implementation detail inside role.
-     *
-     * @hide
      */
     @Deprecated
     @RequiresPermission(PERMISSION_MANAGE_ROLES_FROM_CONTROLLER)
@@ -1029,8 +970,6 @@ public final class RoleManager {
      *
      * @deprecated This is only usable by the role controller service, which is an internal
      *             implementation detail inside role.
-     *
-     * @hide
      */
     @Deprecated
     @RequiresPermission(PERMISSION_MANAGE_ROLES_FROM_CONTROLLER)
@@ -1057,8 +996,6 @@ public final class RoleManager {
      *
      * @deprecated This is only usable by the role controller service, which is an internal
      *             implementation detail inside role.
-     *
-     * @hide
      */
     @Deprecated
     @NonNull
@@ -1087,8 +1024,6 @@ public final class RoleManager {
      *
      * @param userId the user ID
      * @return the package name of the default browser, or {@code null} if none
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @Nullable
@@ -1110,8 +1045,6 @@ public final class RoleManager {
      * @param packageName the package name of the default browser, or {@code null} if none
      * @param userId the user ID
      * @return whether the default browser was set successfully
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @Nullable
@@ -1132,8 +1065,6 @@ public final class RoleManager {
      *
      * @param userId the user ID to get the default SMS package for
      * @return the package name of the default SMS app, or {@code null} if none
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @Nullable
@@ -1152,8 +1083,6 @@ public final class RoleManager {
      *
      * @param userId the user ID to get the default emergency package for
      * @return the package name of the default emergency app, or {@code null} if none
-     *
-     * @hide
      */
     @FlaggedApi(Flags.FLAG_GET_EMERGENCY_ROLE_HOLDER_API_ENABLED)
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
@@ -1174,8 +1103,6 @@ public final class RoleManager {
      * @param roleName name of the role to check for
      * @param executor the executor to execute callback on
      * @param callback the callback to receive whether the role should be visible to user
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
@@ -1215,8 +1142,6 @@ public final class RoleManager {
      * @param packageName the package name of the application to check for
      * @param executor the executor to execute callback on
      * @param callback the callback to receive whether the application is visible for the role
-     *
-     * @hide
      */
     @RequiresApi(Build.VERSION_CODES.S)
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
@@ -1257,8 +1182,6 @@ public final class RoleManager {
      *
      * @param roleName the name of the role to get test default holders for
      * @return the list of package names of the default holders
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -1288,8 +1211,6 @@ public final class RoleManager {
      *
      * @param roleName the name of the role to set test default holders for
      * @param packageNames a list of package names of the default holders, or an empty list to unset
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -1318,8 +1239,6 @@ public final class RoleManager {
      *
      * @param roleName the name of the role to get test visibility for
      * @return {@code true} if role is visible, {@code false} otherwise
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -1346,8 +1265,6 @@ public final class RoleManager {
      *
      * @param roleName the name of the role to set test visibility for
      * @param visible {@code true} to set role as visible, {@code false} otherwise
-     *
-     * @hide
      */
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)

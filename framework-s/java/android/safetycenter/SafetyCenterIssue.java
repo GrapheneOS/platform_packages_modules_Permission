@@ -60,8 +60,6 @@ import java.util.Set;
  * issue.
  *
  * <p>Issues are ephemeral and disappear when resolved by user action or dismissal.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

@@ -38,8 +38,6 @@ import java.util.Objects;
 
 /**
  * A safety event that may trigger a safety source to set its {@link SafetySourceData}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

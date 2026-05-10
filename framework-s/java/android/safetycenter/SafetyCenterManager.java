@@ -69,8 +69,6 @@ import java.util.concurrent.Executor;
  *   <li>Dependents on the state of Safety Center UI
  *   <li>Managers of Safety Center UI
  * </ul>
- *
- * @hide
  */
 @SystemService(Context.SAFETY_CENTER_SERVICE)
 @SystemApi

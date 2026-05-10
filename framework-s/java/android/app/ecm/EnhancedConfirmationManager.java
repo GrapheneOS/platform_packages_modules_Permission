@@ -137,8 +137,6 @@ import java.lang.annotation.Retention;
  *   <li>The user clicks "Allow"
  *   <li>The downloaded app now has full control of the device.
  * </ol>
- *
- * @hide
  */
 @SystemApi
 @FlaggedApi(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)

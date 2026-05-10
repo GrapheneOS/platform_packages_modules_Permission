@@ -44,8 +44,6 @@ import java.util.Objects;
 
 /**
  * Data class used to represent the initial configuration of a group of safety sources.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

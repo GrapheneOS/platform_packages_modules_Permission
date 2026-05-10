@@ -31,8 +31,6 @@ import java.util.Objects;
 
 /**
  * Details of an error that a Safety Source may report to the Safety Center.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

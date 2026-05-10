@@ -43,8 +43,6 @@ import java.util.Objects;
 /**
  * Data for a safety source status in the Safety Center page, which conveys the overall state of the
  * safety source and allows a user to navigate to the source.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

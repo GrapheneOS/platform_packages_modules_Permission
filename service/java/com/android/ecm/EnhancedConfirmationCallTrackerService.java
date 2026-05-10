@@ -32,12 +32,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * @hide
  *
  * This InCallService tracks called (both incoming and outgoing), and sends their information to the
  * EnhancedConfirmationService
- *
- **/
+ */
 @FlaggedApi(Flags.FLAG_ENHANCED_CONFIRMATION_IN_CALL_APIS_ENABLED)
 @SystemApi(client = SystemApi.Client.SYSTEM_SERVER)
 @TargetApi(Build.VERSION_CODES.BAKLAVA)

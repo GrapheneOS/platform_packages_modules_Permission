@@ -46,8 +46,6 @@ import java.util.Set;
 
 /**
  * Data class used to represent the initial configuration of a safety source.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

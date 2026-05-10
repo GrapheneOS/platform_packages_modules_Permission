@@ -26,8 +26,6 @@ import androidx.annotation.RequiresApi;
 
 /**
  * Class holding initialization code for the safety center in the permission module.
- *
- * @hide
  */
 @RequiresApi(TIRAMISU)
 @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)

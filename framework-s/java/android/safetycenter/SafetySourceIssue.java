@@ -56,8 +56,6 @@ import java.util.Set;
  * <p>The safety issue will contain localized messages to be shown in UI explaining the potential
  * threat or warning and suggested fixes, as well as actions a user is allowed to take from the UI
  * to resolve the issue.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

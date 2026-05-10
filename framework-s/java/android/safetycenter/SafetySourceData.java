@@ -47,8 +47,6 @@ import java.util.Set;
 /**
  * Data class used by safety sources to propagate safety information such as their safety status and
  * safety issues.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

@@ -33,8 +33,6 @@ import java.util.Objects;
 /**
  * Contains either a single {@link SafetyCenterEntry} or a group of them in a {@link
  * SafetyCenterEntryGroup}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

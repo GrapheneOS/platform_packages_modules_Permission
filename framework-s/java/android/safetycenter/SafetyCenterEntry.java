@@ -48,8 +48,6 @@ import java.util.Objects;
  *
  * <p>Entries link to their corresponding component or an action on it via {@link
  * #getPendingIntent()}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

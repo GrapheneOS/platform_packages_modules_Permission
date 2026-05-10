@@ -35,8 +35,6 @@ import java.util.Objects;
 
 /**
  * The overall status of the Safety Center.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

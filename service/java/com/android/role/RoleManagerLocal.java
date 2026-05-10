@@ -28,8 +28,6 @@ import java.util.Set;
 
 /**
  * Internal calls into {@link RoleService}.
- *
- * @hide
  */
 @RequiresApi(Build.VERSION_CODES.S)
 @SystemApi(client = SystemApi.Client.SYSTEM_SERVER)
