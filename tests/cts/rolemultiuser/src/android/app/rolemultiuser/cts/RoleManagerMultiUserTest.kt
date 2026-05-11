@@ -708,39 +708,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
+            selectDefaultApp(targetAppLabel)
 
-            if (isWatch) {
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -766,39 +740,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
+            selectDefaultApp(targetAppLabel)
 
-            if (isWatch) {
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -824,46 +772,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(deviceState.initialUser().userHandle())
@@ -889,46 +804,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(deviceState.initialUser().userHandle())
@@ -954,35 +836,12 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
             pressBack()
 
             waitFindObject(By.text(targetAppLabel))
@@ -1010,35 +869,12 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
             pressBack()
 
             waitFindObject(By.text(targetAppLabel))
@@ -1066,42 +902,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
             pressBack()
 
             waitFindObject(
@@ -1133,49 +940,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
             pressBack()
 
             waitFindObject(
@@ -1222,12 +993,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1266,12 +1032,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1313,12 +1074,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1357,12 +1113,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1704,14 +1455,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             waitFindObject(By.desc(PROFILE_GROUP_EXCLUSIVITY_ROLE_LABEL))
@@ -1740,14 +1484,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             assertNull(
@@ -1781,14 +1518,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             assertNull(
@@ -1836,34 +1566,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -1907,44 +1615,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            } else {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true).checked(true))
-                            .hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppNotSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(initialActiveUser)
@@ -1988,44 +1664,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            } else {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true).checked(true))
-                            .hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppNotSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(initialActiveUser)
@@ -2058,18 +1702,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2115,18 +1750,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2161,18 +1787,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2237,6 +1854,10 @@ class RoleManagerMultiUserTest {
         val requestRoleItem =
             waitFindObjectOrNull(By.textStartsWith(APP_LABEL), IDLE_TIMEOUT_MILLIS)
         assertNull(requestRoleItem)
+
+        val requestRoleTitle =
+            waitFindObjectOrNull(By.textStartsWith(ROLE_REQUEST_TITLE), IDLE_TIMEOUT_MILLIS)
+        assertNull(requestRoleTitle)
 
         val result: Pair<Int, Intent?> = waitForResult()
         assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
@@ -2370,6 +1991,93 @@ class RoleManagerMultiUserTest {
         }
     }
 
+    private fun clearProfileExclusiveRoleAndDisableFallbackForAllUsers() {
+        for (userReference in users().profileGroup(users().current())) {
+            val userRoleManager = getRoleManagerForUser(userReference)
+            userRoleManager.setRoleFallbackEnabled(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME, false)
+            val future = CallbackFuture()
+            userRoleManager.clearRoleHoldersAsUser(
+                PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
+                0,
+                userReference.userHandle(),
+                context.mainExecutor,
+                future,
+            )
+            assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+        }
+    }
+
+    private fun openDefaultAppsSettings() {
+        context.startActivity(
+            Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        getUiDevice().waitForIdle()
+    }
+
+    private fun openProfileGroupExclusiveDefaultAppSettingsDirect() {
+        context.startActivity(
+            Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        getUiDevice().waitForIdle()
+    }
+
+    private fun openDefaultAppSettings(roleLabel: String) {
+        openDefaultAppsSettings()
+        waitFindObject(By.text(roleLabel)).click()
+        getUiDevice().waitForIdle()
+    }
+
+    private fun selectDefaultApp(targetAppLabel: String) {
+        if (isWatch) {
+            waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
+        } else {
+            waitFindObject(
+                    By.clickable(true)
+                        .hasDescendant(By.checkable(true))
+                        .hasDescendant(By.text(targetAppLabel))
+                )
+                .click()
+        }
+        getUiDevice().waitForIdle()
+    }
+
+    private fun assertDefaultAppIsSelected(targetAppLabel: String) {
+        if (isWatch) {
+            waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)))
+        } else {
+            waitFindObject(
+                By.clickable(true)
+                    .hasDescendant(By.checkable(true).checked(true))
+                    .hasDescendant(By.text(targetAppLabel))
+            )
+        }
+    }
+
+    private fun assertDefaultAppNotSelected(targetAppLabel: String) {
+        if (isWatch) {
+            assertNull(
+                waitFindObjectOrNull(
+                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
+                    IDLE_TIMEOUT_MILLIS,
+                )
+            )
+        } else {
+            assertNull(
+                waitFindObjectOrNull(
+                    By.clickable(true)
+                        .hasDescendant(By.checkable(true).checked(true))
+                        .hasDescendant(By.text(targetAppLabel)),
+                    IDLE_TIMEOUT_MILLIS,
+                )
+            )
+        }
+    }
+
     private fun getRoleManagerForUser(user: UserReference): RoleManager {
         val userContext = context().androidContextAsUser(user)
         return userContext.getSystemService(RoleManager::class.java)
@@ -2398,6 +2106,8 @@ class RoleManagerMultiUserTest {
         private const val APP_LABEL = "CtsRoleTestApp"
         private const val APP_REQUEST_ROLE_ACTIVITY_NAME = APP_PACKAGE_NAME + ".RequestRoleActivity"
         private const val NONE_LABEL = "None"
+        private const val ROLE_REQUEST_TITLE =
+            "Set $APP_LABEL as your default test profile group exclusive role app?"
 
         private val context: Context = context().instrumentedContext()
         private val roleManager: RoleManager = context.getSystemService(RoleManager::class.java)
