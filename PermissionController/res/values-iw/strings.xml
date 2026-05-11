@@ -659,7 +659,7 @@
     <string name="camera_toggle_title" msgid="1251201397431837666">"גישה למצלמה"</string>
     <string name="mic_toggle_title" msgid="2649991093496110162">"גישה למיקרופון"</string>
     <string name="perm_toggle_description" msgid="7801326363741451379">"לאפליקציות ולשירותים"</string>
-    <string name="mic_toggle_description" msgid="9163104307990677157">"לאפליקציות ולשירותים. אם ההגדרה מושבתת, ייתכן שנתוני המיקרופון ישותפו כשתתבצע שיחה למספר חירום."</string>
+    <string name="mic_toggle_description" msgid="9163104307990677157">"לאפליקציות ולשירותים. גם כשההגדרה מושבתת, הטלפון עשוי לשתף נתונים מהמיקרופון בשיחות למספרי חירום."</string>
     <string name="location_settings_subtitle" msgid="2328360561197430695">"הצגת אפליקציות ושירותים שיש להם גישה למיקום"</string>
     <string name="show_clip_access_notification_title" msgid="5168467637351109096">"הצגת גישה ללוח העריכה"</string>
     <string name="show_clip_access_notification_summary" msgid="3532020182782112687">"הצגת הודעה כשאפליקציות ניגשות לטקסט, לתמונות או לתכנים אחרים שהעתקת"</string>
