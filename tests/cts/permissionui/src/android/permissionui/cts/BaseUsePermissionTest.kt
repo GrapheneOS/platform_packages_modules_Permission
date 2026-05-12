@@ -1156,6 +1156,17 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
+    protected fun clickPermissionRequestNoUpgradeButton() {
+        if (isAutomotive || isWatch) {
+            click(
+                By.text(getPermissionControllerString(NO_UPGRADE_AND_DONT_ASK_AGAIN_BUTTON_TEXT))
+                    .displayId(displayId)
+            )
+        } else {
+            click(By.res(NO_UPGRADE_BUTTON).displayId(displayId))
+        }
+    }
+
     protected fun clickPermissionRationaleContentInAppPermission() {
         clickAndWaitForWindowTransition(
             By.text(getPermissionControllerString(APP_PERMISSION_RATIONALE_SUBTITLE_TEXT))
@@ -1701,7 +1712,9 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         }
     }
 
-    protected fun clickECMAlertDialogOKButton(waitForWindowTransition: Boolean = !isWatch && !isTv) {
+    protected fun clickECMAlertDialogOKButton(
+        waitForWindowTransition: Boolean = !isWatch && !isTv
+    ) {
         var action = { click(By.res(ALERT_DIALOG_OK_BUTTON).displayId(displayId), TIMEOUT_MILLIS) }
         if (isWatch) {
             val okButtonText =
