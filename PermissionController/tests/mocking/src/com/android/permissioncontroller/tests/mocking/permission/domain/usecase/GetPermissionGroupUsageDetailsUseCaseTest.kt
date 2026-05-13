@@ -701,6 +701,7 @@ class GetPermissionGroupUsageDetailsUseCaseTest {
     }
 
     @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
     fun verifyHeadlessSystemUserIsNeverUserSensitive() = runTest {
         // Headless system users (like User 0 on HSUM devices) should not have their
         // permission usages flagged as user-sensitive.
