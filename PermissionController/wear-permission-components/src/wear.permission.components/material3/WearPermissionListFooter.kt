@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -77,7 +76,6 @@ fun WearPermissionListFooter(
 internal fun ListFooterTextProvider(content: @Composable () -> Unit) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     val typography = MaterialTheme.typography.labelSmall
-    val textStyle = remember(typography) { typography.copy(hyphens = Hyphens.Auto) }
     val textConfiguration = remember {
         TextConfiguration(
             textAlign = TextAlign.Start,
@@ -85,10 +83,9 @@ internal fun ListFooterTextProvider(content: @Composable () -> Unit) {
             maxLines = 30,
         )
     }
-
     CompositionLocalProvider(
         LocalContentColor provides color,
-        LocalTextStyle provides textStyle,
+        LocalTextStyle provides typography,
         LocalTextConfiguration provides textConfiguration,
     ) {
         content()

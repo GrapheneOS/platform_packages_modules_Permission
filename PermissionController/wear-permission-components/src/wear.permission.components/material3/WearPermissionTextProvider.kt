@@ -16,11 +16,13 @@
 package com.android.permissioncontroller.wear.permission.components.material3
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.wear.compose.material3.LocalContentColor
 import androidx.wear.compose.material3.Text
 
+@Immutable
 sealed class WearPermissionTextProvider {
     data class Plain(val text: String) : WearPermissionTextProvider()
 
@@ -30,6 +32,21 @@ sealed class WearPermissionTextProvider {
         when (this) {
             is Plain -> text
             is AnnotatedHtml -> text.toString()
+        }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is WearPermissionTextProvider) return false
+        return when (this) {
+            is Plain -> other is Plain && text == other.text
+            is AnnotatedHtml -> other is AnnotatedHtml && text == other.text
+        }
+    }
+
+    override fun hashCode(): Int =
+        when (this) {
+            is Plain -> text.hashCode()
+            is AnnotatedHtml -> text.hashCode()
         }
 }
 
