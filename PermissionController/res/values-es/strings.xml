@@ -216,7 +216,7 @@
     <string name="approximate_image_description" msgid="938803699637069884">"Ubicación aproximada"</string>
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Ubicación precisa"</string>
     <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Cuando la ubicación precisa está desactivada, las aplicaciones pueden consultar tu ubicación aproximada"</string>
-    <string name="app_permission_title" msgid="2090897901051370711">"Permiso de <xliff:g id="PERM">%1$s</xliff:g>"</string>
+    <string name="app_permission_title" msgid="2090897901051370711">"Acceso a <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_header" msgid="2951363137032603806">"Acceso a <xliff:g id="PERM">%1$s</xliff:g> para esta aplicación"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"Acceso de <xliff:g id="PERM">%1$s</xliff:g> a esta aplicación en <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"Ver todos los permisos de <xliff:g id="APP">%1$s</xliff:g>"</string>
@@ -237,7 +237,7 @@
     <string name="auto_revoke_open_app_message" msgid="8075556291711205039">"Si quieres volver a dar permisos, abre la aplicación."</string>
     <string name="auto_revoke_disabled" msgid="8697684442991567188">"La retirada automática está inhabilitada en esta aplicación."</string>
     <string name="auto_revocable_permissions_none" msgid="8334929619113991466">"No se ha concedido ningún permiso que se pueda revocar automáticamente"</string>
-    <string name="auto_revocable_permissions_one" msgid="5299112369449458176">"Se quitará el permiso de <xliff:g id="PERM">%1$s</xliff:g>."</string>
+    <string name="auto_revocable_permissions_one" msgid="5299112369449458176">"Se quitará el acceso a <xliff:g id="PERM">%1$s</xliff:g>."</string>
     <string name="auto_revocable_permissions_two" msgid="4874067408752041716">"Se quitarán los permisos de <xliff:g id="PERM_0">%1$s</xliff:g> y <xliff:g id="PERM_1">%2$s</xliff:g>."</string>
     <string name="auto_revocable_permissions_many" msgid="1521807896206032992">"Permisos que se quitarán: <xliff:g id="PERMS">%1$s</xliff:g>."</string>
     <string name="auto_manage_title" msgid="7693181026874842935">"Gestionar permisos automáticamente"</string>
