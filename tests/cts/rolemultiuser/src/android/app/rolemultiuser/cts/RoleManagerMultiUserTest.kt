@@ -109,8 +109,6 @@ class RoleManagerMultiUserTest {
 
     @After
     fun tearDown() {
-        uninstallAppForAllUsers()
-
         // If "none" selected in test, ensure we re-enable fallback for other test runs
         permissions().withPermission(MANAGE_ROLE_HOLDERS, INTERACT_ACROSS_USERS_FULL).use {
             setRoleFallbackEnabledForAllUsers()
@@ -1806,11 +1804,36 @@ class RoleManagerMultiUserTest {
     }
 
     private fun installAppForAllUsers() {
-        SystemUtil.runShellCommandOrThrow("pm install -r --user all $APP_APK_PATH")
+        val packageName = APP_PACKAGE_NAME
+        val instrumentedUser = users().instrumented()
+
+        // 1. Verify it is installed on primary/instrumented user (should be pre-installed by
+        // Tradefed)
+        if (!isPackageInstalledForUser(packageName, instrumentedUser.id())) {
+            Log.e(
+                LOG_TAG,
+                "Expected $packageName to be pre-installed on user ${instrumentedUser.id()}",
+            )
+        }
+
+        // 2. For all other active users/profiles, use fast install-existing
+        for (user in users().all()) {
+            if (user.id() == instrumentedUser.id()) continue
+            if (!isPackageInstalledForUser(packageName, user.id())) {
+                try {
+                    SystemUtil.runShellCommandOrThrow(
+                        "pm install-existing --user ${user.id()} $packageName"
+                    )
+                } catch (e: Exception) {
+                    Log.e(LOG_TAG, "Failed to install-existing for user ${user.id()}", e)
+                }
+            }
+        }
     }
 
-    private fun uninstallAppForAllUsers() {
-        SystemUtil.runShellCommand("pm uninstall $APP_PACKAGE_NAME")
+    private fun isPackageInstalledForUser(packageName: String, userId: Int): Boolean {
+        val output = SystemUtil.runShellCommand("pm list packages --user $userId $packageName")
+        return output.contains("package:$packageName")
     }
 
     private fun pressBack() {
@@ -2101,7 +2124,6 @@ class RoleManagerMultiUserTest {
         private const val PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL =
             "Test profile group exclusive role app"
         private const val PRIVATE_PROFILE_TYPE_NAME = "android.os.usertype.profile.PRIVATE"
-        private const val APP_APK_PATH = "/data/local/tmp/cts-role/CtsRoleTestApp.apk"
         private const val APP_PACKAGE_NAME = "android.app.role.cts.app"
         private const val APP_LABEL = "CtsRoleTestApp"
         private const val APP_REQUEST_ROLE_ACTIVITY_NAME = APP_PACKAGE_NAME + ".RequestRoleActivity"
