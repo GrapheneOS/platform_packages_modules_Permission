@@ -48,7 +48,6 @@ import android.app.UiAutomation;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
@@ -130,16 +129,6 @@ public class PermissionUtils {
      * @param packageName Name of package to be uninstalled
      */
     public static void uninstallApp(@NonNull String packageName) {
-        try {
-            sContext.getPackageManager().getPackageInfo(
-                    packageName,
-                    PackageManager.MATCH_DIRECT_BOOT_AWARE
-                            | PackageManager.MATCH_DIRECT_BOOT_UNAWARE
-                            | PackageManager.MATCH_KNOWN_PACKAGES);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.i(LOG_TAG, "Skipping pm uninstall because package isn't found: " + packageName);
-            return;
-        }
         runShellCommand("pm uninstall " + packageName);
     }
 
