@@ -18,9 +18,13 @@ package com.android.permissioncontroller.permissionui.ui
 
 import android.app.Instrumentation
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import com.android.compatibility.common.util.DisableAnimationRule
+import com.android.compatibility.common.util.UiAutomatorUtils2
 import org.junit.Rule
 
 abstract class BasePermissionUiTest {
@@ -37,4 +41,29 @@ abstract class BasePermissionUiTest {
     protected val isAutomotive = packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
 
     @Rule fun disableAnimationsRule() = DisableAnimationRule()
+
+    protected fun click(
+        selector: BySelector,
+        timeoutMs: Long = 20_000,
+        maxRetriesOnStale: Int = 3,
+    ) {
+        var retries = 0
+        while (true) {
+            try {
+                UiAutomatorUtils2.waitFindObject(selector, timeoutMs).click()
+                return
+            } catch (e: StaleObjectException) {
+                retries++
+                if (retries >= maxRetriesOnStale) {
+                    throw e
+                }
+                Log.v(
+                    "BasePermissionUiTest",
+                    "UiObject2 view is stale, retrying click ($retries/$maxRetriesOnStale).",
+                    e,
+                )
+                uiDevice.waitForIdle()
+            }
+        }
+    }
 }

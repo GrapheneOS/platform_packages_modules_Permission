@@ -79,8 +79,8 @@ class AllAppPermissionsFragmentTest : BasePermissionUiTest() {
             )
         }
 
-        waitFindObject(By.descContains(MORE_OPTIONS)).click()
-        waitFindObject(By.text(ALL_PERMISSIONS)).click()
+        click(By.descContains(MORE_OPTIONS))
+        click(By.text(ALL_PERMISSIONS))
     }
 
     @Test
