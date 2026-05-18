@@ -41,7 +41,10 @@ fun CompatibilityFooter(
             .modifier(Modifier.size(IconButtonDefaults.SmallIconSize))
     }
     WearPermissionListFooter(
-        label = WearPermissionTextProvider.AnnotatedHtml(compatibilityFooterString),
+        label =
+            remember(compatibilityFooterString) {
+                WearPermissionTextProvider.AnnotatedHtml(compatibilityFooterString)
+            },
         iconBuilder = iconBuilder,
         modifier = Modifier.padding(top = 12.dp),
     )

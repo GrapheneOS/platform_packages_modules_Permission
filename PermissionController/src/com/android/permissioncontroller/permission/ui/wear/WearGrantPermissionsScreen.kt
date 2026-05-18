@@ -19,6 +19,7 @@ package com.android.permissioncontroller.permission.ui.wear
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
@@ -61,7 +62,10 @@ fun WearGrantPermissionsScreen(
     val buttonVisibilities = viewModel.buttonVisibilitiesLiveData.observeAsState(emptyList())
     val materialUIVersion = ResourceHelper.materialUIVersionInApp
     val tintColor = LocalContentColor.current
-    val imageBuilder = icon.value?.let { WearPermissionIconBuilder.builder(it).tint(tintColor) }
+    val imageBuilder =
+        remember(icon.value, tintColor) {
+            icon.value?.let { WearPermissionIconBuilder.builder(it).tint(tintColor) }
+        }
 
     ScrollableScreen(
         materialUIVersion = materialUIVersion,

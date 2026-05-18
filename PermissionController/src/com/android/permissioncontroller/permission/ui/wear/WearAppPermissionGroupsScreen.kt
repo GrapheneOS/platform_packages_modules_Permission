@@ -54,14 +54,17 @@ fun WearAppPermissionGroupsScreen(helper: WearAppPermissionGroupsHelper) {
             .observeAsState(null)
 
     val groupChips =
-        remember(appPermissionUsages) { helper.getPermissionGroupChipParams(appPermissionUsages) }
+        remember(appPermissionUsages, helper) {
+            helper.getPermissionGroupChipParams(appPermissionUsages)
+        }
     var isLoading by remember { mutableStateOf(true) }
 
     Box {
         WearAppPermissionGroupsContent(
             isLoading = isLoading,
             permissionGroupChipParams = groupChips,
-            autoRevokeChipParam = helper.getAutoRevokeChipParam(autoRevoke),
+            autoRevokeChipParam =
+                remember(autoRevoke, helper) { helper.getAutoRevokeChipParam(autoRevoke) },
             isCompatibilityFooterRequired = helper.isCompatibilityFooterRequired(groupChips),
         )
         RevokeDialog(
