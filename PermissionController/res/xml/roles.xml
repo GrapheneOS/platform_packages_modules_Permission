@@ -2176,6 +2176,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_PROTECTION" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_DEBUGGING_FEATURES" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INPUT_METHODS" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_INSTALL_UNKNOWN_SOURCES" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_LOCK" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_LOCKSCREEN_MESSAGE"
