@@ -16,8 +16,19 @@
 
 package com.android.permissioncontroller.tests.mocking.role.data.repository
 
+import android.os.UserHandle
 import com.android.permissioncontroller.role.data.repository.v31.RoleRepository
 
-class FakeRoleRepository(private val exemptedPackages: Set<String> = emptySet()) : RoleRepository {
+class FakeRoleRepository(
+    private val exemptedPackages: Set<String> = emptySet(),
+    private val roleHolders: MutableMap<Pair<String, UserHandle>, List<String>> = mutableMapOf(),
+) : RoleRepository {
     override suspend fun getExemptedPackages(): Set<String> = exemptedPackages
+
+    override suspend fun getRoleHolders(roleName: String, user: UserHandle): List<String> =
+        roleHolders.getOrDefault(roleName to user, emptyList())
+
+    fun setRoleHolders(roleName: String, user: UserHandle, holders: List<String>) {
+        roleHolders[roleName to user] = holders
+    }
 }

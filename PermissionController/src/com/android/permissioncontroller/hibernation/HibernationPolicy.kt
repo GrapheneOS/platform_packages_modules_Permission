@@ -1018,7 +1018,7 @@ class HibernationJobService : JobService() {
 
                     val getUnusedApps: GetUnusedAppsUseCase =
                         if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
-                            GetUnusedAppsUseCaseImpl()
+                            GetUnusedAppsUseCaseImpl.create()
                         } else {
                             LegacyGetUnusedAppsUseCaseImpl()
                         }

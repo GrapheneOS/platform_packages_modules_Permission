@@ -17,12 +17,16 @@
 package com.android.permissioncontroller.tests.mocking.user.data.repository
 
 import android.os.Process
+import android.os.UserHandle
 import com.android.permissioncontroller.user.data.repository.v31.UserRepository
 
 class FakeUserRepository(
     private val currentUserProfiles: List<Int> = listOf(Process.myUserHandle().identifier),
     private val quietUserProfiles: List<Int> = emptyList(),
     private val showInQuiteModeProfiles: List<Int> = emptyList(),
+    private val unlockedUsers: Set<UserHandle> = setOf(Process.myUserHandle()),
+    private val enabledUsers: Set<UserHandle> = setOf(Process.myUserHandle()),
+    private val managedProfiles: Set<UserHandle> = emptySet(),
 ) : UserRepository {
     override suspend fun getUserProfilesIncludingCurrentUser(): List<Int> = currentUserProfiles
 
@@ -31,4 +35,11 @@ class FakeUserRepository(
 
     override suspend fun isQuietModeEnabled(userId: Int): Boolean =
         quietUserProfiles.contains(userId)
+
+    override suspend fun isUserUnlocked(user: UserHandle): Boolean = unlockedUsers.contains(user)
+
+    override suspend fun isUserEnabled(user: UserHandle): Boolean = enabledUsers.contains(user)
+
+    override suspend fun isManagedProfile(user: UserHandle): Boolean =
+        managedProfiles.contains(user)
 }

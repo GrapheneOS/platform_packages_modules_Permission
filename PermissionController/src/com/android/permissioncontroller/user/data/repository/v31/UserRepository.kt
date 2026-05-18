@@ -50,6 +50,15 @@ interface UserRepository {
      */
     suspend fun isQuietModeEnabled(userId: Int): Boolean
 
+    /** Returns whether the user is unlocked. */
+    suspend fun isUserUnlocked(user: UserHandle): Boolean
+
+    /** Returns whether the user profile is enabled. */
+    suspend fun isUserEnabled(user: UserHandle): Boolean
+
+    /** Returns whether the user is a managed profile. */
+    suspend fun isManagedProfile(user: UserHandle): Boolean
+
     companion object {
         @Volatile private var instance: UserRepository? = null
 
@@ -60,7 +69,7 @@ interface UserRepository {
 }
 
 class UserRepositoryImpl(
-    application: Application,
+    private val application: Application,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : UserRepository {
     private val userManager = application.getSystemService(UserManager::class.java)!!
@@ -77,4 +86,13 @@ class UserRepositoryImpl(
 
     override suspend fun isQuietModeEnabled(userId: Int): Boolean =
         withContext(dispatcher) { userManager.isQuietModeEnabled(UserHandle.of(userId)) }
+
+    override suspend fun isUserUnlocked(user: UserHandle): Boolean =
+        withContext(dispatcher) { userManager.isUserUnlocked(user) }
+
+    override suspend fun isUserEnabled(user: UserHandle): Boolean =
+        withContext(dispatcher) { userManager.enabledProfiles.contains(user) }
+
+    override suspend fun isManagedProfile(user: UserHandle): Boolean =
+        withContext(dispatcher) { userManager.isManagedProfile(user.identifier) }
 }

@@ -107,7 +107,7 @@ class AutoRevokeAndHibernationIntegrationTest {
 
     @Test
     fun testHibernationAndRevocation_modernImplementation() = runBlocking {
-        val getUnusedApps = GetUnusedAppsUseCaseImpl()
+        val getUnusedApps = GetUnusedAppsUseCaseImpl.create()
         val revokePermissions = PermissionAutoRevokeControllerImpl()
 
         // 1. Run Discovery

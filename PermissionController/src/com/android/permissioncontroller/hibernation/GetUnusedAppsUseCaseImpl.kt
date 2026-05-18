@@ -19,43 +19,36 @@
 package com.android.permissioncontroller.hibernation
 
 import android.Manifest
-import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
-import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_CANT_SAVE_STATE
 import android.app.AppOpsManager
-import android.app.admin.DeviceAdminReceiver
-import android.app.admin.DevicePolicyManager
 import android.app.role.RoleManager
 import android.app.usage.UsageStats
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.os.Build
 import android.os.Process
 import android.os.UserHandle
-import android.os.UserManager
-import android.printservice.PrintService
-import android.provider.Settings
-import android.service.autofill.AutofillService
-import android.service.dreams.DreamService
-import android.service.notification.NotificationListenerService
-import android.service.voice.VoiceInteractionService
-import android.service.wallpaper.WallpaperService
-import android.telecom.TelecomManager
 import android.telephony.TelephonyManager
 import android.util.Log
-import android.view.inputmethod.InputMethod
 import androidx.preference.PreferenceManager
 import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.appops.data.repository.v31.AppOpRepository
+import com.android.permissioncontroller.device.data.repository.v31.DevicePolicyRepository
 import com.android.permissioncontroller.permission.data.repository.UsageStatsRepository
+import com.android.permissioncontroller.permission.data.repository.v31.ActivityRepository
+import com.android.permissioncontroller.permission.data.repository.v31.EnabledSystemServicesRepository
+import com.android.permissioncontroller.permission.data.repository.v31.PermissionRepository
+import com.android.permissioncontroller.permission.data.repository.v31.TelephonyRepository
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
-import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.pm.data.model.v31.PackageInfoModel
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
+import com.android.permissioncontroller.role.data.repository.v31.RoleRepository
+import com.android.permissioncontroller.user.data.repository.v31.UserRepository
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
@@ -67,26 +60,35 @@ import kotlinx.coroutines.yield
  */
 @SuppressLint("MissingPermission", "NewApi")
 class GetUnusedAppsUseCaseImpl(
-    private val packageRepository: PackageRepository =
-        PackageRepository.getInstance(PermissionControllerApplication.get()),
-    private val usageStatsRepository: UsageStatsRepository =
-        UsageStatsRepository.getInstance(PermissionControllerApplication.get()),
+    private val packageRepository: PackageRepository,
+    private val usageStatsRepository: UsageStatsRepository,
+    private val userRepository: UserRepository,
+    private val devicePolicyRepository: DevicePolicyRepository,
+    private val appOpRepository: AppOpRepository,
+    private val roleRepository: RoleRepository,
+    private val telephonyRepository: TelephonyRepository,
+    private val enabledSystemServicesRepository: EnabledSystemServicesRepository,
+    private val activityRepository: ActivityRepository,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : GetUnusedAppsUseCase {
-    private val LOG_TAG = "GetUnusedAppsUseCase"
 
     override suspend fun invoke(context: Context): Map<UserHandle, List<LightPackageInfo>> =
-        withContext(Dispatchers.Default) {
-            if (isDeviceManagedAndNotFinanced(context)) {
+        withContext(defaultDispatcher) {
+            if (
+                devicePolicyRepository.isDeviceManaged() &&
+                    !devicePolicyRepository.isFinancedDevice()
+            ) {
                 DumpableLog.i(LOG_TAG, "Skipping hibernation & auto revoke - device is managed")
                 return@withContext emptyMap()
             }
 
-            val userManager =
-                context.getSystemService(UserManager::class.java) ?: return@withContext emptyMap()
+            val isTelevision = packageRepository.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+            val isAutomotive = packageRepository.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
             val users =
-                userManager.userProfiles.filter { user ->
-                    userManager.isUserUnlocked(user) && !Utils.isUserDisabledOrWorkProfile(user)
-                }
+                userRepository
+                    .getUserProfilesIncludingCurrentUser()
+                    .map { UserHandle.of(it) }
+                    .filterNot { isUserExempted(it, isTelevision) }
 
             val unusedThresholdMs = getUnusedThresholdMs()
             val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -94,31 +96,37 @@ class GetUnusedAppsUseCaseImpl(
 
             val unusedApps = findUnusedApps(context, users, trackingStartTime, unusedThresholdMs)
 
-            val isAutomotive =
-                context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
             val isSystemExemptEnabled = isSystemExemptFromHibernationEnabled()
-
-            val telecomManager = context.getSystemService(TelecomManager::class.java)
-            val phoneAccountPkgs =
-                telecomManager
-                    ?.selfManagedPhoneAccounts
-                    ?.map { it.componentName.packageName }
-                    ?.toSet() ?: emptySet()
 
             // Filter unused apps for system or user exemptions.
             val filteredUnusedApps = mutableMapOf<UserHandle, List<LightPackageInfo>>()
             for ((user, userApps) in unusedApps) {
-                val exemptRoleHolders = getExemptRoleHolders(context, user)
+                val exemptedPackages =
+                    getHibernationExemptions(user, userApps, isAutomotive, isSystemExemptEnabled)
+
                 val filteredUserApps =
-                    filterUnusedUserApps(
-                        context,
-                        user,
-                        userApps,
-                        exemptRoleHolders,
-                        phoneAccountPkgs,
-                        isAutomotive,
-                        isSystemExemptEnabled,
-                    )
+                    userApps
+                        .filterNot { it.packageName in exemptedPackages }
+                        .mapNotNull { pkg ->
+                            val importance =
+                                activityRepository.getPackageImportance(pkg.packageName, user)
+                            if (importance <= IMPORTANCE_CANT_SAVE_STATE) {
+                                DumpableLog.i(
+                                    LOG_TAG,
+                                    "Skipping hibernation - ${pkg.packageName} running with importance $importance",
+                                )
+                                return@mapNotNull null
+                            }
+                            val lightPkgInfo =
+                                packageRepository.getLightPackageInfo(pkg.packageName, user)
+                            if (lightPkgInfo == null) {
+                                DumpableLog.w(
+                                    LOG_TAG,
+                                    "Unused ${pkg.packageName} package not found.",
+                                )
+                            }
+                            lightPkgInfo
+                        }
                 filteredUnusedApps[user] = filteredUserApps
                 yield()
             }
@@ -135,12 +143,30 @@ class GetUnusedAppsUseCaseImpl(
             filteredUnusedApps
         }
 
-    private fun isDeviceManagedAndNotFinanced(context: Context): Boolean {
-        val dpm = context.getSystemService(DevicePolicyManager::class.java)
-        if (dpm != null && dpm.isDeviceManaged) {
-            val isFinancedDevice =
-                Settings.Global.getInt(context.contentResolver, "device_owner_type", 0) == 1
-            return !isFinancedDevice
+    private suspend fun isUserExempted(user: UserHandle, isTelevision: Boolean): Boolean {
+        if (!userRepository.isUserUnlocked(user)) {
+            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
+                DumpableLog.d(LOG_TAG, "Skipping user $user - user is locked")
+            }
+            return true
+        }
+        if (!userRepository.isUserEnabled(user)) {
+            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
+                DumpableLog.d(LOG_TAG, "Skipping user $user - user profile is disabled")
+            }
+            return true
+        }
+        if (userRepository.isManagedProfile(user) && !isTelevision) {
+            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
+                DumpableLog.d(LOG_TAG, "Skipping user $user - user is a managed profile")
+            }
+            return true
+        }
+        if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
+            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
+                DumpableLog.d(LOG_TAG, "Skipping user $user - user is a headless system user")
+            }
+            return true
         }
         return false
     }
@@ -232,96 +258,6 @@ class GetUnusedAppsUseCaseImpl(
         return unusedApps
     }
 
-    private suspend fun filterUnusedUserApps(
-        context: Context,
-        user: UserHandle,
-        unusedUserApps: List<PackageInfoModel>,
-        exemptRoleHolders: Set<String>,
-        phoneAccountPkgs: Set<String>,
-        isAutomotive: Boolean,
-        isSystemExemptEnabled: Boolean,
-    ): List<LightPackageInfo> {
-        val filteredUserApps = mutableListOf<LightPackageInfo>()
-        val userContext = Utils.getUserContext(context, user)
-        val launcherPkgs = packageRepository.getLauncherPackages(user)
-        val activeServicesPkgs = getActiveServicesPkgs(userContext)
-
-        val appOpsManager = userContext.getSystemService(AppOpsManager::class.java)
-        val activityManager = context.getSystemService(ActivityManager::class.java)
-        val telephonyManager = userContext.getSystemService(TelephonyManager::class.java)
-
-        for (pkg in unusedUserApps) {
-            val packageName = pkg.packageName
-            if (
-                hasCallRelatedPermissions(userContext, pkg.uid) &&
-                    phoneAccountPkgs.contains(packageName)
-            ) {
-                if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
-                    DumpableLog.d(LOG_TAG, "Exempted $packageName - caller app")
-                }
-                continue
-            }
-
-            if (
-                isPackageHibernationExemptBySystem(
-                    userContext,
-                    pkg,
-                    launcherPkgs,
-                    activeServicesPkgs,
-                    exemptRoleHolders,
-                    isSystemExemptEnabled,
-                    appOpsManager,
-                    telephonyManager,
-                )
-            ) {
-                continue
-            }
-
-            if (isPackageHibernationExemptByUser(appOpsManager, pkg, isAutomotive)) {
-                continue
-            }
-
-            val importance = activityManager.getPackageImportance(packageName)
-            if (importance <= IMPORTANCE_CANT_SAVE_STATE) {
-                DumpableLog.i(
-                    LOG_TAG,
-                    "Skipping hibernation - $packageName running with importance $importance",
-                )
-                continue
-            }
-
-            try {
-                val fullPkgInfo =
-                    userContext.packageManager.getPackageInfo(
-                        packageName,
-                        PackageManager.GET_PERMISSIONS,
-                    )
-                filteredUserApps.add(LightPackageInfo(fullPkgInfo))
-            } catch (_: PackageManager.NameNotFoundException) {
-                DumpableLog.w(LOG_TAG, "Unused $packageName package not found.")
-            }
-        }
-        return filteredUserApps
-    }
-
-    private fun getExemptRoleHolders(context: Context, user: UserHandle): Set<String> {
-        val userContext = Utils.getUserContext(context, user)
-        val exemptRoleHolders = mutableSetOf<String>()
-        val roleManager =
-            userContext.getSystemService(RoleManager::class.java) ?: return exemptRoleHolders
-
-        exemptRoleHolders.addAll(roleManager.getRoleHolders(RoleManager.ROLE_EMERGENCY))
-        if (SdkLevel.isAtLeastS()) {
-            exemptRoleHolders.addAll(roleManager.getRoleHolders(RoleManager.ROLE_SYSTEM_WELLBEING))
-        }
-        if (SdkLevel.isAtLeastT()) {
-            exemptRoleHolders.addAll(
-                roleManager.getRoleHolders(RoleManager.ROLE_DEVICE_POLICY_MANAGEMENT)
-            )
-        }
-        return exemptRoleHolders
-    }
-
     private fun UsageStats.lastTimePackageUsed(): Long {
         var lastTimePkgUsed = this.lastTimeVisible
         if (SdkLevel.isAtLeastS()) {
@@ -330,194 +266,99 @@ class GetUnusedAppsUseCaseImpl(
         return lastTimePkgUsed
     }
 
-    private fun hasCallRelatedPermissions(userContext: Context, uid: Int): Boolean {
-        return userContext.checkPermission(Manifest.permission.MANAGE_OWN_CALLS, -1, uid) ==
-            PERMISSION_GRANTED &&
-            userContext.checkPermission(Manifest.permission.RECORD_AUDIO, -1, uid) ==
-                PERMISSION_GRANTED &&
-            userContext.checkPermission(Manifest.permission.WRITE_CALL_LOG, -1, uid) ==
-                PERMISSION_GRANTED
-    }
-
     private fun isPackageCrossProfile(context: Context, uid: Int): Boolean {
         return context.checkPermission(Manifest.permission.INTERACT_ACROSS_PROFILES, -1, uid) ==
-            PERMISSION_GRANTED ||
+            PackageManager.PERMISSION_GRANTED ||
             context.checkPermission(Manifest.permission.INTERACT_ACROSS_USERS, -1, uid) ==
-                PERMISSION_GRANTED ||
+                PackageManager.PERMISSION_GRANTED ||
             context.checkPermission(Manifest.permission.INTERACT_ACROSS_USERS_FULL, -1, uid) ==
-                PERMISSION_GRANTED
+                PackageManager.PERMISSION_GRANTED
     }
 
-    private fun getActiveServicesPkgs(userContext: Context): Set<String> {
-        val activePkgs = mutableSetOf<String>()
+    private suspend fun getHibernationExemptions(
+        user: UserHandle,
+        candidateApps: List<PackageInfoModel>,
+        isAutomotive: Boolean,
+        isSystemExemptEnabled: Boolean,
+    ): Set<String> =
+        withContext(defaultDispatcher) {
+            val userContext = Utils.getUserContext(PermissionControllerApplication.get(), user)
 
-        // 1. Accessibility Services
-        val enabledAccessibilityPkgs =
-            EnabledServicesUtils.getEnabledAccessibilityServices(userContext)
-        activePkgs.addAll(
-            queryAndFilterServices(
-                userContext,
-                AccessibilityService.SERVICE_INTERFACE,
-                Manifest.permission.BIND_ACCESSIBILITY_SERVICE,
-                enabledAccessibilityPkgs,
-            )
-        )
+            val exemptRoleHolders =
+                HIBERNATION_EXEMPT_ROLES.flatMap { role ->
+                        roleRepository.getRoleHolders(role, user)
+                    }
+                    .toSet()
+            val launcherPkgs = packageRepository.getLauncherPackages(user)
+            val activeDeviceAdmins =
+                devicePolicyRepository.getActiveDeviceAdmins(user).map { it.packageName }.toSet()
+            val enabledDeviceAdminPkgs =
+                enabledSystemServicesRepository.getEnabledDeviceAdmins(user, activeDeviceAdmins)
+            val activeServicesPkgs =
+                enabledSystemServicesRepository.getActiveServicesPackages(user) +
+                    enabledDeviceAdminPkgs
+            val phoneAccountPkgs = telephonyRepository.getSelfManagedPhoneAccounts()
 
-        // 2. Input Methods
-        val enabledImePkgs = EnabledServicesUtils.getEnabledInputMethods(userContext)
-        activePkgs.addAll(
-            queryAndFilterServices(
-                userContext,
-                InputMethod.SERVICE_INTERFACE,
-                Manifest.permission.BIND_INPUT_METHOD,
-                enabledImePkgs,
-            )
-        )
+            val exemptedPackages = mutableSetOf<String>()
 
-        // 3. Notification Listeners
-        val enabledNotificationPkgs =
-            EnabledServicesUtils.getEnabledNotificationListeners(userContext)
-        activePkgs.addAll(
-            queryAndFilterServices(
-                userContext,
-                NotificationListenerService.SERVICE_INTERFACE,
-                Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE,
-                enabledNotificationPkgs,
-            )
-        )
+            for (pkg in candidateApps) {
+                val packageName = pkg.packageName
 
-        // 4. Wallpaper
-        val enabledWallpaperPkg = EnabledServicesUtils.getSelectedWallpaperService(userContext)
-        if (enabledWallpaperPkg != null) {
-            activePkgs.addAll(
-                queryAndFilterServices(
-                    userContext,
-                    WallpaperService.SERVICE_INTERFACE,
-                    Manifest.permission.BIND_WALLPAPER,
-                    setOf(enabledWallpaperPkg),
-                )
-            )
-        }
-
-        // 5. Voice Interaction
-        val enabledVoicePkg = EnabledServicesUtils.getSelectedVoiceInteractionService(userContext)
-        if (enabledVoicePkg != null) {
-            activePkgs.addAll(
-                queryAndFilterServices(
-                    userContext,
-                    VoiceInteractionService.SERVICE_INTERFACE,
-                    Manifest.permission.BIND_VOICE_INTERACTION,
-                    setOf(enabledVoicePkg),
-                )
-            )
-        }
-
-        // 6. Autofill
-        val enabledAutofillPkg = EnabledServicesUtils.getSelectedAutofillService(userContext)
-        if (enabledAutofillPkg != null) {
-            activePkgs.addAll(
-                queryAndFilterServices(
-                    userContext,
-                    AutofillService.SERVICE_INTERFACE,
-                    Manifest.permission.BIND_AUTOFILL_SERVICE,
-                    setOf(enabledAutofillPkg),
-                )
-            )
-        }
-
-        // 7. Dream Services
-        // Note: The legacy LiveData incorrectly queried "enabled_notification_listeners" for
-        // Dreams.
-        // We use the correct "screensaver_components" setting here.
-        val enabledDreamPkgs = EnabledServicesUtils.getEnabledDreamServices(userContext)
-        activePkgs.addAll(
-            queryAndFilterServices(
-                userContext,
-                DreamService.SERVICE_INTERFACE,
-                Manifest.permission.BIND_DREAM_SERVICE,
-                enabledDreamPkgs,
-            )
-        )
-
-        // 8. Device Admins (Broadcast Receivers)
-        val enabledAdminPkgs = EnabledServicesUtils.getEnabledDeviceAdmins(userContext)
-        userContext.packageManager
-            .queryBroadcastReceivers(
-                Intent(DeviceAdminReceiver.ACTION_DEVICE_ADMIN_ENABLED),
-                PackageManager.GET_RECEIVERS or
-                    PackageManager.MATCH_DIRECT_BOOT_AWARE or
-                    PackageManager.MATCH_DIRECT_BOOT_UNAWARE,
-            )
-            .forEach { resolveInfo ->
                 if (
-                    resolveInfo.activityInfo?.permission == Manifest.permission.BIND_DEVICE_ADMIN &&
-                        resolveInfo.activityInfo.packageName in enabledAdminPkgs
+                    isPackageHibernationExemptBySystem(
+                        pkg,
+                        launcherPkgs,
+                        activeServicesPkgs,
+                        exemptRoleHolders,
+                        phoneAccountPkgs,
+                        isSystemExemptEnabled,
+                        userContext,
+                        user,
+                    )
                 ) {
-                    activePkgs.add(resolveInfo.activityInfo.packageName)
+                    exemptedPackages.add(packageName)
+                    continue
+                }
+
+                if (isPackageHibernationExemptByUser(pkg, isAutomotive)) {
+                    exemptedPackages.add(packageName)
+                    continue
                 }
             }
 
-        // 9. Print Services
-        val disabledPrintPkgs = EnabledServicesUtils.getDisabledPrintServices(userContext)
-        userContext.packageManager
-            .queryIntentServices(
-                Intent(PrintService.SERVICE_INTERFACE),
-                PackageManager.GET_SERVICES or
-                    PackageManager.MATCH_DIRECT_BOOT_AWARE or
-                    PackageManager.MATCH_DIRECT_BOOT_UNAWARE,
-            )
-            .forEach { resolveInfo ->
-                if (
-                    resolveInfo.serviceInfo?.permission == Manifest.permission.BIND_PRINT_SERVICE &&
-                        resolveInfo.serviceInfo.packageName !in disabledPrintPkgs
-                ) {
-                    activePkgs.add(resolveInfo.serviceInfo.packageName)
-                }
-            }
-
-        return activePkgs
-    }
-
-    private fun queryAndFilterServices(
-        context: Context,
-        action: String,
-        permission: String,
-        enabledPkgs: Set<String>,
-    ): Set<String> {
-        if (enabledPkgs.isEmpty()) {
-            return emptySet()
+            exemptedPackages
         }
-        return context.packageManager
-            .queryIntentServices(
-                Intent(action),
-                PackageManager.GET_SERVICES or
-                    PackageManager.MATCH_DIRECT_BOOT_AWARE or
-                    PackageManager.MATCH_DIRECT_BOOT_UNAWARE,
-            )
-            .mapNotNull { resolveInfo ->
-                if (
-                    resolveInfo.serviceInfo?.permission == permission &&
-                        resolveInfo.serviceInfo.packageName in enabledPkgs
-                ) {
-                    resolveInfo.serviceInfo.packageName
-                } else {
-                    null
-                }
-            }
-            .toSet()
+
+    private fun hasCallRelatedPermissions(uid: Int, userContext: Context): Boolean {
+        return userContext.checkPermission(Manifest.permission.MANAGE_OWN_CALLS, -1, uid) ==
+            PackageManager.PERMISSION_GRANTED &&
+            userContext.checkPermission(Manifest.permission.RECORD_AUDIO, -1, uid) ==
+                PackageManager.PERMISSION_GRANTED &&
+            userContext.checkPermission(Manifest.permission.WRITE_CALL_LOG, -1, uid) ==
+                PackageManager.PERMISSION_GRANTED
     }
 
-    private fun isPackageHibernationExemptBySystem(
-        userContext: Context,
+    private suspend fun isPackageHibernationExemptBySystem(
         pkg: PackageInfoModel,
         launcherPkgs: Set<String>,
         activeServicesPkgs: Set<String>,
         exemptRoleHolders: Set<String>,
+        phoneAccountPkgs: Set<String>,
         isSystemExemptEnabled: Boolean,
-        appOpsManager: AppOpsManager?,
-        telephonyManager: TelephonyManager?,
+        userContext: Context,
+        user: UserHandle,
     ): Boolean {
         val packageName = pkg.packageName
+
+        if (
+            hasCallRelatedPermissions(pkg.uid, userContext) &&
+                phoneAccountPkgs.contains(packageName)
+        ) {
+            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
+                DumpableLog.d(LOG_TAG, "Exempted $packageName - caller app")
+            }
+            return true
+        }
 
         if (!launcherPkgs.contains(packageName)) {
             if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
@@ -531,16 +372,14 @@ class GetUnusedAppsUseCaseImpl(
             }
             return true
         }
-
         if (UserHandle.getAppId(pkg.uid) == Process.SYSTEM_UID) {
             if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
                 DumpableLog.d(LOG_TAG, "Exempted $packageName - Package shares system uid")
             }
             return true
         }
-
         if (
-            telephonyManager?.checkCarrierPrivilegesForPackageAnyPhone(packageName) ==
+            telephonyRepository.checkCarrierPrivileges(packageName, user) ==
                 TelephonyManager.CARRIER_PRIVILEGE_STATUS_HAS_ACCESS
         ) {
             if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
@@ -548,13 +387,12 @@ class GetUnusedAppsUseCaseImpl(
             }
             return true
         }
-
         if (
             userContext.checkPermission(
                 Manifest.permission.READ_PRIVILEGED_PHONE_STATE,
                 -1,
                 pkg.uid,
-            ) == PERMISSION_GRANTED
+            ) == PackageManager.PERMISSION_GRANTED
         ) {
             if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
                 DumpableLog.d(
@@ -564,7 +402,6 @@ class GetUnusedAppsUseCaseImpl(
             }
             return true
         }
-
         if (exemptRoleHolders.contains(packageName)) {
             if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
                 DumpableLog.d(LOG_TAG, "Exempted $packageName - emergency app")
@@ -575,17 +412,17 @@ class GetUnusedAppsUseCaseImpl(
         if (SdkLevel.isAtLeastS()) {
             val hasInstallOrUpdate =
                 userContext.checkPermission(Manifest.permission.INSTALL_PACKAGES, -1, pkg.uid) ==
-                    PERMISSION_GRANTED ||
+                    PackageManager.PERMISSION_GRANTED ||
                     userContext.checkPermission(
                         Manifest.permission.INSTALL_PACKAGE_UPDATES,
                         -1,
                         pkg.uid,
-                    ) == PERMISSION_GRANTED
+                    ) == PackageManager.PERMISSION_GRANTED
             val opMode =
-                appOpsManager?.unsafeCheckOpRawNoThrow(
+                appOpRepository.checkOpRawNoThrow(
                     AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES,
                     pkg.uid,
-                    pkg.packageName,
+                    packageName,
                 )
             // Different from legacy impl to improve performance.
             if (hasInstallOrUpdate && opMode == AppOpsManager.MODE_ALLOWED) {
@@ -597,13 +434,13 @@ class GetUnusedAppsUseCaseImpl(
         }
 
         if (isSystemExemptEnabled) {
-            if (
-                appOpsManager?.unsafeCheckOpRawNoThrow(
+            val opMode =
+                appOpRepository.checkOpRawNoThrow(
                     AppOpsManager.OPSTR_SYSTEM_EXEMPT_FROM_HIBERNATION,
                     pkg.uid,
                     packageName,
-                ) == AppOpsManager.MODE_ALLOWED
-            ) {
+                )
+            if (opMode == AppOpsManager.MODE_ALLOWED) {
                 if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
                     DumpableLog.d(
                         LOG_TAG,
@@ -617,15 +454,13 @@ class GetUnusedAppsUseCaseImpl(
         return false
     }
 
-    /** Whether User has disabled auto revocation for the package on App info page. */
-    @Suppress("DEPRECATION")
+    /** Whether User has disabled hibernation/auto-revoke for the package on App info page. */
     private fun isPackageHibernationExemptByUser(
-        appOpsManager: AppOpsManager?,
         pkg: PackageInfoModel,
         isAutomotive: Boolean,
     ): Boolean {
         val mode =
-            appOpsManager?.unsafeCheckOpRawNoThrow(
+            appOpRepository.checkOpRawNoThrow(
                 AppOpsManager.OPSTR_AUTO_REVOKE_PERMISSIONS_IF_UNUSED,
                 pkg.uid,
                 pkg.packageName,
@@ -645,5 +480,35 @@ class GetUnusedAppsUseCaseImpl(
         }
 
         return mode != AppOpsManager.MODE_ALLOWED
+    }
+
+    companion object {
+        private const val LOG_TAG = "GetUnusedAppsUseCase"
+
+        private val HIBERNATION_EXEMPT_ROLES = buildList {
+            add(RoleManager.ROLE_EMERGENCY)
+            if (SdkLevel.isAtLeastS()) {
+                add(RoleManager.ROLE_SYSTEM_WELLBEING)
+            }
+            if (SdkLevel.isAtLeastT()) {
+                add(RoleManager.ROLE_DEVICE_POLICY_MANAGEMENT)
+            }
+        }
+
+        fun create(): GetUnusedAppsUseCaseImpl {
+            val app = PermissionControllerApplication.get()
+            return GetUnusedAppsUseCaseImpl(
+                packageRepository = PackageRepository.getInstance(app),
+                usageStatsRepository = UsageStatsRepository.getInstance(app),
+                userRepository = UserRepository.getInstance(app),
+                devicePolicyRepository = DevicePolicyRepository.getInstance(app),
+                appOpRepository =
+                    AppOpRepository.getInstance(app, PermissionRepository.getInstance(app)),
+                roleRepository = RoleRepository.getInstance(app),
+                telephonyRepository = TelephonyRepository.getInstance(app),
+                enabledSystemServicesRepository = EnabledSystemServicesRepository.getInstance(app),
+                activityRepository = ActivityRepository.getInstance(app),
+            )
+        }
     }
 }
