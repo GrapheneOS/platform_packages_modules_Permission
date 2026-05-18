@@ -1628,6 +1628,7 @@ abstract class BaseUsePermissionTest : BasePermissionTest() {
         if (scrollable.exists()) {
             try {
                 scrollable.flingToEnd(10)
+                waitForIdle()
             } catch (e: UiObjectNotFoundException) {
                 // flingToEnd() sometimes still fails despite waitForIdle() and the exists() check
                 // (b/246984354).
