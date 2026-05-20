@@ -19,7 +19,6 @@ package com.android.role.controller.behavior.v36r1;
 import android.app.supervision.SupervisionManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.content.res.Resources;
 import android.os.UserHandle;
 import android.permission.flags.Flags;
 import android.util.Log;
@@ -30,6 +29,7 @@ import androidx.annotation.Nullable;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
 import com.android.role.controller.util.PackageUtils;
+import com.android.role.controller.util.ResourceUtils;
 import com.android.role.controller.util.SignedPackage;
 import com.android.role.controller.util.SignedPackageUtils;
 
@@ -90,18 +90,10 @@ public class SupervisionRoleBehavior implements RoleBehavior {
             return false;
         }
 
-        int resourceId = context.getResources().getIdentifier(
-                CONFIG_ALLOWED_SUPERVISION_ROLE_PACKAGES, "string", "android");
-        if (resourceId == 0) {
-            Log.w(LOG_TAG, "Cannot find resource for: " + CONFIG_ALLOWED_SUPERVISION_ROLE_PACKAGES);
-            return false;
-        }
-
-        String config;
-        try {
-            config = context.getString(resourceId);
-        } catch (Resources.NotFoundException e) {
-            Log.w(LOG_TAG, "Cannot get resource: " + CONFIG_ALLOWED_SUPERVISION_ROLE_PACKAGES, e);
+        String config = ResourceUtils.getSystemResourcesString(
+                context, CONFIG_ALLOWED_SUPERVISION_ROLE_PACKAGES);
+        if (config == null) {
+            Log.w(LOG_TAG, "Cannot get resource: " + CONFIG_ALLOWED_SUPERVISION_ROLE_PACKAGES);
             return false;
         }
 

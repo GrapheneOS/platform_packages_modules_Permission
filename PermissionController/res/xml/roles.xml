@@ -2140,10 +2140,11 @@
     </role>
 
     <!---
-      ~ A role for the content restriction apps.
+      ~ A role for the content safety apps.
     -->
     <role
         name="android.app.role.CONTENT_SAFETY"
+        behavior="v37r2.ContentSafetyRoleBehavior"
         featureFlag="android.permission.flags.Flags.contentRestrictionRoleEnabled"
         exclusive="false"
         exclusivity="none"
