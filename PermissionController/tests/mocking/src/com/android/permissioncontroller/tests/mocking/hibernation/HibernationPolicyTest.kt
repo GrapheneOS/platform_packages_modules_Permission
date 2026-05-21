@@ -322,10 +322,7 @@ class HibernationPolicyTest {
 
     @Test
     fun onUpdate_hsuAppManagementEnabled_includesSystemUser() = runBlocking {
-        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastC() }
-        ExtendedMockito.doReturn(true).`when` {
-            com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement()
-        }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHsuAppManagementEnabled() }
         ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
         ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
         `when`(userManager.userProfiles).thenReturn(listOf(userHandle))
@@ -337,10 +334,7 @@ class HibernationPolicyTest {
 
     @Test
     fun isPermissionGroupUserSensitive_hsuUser_returnsFalse() = runBlocking {
-        ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastC() }
-        ExtendedMockito.doReturn(true).`when` {
-            com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement()
-        }
+        ExtendedMockito.doReturn(true).`when` { Utils.isHsuAppManagementEnabled() }
         ExtendedMockito.doReturn(true).`when` { Utils.isHeadlessSystemUser(UserHandle.SYSTEM) }
 
         val isSensitive =

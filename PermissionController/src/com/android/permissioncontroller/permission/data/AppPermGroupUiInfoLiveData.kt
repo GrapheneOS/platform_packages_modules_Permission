@@ -27,9 +27,7 @@ import android.content.pm.PermissionInfo
 import android.os.Build
 import android.os.UserHandle
 import android.permission.flags.Flags
-import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DeviceUtils
-import com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.model.livedatatypes.AppPermGroupUiInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.AppPermGroupUiInfo.PermGrantState
@@ -247,11 +245,7 @@ private constructor(
     private fun isUserSensitive(permissionState: Map<String, PermState>): Boolean {
         // In Headless System User Mode (HSUM), apps running on the Headless System User (User 0)
         // are not user-sensitive.
-        if (
-            SdkLevel.isAtLeastC() &&
-                permissionSettingsHsuAppManagement() &&
-                Utils.isHeadlessSystemUser(user)
-        ) {
+        if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
             return false
         }
 

@@ -21,7 +21,6 @@ import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.app.usage.UsageStatsManager.INTERVAL_MONTHLY
 import android.os.UserHandle
-import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
@@ -59,12 +58,7 @@ private constructor(
                 continue
             }
             // In HSUM, ignore system user for usage stats because it's for unused apps.
-            if (
-                SdkLevel.isAtLeastC() &&
-                    com.android.permissioncontroller.flags.Flags
-                        .permissionSettingsHsuAppManagement() &&
-                    Utils.isHeadlessSystemUser(user)
-            ) {
+            if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
                 continue
             }
             val statsManager =
