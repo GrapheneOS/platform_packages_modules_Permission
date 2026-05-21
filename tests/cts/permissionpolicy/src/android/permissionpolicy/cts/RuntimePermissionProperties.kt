@@ -29,7 +29,12 @@ import android.Manifest.permission.BLUETOOTH_SCAN
 import android.Manifest.permission.BODY_SENSORS
 import android.Manifest.permission.CALL_PHONE
 import android.Manifest.permission.CAMERA
+import android.Manifest.permission.EYE_TRACKING_COARSE
+import android.Manifest.permission.EYE_TRACKING_FINE
+import android.Manifest.permission.FACE_TRACKING
 import android.Manifest.permission.GET_ACCOUNTS
+import android.Manifest.permission.HAND_TRACKING
+import android.Manifest.permission.HEAD_TRACKING
 import android.Manifest.permission.NEARBY_WIFI_DEVICES
 import android.Manifest.permission.PACKAGE_USAGE_STATS
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -48,6 +53,8 @@ import android.Manifest.permission.RECEIVE_MMS
 import android.Manifest.permission.RECEIVE_SMS
 import android.Manifest.permission.RECEIVE_WAP_PUSH
 import android.Manifest.permission.RECORD_AUDIO
+import android.Manifest.permission.SCENE_UNDERSTANDING_COARSE
+import android.Manifest.permission.SCENE_UNDERSTANDING_FINE
 import android.Manifest.permission.SEND_SMS
 import android.Manifest.permission.USE_SIP
 import android.Manifest.permission.UWB_RANGING
@@ -211,6 +218,16 @@ class RuntimePermissionProperties {
             // in the list of platform runtime permissions.
             expectedPerms.remove(HealthPermissions.READ_HEART_RATE);
             expectedPerms.remove(HealthPermissions.READ_HEALTH_DATA_IN_BACKGROUND);
+        }
+
+        if (android.xr.Flags.xrManifestEntries()) {
+            expectedPerms.add(EYE_TRACKING_COARSE)
+            expectedPerms.add(EYE_TRACKING_FINE)
+            expectedPerms.add(FACE_TRACKING)
+            expectedPerms.add(HAND_TRACKING)
+            expectedPerms.add(HEAD_TRACKING)
+            expectedPerms.add(SCENE_UNDERSTANDING_COARSE)
+            expectedPerms.add(SCENE_UNDERSTANDING_FINE)
         }
 
         assertThat(platformRuntimePerms.map { it.name }).containsExactlyElementsIn(expectedPerms)
