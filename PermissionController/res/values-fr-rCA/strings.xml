@@ -131,7 +131,7 @@
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Aucun assistant IA installé"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Aucun accès pendant 24 heures"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Aucun accès pendant 7 jours"</string>
-    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Activité : <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Activité <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"Au cours des dernières 24 heures"</string>
     <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"Au cours des 7 derniers jours"</string>
     <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Aujourd\'hui"</string>
