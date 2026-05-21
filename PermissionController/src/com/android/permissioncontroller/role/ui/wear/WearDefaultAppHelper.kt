@@ -18,6 +18,11 @@ package com.android.permissioncontroller.role.ui.wear
 
 import android.content.Context
 import android.os.UserHandle
+import androidx.compose.runtime.Immutable
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.asFlow
+import androidx.lifecycle.asLiveData
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.role.ui.DefaultAppViewModel
@@ -27,6 +32,12 @@ import com.android.permissioncontroller.role.ui.wear.model.ConfirmDialogArgs
 import com.android.permissioncontroller.role.ui.wear.model.DefaultAppConfirmDialogViewModel
 import com.android.permissioncontroller.role.utils.RoleUiBehaviorUtils
 import com.android.role.controller.model.Role
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 
 /** A helper class to retrieve default apps to [WearDefaultAppScreen]. */
 class WearDefaultAppHelper(
@@ -36,22 +47,67 @@ class WearDefaultAppHelper(
     val viewModel: DefaultAppViewModel,
     val confirmDialogViewModel: DefaultAppConfirmDialogViewModel,
 ) {
+    @OptIn(FlowPreview::class)
+    val recommendedAppsLiveData: LiveData<List<WearRoleAppEntryInfo>> =
+        viewModel.recommendedLiveData
+            .asFlow()
+            .debounce(100)
+            .map { convertToEntryInfos(it) }
+            .flowOn(Dispatchers.IO)
+            .asLiveData()
+
+    @OptIn(FlowPreview::class)
+    val otherAppsLiveData: LiveData<List<WearRoleAppEntryInfo>> =
+        viewModel.liveData
+            .asFlow()
+            .debounce(100)
+            .map { convertToEntryInfos(it) }
+            .flowOn(Dispatchers.IO)
+            .asLiveData()
+
+    @OptIn(FlowPreview::class)
+    val noneEntryLiveData: LiveData<WearRoleAppEntryInfo?> =
+        combine(viewModel.recommendedLiveData.asFlow(), viewModel.liveData.asFlow()) {
+                recommended,
+                other ->
+                getNoneEntry(recommended, other)
+            }
+            .debounce(100)
+            .flowOn(Dispatchers.IO)
+            .asLiveData()
+
+    val isLoadingLiveData: LiveData<Boolean> =
+        MediatorLiveData<Boolean>().apply {
+            value = true
+            fun update() {
+                val rec = recommendedAppsLiveData.value
+                val other = otherAppsLiveData.value
+                if (rec != null && other != null) {
+                    value = false
+                }
+            }
+            addSource(recommendedAppsLiveData) { update() }
+            addSource(otherAppsLiveData) { update() }
+        }
+
     fun getTitle() = context.getString(role.labelResource)
 
-    fun getNonePreference(
+    fun getNoneEntry(
         recommendedItems: List<RoleApplicationItem>,
         otherItems: List<RoleApplicationItem>,
-    ): WearRoleApplicationPreference? =
+    ): WearRoleAppEntryInfo? =
         if (role.shouldShowNone()) {
-            WearRoleApplicationPreference(
-                    context = context,
-                    defaultLabel = context.getString(R.string.default_app_none),
-                    checked =
-                        !(hasHolderApplication(recommendedItems) ||
-                            hasHolderApplication(otherItems)),
-                    onDefaultCheckChanged = { _ -> viewModel.setNoneDefaultApp() },
-                )
-                .apply { icon = context.getDrawable(R.drawable.ic_remove_circle) }
+            val isChecked =
+                !(hasHolderApplication(recommendedItems) || hasHolderApplication(otherItems))
+            WearRoleAppEntryInfo(
+                packageName = "",
+                title = context.getString(R.string.default_app_none),
+                summary = null,
+                icon = context.getDrawable(R.drawable.ic_remove_circle),
+                checked = isChecked,
+                isEnabled = true,
+                onClick = { viewModel.setNoneDefaultApp() },
+            )
         } else {
             null
         }
@@ -63,53 +119,6 @@ class WearDefaultAppHelper(
         RoleUiBehaviorUtils.getRecommendedApplicationsDescription(role, context)
 
     fun otherItemsTitle(): String? = context.resources.getString(R.string.default_app_others)
-
-    fun getPreferences(
-        applicationItems: List<RoleApplicationItem>
-    ): List<WearRoleApplicationPreference> {
-        return applicationItems
-            .map { applicationItem ->
-                val appInfo = applicationItem.applicationInfo
-                val selected = applicationItem.isHolderApplication
-                val user = UserHandle.getUserHandleForUid(appInfo.uid)
-                WearRoleApplicationPreference(
-                        context = context,
-                        defaultLabel = Utils.getFullAppLabel(appInfo, context),
-                        checked = selected,
-                        onDefaultCheckChanged = { _ ->
-                            run {
-                                val packageName = appInfo.packageName
-                                val confirmationDialogInfo =
-                                    RoleUiBehaviorUtils.getConfirmationDialogInfo(
-                                        role,
-                                        packageName,
-                                        user,
-                                        context,
-                                    )
-                                if (confirmationDialogInfo != null) {
-                                    showConfirmDialog(packageName, user, confirmationDialogInfo)
-                                } else {
-                                    setDefaultApp(packageName, user)
-                                }
-                            }
-                        },
-                    )
-                    .apply {
-                        icon = appInfo.loadIcon(context.packageManager)
-                        setRestrictionIntent(
-                            role.getApplicationRestrictionIntentAsUser(appInfo, user, context)
-                        )
-                        RoleUiBehaviorUtils.prepareApplicationPreferenceAsUser(
-                            role,
-                            this,
-                            appInfo,
-                            user,
-                            context,
-                        )
-                    }
-            }
-            .toList()
-    }
 
     private fun showConfirmDialog(
         packageName: String,
@@ -141,4 +150,67 @@ class WearDefaultAppHelper(
 
     private fun hasHolderApplication(applicationItems: List<RoleApplicationItem>): Boolean =
         applicationItems.map { it.isHolderApplication }.contains(true)
+
+    private fun convertToEntryInfos(
+        applicationItems: List<RoleApplicationItem>
+    ): List<WearRoleAppEntryInfo> {
+        return applicationItems.map { applicationItem ->
+            val appInfo = applicationItem.applicationInfo
+            val selected = applicationItem.isHolderApplication
+            val user = UserHandle.getUserHandleForUid(appInfo.uid)
+            val packageName = appInfo.packageName
+            val restrictionIntent =
+                role.getApplicationRestrictionIntentAsUser(appInfo, user, context)
+
+            val onDefaultCheckChanged: (Boolean) -> Unit = { _ ->
+                val confirmationDialogInfo =
+                    RoleUiBehaviorUtils.getConfirmationDialogInfo(role, packageName, user, context)
+                if (confirmationDialogInfo != null) {
+                    showConfirmDialog(packageName, user, confirmationDialogInfo)
+                } else {
+                    setDefaultApp(packageName, user)
+                }
+            }
+
+            val tempPref =
+                WearRoleApplicationPreference(
+                        context = context,
+                        defaultLabel = Utils.getFullAppLabel(appInfo, context).toString(),
+                        checked = selected,
+                        onDefaultCheckChanged = onDefaultCheckChanged,
+                    )
+                    .apply {
+                        icon = appInfo.loadIcon(context.packageManager)
+                        setRestrictionIntent(restrictionIntent)
+                        RoleUiBehaviorUtils.prepareApplicationPreferenceAsUser(
+                            role,
+                            this,
+                            appInfo,
+                            user,
+                            context,
+                        )
+                    }
+
+            WearRoleAppEntryInfo(
+                packageName = packageName,
+                title = tempPref.title.toString(),
+                summary = tempPref.summary?.toString(),
+                icon = tempPref.icon,
+                checked = tempPref.checked,
+                isEnabled = tempPref.isEnabled,
+                onClick = { tempPref.getOnCheckChanged()(true) },
+            )
+        }
+    }
 }
+
+@Immutable
+data class WearRoleAppEntryInfo(
+    val packageName: String,
+    val title: String,
+    val summary: String?,
+    val icon: android.graphics.drawable.Drawable?,
+    val checked: Boolean,
+    val isEnabled: Boolean,
+    val onClick: () -> Unit,
+)

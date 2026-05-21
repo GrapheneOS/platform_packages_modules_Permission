@@ -21,12 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material.Text
@@ -40,49 +34,32 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 /** Compose the screen associated to a [WearPermissionAppsFragment]. */
 @Composable
 fun WearPermissionAppsScreen(helper: WearPermissionAppsHelper) {
-    val categorizedApps by helper.categorizedAppsLiveData().observeAsState(emptyMap())
-    val hasSystemApps by helper.hasSystemAppsLiveData().observeAsState(false)
-    val showSystem by helper.shouldShowSystemLiveData().observeAsState(false)
-    val appPermissionUsages by helper.wearViewModel.appPermissionUsages.observeAsState(emptyList())
-    val showLocationProviderDialog by
-        helper.locationProviderDialogViewModel.dialogVisibilityLiveData.observeAsState(false)
-    val dialogArgs by
-        helper.locationProviderDialogViewModel.locationProviderInterceptDialogArgs.observeAsState(
-            null
-        )
-
-    var isLoading by remember { mutableStateOf(true) }
-    val chipsByCategory by
-        remember(categorizedApps, appPermissionUsages) {
-            derivedStateOf { helper.getChipsByCategory(categorizedApps, appPermissionUsages) }
-        }
     LaunchedEffect(Unit) { helper.setCreationLogged(true) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         WearPermissionAppsContent(
-            chipsByCategory = chipsByCategory,
-            showSystem = showSystem,
-            hasSystemApps = hasSystemApps,
+            chipsByCategory = helper.chipsByCategory,
+            firstVisibleCategory = helper.firstVisibleCategory,
+            showSystem = helper.showSystem,
+            hasSystemApps = helper.hasSystemApps,
             title = helper.getTitle(),
             subtitle = helper.getSubTitle(),
-            showAlways = helper.showAlways(),
-            isLoading = isLoading,
+            showAlways = helper.showAlways,
+            isLoading = helper.isLoading,
             onShowSystemClick = helper.onShowSystemClick,
         )
         LocationProviderDialogScreen(
-            showDialog = showLocationProviderDialog,
+            showDialog = helper.showLocationProviderDialog,
             onDismissRequest = { helper.locationProviderDialogViewModel.dismissDialog() },
-            args = dialogArgs,
+            args = helper.locationProviderInterceptDialogArgs,
         )
-    }
-    if (isLoading && categorizedApps.isNotEmpty()) {
-        isLoading = false
     }
 }
 
 @Composable
 internal fun WearPermissionAppsContent(
     chipsByCategory: Map<String, List<ChipInfo>>,
+    firstVisibleCategory: String?,
     showSystem: Boolean,
     hasSystemApps: Boolean,
     title: String,
@@ -92,8 +69,6 @@ internal fun WearPermissionAppsContent(
     onShowSystemClick: (showSystem: Boolean) -> Unit,
 ) {
     ScrollableScreen(title = title, subtitle = subtitle, isLoading = isLoading) {
-        val firstVisibleCategory =
-            categoryOrder.firstOrNull { !chipsByCategory[it].isNullOrEmpty() }
         categoryOrder.forEach { category ->
             val chips = chipsByCategory[category] ?: emptyList()
             if (chips.isNotEmpty()) {
