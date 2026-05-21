@@ -66,6 +66,7 @@ android_test {
         "android.permission.flags-aconfig-java-export",
         "android.app.appfunctions.exported-flags-aconfig-java",
         "com.android.permission.flags-aconfig-java-export",
+        "com.android.window.flags.window-aconfig-java-export",
         "platform-test-annotations",
         "flag-junit",
         "androidx.test.rules",

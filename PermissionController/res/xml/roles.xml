@@ -1388,6 +1388,8 @@
             <permission-set name="virtual_device" />
             <permission-set name="notifications"
                 featureFlag="android.companion.virtualdevice.flags.Flags.notificationsForDeviceStreaming" />
+            <permission name="android.permission.MANAGE_DISPLAYS"
+                featureFlag="com.android.window.flags.Flags.manageDisplaysRolePermission" />
         </permissions>
     </role>
 
