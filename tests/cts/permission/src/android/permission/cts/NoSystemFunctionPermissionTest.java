@@ -170,6 +170,10 @@ public class NoSystemFunctionPermissionTest extends AndroidTestCase {
                 PackageManager.FEATURE_TELEPHONY_MESSAGING)) {
             return;
         }
+        if (!getContext().getPackageManager().hasSystemFeature(
+                PackageManager.FEATURE_TELEPHONY)) {
+            return;
+        }
 
         SmsManager smsManager = SmsManager.getDefault();
         byte[] testData = new byte[10];
