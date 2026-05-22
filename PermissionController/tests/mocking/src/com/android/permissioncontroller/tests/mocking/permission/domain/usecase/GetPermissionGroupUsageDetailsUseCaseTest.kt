@@ -706,6 +706,7 @@ class GetPermissionGroupUsageDetailsUseCaseTest {
         // Headless system users (like User 0 on HSUM devices) should not have their
         // permission usages flagged as user-sensitive.
         whenever(Utils.isHeadlessSystemUser(UserHandle.of(0))).thenReturn(true)
+        whenever(Utils.isHsuAppManagementEnabled()).thenReturn(true)
         val appOpEvents =
             listOf(DiscreteOpModel(AppOpsManager.OPSTR_COARSE_LOCATION, MINUTES.toMillis(1), -1))
         val discretePackageOps = flow {

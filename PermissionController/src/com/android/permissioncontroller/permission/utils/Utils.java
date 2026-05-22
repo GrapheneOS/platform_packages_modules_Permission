@@ -1806,4 +1806,16 @@ public final class Utils {
         }
         return null;
     }
+
+    /**
+     * Checks whether HSU App Management is enabled.
+     * This includes checking both the aconfig flag and a full SDK version check to ensure
+     * the feature does not run on platforms older than 26Q3 (even if the Mainline module updates).
+     */
+    public static boolean isHsuAppManagementEnabled() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+                && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+                && com.android.permissioncontroller.flags.Flags
+                        .permissionSettingsHsuAppManagement();
+    }
 }

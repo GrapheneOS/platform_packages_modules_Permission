@@ -23,7 +23,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.UserHandle
 import android.os.UserManager
-import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.utils.Utils
 
@@ -49,11 +48,7 @@ object UsersLiveData : SmartUpdateMediatorLiveData<List<UserHandle>>() {
         val userManager = app.getSystemService(UserManager::class.java)
         val users = userManager?.userProfiles?.toMutableList() ?: mutableListOf()
         // In HSUM, include system user so its apps are loaded and can be displayed.
-        if (
-            SdkLevel.isAtLeastC() &&
-                com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement() &&
-                Utils.isHeadlessSystemUser(UserHandle.SYSTEM)
-        ) {
+        if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(UserHandle.SYSTEM)) {
             if (!users.contains(UserHandle.SYSTEM)) {
                 users.add(UserHandle.SYSTEM)
             }

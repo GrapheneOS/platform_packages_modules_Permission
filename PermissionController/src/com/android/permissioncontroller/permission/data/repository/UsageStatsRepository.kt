@@ -21,8 +21,6 @@ import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.os.UserHandle
-import com.android.modules.utils.build.SdkLevel
-import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -68,11 +66,7 @@ class UsageStatsRepositoryImpl(
                 return@withContext null
             }
             // In HSUM, ignore system user for usage stats because it's for unused apps.
-            if (
-                SdkLevel.isAtLeastC() &&
-                    Flags.permissionSettingsHsuAppManagement() &&
-                    Utils.isHeadlessSystemUser(user)
-            ) {
+            if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
                 return@withContext null
             }
             val now = System.currentTimeMillis()

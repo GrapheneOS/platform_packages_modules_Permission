@@ -57,11 +57,7 @@ suspend fun isPermissionGroupUserSensitive(
     permissionRepository: PermissionRepository,
     packageRepository: PackageRepository,
 ): Boolean {
-    if (
-        SdkLevel.isAtLeastC() &&
-            com.android.permissioncontroller.flags.Flags.permissionSettingsHsuAppManagement() &&
-            Utils.isHeadlessSystemUser(UserHandle.of(userId))
-    ) {
+    if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(UserHandle.of(userId))) {
         return false
     }
     if (isTelecomPackageAndCameraOrMicGroup(packageName, permissionGroup)) {
