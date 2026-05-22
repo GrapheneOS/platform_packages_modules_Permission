@@ -602,6 +602,17 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
         }
         return true
     }
+
+    val context = PermissionControllerApplication.get()
+    if (Utils.isHsuAndNonAdminUser(context, user)) {
+        if (Log.isLoggable(LOG_TAG, Log.INFO)) {
+            DumpableLog.i(
+                LOG_TAG,
+                "Exempted ${pkg.packageName} - $user is HSU and current user is non-admin",
+            )
+        }
+        return true
+    }
     if (Utils.isUserDisabledOrWorkProfile(user)) {
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(
@@ -618,8 +629,6 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
         }
         return true
     }
-
-    val context = PermissionControllerApplication.get()
     if (context.getSystemService(DevicePolicyManager::class.java)!!.isDeviceManaged) {
         // TODO(b/237065504): Use proper system API to check if the device is financed in U.
         val isFinancedDevice =

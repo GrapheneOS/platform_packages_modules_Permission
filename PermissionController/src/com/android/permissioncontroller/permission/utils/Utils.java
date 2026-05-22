@@ -1818,4 +1818,20 @@ public final class Utils {
                 && com.android.permissioncontroller.flags.Flags
                         .permissionSettingsHsuAppManagement();
     }
+
+    /**
+     * Check whether the given user is HSU and the current user is non-admin under
+     * HSU App Management.
+     *
+     * @param context the context
+     * @param user the user handle of the app
+     * @return whether the user is HSU and the current user is non-admin
+     */
+    public static boolean isHsuAndNonAdminUser(@NonNull Context context, @NonNull UserHandle user) {
+        if (!isHsuAppManagementEnabled() || !isHeadlessSystemUser(user)) {
+            return false;
+        }
+        UserManager userManager = context.getSystemService(UserManager.class);
+        return userManager != null && !userManager.isAdminUser();
+    }
 }

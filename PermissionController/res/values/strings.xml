@@ -299,7 +299,10 @@
    <string name="permission_summary_enabled_by_policy_foreground_only">Foreground access enabled by policy</string>
 
     <!-- [CHAR LIMIT=60] Summary of a permission switch when it's enforced by an administrator -->
-   <string name="permission_summary_enforced_by_admin">Controlled by admin</string>
+    <string name="permission_summary_enforced_by_admin">Controlled by admin</string>
+
+    <!-- [CHAR LIMIT=60] Summary of a permission switch when it is disabled because the user is a non-admin in Headless System User Mode -->
+    <string name="permission_summary_disabled_hsu_non_admin_user">Permissions managed by an admin user</string>
 
     <!-- [CHAR LIMIT=60] Summary of a permission switch when the background access is denied by an admin -->
     <string name="permission_summary_disabled_by_admin_background_only">Background access disabled by admin</string>
