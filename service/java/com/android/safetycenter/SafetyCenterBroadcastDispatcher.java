@@ -222,8 +222,6 @@ final class SafetyCenterBroadcastDispatcher {
      * <p>This method also sends an implicit broadcast globally (which requires the {@link
      * android.Manifest.permission#READ_SAFETY_CENTER_STATUS} permission).
      */
-    // TODO(b/227310195): Consider adding a boolean extra to the intent instead of having clients
-    //  rely on SafetyCenterManager#isSafetyCenterEnabled()?
     void sendEnabledChanged() {
         List<Broadcast> broadcasts = mSafetyCenterConfigReader.getBroadcasts();
         BroadcastOptions broadcastOptions = createBroadcastOptions();
