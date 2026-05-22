@@ -18,11 +18,7 @@ package android.permission.cts
 
 import android.content.pm.PackageInfo
 import android.os.Build
-import android.permission.flags.Flags.FLAG_SENSITIVE_NOTIFICATION_APP_PROTECTION
 import android.platform.test.annotations.AppModeFull
-import android.platform.test.annotations.RequiresFlagsEnabled
-import android.platform.test.flag.junit.CheckFlagsRule
-import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.InstrumentationRegistry
 import androidx.test.filters.SdkSuppress
 import org.junit.Assert
@@ -35,12 +31,8 @@ import org.junit.runners.JUnit4
 @AppModeFull(reason = "Instant apps cannot install packages")
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName = "VanillaIceCream")
 class RecordSensitiveContentPermissionTest {
-    @Rule
-    @JvmField
-    val mCheckFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     @Test
-    @RequiresFlagsEnabled(FLAG_SENSITIVE_NOTIFICATION_APP_PROTECTION)
     fun testRecordSensitiveContentDuringProjection() {
         val packageManager = InstrumentationRegistry.getContext().getPackageManager()
         val packagesInfoList: List<PackageInfo> =
