@@ -58,7 +58,7 @@ class LocationProviderInterceptDialogTest : BaseUsePermissionTest() {
         AppOpsUtils.setOpMode(
             MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME,
             AppOpsManager.OPSTR_MOCK_LOCATION,
-            AppOpsManager.MODE_ALLOWED
+            AppOpsManager.MODE_ALLOWED,
         )
         enableMicrophoneAppAsLocationProvider()
     }
@@ -97,16 +97,14 @@ class LocationProviderInterceptDialogTest : BaseUsePermissionTest() {
 
     private fun openPermissionScreenForApp() {
         restartPermissionController()
-        doAndWaitForWindowTransition {
-            SystemUtil.runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(ACTION_MANAGE_APP_PERMISSIONS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        putExtra(EXTRA_PACKAGE_NAME, MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME)
-                    }
-                )
+        val intent =
+            Intent(ACTION_MANAGE_APP_PERMISSIONS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                putExtra(EXTRA_PACKAGE_NAME, MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME)
             }
+        waitForTargetActivity(intent) {
+            SystemUtil.runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 
@@ -122,7 +120,7 @@ class LocationProviderInterceptDialogTest : BaseUsePermissionTest() {
                     component =
                         ComponentName(
                             MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME,
-                            "$MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME.AddLocationProviderActivity"
+                            "$MIC_LOCATION_PROVIDER_APP_PACKAGE_NAME.AddLocationProviderActivity",
                         )
                 }
             )

@@ -19,8 +19,6 @@ package android.permissionui.cts
 import android.content.pm.PackageManager
 import android.health.connect.HealthPermissions
 import android.os.Build
-import android.platform.test.annotations.RequiresFlagsDisabled
-import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
@@ -142,11 +140,7 @@ class PermissionSplitTest : BaseUsePermissionTest() {
             if (expectSplit) {
                 clickPermissionRequestSettingsLinkAndAllowAlways()
             } else {
-                if (isWatch) {
-                    clickPermissionRequestAllowForegroundButton()
-                } else {
-                    doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
-                }
+                clickPermissionRequestAllowForegroundButton()
             }
         }
 
@@ -165,11 +159,7 @@ class PermissionSplitTest : BaseUsePermissionTest() {
             if (expectSplit) {
                 clickPermissionRequestSettingsLinkAndAllowAlways()
             } else {
-                if (isWatch) {
-                    clickPermissionRequestAllowForegroundButton()
-                } else {
-                    doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
-                }
+                clickPermissionRequestAllowForegroundButton()
             }
         }
 

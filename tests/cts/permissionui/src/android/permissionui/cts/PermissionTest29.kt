@@ -153,7 +153,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
             assertAppHasPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, false)
             assertAppHasPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION, false)
 
-            doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
+            waitForReturnToHostActivity { clickPermissionRequestAllowForegroundButton() }
         }
 
         // Step 2: Upgrade foreground to background, go to settings, do nothing
@@ -167,7 +167,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
             assertAppHasPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, true)
             assertAppHasPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION, false)
 
-            doAndWaitForWindowTransition { clickPermissionRequestNoUpgradeButton() }
+            waitForReturnToHostActivity { clickPermissionRequestNoUpgradeButton() }
         }
     }
 
@@ -221,13 +221,11 @@ class PermissionTest29 : BaseUsePermissionTest() {
     fun testAppCanOnlyShowOneDialog() {
         uninstallPackage(APP_PACKAGE_NAME, requireSuccess = true)
         installPackage(APP_APK_PATH_TWO_PERM_REQUESTS)
-        doAndWaitForWindowTransition {
-            val intent =
-                Intent(Intent.ACTION_MAIN)
-                    .setComponent(ComponentName(APP_PACKAGE_NAME, "$APP_PACKAGE_NAME.Activity1"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            context.startActivity(intent)
-        }
+        val intent =
+            Intent(Intent.ACTION_MAIN)
+                .setComponent(ComponentName(APP_PACKAGE_NAME, "$APP_PACKAGE_NAME.Activity1"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        context.startActivity(intent)
         waitFindObject(
             By.textContains("contacts")
                 .pkg(packageManager.permissionControllerPackageName)
