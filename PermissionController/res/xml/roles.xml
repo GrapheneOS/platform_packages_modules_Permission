@@ -1624,6 +1624,8 @@
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_SAFETY_APPS"
                 featureFlag="android.app.contentsafety.flags.Flags.contentRestrictionApi" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_ASSIST_CONTENT"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningAssistContent" />
         </permissions>
     </role>
 
