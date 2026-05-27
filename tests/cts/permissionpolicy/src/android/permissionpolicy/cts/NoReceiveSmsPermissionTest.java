@@ -63,7 +63,8 @@ public class NoReceiveSmsPermissionTest extends AndroidTestCase {
     // cts/tests/tests/telephony/current/src/android/telephony/cts/CarrierCapability.java
     public static final List<Integer> UNSUPPORT_LOOP_BACK_MESSAGES =
             Arrays.asList(
-                    1           // "T-Mobile - US"
+                     1,          // "T-Mobile - US"
+                    1839        // "Verizon Wireless"
             );
 
     private Semaphore mSemaphore = new Semaphore(0);
