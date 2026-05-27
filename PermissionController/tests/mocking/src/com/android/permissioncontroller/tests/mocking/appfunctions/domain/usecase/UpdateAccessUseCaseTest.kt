@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress

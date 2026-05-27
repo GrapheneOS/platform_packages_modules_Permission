@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.os.Build
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -53,16 +53,12 @@ import org.mockito.MockitoAnnotations
 import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
-// TODO(b/424004217): Update this to the correct version code
 /**
  * These unit tests are for app function agent access implementation, the view model class is
  * [TargetAccessViewModel]
  */
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-@RequiresFlagsEnabled(
-    TargetAccessViewModelTest.FLAG_APP_FUNCTION_ACCESS_API_ENABLED,
-    TargetAccessViewModelTest.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
-)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+@RequiresFlagsEnabled(TargetAccessViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 @RunWith(AndroidJUnit4::class)
 class TargetAccessViewModelTest {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
@@ -211,10 +207,8 @@ class TargetAccessViewModelTest {
     companion object {
         // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
         // package prepended to the flag string
-        const val FLAG_APP_FUNCTION_ACCESS_API_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags.app_function_access_api_enabled"
-        const val FLAG_APP_FUNCTION_ACCESS_UI_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags.app_function_access_ui_enabled"
+        const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
         private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
         private const val TEST_AGENT_PACKAGE_NAME2 = "test.agent.package2"

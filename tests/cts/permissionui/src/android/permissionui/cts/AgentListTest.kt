@@ -15,7 +15,7 @@
  */
 package android.permissionui.cts
 
-import android.app.appfunctions.AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS
+import android.app.AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
@@ -32,13 +32,9 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-// TODO(b/424004217): Update this to the correct version code
 /** Tests the UI that displays the app function agents list. */
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-@RequiresFlagsEnabled(
-    Flags.FLAG_APP_FUNCTION_ACCESS_API_ENABLED,
-    Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
-)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+@RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 class AgentListTest : BaseUsePermissionTest() {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
@@ -130,12 +126,12 @@ class AgentListTest : BaseUsePermissionTest() {
         }
     }
 
-    /** Starts activity with intent [ACTION_MANAGE_APP_FUNCTION_ACCESS]. */
+    /** Starts activity with intent [ACTION_MANAGE_APP_INTERACTION_ACCESS]. */
     private fun startAppInteractionAgentListActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
-                    Intent(ACTION_MANAGE_APP_FUNCTION_ACCESS).apply {
+                    Intent(ACTION_MANAGE_APP_INTERACTION_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
                     }
                 )
@@ -145,7 +141,7 @@ class AgentListTest : BaseUsePermissionTest() {
 
     companion object {
         const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
-        const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.agent"
+        const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
         const val AGENT_APP_LABEL = "CtsAgentApp"
 
         private const val APP_INTERACTION_AGENT_LIST_TITLE = "Agents"

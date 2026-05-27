@@ -17,10 +17,10 @@
 package com.android.permissioncontroller.appinteraction.data.repository
 
 import android.app.AppInteractionContract
+import android.app.AppInteractionManager
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
+import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.app.Application
-import android.app.appfunctions.AppFunctionManager
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
-import android.app.appfunctions.AppFunctionManager.OnAppFunctionAccessChangedListener
 import android.content.ContentResolver
 import android.content.Context
 import android.database.Cursor
@@ -90,21 +90,24 @@ interface AppInteractionRepository {
     )
 
     /**
-     * Registers the provided [OnAppFunctionAccessChangedListener]. See
+     * Registers the provided [OnAppInteractionAccessChangedListener]. See
      * [AppInteractionManager#addAccessChangedListener] for more details.
      *
      * @param executor The executor to run the listener callbacks on
      * @param listener The listener to add
      */
-    fun addAccessChangedListener(executor: Executor, listener: OnAppFunctionAccessChangedListener)
+    fun addAccessChangedListener(
+        executor: Executor,
+        listener: OnAppInteractionAccessChangedListener,
+    )
 
     /**
-     * Unregisters the provided [OnAppFunctionAccessChangedListener]. See
+     * Unregisters the provided [OnAppInteractionAccessChangedListener]. See
      * [AppInteractionManager#removeAccessChangedListener] for more details.
      *
      * @param listener The listener to remove
      */
-    fun removeAccessChangedListener(listener: OnAppFunctionAccessChangedListener)
+    fun removeAccessChangedListener(listener: OnAppInteractionAccessChangedListener)
 
     companion object {
         @Volatile private var instance: AppInteractionRepository? = null
@@ -139,32 +142,32 @@ class AppInteractionRepositoryImpl(
         return queryAccessHistory(context.contentResolver, uri)
     }
 
-    private val appFunctionManager: AppFunctionManager? =
-        if (Flags.appFunctionAccessApiEnabled()) {
-            application.getSystemService(AppFunctionManager::class.java)
+    private val appInteractionManager: AppInteractionManager? =
+        if (Flags.appInteractionAccessControlEnabled()) {
+            application.getSystemService(AppInteractionManager::class.java)
         } else {
             null
         }
 
     override suspend fun getValidAgents(): List<String> =
-        withContext(dispatcher) { appFunctionManager?.getValidAgents() ?: emptyList() }
+        withContext(dispatcher) { appInteractionManager?.getValidAgents() ?: emptyList() }
 
     override suspend fun getValidTargets(): List<String> =
-        withContext(dispatcher) { appFunctionManager?.getValidTargets() ?: emptyList() }
+        withContext(dispatcher) { appInteractionManager?.getValidTargets() ?: emptyList() }
 
     override suspend fun getAccessRequestState(
         agentPackageName: String,
         targetPackageName: String,
     ): Int =
         withContext(dispatcher) {
-            appFunctionManager?.getAccessRequestState(agentPackageName, targetPackageName)
+            appInteractionManager?.getAccessRequestState(agentPackageName, targetPackageName)
                 ?: ACCESS_REQUEST_STATE_UNREQUESTABLE
         }
 
     override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =
         withContext(dispatcher) {
             // API returns 0 if the combination is not valid
-            appFunctionManager?.getAccessFlags(agentPackageName, targetPackageName) ?: 0
+            appInteractionManager?.getAccessFlags(agentPackageName, targetPackageName) ?: 0
         }
 
     override suspend fun updateAccessFlags(
@@ -174,7 +177,7 @@ class AppInteractionRepositoryImpl(
         flags: Int,
     ) {
         withContext(dispatcher) {
-            appFunctionManager?.updateAccessFlags(
+            appInteractionManager?.updateAccessFlags(
                 agentPackageName,
                 targetPackageName,
                 flagMask,
@@ -185,13 +188,13 @@ class AppInteractionRepositoryImpl(
 
     override fun addAccessChangedListener(
         executor: Executor,
-        listener: OnAppFunctionAccessChangedListener,
+        listener: OnAppInteractionAccessChangedListener,
     ) {
-        appFunctionManager?.addAccessChangedListener(executor, listener)
+        appInteractionManager?.addAccessChangedListener(executor, listener)
     }
 
-    override fun removeAccessChangedListener(listener: OnAppFunctionAccessChangedListener) {
-        appFunctionManager?.removeAccessChangedListener(listener)
+    override fun removeAccessChangedListener(listener: OnAppInteractionAccessChangedListener) {
+        appInteractionManager?.removeAccessChangedListener(listener)
     }
 
     private fun queryAccessHistory(

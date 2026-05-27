@@ -16,9 +16,9 @@
 
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
+import android.app.AppInteractionManager
+import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.app.Application
-import android.app.appfunctions.AppFunctionManager
-import android.app.appfunctions.AppFunctionManager.OnAppFunctionAccessChangedListener
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
@@ -51,7 +51,7 @@ class ManageAccessViewModel(
 ) : AndroidViewModel(application) {
     private val coroutineScope = scope ?: viewModelScope
 
-    private val accessChangedListener = OnAppFunctionAccessChangedListener { refresh() }
+    private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     private val _uiStateFlow = MutableStateFlow<Stateful<ManageAccessUiState>>(Stateful.Loading())
@@ -76,12 +76,12 @@ class ManageAccessViewModel(
             try {
                 val grantState = getAccessRequestStateUseCase(agentPackageName, targetPackageName)
                 _uiStateFlow.value =
-                    if (grantState != AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE) {
+                    if (grantState != AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE) {
                         Stateful.Success(
                             ManageAccessUiState(
                                 agentPackageName,
                                 targetPackageName,
-                                grantState == AppFunctionManager.ACCESS_REQUEST_STATE_GRANTED,
+                                grantState == AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED,
                             )
                         )
                     } else {
