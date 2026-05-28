@@ -78,8 +78,10 @@ public class PreferredActivity {
         ComponentName packageActivity = mActivity.getQualifyingComponentForPackageAsUser(
                 packageName, user, context);
         if (packageActivity == null) {
-            // We might be running into some race condition here, but we can't do anything about it.
-            // This should be handled by a future reconciliation started by the package change.
+            // Either this preferred activity is optional due to min target SDK version, or we
+            // might be running into some race condition here which we can't do anything about
+            // right now and just need to wait for a future reconciliation started by the package
+            // change.
             return;
         }
 
