@@ -1622,6 +1622,8 @@
                         featureFlag="android.permission.flags.Flags.devicePolicyManagementRoleSplitCreateManagedProfileEnabled" />
             <permission name="android.permission.ACCESS_BIOMETRIC_SENSOR_STRENGTHS"
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_SAFETY_APPS"
+                featureFlag="android.app.contentsafety.flags.Flags.contentRestrictionApi" />
         </permissions>
     </role>
 

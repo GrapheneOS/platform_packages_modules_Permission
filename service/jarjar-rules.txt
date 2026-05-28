@@ -14,6 +14,10 @@ rule android.app.appfunctions.flags.*FeatureFlags* com.android.permission.jarjar
 rule android.app.appfunctions.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.appfunctions.flags.FeatureFlags com.android.permission.jarjar.@0
 rule android.app.appfunctions.flags.Flags com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.Flags com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.FeatureFlags com.android.permission.jarjar.@0
