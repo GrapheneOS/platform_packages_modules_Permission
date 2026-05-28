@@ -296,6 +296,33 @@ class HibernationPolicyTest {
     }
 
     @Test
+    fun onReceive_bootCompleted_clockJumpDetected_shouldAdjustSnapshot() {
+        val now = System.currentTimeMillis()
+        val elapsedRealtime = SystemClock.elapsedRealtime()
+        val clockJumpDelta = 15 * ONE_DAY_MS // 15 days clock jump
+
+        // Pre-populate SharedPreferences with "future" time
+        sharedPreferences
+            .edit()
+            .putLong(PREF_KEY_SYSTEM_TIME_SNAPSHOT, now + clockJumpDelta)
+            .putLong(PREF_KEY_ELAPSED_REALTIME_SNAPSHOT, elapsedRealtime)
+            .putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING, now + clockJumpDelta)
+            .apply()
+
+
+        receiver.onReceive(context, Intent(Intent.ACTION_BOOT_COMPLETED))
+
+        // Verify that the tracking start time was successfully adjusted back to 'now'
+        val adjustedStartTime = sharedPreferences.getLong(
+            PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
+            SNAPSHOT_UNINITIALIZED
+        )
+        assertThat(adjustedStartTime).isLessThan(now + clockJumpDelta)
+        // Check that the adjusted start time is extremely close to 'now' (within 60s)
+        assertThat(Math.abs(adjustedStartTime - now)).isLessThan(60000L)
+    }
+
+    @Test
     fun isHeadlessSystemUser_systemUserInHSUM_returnsTrue() {
         ExtendedMockito.doReturn(true).`when` { SdkLevel.isAtLeastS() }
         ExtendedMockito.doReturn(true).`when` { UserManager.isHeadlessSystemUserMode() }
