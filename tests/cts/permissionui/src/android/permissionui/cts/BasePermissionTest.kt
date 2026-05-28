@@ -362,7 +362,12 @@ abstract class BasePermissionTest {
     }
 
     protected fun click(selector: BySelector, timeoutMillis: Long = 20_000) {
-        waitFindObject(selector, timeoutMillis).click()
+        try {
+            waitFindObject(selector, timeoutMillis).click()
+        } catch (e: StaleObjectException) {
+            Log.w(TAG, "Got StaleObjectException during click, retrying once...", e)
+            waitFindObject(selector, timeoutMillis).click()
+        }
     }
 
     protected fun clickAndWaitForWindowTransition(
@@ -457,11 +462,39 @@ abstract class BasePermissionTest {
     }
 
     protected fun pressBack() {
-        runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_BACK}")
+        if (SdkLevel.isAtLeastU()) {
+            injectKeySync(KeyEvent.KEYCODE_BACK)
+        } else {
+            runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_BACK}")
+            if (SdkLevel.isAtLeastT()) {
+                uiAutomation.syncInputTransactions()
+            }
+        }
     }
 
     protected fun pressHome() {
-        runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_HOME}")
+        if (SdkLevel.isAtLeastU()) {
+            injectKeySync(KeyEvent.KEYCODE_HOME)
+        } else {
+            runShellCommandOrThrow("input -d $displayId keyevent ${KeyEvent.KEYCODE_HOME}")
+            if (SdkLevel.isAtLeastT()) {
+                uiAutomation.syncInputTransactions()
+            }
+        }
+    }
+
+    private fun injectKeySync(keyCode: Int) {
+        val now = SystemClock.uptimeMillis()
+        val downEvent =
+            KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0).apply {
+                displayId = BasePermissionTest.displayId
+            }
+        val upEvent =
+            KeyEvent(now, SystemClock.uptimeMillis(), KeyEvent.ACTION_UP, keyCode, 0).apply {
+                displayId = BasePermissionTest.displayId
+            }
+        uiAutomation.injectInputEvent(downEvent, true /* sync */)
+        uiAutomation.injectInputEvent(upEvent, true /* sync */)
     }
 
     protected fun pressDPadDown() {
