@@ -1637,6 +1637,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
         </permissions>
     </role>
 
@@ -2198,6 +2201,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_LOCKSCREEN_MESSAGE"
                 featureFlag="android.app.admin.flags.Flags.lockscreenInfoCoexistence" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ORGANIZATION_IDENTITY" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_PHYSICAL_SIM"
                 featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
