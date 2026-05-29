@@ -40,8 +40,8 @@ import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.WorkPolicyInfo.Companion.WORK_POLICY_INFO_SOURCE_ID
 import com.android.permissioncontroller.privacysources.v34.AppDataSharingUpdatesPrivacySource
 import com.android.permissioncontroller.privacysources.v34.AppDataSharingUpdatesPrivacySource.Companion.APP_DATA_SHARING_UPDATES_SOURCE_ID
-import com.android.permissioncontroller.privacysources.v37.AppFunctionAccessPrivacySource
-import com.android.permissioncontroller.privacysources.v37.AppFunctionAccessPrivacySource.Companion.APP_FUNCTION_ACCESS_SOURCE_ID
+import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource
+import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource.Companion.APP_INTERACTION_ACCESS_SOURCE_ID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.Default
@@ -63,7 +63,7 @@ private fun createMapOfSourceIdsToSources(context: Context): Map<String, Privacy
     }
 
     if (SdkLevel.isAtLeastB() && Flags.appFunctionAccessUiEnabled()) {
-        sourceMap[APP_FUNCTION_ACCESS_SOURCE_ID] = AppFunctionAccessPrivacySource()
+        sourceMap[APP_INTERACTION_ACCESS_SOURCE_ID] = AppInteractionAccessPrivacySource()
     }
 
     return sourceMap

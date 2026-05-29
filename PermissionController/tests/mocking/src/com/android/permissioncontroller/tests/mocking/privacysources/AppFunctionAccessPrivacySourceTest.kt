@@ -45,8 +45,8 @@ import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent.EVENT_DEVICE_REBOOTED
 import com.android.permissioncontroller.privacysources.SafetyCenterReceiver.RefreshEvent.EVENT_REFRESH_REQUESTED
-import com.android.permissioncontroller.privacysources.v37.AppFunctionAccessPrivacySource
-import com.android.permissioncontroller.privacysources.v37.AppFunctionAccessPrivacySource.Companion.APP_FUNCTION_ACCESS_SOURCE_ID
+import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource
+import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource.Companion.APP_INTERACTION_ACCESS_SOURCE_ID
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -63,14 +63,14 @@ import org.mockito.MockitoAnnotations
 import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
-/** Tests for [AppFunctionAccessPrivacySource]. */
+/** Tests for [AppInteractionAccessPrivacySource]. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
 class AppFunctionAccessPrivacySourceTest {
     @get:Rule val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     private lateinit var mockitoSession: MockitoSession
-    private lateinit var appFunctionAccessPrivacySource: AppFunctionAccessPrivacySource
+    private lateinit var appFunctionAccessPrivacySource: AppInteractionAccessPrivacySource
     @Mock lateinit var mockSafetyCenterManager: SafetyCenterManager
 
     @Before
@@ -91,7 +91,7 @@ class AppFunctionAccessPrivacySourceTest {
             )
             .thenReturn(mockSafetyCenterManager)
 
-        appFunctionAccessPrivacySource = AppFunctionAccessPrivacySource()
+        appFunctionAccessPrivacySource = AppInteractionAccessPrivacySource()
     }
 
     @After
@@ -151,7 +151,7 @@ class AppFunctionAccessPrivacySourceTest {
                 .build()
         verify(mockSafetyCenterManager)
             .setSafetySourceData(
-                APP_FUNCTION_ACCESS_SOURCE_ID,
+                APP_INTERACTION_ACCESS_SOURCE_ID,
                 expectedSafetySourceData,
                 expectedSafetyEvent,
             )
@@ -190,7 +190,7 @@ class AppFunctionAccessPrivacySourceTest {
         val expectedSafetyEvent = SafetyEvent.Builder(SAFETY_EVENT_TYPE_DEVICE_REBOOTED).build()
         verify(mockSafetyCenterManager)
             .setSafetySourceData(
-                APP_FUNCTION_ACCESS_SOURCE_ID,
+                APP_INTERACTION_ACCESS_SOURCE_ID,
                 expectedSafetySourceData,
                 expectedSafetyEvent,
             )
@@ -214,7 +214,7 @@ class AppFunctionAccessPrivacySourceTest {
                 .setRefreshBroadcastId(REFRESH_ID)
                 .build()
         verify(mockSafetyCenterManager)
-            .setSafetySourceData(APP_FUNCTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
+            .setSafetySourceData(APP_INTERACTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
     }
 
     @RequiresFlagsDisabled(FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
@@ -230,7 +230,7 @@ class AppFunctionAccessPrivacySourceTest {
 
         val expectedSafetyEvent = SafetyEvent.Builder(SAFETY_EVENT_TYPE_DEVICE_REBOOTED).build()
         verify(mockSafetyCenterManager)
-            .setSafetySourceData(APP_FUNCTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
+            .setSafetySourceData(APP_INTERACTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
     }
 
     @Test
@@ -238,7 +238,7 @@ class AppFunctionAccessPrivacySourceTest {
         doThrow(IllegalArgumentException::class.java)
             .`when`(mockSafetyCenterManager)
             .setSafetySourceData(
-                eq(APP_FUNCTION_ACCESS_SOURCE_ID),
+                eq(APP_INTERACTION_ACCESS_SOURCE_ID),
                 any(),
                 any(SafetyEvent::class.java),
             )
@@ -251,7 +251,7 @@ class AppFunctionAccessPrivacySourceTest {
 
         verify(mockSafetyCenterManager)
             .setSafetySourceData(
-                eq(APP_FUNCTION_ACCESS_SOURCE_ID),
+                eq(APP_INTERACTION_ACCESS_SOURCE_ID),
                 any(),
                 any(SafetyEvent::class.java),
             )

@@ -29,10 +29,10 @@ import com.android.car.ui.preference.CarUiPreference
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.v37.AgentUsageDetailsUiState
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.v37.AgentUsageDetailsViewModel
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.v37.AgentUsageDetailsViewModelFactory
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AgentTimelineItem
+import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModelFactory
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment
 import com.android.permissioncontroller.permission.ui.auto.AutoDividerPreference
 import java.time.ZoneId

@@ -32,15 +32,15 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.DeviceUtils
-import com.android.permissioncontroller.appfunctions.AppFunctionsUtil
-import com.android.permissioncontroller.appfunctions.domain.usecase.GetAppFunctionPackageInfoUseCaseImpl
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAgentUsageUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAppFunctionPackageInfoUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.NoOpAgentUsageUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.NoOpAppFunctionPackageInfoUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v37.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.NoOpAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.NoOpAppInteractionPackageInfoUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.permission.data.repository.v31.PermissionRepository
 import com.android.permissioncontroller.permission.domain.model.v31.PermissionGroupUsageModel
@@ -71,7 +71,7 @@ class PermissionUsageViewModel(
     private val permissionRepository: PermissionRepository,
     private val getPermissionUsageUseCase: GetPermissionGroupUsageUseCase,
     private val getAppFunctionAgentUsageUseCase: GetAgentUsageUseCase,
-    private val getAppFunctionPackageInfoUseCase: GetAppFunctionPackageInfoUseCase,
+    private val getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase,
     scope: CoroutineScope? = null,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val savedState: SavedStateHandle = SavedStateHandle(emptyMap()),
@@ -246,7 +246,7 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
         val permissionUsageUseCase = GetPermissionGroupUsageUseCase.create(app)
         @SuppressLint("NewApi")
         val appFunctionAgentUsageUseCase =
-            if (AppFunctionsUtil.isPrivacyDashboardAgentActivityEnabled(app.applicationContext)) {
+            if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(app.applicationContext)) {
                 val appInteractionRepository = AppInteractionRepository.getInstance(app)
                 val packageRepository = PackageRepository.getInstance(app)
                 GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
@@ -256,9 +256,9 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
         val appFunctionPackageInfoUseCase =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
                 val packageRepository = PackageRepository.getInstance(app)
-                GetAppFunctionPackageInfoUseCaseImpl(packageRepository)
+                GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
             } else {
-                NoOpAppFunctionPackageInfoUseCase()
+                NoOpAppInteractionPackageInfoUseCase()
             }
         return PermissionUsageViewModel(
             app,

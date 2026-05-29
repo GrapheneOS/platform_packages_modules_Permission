@@ -20,7 +20,7 @@ import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
-import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest

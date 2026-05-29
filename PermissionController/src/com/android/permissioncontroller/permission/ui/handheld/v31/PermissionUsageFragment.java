@@ -46,9 +46,9 @@ import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.permissioncontroller.R;
-import com.android.permissioncontroller.appfunctions.AppFunctionsUtil;
-import com.android.permissioncontroller.appfunctions.ui.v37.AgentUsageDetailsActivity;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem;
+import com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity;
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity;
 import com.android.permissioncontroller.permission.ui.handheld.SettingsWithLargeHeader;
 import com.android.permissioncontroller.permission.ui.viewmodel.v31.PermissionUsageViewModel;
@@ -294,7 +294,7 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
                 .thenComparing((Map.Entry<String, Integer> permissionGroupWithUsageCount) ->
                         mViewModel.getPermissionGroupLabel(
                                 permissionGroupWithUsageCount.getKey())));
-        if (AppFunctionsUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
+        if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
             agentActivityItems.sort(
                     Comparator
                             .comparing((AgentActivityItem agentActivityItem) ->
@@ -328,7 +328,7 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
 
         // Add the preference category for agent activity
         PreferenceCategory agentsCategory = null;
-        if (AppFunctionsUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
+        if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
             agentsCategory = new PreferenceCategory(context);
             agentsCategory.setTitle(R.string.permission_usage_agent_activity_title);
             screen.addPreference(agentsCategory);

@@ -26,10 +26,10 @@ import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAgentUsageUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v37.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AccessHistory
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
 import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository

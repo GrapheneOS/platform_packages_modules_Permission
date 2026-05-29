@@ -67,12 +67,12 @@ class AgentAccessTest : BaseUsePermissionTest() {
         installPackage(AGENT_APP_APK_PATH)
         installPackage(TARGET_APP_APK_PATH)
 
-        setAppFunctionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
     }
 
     @After
     fun cleanup() {
-        setAppFunctionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
 
         uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
         uninstallPackage(TARGET_APP_PACKAGE_NAME, requireSuccess = false)
@@ -80,10 +80,10 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showTitle() {
-        startAppFunctionAgentAccessActivity()
+        startAppInteractionAgentAccessActivity()
 
         try {
-            findView(By.descContains(APP_FUNCTION_AGENT_ACCESS_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_AGENT_ACCESS_TITLE), true)
         } finally {
             pressBack()
         }
@@ -91,7 +91,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showAgentAppLabel() {
-        startAppFunctionAgentAccessActivity()
+        startAppInteractionAgentAccessActivity()
 
         try {
             findView(By.textContains(AGENT_APP_LABEL), true)
@@ -102,10 +102,10 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showSummary() {
-        startAppFunctionAgentAccessActivity()
+        startAppInteractionAgentAccessActivity()
 
         try {
-            findView(By.textContains(APP_FUNCTION_AGENT_ACCESS_SUMMARY), true)
+            findView(By.textContains(APP_INTERACTION_AGENT_ACCESS_SUMMARY), true)
         } finally {
             pressBack()
         }
@@ -113,14 +113,14 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun clickTargetApp_startsManageAccess() {
-        startAppFunctionAgentAccessActivity()
+        startAppInteractionAgentAccessActivity()
 
         // Trigger grant/revoke access from setting entry
         try {
             doAndWaitForWindowTransition { click(By.textContains(TARGET_APP_LABEL)) }
 
             // Manage Access title in collapsing toolbar requires descContains
-            findView(By.descContains(APP_FUNCTION_MANAGE_ACCESS_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_MANAGE_ACCESS_TITLE), true)
         } finally {
             pressBack()
             pressBack()
@@ -129,7 +129,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun targetAppAddedAndRemoved_uiStateUpdated() {
-        startAppFunctionAgentAccessActivity()
+        startAppInteractionAgentAccessActivity()
 
         try {
             // Verify target is shown initially
@@ -148,7 +148,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
     }
 
     /** Starts activity with intent [ACTION_MANAGE_AGENT_APP_FUNCTION_ACCESS]. */
-    private fun startAppFunctionAgentAccessActivity() {
+    private fun startAppInteractionAgentAccessActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
@@ -161,7 +161,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
         }
     }
 
-    private fun setAppFunctionFlags(
+    private fun setAppInteractionFlags(
         flags: Int,
         agentPackageName: String,
         targetPackageName: String,
@@ -177,15 +177,15 @@ class AgentAccessTest : BaseUsePermissionTest() {
     companion object {
         private const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
         private const val TARGET_APP_APK_PATH = "$APK_DIRECTORY/CtsTargetApp.apk"
-        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
-        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.target"
+        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.agent"
+        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.target"
         private const val AGENT_APP_LABEL = "CtsAgentApp"
         private const val TARGET_APP_LABEL = "CtsTargetApp"
 
-        private const val APP_FUNCTION_AGENT_ACCESS_TITLE = "App access"
-        private const val APP_FUNCTION_AGENT_ACCESS_SUMMARY =
+        private const val APP_INTERACTION_AGENT_ACCESS_TITLE = "App access"
+        private const val APP_INTERACTION_AGENT_ACCESS_SUMMARY =
             "Apps and settings this agent can access to get info and take actions for you"
 
-        private const val APP_FUNCTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
+        private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
     }
 }
