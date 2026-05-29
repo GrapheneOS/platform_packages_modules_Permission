@@ -67,7 +67,7 @@ public class WalletRoleBehavior implements RoleBehavior {
             return false;
         }
 
-        if (Flags.walletRoleCrossUserEnabled() && RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB() && Flags.walletRoleCrossUserEnabled()) {
             return !UserUtils.isPrivateProfile(user, context);
         } else {
             return !UserUtils.isProfile(user, context);
@@ -77,7 +77,7 @@ public class WalletRoleBehavior implements RoleBehavior {
     @Nullable
     @Override
     public Integer getExclusivity() {
-        if (Flags.walletRoleCrossUserEnabled() && RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB() && Flags.walletRoleCrossUserEnabled()) {
             return Role.EXCLUSIVITY_PROFILE_GROUP;
         }
 

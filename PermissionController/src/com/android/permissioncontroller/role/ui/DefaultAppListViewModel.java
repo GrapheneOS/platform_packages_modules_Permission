@@ -30,6 +30,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.permission.utils.Utils;
+import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.role.utils.UserUtils;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.util.RoleFlags;
@@ -68,7 +69,7 @@ public class DefaultAppListViewModel extends AndroidViewModel {
         RoleListSortFunction sortFunction = new RoleListSortFunction(application);
         // Only show the work profile section if the current user is a full user
         mWorkProfile = isProfileParent ? UserUtils.getWorkProfile(application) : null;
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
+        if (SdkLevel.isAtLeastB()) {
             Predicate<RoleItem> exclusivityPredicate = roleItem ->
                     roleItem.getRole().getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP;
             if (mWorkProfile != null) {

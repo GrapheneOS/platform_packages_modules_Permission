@@ -101,17 +101,6 @@ class RolesPersistenceTest {
         mockitoSession.finishMocking()
     }
 
-    @RequiresFlagsDisabled(Flags.FLAG_CROSS_USER_ROLE_ENABLED)
-    @Test
-    fun testWriteRead() {
-        assumeFalse(stateVersion == StateVersion.VERSION_ACTIVE_USER_IDS)
-        persistence.writeForUser(state, user)
-        val persistedState = persistence.readForUser(user)
-
-        assertThat(persistedState).isEqualTo(state)
-    }
-
-    @RequiresFlagsEnabled(Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @Test
     fun testWriteRead_supportsActiveUser() {
         persistence.writeForUser(state, user)
@@ -120,20 +109,6 @@ class RolesPersistenceTest {
         assertThat(persistedState).isEqualTo(state)
     }
 
-    @RequiresFlagsDisabled(Flags.FLAG_CROSS_USER_ROLE_ENABLED)
-    @Test
-    fun testWriteCorruptReadFromReserveCopy() {
-        assumeFalse(stateVersion == StateVersion.VERSION_ACTIVE_USER_IDS)
-        persistence.writeForUser(state, user)
-        // Corrupt the primary file.
-        RolesPersistenceImpl.getFile(user)
-            .writeText("<roles version=\"-1\"><role name=\"com.foo.bar\"><holder")
-        val persistedState = persistence.readForUser(user)
-
-        assertThat(persistedState).isEqualTo(state)
-    }
-
-    @RequiresFlagsEnabled(Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @Test
     fun testWriteCorruptReadFromReserveCopy_supportsActiveUser() {
         persistence.writeForUser(state, user)

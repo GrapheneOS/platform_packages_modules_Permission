@@ -492,9 +492,6 @@ class RoleUserState {
      * @return whether any changes were made
      */
     public boolean setActiveUserForRole(@NonNull String roleName, @UserIdInt int userId) {
-        if (!com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-            return false;
-        }
         synchronized (mLock) {
             Integer currentActiveUserId = mActiveUserIds.get(roleName);
             // If we have pre-existing roles that weren't profile group exclusive and don't have an
@@ -566,15 +563,9 @@ class RoleUserState {
 
             // Force a reconciliation on next boot if we are bypassing role qualification now.
             String packagesHash = mBypassingRoleQualification ? null : mPackagesHash;
-            if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-                roles = new RolesState(mVersion, packagesHash,
-                        (Map<String, Set<String>>) (Map<String, ?>) snapshotRolesLocked(),
-                        snapshotFallbackEnabledRoles(), snapshotActiveUserIds());
-            } else {
-                roles = new RolesState(mVersion, packagesHash,
-                        (Map<String, Set<String>>) (Map<String, ?>) snapshotRolesLocked(),
-                        snapshotFallbackEnabledRoles());
-            }
+            roles = new RolesState(mVersion, packagesHash,
+                    (Map<String, Set<String>>) (Map<String, ?>) snapshotRolesLocked(),
+                    snapshotFallbackEnabledRoles(), snapshotActiveUserIds());
         }
 
         mPersistence.writeForUser(roles, UserHandle.of(mUserId));
@@ -607,9 +598,7 @@ class RoleUserState {
             mFallbackEnabledRoles.clear();
             mFallbackEnabledRoles.addAll(fallbackEnabledRoles);
             mActiveUserIds.clear();
-            if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-                mActiveUserIds.putAll(activeUserIds);
-            }
+            mActiveUserIds.putAll(activeUserIds);
             if (roleState == null) {
                 scheduleWriteFileLocked();
             }

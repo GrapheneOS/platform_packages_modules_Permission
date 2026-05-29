@@ -112,8 +112,7 @@ public class Role {
     static {
         sExclusivityValues.put(EXCLUSIVITY_NONE, true);
         sExclusivityValues.put(EXCLUSIVITY_USER, true);
-        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP,
-                RoleFlags.isProfileGroupExclusivityAvailable());
+        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP, SdkLevel.isAtLeastB());
     }
 
     /**
@@ -337,7 +336,7 @@ public class Role {
 
     @Exclusivity
     public int getExclusivity() {
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled() && mBehavior != null) {
+        if (mBehavior != null) {
             Integer exclusivity = mBehavior.getExclusivity();
             if (exclusivity != null) {
                 if (!sExclusivityValues.get(exclusivity)) {
@@ -604,8 +603,7 @@ public class Role {
 
     private boolean isNonActiveUserForProfileGroupExclusiveRole(@NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             Context userContext = UserUtils.getUserContext(context, user);
             RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
             return !Objects.equals(userRoleManager.getActiveUserForRole(mName), user);
@@ -1091,9 +1089,7 @@ public class Role {
      */
     public void onHolderAddedAsUser(@NonNull String packageName, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             UserHandle profileParent = UserUtils.getProfileParentOrSelf(user, context);
             RoleManagerCompat.setRoleFallbackEnabledAsUser(this, true, profileParent, context);
         } else {
@@ -1137,8 +1133,7 @@ public class Role {
      */
     public void onNoneHolderSelectedAsUser(@NonNull UserHandle user, @NonNull Context context) {
         RoleManagerCompat.setRoleFallbackEnabledAsUser(this, false, user, context);
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             RoleManager roleManager = context.getSystemService(RoleManager.class);
             roleManager.setActiveUserForRole(mName, user, 0);
         }
@@ -1206,9 +1201,7 @@ public class Role {
     @Nullable
     public Intent getRestrictionIntentAsUser(@NonNull UserHandle user, @NonNull Context context) {
         if (SdkLevel.isAtLeastU() && isExclusive()) {
-            boolean crossUserRoleUxBugfixEnabled =
-                    com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled();
-            if (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
+            if (getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
                 DevicePolicyManager devicePolicyManager =
                         context.getSystemService(DevicePolicyManager.class);
                 if (!devicePolicyManager.isOrganizationOwnedDeviceWithManagedProfile()) {
@@ -1220,10 +1213,8 @@ public class Role {
 
             // Otherwise if role is profileGroup exclusive check DISALLOW_CONFIG_DEFAULT_APPS for
             // all users
-            List<UserHandle> profiles =
-                    (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP)
-                            ? UserUtils.getUserProfiles(user, context, true)
-                            : List.of(user);
+            List<UserHandle> profiles = getExclusivity() == EXCLUSIVITY_PROFILE_GROUP
+                    ? UserUtils.getUserProfiles(user, context, true) : List.of(user);
             final int profilesSize = profiles.size();
             for (int i = 0; i < profilesSize; i++) {
                 UserHandle profile = profiles.get(i);

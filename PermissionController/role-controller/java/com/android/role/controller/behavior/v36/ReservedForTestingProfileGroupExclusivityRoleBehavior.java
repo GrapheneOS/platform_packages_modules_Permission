@@ -26,6 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
 import com.android.role.controller.util.PackageUtils;
@@ -41,51 +42,39 @@ public class ReservedForTestingProfileGroupExclusivityRoleBehavior implements Ro
     @Override
     public List<String> getDefaultHoldersAsUser(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
-            Context userContext = UserUtils.getUserContext(context, user);
-            RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
-            return userRoleManager.getDefaultHoldersForTest(role.getName());
-        } else {
-            return null;
-        }
+        Context userContext = UserUtils.getUserContext(context, user);
+        RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
+        return userRoleManager.getDefaultHoldersForTest(role.getName());
     }
 
     @Override
     public Boolean isVisibleAsUser(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
-            Context userContext = UserUtils.getUserContext(context, user);
-            RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
-            return userRoleManager.isRoleVisibleForTest(role.getName());
-        } else {
-            return false;
-        }
+        Context userContext = UserUtils.getUserContext(context, user);
+        RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
+        return userRoleManager.isRoleVisibleForTest(role.getName());
     }
 
     @Nullable
     @Override
     public List<String> getQualifyingPackagesAsUser(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()) {
-            Context userContext = UserUtils.getUserContext(context, user);
-            RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
-            List<String> qualifyingPackageNames =
-                    userRoleManager.getDefaultHoldersForTest(role.getName());
+        Context userContext = UserUtils.getUserContext(context, user);
+        RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
+        List<String> qualifyingPackageNames =
+                userRoleManager.getDefaultHoldersForTest(role.getName());
 
-            // When getQualifyingPackagesAsUser returns a package that isn't installed, Default App
-            // Settings fails to load. Only return available packages.
-            List<String> availableQualifyingPackageNames = new ArrayList<>();
-            for (int i = 0; i < qualifyingPackageNames.size(); i++) {
-                String qualifyingPackage = qualifyingPackageNames.get(i);
-                ApplicationInfo applicationInfo =
-                        PackageUtils.getApplicationInfoAsUser(qualifyingPackage, user, context);
-                if (applicationInfo != null) {
-                    availableQualifyingPackageNames.add(qualifyingPackage);
-                }
+        // When getQualifyingPackagesAsUser returns a package that isn't installed, Default App
+        // Settings fails to load. Only return available packages.
+        List<String> availableQualifyingPackageNames = new ArrayList<>();
+        for (int i = 0; i < qualifyingPackageNames.size(); i++) {
+            String qualifyingPackage = qualifyingPackageNames.get(i);
+            ApplicationInfo applicationInfo =
+                    PackageUtils.getApplicationInfoAsUser(qualifyingPackage, user, context);
+            if (applicationInfo != null) {
+                availableQualifyingPackageNames.add(qualifyingPackage);
             }
-            return availableQualifyingPackageNames;
-        } else {
-            return null;
         }
+        return availableQualifyingPackageNames;
     }
 }
