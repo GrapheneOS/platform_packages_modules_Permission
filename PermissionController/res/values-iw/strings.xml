@@ -426,9 +426,9 @@
     <string name="role_automotive_navigation_request_title" msgid="7525693151489384300">"להגדיר את <xliff:g id="APP_NAME">%1$s</xliff:g> כאפליקציית ברירת המחדל לניווט?"</string>
     <string name="role_automotive_navigation_request_description" msgid="7073023813249245540">"אין צורך בהרשאות"</string>
     <string name="role_watch_description" msgid="267003778693177779">"‏האפליקציה <xliff:g id="APP_NAME">%1$s</xliff:g> תוכל לבצע פעולות בהתראות ותקבל הרשאות גישה לטלפון, ל-SMS לאנשי הקשר וליומן."</string>
-    <string name="role_notes_label" msgid="7451627001058089536">"אפליקציית ברירת המחדל לפתקים"</string>
+    <string name="role_notes_label" msgid="7451627001058089536">"אפליקציית הפתקים שתיפתח"</string>
     <string name="role_notes_short_label" msgid="8796604147546125285">"אפליקציית פתקים"</string>
-    <string name="role_notes_description" msgid="8496852798616883551">"אפליקציות שמאפשרות לך לרשום הערות במכשיר"</string>
+    <string name="role_notes_description" msgid="8496852798616883551">"אפליקציות ליצירת פתקים ורשימות במכשיר"</string>
     <string name="role_notes_search_keywords" msgid="7710756695666744631">"הערות"</string>
     <string name="role_wallet_label" msgid="3719419175656204207">"ברירת המחדל של אפליקציית הארנק"</string>
     <string name="role_wallet_short_label" msgid="6521288403762457452">"אפליקציית ארנק"</string>
