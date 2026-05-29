@@ -222,7 +222,7 @@ public final class RoleManager {
     /**
      * The name of the role used for testing cross-user roles.
      */
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
+    @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     public static final String ROLE_RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY =
             "android.app.role.RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY";
@@ -650,7 +650,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @Nullable
     public UserHandle getActiveUserForRole(@NonNull String roleName) {
         Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
@@ -687,7 +686,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     // The user handle parameter is a value to be set by this method, while the context user of the
     // operation is indeed read from the context
     @SuppressLint("UserHandle")
@@ -1187,7 +1185,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @NonNull
     public List<String> getDefaultHoldersForTest(@NonNull String roleName) {
         Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
@@ -1216,7 +1213,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     public void setDefaultHoldersForTest(
             @NonNull String roleName, @NonNull List<String> packageNames) {
         Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
@@ -1244,7 +1240,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     public boolean isRoleVisibleForTest(@NonNull String roleName) {
         Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
         try {
@@ -1270,7 +1265,6 @@ public final class RoleManager {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     @SystemApi
     @UserHandleAware
-    @FlaggedApi(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     public void setRoleVisibleForTest(@NonNull String roleName, boolean visible) {
         Preconditions.checkStringNotEmpty(roleName, "roleName cannot be null or empty");
         try {

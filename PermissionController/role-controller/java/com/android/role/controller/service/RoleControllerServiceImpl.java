@@ -35,6 +35,7 @@ import com.android.role.controller.model.Roles;
 import com.android.role.controller.util.CollectionUtils;
 import com.android.role.controller.util.LegacyRoleFallbackEnabledUtils;
 import com.android.role.controller.util.PackageUtils;
+import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.util.RoleFlags;
 import com.android.role.controller.util.UserUtils;
 
@@ -133,8 +134,7 @@ public class RoleControllerServiceImpl extends RoleControllerService {
 
             String roleName = role.getName();
 
-            if (RoleFlags.isProfileGroupExclusivityAvailable()
-                    && role.getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+            if (SdkLevel.isAtLeastB() && role.getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
                 if (mUserRoleManager.getActiveUserForRole(roleName) == null) {
                     UserHandle profileParent = UserUtils.getProfileParentOrSelf(mUser, mContext);
                     if (Objects.equals(mUser, profileParent)) {

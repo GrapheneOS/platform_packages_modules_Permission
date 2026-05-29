@@ -105,6 +105,14 @@
             minSdkVersion="36" />
     </permission-set>
 
+    <!--
+      ~ The "exclusive" attribute is being deprecated and "exclusivity" should be used instead.
+      ~ However, we must preserve the "exclusive" attribute on all role definitions in this XML
+      ~ as it may still be read by older APEX modules running on older platform versions before
+      ~ "exclusivity" was introduced.
+      ~ This attribute can be fully removed only when we no longer support platform releases
+      ~ prior to the introduction of "exclusivity".
+      -->
     <role
         name="android.app.role.ASSISTANT"
         behavior="AssistantRoleBehavior"
@@ -1614,8 +1622,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SMS" minSdkVersion="35" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_APP_FUNCTIONS"
                 featureFlag="android.app.appfunctions.flags.Flags.enableAppFunctionManager" />
-            <permission name="android.permission.MANAGE_DEFAULT_APPLICATIONS" minSdkVersion="36"
-                featureFlag="com.android.permission.flags.Flags.crossUserRoleEnabled" />
+            <permission name="android.permission.MANAGE_DEFAULT_APPLICATIONS" minSdkVersion="36" />
             <permission name="android.permission.COPY_ACCOUNTS"
                         featureFlag="android.permission.flags.Flags.devicePolicyManagementRoleSplitCreateManagedProfileEnabled" />
             <permission name="android.permission.REMOVE_ACCOUNTS"
@@ -2029,7 +2036,6 @@
         exclusive="true"
         exclusivity="profileGroup"
         fallBackToDefaultHolder="true"
-        featureFlag="com.android.permission.flags.Flags.crossUserRoleEnabled"
         label="@string/role_for_testing_profile_group_exclusivity_label"
         minSdkVersion="36"
         requestable="true"

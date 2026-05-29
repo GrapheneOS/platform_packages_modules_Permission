@@ -91,7 +91,6 @@ public class RoleParser {
     private static final String ATTRIBUTE_BEHAVIOR = "behavior";
     private static final String ATTRIBUTE_DEFAULT_HOLDERS = "defaultHolders";
     private static final String ATTRIBUTE_DESCRIPTION = "description";
-    private static final String ATTRIBUTE_EXCLUSIVE = "exclusive";
     private static final String ATTRIBUTE_EXCLUSIVITY = "exclusivity";
     private static final String ATTRIBUTE_FALL_BACK_TO_DEFAULT_HOLDER = "fallBackToDefaultHolder";
     private static final String ATTRIBUTE_FEATURE_FLAG = "featureFlag";
@@ -425,40 +424,30 @@ public class RoleParser {
         }
 
         int exclusivity;
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-            String exclusivityName = requireAttributeValue(parser, ATTRIBUTE_EXCLUSIVITY, TAG_ROLE);
-            if (exclusivityName == null) {
+        String exclusivityName = requireAttributeValue(parser, ATTRIBUTE_EXCLUSIVITY, TAG_ROLE);
+        if (exclusivityName == null) {
+            skipCurrentTag(parser);
+            return null;
+        }
+        switch (exclusivityName) {
+            case EXCLUSIVITY_NONE:
+                exclusivity = Role.EXCLUSIVITY_NONE;
+                break;
+            case EXCLUSIVITY_USER:
+                exclusivity = Role.EXCLUSIVITY_USER;
+                break;
+            case EXCLUSIVITY_PROFILE_GROUP:
+                // EXCLUSIVITY_PROFILE behavior only available for B+
+                // fallback to default of EXCLUSIVITY_USER
+                exclusivity = SdkLevel.isAtLeastB()
+                        ? Role.EXCLUSIVITY_PROFILE_GROUP
+                        : Role.EXCLUSIVITY_USER;
+                break;
+            default:
+                throwOrLogMessage("Invalid value for \"exclusivity\" on <role>: " + name
+                        + ", exclusivity: " + exclusivityName);
                 skipCurrentTag(parser);
                 return null;
-            }
-            switch (exclusivityName) {
-                case EXCLUSIVITY_NONE:
-                    exclusivity = Role.EXCLUSIVITY_NONE;
-                    break;
-                case EXCLUSIVITY_USER:
-                    exclusivity = Role.EXCLUSIVITY_USER;
-                    break;
-                case EXCLUSIVITY_PROFILE_GROUP:
-                    // EXCLUSIVITY_PROFILE behavior only available for B+
-                    // fallback to default of EXCLUSIVITY_USER
-                    exclusivity = SdkLevel.isAtLeastB()
-                            ? Role.EXCLUSIVITY_PROFILE_GROUP
-                            : Role.EXCLUSIVITY_USER;
-                    break;
-                default:
-                    throwOrLogMessage("Invalid value for \"exclusivity\" on <role>: " + name
-                            + ", exclusivity: " + exclusivityName);
-                    skipCurrentTag(parser);
-                    return null;
-            }
-        } else {
-            Boolean exclusive =
-                    requireAttributeBooleanValue(parser, ATTRIBUTE_EXCLUSIVE, true, TAG_ROLE);
-            if (exclusive == null) {
-                skipCurrentTag(parser);
-                return null;
-            }
-            exclusivity = exclusive ? Role.EXCLUSIVITY_USER : Role.EXCLUSIVITY_NONE;
         }
 
 

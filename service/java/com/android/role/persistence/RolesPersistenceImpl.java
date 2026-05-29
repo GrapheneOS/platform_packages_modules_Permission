@@ -161,23 +161,16 @@ public class RolesPersistenceImpl implements RolesPersistence {
                 if (Boolean.parseBoolean(fallbackEnabled)) {
                     fallbackEnabledRoles.add(roleName);
                 }
-                if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-                    String activeUserId = parser.getAttributeValue(null, ATTRIBUTE_ACTIVE_USER_ID);
-                    if (activeUserId != null) {
-                        activeUserIds.put(roleName, Integer.parseInt(activeUserId));
-                    }
+                String activeUserId = parser.getAttributeValue(null, ATTRIBUTE_ACTIVE_USER_ID);
+                if (activeUserId != null) {
+                    activeUserIds.put(roleName, Integer.parseInt(activeUserId));
                 }
                 Set<String> roleHolders = parseRoleHolders(parser);
                 roles.put(roleName, roleHolders);
             }
         }
 
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-            return new RolesState(version, packagesHash, roles, fallbackEnabledRoles,
-                    activeUserIds);
-        } else {
-            return new RolesState(version, packagesHash, roles, fallbackEnabledRoles);
-        }
+        return new RolesState(version, packagesHash, roles, fallbackEnabledRoles, activeUserIds);
     }
 
     @NonNull
@@ -262,8 +255,7 @@ public class RolesPersistenceImpl implements RolesPersistence {
             String roleName = entry.getKey();
             Set<String> roleHolders = entry.getValue();
             boolean isFallbackEnabled = fallbackEnabledRoles.contains(roleName);
-            Integer activeUserId = com.android.permission.flags.Flags.crossUserRoleEnabled()
-                    ? activeUserIds.get(roleName) : null;
+            Integer activeUserId = activeUserIds.get(roleName);
 
             serializer.startTag(null, TAG_ROLE);
             serializer.attribute(null, ATTRIBUTE_NAME, roleName);
