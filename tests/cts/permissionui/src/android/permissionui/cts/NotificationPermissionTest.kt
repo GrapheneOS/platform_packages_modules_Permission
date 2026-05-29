@@ -107,7 +107,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
                 context.packageManager
                     .getPackageInfo(APP_PACKAGE_NAME, PackageManager.GET_PERMISSIONS)
                     .requestedPermissions!!
-                    .contains(POST_NOTIFICATIONS)
+                    .contains(POST_NOTIFICATIONS),
             )
         }
     }
@@ -122,7 +122,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
                     .requestedPermissions
             Assert.assertTrue(
                 "SDK >= 33 apps should NOT have POST_NOTIFICATIONS added implicitly",
-                requestedPerms == null || !requestedPerms.contains(POST_NOTIFICATIONS)
+                requestedPerms == null || !requestedPerms.contains(POST_NOTIFICATIONS),
             )
         }
     }
@@ -202,7 +202,8 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
         launchApp(startSecondActivity = true)
         if (isAutomotive || isWatch) {
             waitFindObject(
-                    By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId))
+                By.text(getPermissionControllerString(ALLOW_BUTTON_TEXT)).displayId(displayId)
+            )
         } else {
             waitFindObject(By.res(ALLOW_BUTTON).displayId(displayId))
         }
@@ -266,7 +267,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
             grantPermission.putExtra(Intent.EXTRA_PACKAGE_NAME, APP_PACKAGE_NAME)
             grantPermission.putExtra(
                 PackageManager.EXTRA_REQUEST_PERMISSIONS_NAMES,
-                arrayOf(POST_NOTIFICATIONS)
+                arrayOf(POST_NOTIFICATIONS),
             )
             grantPermission.setPackage(context.packageManager.permissionControllerPackageName)
             grantPermission.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -344,7 +345,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
                 Assert.assertEquals(
                     "Expected $permission to be granted",
                     context.packageManager.checkPermission(permission, APP_PACKAGE_NAME),
-                    PERMISSION_GRANTED
+                    PERMISSION_GRANTED,
                 )
             }
         }
@@ -357,7 +358,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
         launcherCategory: Boolean = true,
         intentAction: String = Intent.ACTION_MAIN,
         startSecondActivity: Boolean = false,
-        startSecondaryAppAndCreateChannelsAfterSecondStart: Boolean = false
+        startSecondaryAppAndCreateChannelsAfterSecondStart: Boolean = false,
     ): Intent {
         val intent =
             if (intentAction == Intent.ACTION_MAIN && launcherCategory) {
@@ -384,7 +385,7 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
         intentAction: String = Intent.ACTION_MAIN,
         isEligibleForPromptOption: Boolean = false,
         startSecondActivity: Boolean = false,
-        startSecondaryAppAndCreateChannelsAfterSecondStart: Boolean = false
+        startSecondaryAppAndCreateChannelsAfterSecondStart: Boolean = false,
     ) {
         val intent =
             createIntent(
@@ -394,12 +395,12 @@ class NotificationPermissionTest : BaseUsePermissionTest() {
                 launcherCategory,
                 intentAction,
                 startSecondActivity,
-                startSecondaryAppAndCreateChannelsAfterSecondStart
+                startSecondaryAppAndCreateChannelsAfterSecondStart,
             )
 
         val options = ActivityOptions.makeBasic()
         options.isEligibleForLegacyPermissionPrompt = isEligibleForPromptOption
-        doAndWaitForWindowTransition { context.startActivity(intent, options.toBundle()) }
+        waitForTargetActivity(intent) { context.startActivity(intent, options.toBundle()) }
 
         // Watch does not have app bar
         if (!isWatch) {
