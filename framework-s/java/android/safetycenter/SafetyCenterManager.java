@@ -218,6 +218,14 @@ public final class SafetyCenterManager {
             "android.safetycenter.extra.SAFETY_SOURCES_GROUP_ID";
 
     /**
+     * Used as a {@code boolean} extra field in {@link Intent#ACTION_SAFETY_CENTER} intents to
+     * specify whether to lead to a Safety Center page with all active issues. If true, this will
+     * redirect to the appropriate Safety Center page.
+     */
+    @FlaggedApi(Flags.FLAG_SAFETY_CENTER_SHOW_ISSUES_API)
+    public static final String EXTRA_SHOW_ISSUES = "android.safetycenter.extra.SHOW_ISSUES";
+
+    /**
      * As the Safety Center API access has been opened up more widely, this change restricts access
      * to deprecated data builder constructors (e.g. for {@link SafetyCenterEntry} which lack the
      * information that's required to show the data in the UI.
