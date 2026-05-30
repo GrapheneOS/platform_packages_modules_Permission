@@ -18,14 +18,13 @@ package com.android.role.controller.model;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.os.Build;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
-import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.util.PackageUtils;
 
 import java.util.Objects;
@@ -57,7 +56,7 @@ public class AppOp {
     /**
      * The minimum device SDK version for this app op to be granted
      */
-    private final int mMinSdkVersion;
+    private final int mMinSdkVersionFull;
 
     /**
      * The mode of this app op when granted.
@@ -65,11 +64,11 @@ public class AppOp {
     private final int mMode;
 
     public AppOp(@NonNull String name, @Nullable Supplier<Boolean> featureFlag,
-            @Nullable Integer maxTargetSdkVersion, int minSdkVersion, int mode) {
+            @Nullable Integer maxTargetSdkVersion, int minSdkVersionFull, int mode) {
         mName = name;
         mFeatureFlag = featureFlag;
         mMaxTargetSdkVersion = maxTargetSdkVersion;
-        mMinSdkVersion = minSdkVersion;
+        mMinSdkVersionFull = minSdkVersionFull;
         mMode = mode;
     }
 
@@ -88,8 +87,8 @@ public class AppOp {
         return mMaxTargetSdkVersion;
     }
 
-    public int getMinSdkVersion() {
-        return mMinSdkVersion;
+    public int getMinSdkVersionFull() {
+        return mMinSdkVersionFull;
     }
 
     public int getMode() {
@@ -136,9 +135,7 @@ public class AppOp {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
-        return Build.VERSION.SDK_INT >= mMinSdkVersion
-                // Workaround to match the value 36 for B in roles.xml before SDK finalization.
-                || (mMinSdkVersion == 36 && SdkLevel.isAtLeastB());
+        return BuildCompat.SDK_INT_FULL >= mMinSdkVersionFull;
     }
 
     private boolean isAvailableAsUser(@NonNull String packageName,
@@ -163,7 +160,7 @@ public class AppOp {
                 + "mName='" + mName + '\''
                 + ", mFeatureFlag=" + mFeatureFlag
                 + ", mMaxTargetSdkVersion=" + mMaxTargetSdkVersion
-                + ", mMinSdkVersion=" + mMinSdkVersion
+                + ", mMinSdkVersionFull=" + mMinSdkVersionFull
                 + ", mMode=" + mMode
                 + '}';
     }
@@ -177,7 +174,7 @@ public class AppOp {
             return false;
         }
         AppOp that = (AppOp) object;
-        return mMinSdkVersion == that.mMinSdkVersion
+        return mMinSdkVersionFull == that.mMinSdkVersionFull
                 && mMode == that.mMode
                 && Objects.equals(mName, that.mName)
                 && Objects.equals(mFeatureFlag, that.mFeatureFlag)
@@ -186,6 +183,6 @@ public class AppOp {
 
     @Override
     public int hashCode() {
-        return Objects.hash(mName, mFeatureFlag, mMaxTargetSdkVersion, mMinSdkVersion, mMode);
+        return Objects.hash(mName, mFeatureFlag, mMaxTargetSdkVersion, mMinSdkVersionFull, mMode);
     }
 }

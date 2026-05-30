@@ -46,10 +46,10 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.util.CollectionUtils;
 import com.android.role.controller.util.IntentCompat;
 import com.android.role.controller.util.PackageUtils;
-import com.android.role.controller.util.RoleFlags;
 import com.android.role.controller.util.RoleManagerCompat;
 import com.android.role.controller.util.SignedPackageUtils;
 import com.android.role.controller.util.UserUtils;
@@ -172,7 +172,7 @@ public class Role {
     /**
      * The minimum SDK version for this role to be available.
      */
-    private final int mMinSdkVersion;
+    private final int mMinSdkVersionFull;
 
     /**
      * Whether this role should only grant privileges when a role holder is actively added.
@@ -276,7 +276,7 @@ public class Role {
             @Nullable RoleBehavior behavior, @Nullable String defaultHoldersResourceName,
             @StringRes int descriptionResource, @Exclusivity int exclusivity,
             boolean fallBackToDefaultHolder, @Nullable Supplier<Boolean> featureFlag,
-            @StringRes int labelResource, int maxSdkVersion, int minSdkVersion,
+            @StringRes int labelResource, int maxSdkVersion, int minSdkVersionFull,
             boolean onlyGrantWhenAdded, boolean overrideUserWhenGranting,
             @StringRes int requestDescriptionResource, @StringRes int requestTitleResource,
             boolean requestable, @StringRes int searchKeywordsResource,
@@ -295,7 +295,7 @@ public class Role {
         mFeatureFlag = featureFlag;
         mLabelResource = labelResource;
         mMaxSdkVersion = maxSdkVersion;
-        mMinSdkVersion = minSdkVersion;
+        mMinSdkVersionFull = minSdkVersionFull;
         mOnlyGrantWhenAdded = onlyGrantWhenAdded;
         mOverrideUserWhenGranting = overrideUserWhenGranting;
         mRequestDescriptionResource = requestDescriptionResource;
@@ -502,9 +502,7 @@ public class Role {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
-        return (Build.VERSION.SDK_INT >= mMinSdkVersion
-                // Workaround to match the value 36 for B in roles.xml before SDK finalization.
-                || (mMinSdkVersion == 36 && SdkLevel.isAtLeastB()))
+        return BuildCompat.SDK_INT_FULL >= mMinSdkVersionFull
                 && Build.VERSION.SDK_INT <= mMaxSdkVersion;
     }
 
@@ -1289,7 +1287,7 @@ public class Role {
                 + ", mFeatureFlag=" + mFeatureFlag
                 + ", mLabelResource=" + mLabelResource
                 + ", mMaxSdkVersion=" + mMaxSdkVersion
-                + ", mMinSdkVersion=" + mMinSdkVersion
+                + ", mMinSdkVersionFull=" + mMinSdkVersionFull
                 + ", mOnlyGrantWhenAdded=" + mOnlyGrantWhenAdded
                 + ", mOverrideUserWhenGranting=" + mOverrideUserWhenGranting
                 + ", mRequestDescriptionResource=" + mRequestDescriptionResource

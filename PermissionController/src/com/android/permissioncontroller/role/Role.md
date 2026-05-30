@@ -81,7 +81,8 @@ title. This attribute is required if the role is `visible`.
 - `maxSdkVersion`: The maximum SDK version for the role to be available (inclusive), e.g. `31` for
 Android S. This attribute is optional and defaults to `Build.VERSION_CODES.CUR_DEVELOPMENT`.
 - `minSdkVersion`: The minimum SDK version for the role to be available (inclusive), e.g. `31` for
-Android S. This attribute is optional and defaults to `Build.VERSION_CODES.BASE`.
+Android S or `36.1` for Android 25Q4. This attribute is optional and defaults to
+`Build.VERSION_CODES_FULL.BASE`.
 - `onlyGrantWhenAdded`: Whether the role should only grant privileges when a role holder is actively
 added. This attribute is optional and defaults to `false`.
 - `overrideUserWhenGranting`: Whether the role should override user's choice about privileges when
