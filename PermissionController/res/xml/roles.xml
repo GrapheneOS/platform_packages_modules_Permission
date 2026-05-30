@@ -1633,6 +1633,9 @@
                 featureFlag="android.app.contentsafety.flags.Flags.contentRestrictionApi" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ASSIST_CONTENT"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningAssistContent" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
         </permissions>
     </role>
 
@@ -2202,6 +2205,9 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
         </permissions>
     </role>
 </roles>
