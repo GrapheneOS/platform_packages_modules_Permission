@@ -1640,6 +1640,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
         </permissions>
     </role>
 
@@ -2209,6 +2212,9 @@
                 featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
             <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SAFE_BOOT" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
