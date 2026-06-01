@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.role.controller.util;
+package com.android.role.controller.compat;
 
 /** Compat class for {@link android.content.Intent} */
 public final class IntentCompat {

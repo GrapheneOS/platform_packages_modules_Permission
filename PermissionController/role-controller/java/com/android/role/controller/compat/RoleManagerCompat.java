@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.role.controller.util;
+package com.android.role.controller.compat;
 
 import android.app.role.RoleManager;
 import android.content.Context;
@@ -25,6 +25,8 @@ import androidx.annotation.NonNull;
 
 import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.model.Role;
+import com.android.role.controller.util.LegacyRoleFallbackEnabledUtils;
+import com.android.role.controller.util.UserUtils;
 
 /**
  * Helper for accessing features in {@link RoleManager}.

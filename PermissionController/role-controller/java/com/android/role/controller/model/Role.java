@@ -47,10 +47,10 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.compat.BuildCompat;
+import com.android.role.controller.compat.IntentCompat;
+import com.android.role.controller.compat.RoleManagerCompat;
 import com.android.role.controller.util.CollectionUtils;
-import com.android.role.controller.util.IntentCompat;
 import com.android.role.controller.util.PackageUtils;
-import com.android.role.controller.util.RoleManagerCompat;
 import com.android.role.controller.util.SignedPackageUtils;
 import com.android.role.controller.util.UserUtils;
 
