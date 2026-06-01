@@ -18,9 +18,9 @@ package com.android.permissioncontroller.appfunctions.domain.usecase
 import android.content.Context
 import android.os.UserHandle
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.model.v31.AppFunctionPackageInfo
 import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAppFunctionPackageInfoUseCase
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 
 /**
@@ -36,14 +36,14 @@ class GetAppFunctionPackageInfoUseCaseImpl(private val packageRepository: Packag
         user: UserHandle,
     ): AppFunctionPackageInfo {
         val label =
-            if (packageName == AppFunctionRepository.DEVICE_SETTINGS_TARGET_PACKAGE_NAME) {
+            if (packageName == AppInteractionRepository.DEVICE_SETTINGS_TARGET_PACKAGE_NAME) {
                 context.getString(R.string.app_function_device_settings_target_title)
             } else {
                 packageRepository.getPackageLabel(packageName, user)
             }
 
         val icon =
-            if (packageName == AppFunctionRepository.DEVICE_SETTINGS_TARGET_PACKAGE_NAME) {
+            if (packageName == AppInteractionRepository.DEVICE_SETTINGS_TARGET_PACKAGE_NAME) {
                 val settingsPackageName = packageRepository.getSettingsPackageName(user)
                 settingsPackageName?.let {
                     packageRepository.getBadgedPackageIcon(settingsPackageName, user)

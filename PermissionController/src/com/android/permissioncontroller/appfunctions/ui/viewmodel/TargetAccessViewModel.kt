@@ -23,8 +23,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
 import kotlinx.coroutines.CoroutineDispatcher
@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
 class TargetAccessViewModel(
     application: Application,
     private val targetPackageName: String,
-    private val appFunctionRepository: AppFunctionRepository,
+    private val appInteractionRepository: AppInteractionRepository,
     private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -52,7 +52,7 @@ class TargetAccessViewModel(
     val uiStateFlow: StateFlow<Stateful<TargetAccessUiState>> = _uiStateFlow
 
     init {
-        appFunctionRepository.addAccessChangedListener(
+        appInteractionRepository.addAccessChangedListener(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
@@ -61,14 +61,14 @@ class TargetAccessViewModel(
     }
 
     override fun onCleared() {
-        appFunctionRepository.removeAccessChangedListener(accessChangedListener)
+        appInteractionRepository.removeAccessChangedListener(accessChangedListener)
         packageChangeListener.unregister()
     }
 
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val agentPackageNames = appFunctionRepository.getValidAgents()
+                val agentPackageNames = appInteractionRepository.getValidAgents()
                 val accessRequestStates =
                     getAccessRequestStateUseCase(agentPackageNames, targetPackageName)
                 _uiStateFlow.value =
@@ -110,12 +110,12 @@ class TargetAccessViewModelFactory(
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val appFunctionRepository = AppFunctionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appFunctionRepository)
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
         return TargetAccessViewModel(
             application,
             targetPackageName,
-            appFunctionRepository,
+            appInteractionRepository,
             getAccessRequestStateUseCase,
         )
             as T

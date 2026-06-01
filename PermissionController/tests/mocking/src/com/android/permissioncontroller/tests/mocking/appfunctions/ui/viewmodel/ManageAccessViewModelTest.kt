@@ -24,13 +24,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.ManageAccessUiState
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.ManageAccessViewModel
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
-import com.android.permissioncontroller.tests.mocking.appfunctions.data.repository.FakeAppFunctionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.Executor
@@ -67,7 +67,7 @@ class ManageAccessViewModelTest {
 
     @Mock private lateinit var application: PermissionControllerApplication
 
-    private lateinit var appFunctionRepository: AppFunctionRepository
+    private lateinit var appInteractionRepository: AppInteractionRepository
 
     private var mockitoSession: MockitoSession? = null
 
@@ -86,8 +86,8 @@ class ManageAccessViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
-        appFunctionRepository =
-            FakeAppFunctionRepository(
+        appInteractionRepository =
+            FakeAppInteractionRepository(
                 agents = agentPackageNames,
                 targets = systemTargetPackageNames + targetPackageNames,
                 accessFlags = accessFlags,
@@ -148,9 +148,9 @@ class ManageAccessViewModelTest {
             application,
             agentPackageName,
             targetPackageName,
-            appFunctionRepository,
-            GetAccessRequestStateUseCase(appFunctionRepository),
-            UpdateAccessUseCase(appFunctionRepository),
+            appInteractionRepository,
+            GetAccessRequestStateUseCase(appInteractionRepository),
+            UpdateAccessUseCase(appInteractionRepository),
             backgroundScope,
             StandardTestDispatcher(testScheduler),
         )

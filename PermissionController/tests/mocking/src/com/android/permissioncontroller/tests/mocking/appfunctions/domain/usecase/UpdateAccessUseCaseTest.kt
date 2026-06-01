@@ -23,7 +23,7 @@ import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
-import com.android.permissioncontroller.tests.mocking.appfunctions.data.repository.FakeAppFunctionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -36,7 +36,7 @@ import org.junit.runner.RunWith
 class UpdateAccessUseCaseTest {
     @Test
     fun updateAccess() = runTest {
-        val repository = FakeAppFunctionRepository()
+        val repository = FakeAppInteractionRepository()
         val useCase = UpdateAccessUseCase(repository)
         repository.updateAccessFlags(
             TEST_AGENT_PACKAGE_NAME,

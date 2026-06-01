@@ -17,7 +17,7 @@ package com.android.permissioncontroller.appfunctions.domain.usecase
 
 import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_GRANTED
 import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
  * This use case gets a map of access request states for a specified agent and target packages.
@@ -25,9 +25,9 @@ import com.android.permissioncontroller.appfunctions.data.repository.AppFunction
  * <p> Filters out [ACCESS_REQUEST_STATE_UNREQUESTABLE] and maps [ACCESS_REQUEST_STATE_GRANTED] and
  * [ACCESS_REQUEST_STATE_DENIED] to true and false respectively
  *
- * @param appFunctionRepository The repository to use to get the app function agents.
+ * @param appInteractionRepository The repository to use to get the app function agents.
  */
-class GetAccessRequestStateUseCase(private val appFunctionRepository: AppFunctionRepository) {
+class GetAccessRequestStateUseCase(private val appInteractionRepository: AppInteractionRepository) {
     suspend operator fun invoke(
         agentPackageName: String,
         targetPackageNames: List<String>,
@@ -35,7 +35,7 @@ class GetAccessRequestStateUseCase(private val appFunctionRepository: AppFunctio
         val agentTargetAccessMap = mutableMapOf<String, Boolean>()
         for (targetPackageName in targetPackageNames) {
             val accessRequestState =
-                appFunctionRepository.getAccessRequestState(agentPackageName, targetPackageName)
+                appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
             if (accessRequestState == ACCESS_REQUEST_STATE_UNREQUESTABLE) {
                 continue
             }
@@ -52,7 +52,7 @@ class GetAccessRequestStateUseCase(private val appFunctionRepository: AppFunctio
         val agentTargetAccessMap = mutableMapOf<String, Boolean>()
         for (agentPackageName in agentPackageNames) {
             val accessRequestState =
-                appFunctionRepository.getAccessRequestState(agentPackageName, targetPackageName)
+                appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
             if (accessRequestState == ACCESS_REQUEST_STATE_UNREQUESTABLE) {
                 continue
             }
@@ -63,5 +63,5 @@ class GetAccessRequestStateUseCase(private val appFunctionRepository: AppFunctio
     }
 
     suspend operator fun invoke(agentPackageName: String, targetPackageName: String): Int =
-        appFunctionRepository.getAccessRequestState(agentPackageName, targetPackageName)
+        appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
 }

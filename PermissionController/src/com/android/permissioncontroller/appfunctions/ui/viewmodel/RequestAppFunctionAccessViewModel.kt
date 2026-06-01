@@ -27,9 +27,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -84,7 +84,7 @@ data class RequestAccessUiState(
     val isRequestable: Boolean,
 )
 
-@RequiresApi(Build.VERSION_CODES.BAKLAVA)
+@RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
 class RequestAppFunctionAccessViewModelFactory(
     private val application: Application,
     private val agentPackageName: String,
@@ -92,9 +92,9 @@ class RequestAppFunctionAccessViewModelFactory(
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val appFunctionRepository = AppFunctionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appFunctionRepository)
-        val updateAccessUseCase = UpdateAccessUseCase(appFunctionRepository)
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
+        val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return RequestAppFunctionAccessViewModel(
             application,
             agentPackageName,
