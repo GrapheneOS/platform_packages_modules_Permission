@@ -27,9 +27,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
 import kotlinx.coroutines.CoroutineDispatcher
@@ -43,7 +43,7 @@ class ManageAccessViewModel(
     application: Application,
     private val agentPackageName: String,
     private val targetPackageName: String,
-    private val appFunctionRepository: AppFunctionRepository,
+    private val appInteractionRepository: AppInteractionRepository,
     private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
     private val updateAccessUseCase: UpdateAccessUseCase,
     scope: CoroutineScope? = null,
@@ -58,7 +58,7 @@ class ManageAccessViewModel(
     val uiStateFlow: StateFlow<Stateful<ManageAccessUiState>> = _uiStateFlow
 
     init {
-        appFunctionRepository.addAccessChangedListener(
+        appInteractionRepository.addAccessChangedListener(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
@@ -67,7 +67,7 @@ class ManageAccessViewModel(
     }
 
     override fun onCleared() {
-        appFunctionRepository.removeAccessChangedListener(accessChangedListener)
+        appInteractionRepository.removeAccessChangedListener(accessChangedListener)
         packageChangeListener.unregister()
     }
 
@@ -110,7 +110,7 @@ data class ManageAccessUiState(
     val accessGranted: Boolean,
 )
 
-@RequiresApi(Build.VERSION_CODES.BAKLAVA)
+@RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
 class ManageAccessViewModelFactory(
     private val application: Application,
     private val agentPackageName: String,
@@ -118,14 +118,14 @@ class ManageAccessViewModelFactory(
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val appFunctionRepository = AppFunctionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appFunctionRepository)
-        val updateAccessUseCase = UpdateAccessUseCase(appFunctionRepository)
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
+        val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return ManageAccessViewModel(
             application,
             agentPackageName,
             targetPackageName,
-            appFunctionRepository,
+            appInteractionRepository,
             getAccessRequestStateUseCase,
             updateAccessUseCase,
         )

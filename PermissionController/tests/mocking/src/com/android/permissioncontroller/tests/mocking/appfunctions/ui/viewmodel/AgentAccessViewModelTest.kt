@@ -24,14 +24,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentAccessUiState
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentAccessViewModel
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
-import com.android.permissioncontroller.tests.mocking.appfunctions.data.repository.FakeAppFunctionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository
 import com.google.common.truth.Truth.assertThat
@@ -69,7 +69,7 @@ class AgentAccessViewModelTest {
 
     @Mock private lateinit var application: PermissionControllerApplication
 
-    private lateinit var appFunctionRepository: AppFunctionRepository
+    private lateinit var appInteractionRepository: AppInteractionRepository
     private lateinit var packageRepository: PackageRepository
 
     private var mockitoSession: MockitoSession? = null
@@ -88,8 +88,8 @@ class AgentAccessViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
-        appFunctionRepository =
-            FakeAppFunctionRepository(
+        appInteractionRepository =
+            FakeAppInteractionRepository(
                 agents = agentPackageNames,
                 targets = targetPackageNames,
                 accessFlags = accessFlags,
@@ -106,9 +106,9 @@ class AgentAccessViewModelTest {
     fun validAgentShown_emptyTargets() = runTest {
         val testAgent = TEST_AGENT_PACKAGE_NAME
 
-        // Set all appFunctionRepository with no accessFlags defined
-        appFunctionRepository =
-            FakeAppFunctionRepository(agents = agentPackageNames, targets = targetPackageNames)
+        // Set appInteractionRepository with no accessFlags defined
+        appInteractionRepository =
+            FakeAppInteractionRepository(agents = agentPackageNames, targets = targetPackageNames)
 
         val viewModel = getViewModel(testAgent)
         val uiState = getAgentAccessUiState(viewModel)
@@ -159,7 +159,7 @@ class AgentAccessViewModelTest {
     fun onAccessStateUpdated() = runTest {
         val testTarget = TEST_TARGET_PACKAGE_NAME
         val viewModel = getViewModel(TEST_AGENT_PACKAGE_NAME)
-        val updateAccessUseCase = UpdateAccessUseCase(appFunctionRepository)
+        val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
 
         updateAccessUseCase(TEST_AGENT_PACKAGE_NAME, DEVICE_SETTINGS_TARGET_PACKAGE_NAME, false)
         assertThat(
@@ -194,8 +194,8 @@ class AgentAccessViewModelTest {
         return AgentAccessViewModel(
             application,
             agentPackageName,
-            appFunctionRepository,
-            GetAccessRequestStateUseCase(appFunctionRepository),
+            appInteractionRepository,
+            GetAccessRequestStateUseCase(appInteractionRepository),
             backgroundScope,
             StandardTestDispatcher(testScheduler),
         )

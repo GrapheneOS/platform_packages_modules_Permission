@@ -247,14 +247,14 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
         @SuppressLint("NewApi")
         val appFunctionAgentUsageUseCase =
             if (AppFunctionsUtil.isPrivacyDashboardAgentActivityEnabled(app.applicationContext)) {
-                val appInteractionRepository = AppInteractionRepository.getInstance()
+                val appInteractionRepository = AppInteractionRepository.getInstance(app)
                 val packageRepository = PackageRepository.getInstance(app)
                 GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
             } else {
                 NoOpAgentUsageUseCase()
             }
         val appFunctionPackageInfoUseCase =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
                 val packageRepository = PackageRepository.getInstance(app)
                 GetAppFunctionPackageInfoUseCaseImpl(packageRepository)
             } else {

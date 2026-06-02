@@ -22,11 +22,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentListUiState
 import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentListViewModel
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.common.model.Stateful
-import com.android.permissioncontroller.tests.mocking.appfunctions.data.repository.FakeAppFunctionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -62,7 +62,7 @@ class AgentListViewModelTest {
     @Mock private lateinit var application: PermissionControllerApplication
     private var mockitoSession: MockitoSession? = null
 
-    private lateinit var appFunctionRepository: AppFunctionRepository
+    private lateinit var appInteractionRepository: AppInteractionRepository
 
     @Before
     fun setup() {
@@ -77,7 +77,7 @@ class AgentListViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
-        appFunctionRepository = FakeAppFunctionRepository(agents = agentPackageNames)
+        appInteractionRepository = FakeAppInteractionRepository(agents = agentPackageNames)
     }
 
     @After
@@ -99,7 +99,7 @@ class AgentListViewModelTest {
     private fun TestScope.getViewModel(): AgentListViewModel {
         return AgentListViewModel(
             application,
-            appFunctionRepository,
+            appInteractionRepository,
             backgroundScope,
             StandardTestDispatcher(testScheduler),
         )

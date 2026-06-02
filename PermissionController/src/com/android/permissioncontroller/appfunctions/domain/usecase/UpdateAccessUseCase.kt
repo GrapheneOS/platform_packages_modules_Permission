@@ -19,20 +19,20 @@ import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_DENIED
 import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_GRANTED
 import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
 import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
-import com.android.permissioncontroller.appfunctions.data.repository.AppFunctionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
  * This use case updates access state for a specified agent and target packages.
  *
- * @param appFunctionRepository The repository to use to get the app function agents.
+ * @param appInteractionRepository The repository to use to get the app function agents.
  */
-class UpdateAccessUseCase(private val appFunctionRepository: AppFunctionRepository) {
+class UpdateAccessUseCase(private val appInteractionRepository: AppInteractionRepository) {
     suspend operator fun invoke(
         agentPackageName: String,
         targetPackageName: String,
         isGranted: Boolean,
     ) {
-        appFunctionRepository.updateAccessFlags(
+        appInteractionRepository.updateAccessFlags(
             agentPackageName,
             targetPackageName,
             ACCESS_FLAG_USER_GRANTED or

@@ -17,18 +17,28 @@
 package com.android.permissioncontroller.appinteraction.data.repository
 
 import android.app.AppInteractionContract
+import android.app.Application
+import android.app.appfunctions.AppFunctionManager
+import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
+import android.app.appfunctions.AppFunctionManager.OnAppFunctionAccessChangedListener
 import android.content.ContentResolver
 import android.content.Context
 import android.database.Cursor
 import android.net.Uri
 import android.os.UserHandle
+import android.permission.flags.Flags
 import com.android.permissioncontroller.appinteraction.domain.model.v37.AccessHistory
+import java.util.concurrent.Executor
+import kotlin.concurrent.Volatile
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** The data repository layer for app interaction data. See also [AppInteractionContract]. */
 interface AppInteractionRepository {
     /**
-     * Returns the access history Uri from the App Function table for the user in the context. See
-     * [AppInteractionContract#getInteractionHistoryUriAsUser] for more details.
+     * Returns the access history Uri from the App Interaction table for the user in the context.
+     * See [AppInteractionContract#getInteractionHistoryUriAsUser] for more details.
      */
     fun getInteractionHistoryUriAsUser(userHandle: UserHandle): Uri
 
@@ -37,17 +47,84 @@ interface AppInteractionRepository {
 
     suspend fun getAccessHistory(context: Context, userHandle: UserHandle): List<AccessHistory>
 
+    /**
+     * Returns a list of all valid agents. See [AppInteractionManager#getValidAgents] for more
+     * details.
+     */
+    suspend fun getValidAgents(): List<String>
+
+    /**
+     * Returns a list of all valid targets. See [AppInteractionManager#getValidTargets] for more
+     * details.
+     */
+    suspend fun getValidTargets(): List<String>
+
+    /**
+     * Checks whether the given agent has access to app interaction of the given target app. See
+     * [AppInteractionManager#getAccessRequestState] for more details.
+     *
+     * @param agentPackageName The package name of the agent.
+     * @param targetPackageName The package name of the target app.
+     * @return The state of the access, one of {@link
+     *   AppInteractionManager#ACCESS_REQUEST_STATE_GRANTED}, {@link
+     *   AppInteractionManager#ACCESS_REQUEST_STATE_DENIED}, or {@link
+     *   AppInteractionManager#ACCESS_REQUEST_STATE_UNREQUESTABLE}.
+     */
+    suspend fun getAccessRequestState(agentPackageName: String, targetPackageName: String): Int
+
+    /**
+     * Returns the access flags for the given agent and target package name. See
+     * [AppInteractionManager#getAccessFlags] for more details.
+     */
+    suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int
+
+    /**
+     * Updates the access flags for the given agent and target package name. See
+     * [AppInteractionManager#updateAccessFlags] for more details.
+     */
+    suspend fun updateAccessFlags(
+        agentPackageName: String,
+        targetPackageName: String,
+        flagMask: Int,
+        flags: Int,
+    )
+
+    /**
+     * Registers the provided [OnAppFunctionAccessChangedListener]. See
+     * [AppInteractionManager#addAccessChangedListener] for more details.
+     *
+     * @param executor The executor to run the listener callbacks on
+     * @param listener The listener to add
+     */
+    fun addAccessChangedListener(executor: Executor, listener: OnAppFunctionAccessChangedListener)
+
+    /**
+     * Unregisters the provided [OnAppFunctionAccessChangedListener]. See
+     * [AppInteractionManager#removeAccessChangedListener] for more details.
+     *
+     * @param listener The listener to remove
+     */
+    fun removeAccessChangedListener(listener: OnAppFunctionAccessChangedListener)
+
     companion object {
         @Volatile private var instance: AppInteractionRepository? = null
 
         /** Returns the singleton instance of [AppInteractionRepository]. */
-        fun getInstance(): AppInteractionRepository =
-            instance ?: synchronized(this) { AppInteractionRepositoryImpl().also { instance = it } }
+        fun getInstance(application: Application): AppInteractionRepository =
+            instance
+                ?: synchronized(this) {
+                    AppInteractionRepositoryImpl(application).also { instance = it }
+                }
+
+        const val DEVICE_SETTINGS_TARGET_PACKAGE_NAME = "android"
     }
 }
 
 /** Implementation of [AppInteractionRepository]. */
-class AppInteractionRepositoryImpl : AppInteractionRepository {
+class AppInteractionRepositoryImpl(
+    application: Application,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : AppInteractionRepository {
     override fun getInteractionHistoryUriAsUser(userHandle: UserHandle): Uri =
         AppInteractionContract.getInteractionHistoryUriAsUser(userHandle)
 
@@ -60,6 +137,61 @@ class AppInteractionRepositoryImpl : AppInteractionRepository {
     ): List<AccessHistory> {
         val uri = getInteractionHistoryUriAsUser(userHandle)
         return queryAccessHistory(context.contentResolver, uri)
+    }
+
+    private val appFunctionManager: AppFunctionManager? =
+        if (Flags.appFunctionAccessApiEnabled()) {
+            application.getSystemService(AppFunctionManager::class.java)
+        } else {
+            null
+        }
+
+    override suspend fun getValidAgents(): List<String> =
+        withContext(dispatcher) { appFunctionManager?.getValidAgents() ?: emptyList() }
+
+    override suspend fun getValidTargets(): List<String> =
+        withContext(dispatcher) { appFunctionManager?.getValidTargets() ?: emptyList() }
+
+    override suspend fun getAccessRequestState(
+        agentPackageName: String,
+        targetPackageName: String,
+    ): Int =
+        withContext(dispatcher) {
+            appFunctionManager?.getAccessRequestState(agentPackageName, targetPackageName)
+                ?: ACCESS_REQUEST_STATE_UNREQUESTABLE
+        }
+
+    override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =
+        withContext(dispatcher) {
+            // API returns 0 if the combination is not valid
+            appFunctionManager?.getAccessFlags(agentPackageName, targetPackageName) ?: 0
+        }
+
+    override suspend fun updateAccessFlags(
+        agentPackageName: String,
+        targetPackageName: String,
+        flagMask: Int,
+        flags: Int,
+    ) {
+        withContext(dispatcher) {
+            appFunctionManager?.updateAccessFlags(
+                agentPackageName,
+                targetPackageName,
+                flagMask,
+                flags,
+            )
+        }
+    }
+
+    override fun addAccessChangedListener(
+        executor: Executor,
+        listener: OnAppFunctionAccessChangedListener,
+    ) {
+        appFunctionManager?.addAccessChangedListener(executor, listener)
+    }
+
+    override fun removeAccessChangedListener(listener: OnAppFunctionAccessChangedListener) {
+        appFunctionManager?.removeAccessChangedListener(listener)
     }
 
     private fun queryAccessHistory(

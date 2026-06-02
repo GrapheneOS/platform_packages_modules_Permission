@@ -158,7 +158,7 @@ class AgentUsageDetailsViewModelFactory(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val packageRepository = PackageRepository.getInstance(app)
-        val appInteractionRepository = AppInteractionRepository.getInstance()
+        val appInteractionRepository = AppInteractionRepository.getInstance(app)
         val useCase = GetAgentUsageDetailsUseCase(appInteractionRepository, packageRepository)
         return AgentUsageDetailsViewModel(
             app,
