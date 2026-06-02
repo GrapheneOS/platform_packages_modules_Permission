@@ -32,6 +32,7 @@ java_library {
         type: "stream",
         include_dirs: [
             "external/protobuf/src",
+            "frameworks/base",
         ],
     },
     srcs: [
