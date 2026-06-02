@@ -24,6 +24,7 @@ import android.annotation.Nullable;
 import android.annotation.UserIdInt;
 import android.annotation.WorkerThread;
 import android.app.AppOpsManager;
+import android.app.SearchManager;
 import android.app.admin.DevicePolicyManager;
 import android.app.role.IOnRoleHoldersChangedListener;
 import android.app.role.IRoleManager;
@@ -129,6 +130,9 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         if (RoleFlags.canManageDefaultNotesRolePackage()) {
             defaultApplicationRoles.add(RoleManager.ROLE_NOTES);
         }
+        if (Flags.searchEngineRoleEnabled()) {
+            defaultApplicationRoles.add(RoleManager.ROLE_SEARCH_ENGINE);
+        }
         DEFAULT_APPLICATION_ROLES = defaultApplicationRoles.toArray(new String[0]);
     }
 
@@ -145,6 +149,9 @@ public class RoleService extends SystemService implements RoleUserState.Callback
 
     @NonNull
     private final AppOpsManager mAppOpsManager;
+
+    @NonNull
+    private final UserManager mUserManager;
 
     @NonNull
     private final Object mLock = new Object();
@@ -201,6 +208,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
         RoleControllerManager.initializeRemoteServiceComponentName(context);
 
         mAppOpsManager = context.getSystemService(AppOpsManager.class);
+        mUserManager = context.getSystemService(UserManager.class);
 
         LocalManagerRegistry.addManager(RoleManagerLocal.class, new Local());
 
@@ -277,15 +285,34 @@ public class RoleService extends SystemService implements RoleUserState.Callback
                             if (DEBUG) {
                                 Log.i(LOG_TAG, "Settings.Global.DEVICE_DEMO_MODE changed.");
                             }
-                            UserManager userManager =
-                                    context.getSystemService(UserManager.class);
-                            List<UserHandle> users = userManager.getUserHandles(true);
+                            List<UserHandle> users = mUserManager.getUserHandles(true);
                             int usersSize = users.size();
                             for (int i = 0; i < usersSize; i++) {
                                 maybeGrantDefaultRolesAsync(users.get(i).getIdentifier());
                             }
                         }
                     });
+        }
+    }
+
+    @Override
+    public void onBootPhase(int phase) {
+        // TODO: b/533427183, when clean up the flag, replace it with SDK_INT_FULL >= CINNAMON_BUN_2
+        if (Flags.searchEngineRoleEnabled()) {
+            if (phase == SystemService.PHASE_SYSTEM_SERVICES_READY) {
+                // Register a listener for search engine role availability changes excluding Wear,
+                // since the role is not available on Wear.
+                Context context = getContext();
+                if (context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
+                    return;
+                }
+
+                SearchManager searchManager = context.getSystemService(SearchManager.class);
+                searchManager.addOnSearchEngineRoleAvailabilityChangedListenerAsUser(
+                        UserHandle.ALL, ForegroundThread.getExecutor(),
+                        user -> maybeGrantDefaultRolesAsync(user.getIdentifier())
+                );
+            }
         }
     }
 
