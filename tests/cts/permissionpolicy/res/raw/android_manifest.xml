@@ -3654,6 +3654,16 @@
         android:description="@string/permdesc_accessLastKnownCellId"
         android:permissionFlags="allowedInPrivateComputeCore" />
 
+    <!-- Permission needed to ensure that only the system process can receive network security
+         events.
+         @FlaggedApi(com.android.internal.telephony.flags.Flags.FLAG_SMS_NETWORK_SECURITY_EVENTS)
+         @hide
+    -->
+    <permission
+        android:name="android.permission.RECEIVE_RADIO_NETWORK_SECURITY_EVENT"
+        android:protectionLevel="signature|privileged"
+        android:featureFlag="com.android.internal.telephony.flags.sms_network_security_events" />
+
     <!-- ================================== -->
     <!-- Permissions for sdcard interaction -->
     <!-- ================================== -->
