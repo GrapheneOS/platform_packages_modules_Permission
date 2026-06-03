@@ -35,9 +35,14 @@ import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.CddTest
+import com.android.compatibility.common.util.SystemUtil
 import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
+import com.android.modules.utils.build.SdkLevel
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Date
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -66,9 +71,11 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     val mCheckFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     @Before
-    fun assumeNotAutoOrTv() {
+    fun setup() {
         Assume.assumeFalse(packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK))
         Assume.assumeFalse(packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE))
+
+        SystemUtil.runShellCommand("am wait-for-broadcast-idle")
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
@@ -82,14 +89,14 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun installedAppStartsWithModeDefault() {
         installPackageWithInstallSourceAndMetadataFromStore(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        waitForMode(AppOpsManager.MODE_DEFAULT)
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
     @Test
     fun givenStoreAppThenIsNotRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromStore(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        waitForMode(AppOpsManager.MODE_DEFAULT)
         runWithShellPermissionIdentity {
             eventually { assertFalse(ecm.isRestricted(APP_PACKAGE_NAME, PROTECTED_SETTING)) }
         }
@@ -99,7 +106,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenLocalAppThenIsRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromLocalFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         runWithShellPermissionIdentity {
             eventually { assertTrue(ecm.isRestricted(APP_PACKAGE_NAME, PROTECTED_SETTING)) }
         }
@@ -109,7 +118,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenDownloadedThenAppIsRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         runWithShellPermissionIdentity {
             eventually { assertTrue(ecm.isRestricted(APP_PACKAGE_NAME, PROTECTED_SETTING)) }
         }
@@ -119,15 +130,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenExplicitlyRestrictedAppThenIsRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromStore(APP_APK_NAME_LATEST)
-        waitForModeDefault()
-        eventually {
-            runWithShellPermissionIdentity {
-                assertEquals(
-                    getAppEcmState(context, appOpsManager, APP_PACKAGE_NAME),
-                    AppOpsManager.MODE_DEFAULT,
-                )
-            }
-        }
+        waitForMode(AppOpsManager.MODE_DEFAULT)
         runWithShellPermissionIdentity {
             eventually { assertFalse(ecm.isRestricted(APP_PACKAGE_NAME, PROTECTED_SETTING)) }
             setAppEcmState(context, appOpsManager, APP_PACKAGE_NAME, AppOpsManager.MODE_ERRORED)
@@ -139,7 +142,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenRestrictedAppThenIsNotRestrictedFromNonProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         runWithShellPermissionIdentity {
             eventually { assertFalse(ecm.isRestricted(APP_PACKAGE_NAME, NON_PROTECTED_SETTING)) }
         }
@@ -149,7 +154,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenRestrictedAppThenClearRestrictionNotAllowedByDefault() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         runWithShellPermissionIdentity {
             eventually { assertFalse(ecm.isClearRestrictionAllowed(APP_PACKAGE_NAME)) }
         }
@@ -159,7 +166,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun givenRestrictedAppWhenClearRestrictionThenNotRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         runWithShellPermissionIdentity {
             eventually { assertTrue(ecm.isRestricted(APP_PACKAGE_NAME, PROTECTED_SETTING)) }
             ecm.setClearRestrictionAllowed(APP_PACKAGE_NAME)
@@ -173,7 +182,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     @Test
     fun createRestrictedSettingDialogIntentReturnsIntent() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
 
         val intent = ecm.createRestrictedSettingDialogIntent(APP_PACKAGE_NAME, PROTECTED_SETTING)
 
@@ -187,7 +198,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         installPackageWithInstallSourceFromDownloadedFileAndAllowHardRestrictedPerms(
             APP_APK_NAME_LATEST
         )
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
         val permissionAndExpectedGrantResults =
             arrayOf(
                 GROUP_2_PERMISSION_1_RESTRICTED to false,
@@ -216,7 +229,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         installPackageWithInstallSourceFromDownloadedFileAndAllowHardRestrictedPerms(
             APP_APK_NAME_LATEST
         )
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
 
         requestAppPermissionsAndAssertResult(
             GROUP_3_PERMISSION_1_UNRESTRICTED to false,
@@ -250,7 +265,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         installPackageWithInstallSourceFromDownloadedFileAndAllowHardRestrictedPerms(
             APP_APK_NAME_LATEST
         )
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
 
         requestAppPermissionsAndAssertResult(
             GROUP_3_PERMISSION_1_UNRESTRICTED to true,
@@ -273,7 +290,9 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         installPackageWithInstallSourceFromDownloadedFileAndAllowHardRestrictedPerms(
             APP_APK_NAME_LATEST
         )
-        waitForModeDefault()
+        val expectedMode =
+            if (hasEcmSecurityFix()) AppOpsManager.MODE_ERRORED else AppOpsManager.MODE_DEFAULT
+        waitForMode(expectedMode)
 
         requestAppPermissionsAndAssertResult(
             GROUP_4_PERMISSION_1_UNRESTRICTED to true,
@@ -309,13 +328,13 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         )
     }
 
-    private fun waitForModeDefault() {
+    private fun waitForMode(mode: Int) {
         eventually {
             runWithShellPermissionIdentity {
                 assertEquals(
-                    "Timed out waiting for package mode to change to MODE_DEFAULT",
+                    "Timed out waiting for package mode to change to $mode",
+                    mode,
                     getAppEcmState(context, appOpsManager, APP_PACKAGE_NAME),
-                    AppOpsManager.MODE_DEFAULT,
                 )
             }
         }
@@ -339,6 +358,26 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
             listOf(GROUP_2_PERMISSION_1_RESTRICTED, GROUP_2_PERMISSION_2_RESTRICTED)
         )
 
+    private fun hasEcmSecurityFix(): Boolean {
+        // Android C and above will have the fix
+        if (SdkLevel.isAtLeastC()) {
+            return true
+        }
+
+        val securityPatchDate = parseDate(Build.VERSION.SECURITY_PATCH)
+        return securityPatchDate?.after(parseDate(LAZY_ECM_STATE_EVALUATION_SECURITY_PATH_DATE))
+            ?: false
+    }
+
+    private fun parseDate(date: String): Date? {
+        try {
+            val dateFormat = SimpleDateFormat("yyyy-MM-dd")
+            return dateFormat.parse(date)
+        } catch (e: ParseException) {
+            return null
+        }
+    }
+
     companion object {
         private const val GROUP_2_PERMISSION_1_RESTRICTED = Manifest.permission.SEND_SMS
         private const val GROUP_2_PERMISSION_2_RESTRICTED = Manifest.permission.READ_SMS
@@ -353,6 +392,8 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
 
         private const val EXEMPT_SETTINGS_RESOURCE_NAME: String =
             "config_enhancedConfirmationModeExemptSettings"
+
+        private const val LAZY_ECM_STATE_EVALUATION_SECURITY_PATH_DATE = "2026-07-01"
 
         @Throws(PackageManager.NameNotFoundException::class)
         private fun setAppEcmState(
