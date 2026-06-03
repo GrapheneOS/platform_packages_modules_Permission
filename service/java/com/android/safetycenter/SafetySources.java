@@ -16,6 +16,7 @@
 
 package com.android.safetycenter;
 
+import android.annotation.Hide;
 import android.safetycenter.SafetySourceData;
 import android.safetycenter.config.SafetySource;
 import android.util.Log;
@@ -24,9 +25,8 @@ import com.android.safetycenter.UserProfileGroup.ProfileType;
 
 /**
  * A helper class to facilitate working with {@link SafetySource} objects.
- *
- * @hide
  */
+@Hide
 public final class SafetySources {
 
     private static final String TAG = "SafetySources";

@@ -20,6 +20,7 @@ import static android.safetycenter.SafetyEvent.SAFETY_EVENT_TYPE_RESOLVING_ACTIO
 
 import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriendlyString;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.UserIdInt;
 import android.app.Notification;
@@ -64,9 +65,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * Safety Center's issues change.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterNotificationSender {
 

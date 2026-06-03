@@ -24,6 +24,7 @@ import static java.util.Collections.unmodifiableSet;
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -76,11 +77,10 @@ public final class SafetyCenterIssue implements Parcelable {
 
     /**
      * All possible severity levels for a {@link SafetyCenterIssue}.
-     *
-     * @hide
      * @see SafetyCenterIssue#getSeverityLevel()
      * @see Builder#setSeverityLevel(int)
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "ISSUE_SEVERITY_LEVEL_",

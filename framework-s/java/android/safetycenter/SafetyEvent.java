@@ -21,6 +21,7 @@ import static android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -75,9 +76,8 @@ public final class SafetyEvent implements Parcelable {
 
     /**
      * Types of safety events that may trigger a set of a safety source's {@link SafetySourceData}.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SAFETY_EVENT_TYPE_"},
             value = {

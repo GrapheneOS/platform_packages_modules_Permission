@@ -21,6 +21,7 @@ import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 
 import static com.android.safetycenter.logging.SafetyCenterStatsdLogger.toSystemEventResult;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.content.Context;
 import android.safetycenter.SafetyCenterData;
@@ -59,9 +60,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  *
  * <p>Data entails what safety sources reported to safety center, including issues, entries,
  * dismissals, errors, in-flight actions, etc.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterDataManager {
 

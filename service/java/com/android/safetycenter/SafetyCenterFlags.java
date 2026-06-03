@@ -18,6 +18,7 @@ package com.android.safetycenter;
 
 import static android.safetycenter.SafetyCenterManager.RefreshReason;
 
+import android.annotation.Hide;
 import android.os.Binder;
 import android.provider.DeviceConfig;
 import android.safetycenter.SafetySourceData;
@@ -39,9 +40,8 @@ import java.util.List;
 
 /**
  * A class to access the Safety Center {@link DeviceConfig} flags.
- *
- * @hide
  */
+@Hide
 public final class SafetyCenterFlags {
 
     private static final String TAG = "SafetyCenterFlags";

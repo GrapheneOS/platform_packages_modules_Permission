@@ -23,6 +23,7 @@ import static android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM;
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -81,9 +82,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible safety source types.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SAFETY_SOURCE_TYPE_"},
             value = {
@@ -113,9 +113,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible profile configurations for a safety source.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"PROFILE_"},
             value = {PROFILE_NONE, PROFILE_PRIMARY, PROFILE_ALL})
@@ -142,9 +141,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible initial display states for a dynamic safety source.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"INITIAL_DISPLAY_STATE_"},
             value = {

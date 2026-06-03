@@ -16,6 +16,7 @@
 
 package com.android.safetycenter.notifications;
 
+import android.annotation.Hide;
 import android.app.NotificationChannel;
 import android.app.NotificationChannelGroup;
 import android.app.NotificationManager;
@@ -36,9 +37,8 @@ import java.util.List;
 
 /**
  * Class responsible for creating and updating Safety Center's notification channels.
- *
- * @hide
  */
+@Hide
 public final class SafetyCenterNotificationChannels {
 
     private static final String TAG = "SafetyCenterNC";

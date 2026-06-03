@@ -19,6 +19,7 @@ package android.app.role;
 import android.Manifest;
 import android.annotation.CallbackExecutor;
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -250,9 +251,7 @@ public final class RoleManager {
     @SystemApi
     public static final String ROLE_DEVICE_CONTROLLER = "android.app.role.DEVICE_CONTROLLER";
 
-    /**
-     * @hide
-     */
+    @Hide
     @IntDef(flag = true, value = { MANAGE_HOLDERS_FLAG_DONT_KILL_APP })
     @Retention(RetentionPolicy.SOURCE)
     public @interface ManageHoldersFlags {}
@@ -269,25 +268,22 @@ public final class RoleManager {
      * For apps targeting Android V and above, several methods are now user-handle-aware, which
      * means they use the user contained within the context. For apps targeting an SDK version
      * <em>below</em> this, the user of the calling process will be used.
-     *
-     * @hide
      */
+    @Hide
     @ChangeId
     @EnabledSince(targetSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM)
     public static final long ROLE_MANAGER_USER_HANDLE_AWARE = 303742236L;
 
     /**
      * The action used to request user approval of a role for an application.
-     *
-     * @hide
      */
+    @Hide
     public static final String ACTION_REQUEST_ROLE = "android.app.role.action.REQUEST_ROLE";
 
     /**
      * The permission required to manage records of role holders in {@link RoleManager} directly.
-     *
-     * @hide
      */
+    @Hide
     public static final String PERMISSION_MANAGE_ROLES_FROM_CONTROLLER =
             "com.android.permissioncontroller.permission.MANAGE_ROLES_FROM_CONTROLLER";
 
@@ -337,9 +333,8 @@ public final class RoleManager {
      *
      * @param context the {@link Context}
      * @param service the {@link IRoleManager} service
-     *
-     * @hide
      */
+    @Hide
     public RoleManager(@NonNull Context context, @NonNull IRoleManager service) {
         mContext = context;
         mService = service;

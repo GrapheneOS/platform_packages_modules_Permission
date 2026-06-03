@@ -16,6 +16,7 @@
 
 package com.android.safetycenter;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 
 import com.android.safetycenter.notifications.SafetyCenterNotificationSender;
@@ -27,9 +28,8 @@ import javax.annotation.concurrent.NotThreadSafe;
 /**
  * Knows how to update classes that need to know about any change in SafetyCenter data, which in
  * this context entails any state change that happened in the data subpackage.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterDataChangeNotifier {
 

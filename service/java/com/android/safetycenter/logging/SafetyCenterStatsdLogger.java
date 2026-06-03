@@ -79,6 +79,7 @@ import static com.android.safetycenter.UserProfileGroup.PROFILE_TYPE_PRIMARY;
 import static com.android.safetycenter.UserProfileGroup.PROFILE_TYPE_PRIVATE;
 
 import android.annotation.ElapsedRealtimeLong;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.safetycenter.SafetyCenterManager;
 import android.safetycenter.SafetyCenterManager.RefreshRequestType;
@@ -104,9 +105,8 @@ import java.time.Duration;
 /**
  * Marshalls and writes statsd atoms. Contains implementation details of how atom parameters are
  * encoded and provides a better-typed interface for other classes to call.
- *
- * @hide
  */
+@Hide
 public final class SafetyCenterStatsdLogger {
 
     private static final String TAG = "SafetyCenterStatsdLog";
@@ -120,9 +120,8 @@ public final class SafetyCenterStatsdLogger {
 
     /**
      * The different results for a system event reported by Safety Center.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SAFETY_CENTER_SYSTEM_EVENT_REPORTED__RESULT__"},
             value = {
@@ -135,9 +134,8 @@ public final class SafetyCenterStatsdLogger {
 
     /**
      * The different results for a system event reported by Safety Center.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SAFETY_SOURCE_STATE_COLLECTED__SOURCE_STATE__"},
             value = {

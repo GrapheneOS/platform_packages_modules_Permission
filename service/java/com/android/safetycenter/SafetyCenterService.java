@@ -36,6 +36,7 @@ import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriend
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.app.PendingIntent;
@@ -100,9 +101,8 @@ import java.util.List;
 
 /**
  * Service for the safety center.
- *
- * @hide
  */
+@Hide
 @Keep
 public final class SafetyCenterService extends SystemService {
 

@@ -24,6 +24,7 @@ import static com.android.internal.util.Preconditions.checkArgument;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -94,10 +95,9 @@ public final class SafetySourceIssue implements Parcelable {
      *
      * <p>An issue can only have one associated category. If the issue relates to multiple areas of
      * safety, then choose the closest area or default to {@link #ISSUE_CATEGORY_GENERAL}.
-     *
-     * @hide
      * @see Builder#setIssueCategory(int)
      */
+    @Hide
     @IntDef(
             prefix = {"ISSUE_CATEGORY_"},
             value = {
@@ -136,10 +136,9 @@ public final class SafetySourceIssue implements Parcelable {
      *
      * <p>The notification behavior of a {@link SafetySourceIssue} determines if and when Safety
      * Center should notify the user about it.
-     *
-     * @hide
      * @see Builder#setNotificationBehavior(int)
      */
+    @Hide
     @IntDef(
             prefix = {"NOTIFICATION_BEHAVIOR_"},
             value = {
@@ -191,10 +190,9 @@ public final class SafetySourceIssue implements Parcelable {
      * <p>If the issue does not need to be resolved manually by the user, it is possible not to
      * provide any {@link Action}. However, this may still be desirable to e.g. to "learn more"
      * about it or acknowledge it.
-     *
-     * @hide
      * @see Builder#setIssueActionability(int)
      */
+    @Hide
     @IntDef(
             prefix = {"ISSUE_ACTIONABILITY_"},
             value = {

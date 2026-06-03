@@ -18,6 +18,7 @@ package com.android.safetycenter.logging;
 
 import static com.android.permission.PermissionStatsLog.SAFETY_STATE;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.app.StatsManager;
 import android.app.StatsManager.StatsPullAtomCallback;
@@ -50,9 +51,8 @@ import java.util.List;
  * <p>Whenever that atom, which describes the overall Safety Center, is pulled this class also
  * separately writes one {@code SAFETY_SOURCE_STATE_COLLECTED} atom for each active source (per
  * profile).
- *
- * @hide
  */
+@Hide
 public final class SafetyCenterPullAtomCallback implements StatsPullAtomCallback {
 
     private static final String TAG = "SafetyCenterPullAtom";

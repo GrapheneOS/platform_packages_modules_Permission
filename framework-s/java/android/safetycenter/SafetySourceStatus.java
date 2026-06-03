@@ -23,6 +23,7 @@ import static com.android.internal.util.Preconditions.checkArgument;
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -236,9 +237,8 @@ public final class SafetySourceStatus implements Parcelable {
 
         /**
          * All possible icons which can be displayed in an {@link IconAction}.
-         *
-         * @hide
          */
+        @Hide
         @IntDef(
                 prefix = {"ICON_TYPE_"},
                 value = {

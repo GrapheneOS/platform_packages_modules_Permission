@@ -18,6 +18,7 @@ package com.android.safetycenter;
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.UserIdInt;
 import android.content.Context;
@@ -39,9 +40,8 @@ import java.util.Objects;
 /**
  * A class that represent all the enabled profiles (profile parent and managed profile(s))
  * associated with a user id.
- *
- * @hide
  */
+@Hide
 //TODO(b/286539356) Do not expose the private profile when it's not running.
 public final class UserProfileGroup {
 

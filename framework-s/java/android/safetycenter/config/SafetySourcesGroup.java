@@ -22,6 +22,7 @@ import static android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -89,9 +90,8 @@ public final class SafetySourcesGroup implements Parcelable {
 
     /**
      * All possible types for a safety sources group.
-     *
-     * @hide
      */
+    @Hide
     @SuppressLint("UniqueConstants") // Intentionally renaming the COLLAPSIBLE and RIGID constants.
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
@@ -119,9 +119,8 @@ public final class SafetySourcesGroup implements Parcelable {
 
     /**
      * All possible stateless icon types for a safety sources group.
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "STATELESS_ICON_TYPE_",

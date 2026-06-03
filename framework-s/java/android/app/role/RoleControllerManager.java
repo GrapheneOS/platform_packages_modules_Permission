@@ -18,6 +18,7 @@ package android.app.role;
 
 import android.Manifest;
 import android.annotation.CallbackExecutor;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.RequiresPermission;
 import android.content.ComponentName;
@@ -44,9 +45,8 @@ import java.util.function.Consumer;
 
 /**
  * Interface for communicating with the role controller.
- *
- * @hide
  */
+@Hide
 public class RoleControllerManager {
 
     /**
@@ -83,9 +83,8 @@ public class RoleControllerManager {
      * PackageManagerService lock in constructor.
      *
      * @see #createWithInitializedRemoteServiceComponentName(Handler, Context)
-     *
-     * @hide
      */
+    @Hide
     public static void initializeRemoteServiceComponentName(@NonNull Context context) {
         sRemoteServiceComponentName = getRemoteServiceComponentName(context);
     }
@@ -95,9 +94,8 @@ public class RoleControllerManager {
      * name so that we can avoid acquiring the PackageManagerService lock in constructor.
      *
      * @see #initializeRemoteServiceComponentName(Context)
-     *
-     * @hide
      */
+    @Hide
     @NonNull
     public static RoleControllerManager createWithInitializedRemoteServiceComponentName(
             @NonNull Handler handler, @NonNull Context context) {
@@ -127,9 +125,7 @@ public class RoleControllerManager {
         }
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     public RoleControllerManager(@NonNull Context context) {
         this(getRemoteServiceComponentName(context), new Handler(Looper.getMainLooper()), context);
     }
@@ -145,9 +141,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onGrantDefaultRoles()
-     *
-     * @hide
      */
+    @Hide
     public void grantDefaultRoles(@NonNull @CallbackExecutor Executor executor,
             @NonNull Consumer<Boolean> callback) {
         AndroidFuture<Boolean> operation = mRemoteService.postAsync(service -> {
@@ -160,9 +155,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onAddRoleHolder(String, String, int)
-     *
-     * @hide
      */
+    @Hide
     public void onAddRoleHolder(@NonNull String roleName, @NonNull String packageName,
             @RoleManager.ManageHoldersFlags int flags, @NonNull RemoteCallback callback) {
         AndroidFuture<Boolean> operation = mRemoteService.postAsync(service -> {
@@ -176,9 +170,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onRemoveRoleHolder(String, String, int)
-     *
-     * @hide
      */
+    @Hide
     public void onRemoveRoleHolder(@NonNull String roleName, @NonNull String packageName,
             @RoleManager.ManageHoldersFlags int flags, @NonNull RemoteCallback callback) {
         AndroidFuture<Boolean> operation = mRemoteService.postAsync(service -> {
@@ -192,9 +185,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onClearRoleHolders(String, int)
-     *
-     * @hide
      */
+    @Hide
     public void onClearRoleHolders(@NonNull String roleName,
             @RoleManager.ManageHoldersFlags int flags, @NonNull RemoteCallback callback) {
         AndroidFuture<Boolean> operation = mRemoteService.postAsync(service -> {
@@ -207,9 +199,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onIsApplicationVisibleForRole(String, String)
-     *
-     * @hide
      */
+    @Hide
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     public void isApplicationVisibleForRole(@NonNull String roleName, @NonNull String packageName,
             @NonNull @CallbackExecutor Executor executor, @NonNull Consumer<Boolean> callback) {
@@ -224,9 +215,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onIsRoleVisible(String)
-     *
-     * @hide
      */
+    @Hide
     @RequiresPermission(Manifest.permission.MANAGE_ROLE_HOLDERS)
     public void isRoleVisible(@NonNull String roleName,
             @NonNull @CallbackExecutor Executor executor, @NonNull Consumer<Boolean> callback) {
@@ -240,9 +230,8 @@ public class RoleControllerManager {
 
     /**
      * @see RoleControllerService#onGrantDefaultRoles()
-     *
-     * @hide
      */
+    @Hide
     public void getLegacyFallbackDisabledRoles(@NonNull @CallbackExecutor Executor executor,
             @NonNull Consumer<List<String>> callback) {
         mRemoteService.postAsync(service -> {

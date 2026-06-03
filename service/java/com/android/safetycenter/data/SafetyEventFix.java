@@ -19,6 +19,7 @@ package com.android.safetycenter.data;
 import static android.safetycenter.SafetyEvent.SAFETY_EVENT_TYPE_RESOLVING_ACTION_SUCCEEDED;
 import static android.safetycenter.SafetyEvent.SAFETY_EVENT_TYPE_SOURCE_STATE_CHANGED;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.safetycenter.SafetyEvent;
 import android.safetycenter.SafetySourceData;
@@ -35,9 +36,8 @@ import java.util.List;
 /**
  * Works around sources sending unexpected {@link SafetyEvent}s by optionally replacing them using
  * heuristics based on the incoming {@link SafetySourceData} and Safety Center's current state.
- *
- * @hide
  */
+@Hide
 public final class SafetyEventFix {
 
     private static final String TAG = "SafetyEventFix";

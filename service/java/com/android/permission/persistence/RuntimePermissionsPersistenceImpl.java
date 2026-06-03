@@ -16,6 +16,7 @@
 
 package com.android.permission.persistence;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.ApexEnvironment;
@@ -49,8 +50,8 @@ import java.util.Map;
  * Persistence implementation for runtime permissions.
  *
  * TODO(b/147914847): Remove @hide when it becomes the default.
- * @hide
  */
+@Hide
 public class RuntimePermissionsPersistenceImpl implements RuntimePermissionsPersistence {
 
     private static final String LOG_TAG = RuntimePermissionsPersistenceImpl.class.getSimpleName();

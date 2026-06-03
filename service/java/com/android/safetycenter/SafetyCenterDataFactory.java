@@ -26,6 +26,7 @@ import static com.android.safetycenter.internaldata.SafetyCenterBundles.STATIC_E
 
 import static java.util.Collections.emptyList;
 
+import android.annotation.Hide;
 import android.annotation.TargetApi;
 import android.annotation.UserIdInt;
 import android.app.PendingIntent;
@@ -80,9 +81,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * with Safety Center listeners, including PermissionController.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterDataFactory {
 

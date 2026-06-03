@@ -16,6 +16,7 @@
 
 package com.android.safetycenter.data;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.content.Context;
 import android.safetycenter.SafetySourceData;
@@ -27,9 +28,8 @@ import com.android.safetycenter.SafetyCenterConfigReader;
 
 /**
  * Applies various workarounds and fixes to {@link SafetySourceData} as it's received.
- *
- * @hide
  */
+@Hide
 public final class SafetySourceDataFix {
 
     private final DefaultActionOverrideFix mDefaultActionOverrideFix;

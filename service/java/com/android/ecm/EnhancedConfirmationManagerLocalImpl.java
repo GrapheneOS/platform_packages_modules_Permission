@@ -16,13 +16,14 @@
 
 package com.android.ecm;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.TargetApi;
 import android.os.Build;
 import android.permission.flags.Flags;
 import android.telecom.Call;
 
-/** @hide */
+@Hide
 @TargetApi(Build.VERSION_CODES.BAKLAVA)
 class EnhancedConfirmationManagerLocalImpl implements EnhancedConfirmationManagerLocal {
 

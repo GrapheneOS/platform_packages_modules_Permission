@@ -598,7 +598,6 @@ public final class AppPermissionGroup implements Comparable<AppPermissionGroup> 
     }
 
     /**
-     * @hide
      * @return The resource Id of the request string.
      */
     public @StringRes int getRequest() {
