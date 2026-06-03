@@ -19,6 +19,7 @@ package com.android.permissioncontroller.permission.ui.wear
 import android.icu.text.MessageFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material.Text
 import com.android.permissioncontroller.R
@@ -56,14 +57,17 @@ fun WearUnusedAppsScreen(viewModel: WearUnusedAppsViewModel) {
             }
             for (unusedAppChip in unusedAppChips.value[period]!!.values) {
                 item {
-                    WearPermissionButton(
-                        label = unusedAppChip.label,
-                        secondaryLabel = unusedAppChip.summary,
-                        iconBuilder =
+                    val iconBuilder =
+                        remember(unusedAppChip.icon, unusedAppChip.contentDescription) {
                             unusedAppChip.icon?.let {
                                 WearPermissionIconBuilder.builder(it)
                                     .contentDescription(unusedAppChip.contentDescription)
-                            },
+                            }
+                        }
+                    WearPermissionButton(
+                        label = unusedAppChip.label,
+                        secondaryLabel = unusedAppChip.summary,
+                        iconBuilder = iconBuilder,
                         onClick = unusedAppChip.onClick,
                     )
                 }
@@ -107,8 +111,9 @@ private fun posByPeriod(period: UnusedPeriod) =
     }
 
 @Composable
-private fun categoryTitleByPeriod(period: UnusedPeriod) =
-    MessageFormat.format(
-        stringResource(R.string.last_opened_category_title),
-        mapOf("count" to period.months),
-    )
+private fun categoryTitleByPeriod(period: UnusedPeriod): String {
+    val pattern = stringResource(R.string.last_opened_category_title)
+    return remember(pattern, period.months) {
+        MessageFormat.format(pattern, mapOf("count" to period.months))
+    }
+}
