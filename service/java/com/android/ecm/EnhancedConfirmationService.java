@@ -290,11 +290,13 @@ public class EnhancedConfirmationService extends SystemService {
             mAppOpsManager = context.getSystemService(AppOpsManager.class);
         }
 
+        @Override
         public boolean isRestricted(@NonNull String packageName, @NonNull String settingIdentifier,
                 @UserIdInt int userId) {
             return getRestrictionReason(packageName, settingIdentifier, userId) != null;
         }
 
+        @Override
         public String getRestrictionReason(@NonNull String packageName,
                 @NonNull String settingIdentifier,
                 @UserIdInt int userId) {
@@ -326,6 +328,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public void clearRestriction(@NonNull String packageName, @UserIdInt int userId) {
             enforcePermissions("clearRestriction", userId);
             if (!UserUtils.isUserExistent(userId, getContext())) {
@@ -348,6 +351,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public boolean isClearRestrictionAllowed(@NonNull String packageName,
                 @UserIdInt int userId) {
             enforcePermissions("isClearRestrictionAllowed", userId);
@@ -365,6 +369,7 @@ public class EnhancedConfirmationService extends SystemService {
             }
         }
 
+        @Override
         public void setClearRestrictionAllowed(@NonNull String packageName, @UserIdInt int userId) {
             enforcePermissions("setClearRestrictionAllowed", userId);
             if (!UserUtils.isUserExistent(userId, getContext())) {
