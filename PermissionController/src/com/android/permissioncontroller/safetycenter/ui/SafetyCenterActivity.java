@@ -64,7 +64,6 @@ import androidx.preference.PreferenceFragmentCompat;
 import com.android.permissioncontroller.Constants;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
-import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.permissioncontroller.safetycenter.ui.model.PrivacyControlsViewModel.Pref;
 import com.android.settingslib.activityembedding.ActivityEmbeddingUtils;
@@ -311,8 +310,7 @@ public final class SafetyCenterActivity extends CollapsingToolbarBaseActivity
     /** Whether to redirect to the new Safety Center UI in Settings. */
     private boolean isSettingsUiRedirectionSupported() {
         // This is a mainline flag which effect we want to limit to new SDKs.
-        return Flags.supportNewSafetyCenterUiInSettings()
-                && VERSION.SDK_INT > VERSION_CODES.BAKLAVA;
+        return VERSION.SDK_INT > VERSION_CODES.BAKLAVA;
     }
 
     private boolean maybeRedirectIntoTwoPaneSettings() {
