@@ -30,6 +30,7 @@ import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import android.util.Log
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -374,11 +375,13 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
             val dateFormat = SimpleDateFormat("yyyy-MM-dd")
             return dateFormat.parse(date)
         } catch (e: ParseException) {
+            Log.e(LOG_TAG, "Failed to parse security patch date: $date", e)
             return null
         }
     }
 
     companion object {
+        private const val LOG_TAG = "EcmTest"
         private const val GROUP_2_PERMISSION_1_RESTRICTED = Manifest.permission.SEND_SMS
         private const val GROUP_2_PERMISSION_2_RESTRICTED = Manifest.permission.READ_SMS
         private const val GROUP_3_PERMISSION_1_UNRESTRICTED =
