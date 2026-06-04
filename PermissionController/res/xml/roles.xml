@@ -660,6 +660,7 @@
             <permission name="android.permission.RECEIVE_SENSITIVE_NOTIFICATIONS" minSdkVersion="35"/>
             <permission name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT" minSdkVersion="35" />
             <permission name="android.permission.GET_INTENT_SENDER_INTENT" minSdkVersion="37" />
+            <permission name="android.permission.WIFI_ACCESS_COEX_UNSAFE_CHANNELS" minSdkVersion="37.1" />
         </permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
