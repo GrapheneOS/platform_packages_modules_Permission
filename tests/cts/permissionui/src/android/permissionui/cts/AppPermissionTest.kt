@@ -18,12 +18,9 @@ package android.permissionui.cts
 
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission_group.SMS
-import android.app.AppOpsManager
 import android.os.Build
-import android.os.Process
 import android.permission.flags.Flags
 import android.platform.test.annotations.RequiresFlagsEnabled
-import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.provider.DeviceConfig
 import android.provider.Settings
@@ -33,11 +30,8 @@ import androidx.test.filters.SdkSuppress
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 import com.android.compatibility.common.util.DeviceConfigStateChangerRule
-import com.android.compatibility.common.util.SystemUtil.eventually
-import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import com.android.modules.utils.build.SdkLevel
 import com.google.common.truth.Truth
-import org.junit.Assert.assertEquals
 import org.junit.Assume
 import org.junit.Before
 import org.junit.Rule
@@ -54,11 +48,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
             context,
             DeviceConfig.NAMESPACE_PRIVACY,
             PERMISSION_RATIONALE_ENABLED,
-            true.toString()
+            true.toString(),
         )
 
-    @get:Rule
-    val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     @Before
     fun setup() {
@@ -127,8 +120,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(android.content.pm.Flags.FLAG_ASL_IN_APK_APP_METADATA_SOURCE)
     @Test
     fun showPermissionRationaleContainer_withInstallSourceAndNoMetadata_packageSourceUnspecified() {
@@ -140,8 +135,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(android.content.pm.Flags.FLAG_ASL_IN_APK_APP_METADATA_SOURCE)
     @Test
     fun showPermissionRationaleContainer_withInstallSourceAndNoMetadata_packageSourceStore() {
@@ -152,8 +149,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(android.content.pm.Flags.FLAG_ASL_IN_APK_APP_METADATA_SOURCE)
     @Test
     fun showPermissionRationaleContainer_withInstallSourceAndNoMetadata_packageSourceLocalFile() {
@@ -164,8 +163,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(android.content.pm.Flags.FLAG_ASL_IN_APK_APP_METADATA_SOURCE)
     @Test
     fun showPermissionRationaleContainer_withInstallSourceAndNoMetadata_packageSourceDownloadedFile() {
@@ -176,8 +177,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(android.content.pm.Flags.FLAG_ASL_IN_APK_APP_METADATA_SOURCE)
     @Test
     fun showPermissionRationaleContainer_withInstallSourceAndNoMetadata_packageSourceOther() {
@@ -278,8 +281,10 @@ class AppPermissionTest : BaseUsePermissionTest() {
         assertAppPermissionRationaleContainerIsVisible(false)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
     @Test
     fun installFromTrustedSource_enabledAllowRadioButtonAndIfClickedAndChecked() {
@@ -292,17 +297,16 @@ class AppPermissionTest : BaseUsePermissionTest() {
         pressBack()
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
     @Test
     fun installFromDownloadedFile_disabledAllowRadioButtonAndIfClickedAndRestrictedSettingDialog_SMSPermGroup() {
         installPackageWithInstallSourceFromDownloadedFileAndAllowHardRestrictedPerms(
             APP_APK_NAME_LATEST
         )
-
-        // TODO: b/388960315 - Remove wait after addressing race condition
-        waitForModeDefault(APP_PACKAGE_NAME)
 
         navigateToIndividualPermissionSetting(SMS)
 
@@ -313,14 +317,14 @@ class AppPermissionTest : BaseUsePermissionTest() {
         pressBack()
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM, codeName =
-    "VanillaIceCream")
+    @SdkSuppress(
+        minSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
+        codeName = "VanillaIceCream",
+    )
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
     @Test
     fun installFromLocalFile_disabledAllowRadioButtonAndIfClickedAndRestrictedSettingDialog_SMSPermGroup() {
         installPackageWithInstallSourceAndMetadataFromLocalFile(APP_APK_NAME_LATEST)
-        // TODO: b/388960315 - Remove wait after addressing race condition
-        waitForModeDefault(APP_PACKAGE_NAME)
 
         navigateToIndividualPermissionSetting(SMS)
 
@@ -332,8 +336,7 @@ class AppPermissionTest : BaseUsePermissionTest() {
     }
 
     private fun assertAllowButtonIsEnabledAndClickAndChecked() {
-        waitFindObject(By.res(ALLOW_RADIO_BUTTON).enabled(true).checked(false))
-            .click()
+        waitFindObject(By.res(ALLOW_RADIO_BUTTON).enabled(true).checked(false)).click()
         waitFindObject(By.res(ALLOW_RADIO_BUTTON).checked(true))
     }
 
@@ -347,35 +350,13 @@ class AppPermissionTest : BaseUsePermissionTest() {
     private fun assertAppPermissionRationaleContainerIsVisible(expected: Boolean) {
         findView(
             By.text(getPermissionControllerString(APP_PERMISSION_RATIONALE_TITLE_TEXT)),
-            expected
+            expected,
         )
-    }
-
-    private fun waitForModeDefault(packageName: String) {
-        val appOpsManager = context.getSystemService(AppOpsManager::class.java)!!
-        eventually {
-            val uid = context.packageManager.getApplicationInfoAsUser(
-                packageName,
-                /* flags */ 0,
-                Process.myUserHandle()
-            ).uid
-            runWithShellPermissionIdentity {
-                assertEquals(
-                    "Timed out waiting for package mode to change to MODE_DEFAULT",
-                    appOpsManager.checkOpNoThrow(
-                        AppOpsManager.OPSTR_ACCESS_RESTRICTED_SETTINGS,
-                        uid,
-                        packageName,
-                    ),
-                    AppOpsManager.MODE_DEFAULT,
-                )
-            }
-        }
     }
 
     companion object {
         private const val PERMISSION_RATIONALE_ENABLED = "permission_rationale_enabled"
-        private val ENHANCED_CONFIRMATION_DIALOG_SELECTOR = By.res(
-            "com.android.permissioncontroller:id/enhanced_confirmation_dialog_title")
+        private val ENHANCED_CONFIRMATION_DIALOG_SELECTOR =
+            By.res("com.android.permissioncontroller:id/enhanced_confirmation_dialog_title")
     }
 }
