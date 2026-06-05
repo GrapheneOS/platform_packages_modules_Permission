@@ -60,6 +60,7 @@ import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.compatibility.common.util.SystemUtil.runShellCommand
 import com.android.compatibility.common.util.SystemUtil.runShellCommandOrThrow
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
+import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2
 import com.android.compatibility.common.util.UserHelper
 import com.android.modules.utils.build.SdkLevel
@@ -72,6 +73,7 @@ import java.util.regex.Pattern
 import org.junit.After
 import org.junit.Assert
 import org.junit.Assert.assertEquals
+import org.junit.Assert.fail
 import org.junit.Assert.assertNotEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -316,7 +318,31 @@ abstract class BasePermissionTest {
         }
     }
 
+    /**
+     * WARNING: This method adopts and drops shell permission identity.
+     * Do not call this while holding shell permissions.
+     */
     protected fun uninstallPackage(packageName: String, requireSuccess: Boolean = true) {
+        val isInstalled = callWithShellPermissionIdentity {
+            try {
+                packageManager.getPackageInfo(
+                    packageName,
+                    PackageManager.MATCH_DIRECT_BOOT_AWARE or
+                        PackageManager.MATCH_DIRECT_BOOT_UNAWARE or
+                        PackageManager.MATCH_KNOWN_PACKAGES
+                )
+                true
+            } catch (e: PackageManager.NameNotFoundException) {
+                false
+            }
+        }
+        if (!isInstalled) {
+            if (requireSuccess) {
+                fail("Package $packageName was not installed, but requireSuccess was true")
+            }
+            return
+        }
+
         val output = runShellCommand("pm uninstall $packageName").trim()
         if (requireSuccess) {
             assertEquals("Success", output)
