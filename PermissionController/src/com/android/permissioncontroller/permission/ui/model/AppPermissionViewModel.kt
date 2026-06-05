@@ -608,6 +608,7 @@ class AppPermissionViewModel(
                         ) != null
                     ) {
                         allowedState.isEnabled = false
+                        allowedForCompatibilityState.isEnabled = false
                     }
                     if (group.foreground.isPolicyFixed || group.foreground.isSystemFixed) {
                         allowedState.isEnabled = false
