@@ -324,6 +324,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                 )
             }
 
+            adjustSnapshotTimesIfClockJumpDetected(context.sharedPreferences)
             setSystemTimeSnapshots(context.sharedPreferences)
 
             // If this user is a profile, then its hibernation/auto-revoke will be handled by the
@@ -863,12 +864,7 @@ fun getStartTimeOfUnusedAppTracking(sharedPreferences: SharedPreferences): Long 
         return actualSystemTime
     }
 
-    val diffSystemTime = getSystemTime(sharedPreferences).diffSystemTime
-    // If the value stored is older than a day adjust start time.
-    // Use Math.abs to handle both forward and backward system clock jumps (time-travel bypass).
-    if (Math.abs(diffSystemTime) > ONE_DAY_MS) {
-        adjustSnapshotTimes(sharedPreferences)
-    }
+    adjustSnapshotTimesIfClockJumpDetected(sharedPreferences)
     return sharedPreferences.getLong(
         PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
         SNAPSHOT_UNINITIALIZED,
@@ -888,6 +884,14 @@ private fun maybeInitStartTimeUnusedAppTracking(sharedPreferences: SharedPrefere
             .edit()
             .putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING, systemTimeSnapshot)
             .apply()
+    }
+}
+
+private fun adjustSnapshotTimesIfClockJumpDetected(sharedPreferences: SharedPreferences) {
+    val systemTime = getSystemTime(sharedPreferences)
+    if (Math.abs(systemTime.diffSystemTime) > ONE_DAY_MS) {
+        DumpableLog.i(LOG_TAG, "Clock jump detected! Adjusting snapshots.")
+        adjustSnapshotTimes(sharedPreferences)
     }
 }
 
