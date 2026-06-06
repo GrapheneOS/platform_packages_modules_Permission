@@ -2,6 +2,10 @@
 # RoleParser.applyJarjarTransform(), by adding NO_IFTTT=reason to your commit
 # message.
 # LINT.IfChange
+rule android.app.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.Flags com.android.permission.jarjar.@0
 rule android.app.admin.flags.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.admin.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.admin.flags.FeatureFlags com.android.permission.jarjar.@0
@@ -10,6 +14,18 @@ rule android.app.appfunctions.flags.*FeatureFlags* com.android.permission.jarjar
 rule android.app.appfunctions.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.appfunctions.flags.FeatureFlags com.android.permission.jarjar.@0
 rule android.app.appfunctions.flags.Flags com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.contentsafety.flags.Flags com.android.permission.jarjar.@0
+rule android.app.privatecompute.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.privatecompute.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.privatecompute.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.privatecompute.flags.Flags com.android.permission.jarjar.@0
+rule android.app.supervision.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.supervision.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.supervision.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.supervision.flags.Flags com.android.permission.jarjar.@0
 rule android.companion.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.companion.FeatureFlags* com.android.permission.jarjar.@0
 rule android.companion.FeatureFlags com.android.permission.jarjar.@0
@@ -22,6 +38,10 @@ rule android.content.pm.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.content.pm.FeatureFlags* com.android.permission.jarjar.@0
 rule android.content.pm.FeatureFlags com.android.permission.jarjar.@0
 rule android.content.pm.Flags com.android.permission.jarjar.@0
+rule android.hardware.biometrics.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.hardware.biometrics.FeatureFlags* com.android.permission.jarjar.@0
+rule android.hardware.biometrics.FeatureFlags com.android.permission.jarjar.@0
+rule android.hardware.biometrics.Flags com.android.permission.jarjar.@0
 rule android.os.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.os.FeatureFlags* com.android.permission.jarjar.@0
 rule android.os.FeatureFlags com.android.permission.jarjar.@0
@@ -31,8 +51,27 @@ rule android.permission.flags.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.permission.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.permission.flags.FeatureFlags com.android.permission.jarjar.@0
 rule android.permission.flags.Flags com.android.permission.jarjar.@0
+rule android.security.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.security.FeatureFlags* com.android.permission.jarjar.@0
+rule android.security.FeatureFlags com.android.permission.jarjar.@0
+rule android.security.Flags com.android.permission.jarjar.@0
+rule android.telecom.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.telecom.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.telecom.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.telecom.flags.Flags com.android.permission.jarjar.@0
 rule android.util.IndentingPrintWriter com.android.permission.jarjar.@0
-rule com.android.internal.** com.android.permission.jarjar.@0
+rule android.view.contentprotection.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.view.contentprotection.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.view.contentprotection.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.view.contentprotection.flags.Flags com.android.permission.jarjar.@0
+rule com.android.input.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule com.android.input.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule com.android.input.flags.FeatureFlags com.android.permission.jarjar.@0
+rule com.android.input.flags.Flags com.android.permission.jarjar.@0
+# com.android.internal.** cannot be jarjared altogether because of its
+# flagging lib.
+rule com.android.internal.infra.** com.android.permission.jarjar.@0
+rule com.android.internal.util.** com.android.permission.jarjar.@0
 rule com.android.modules.** com.android.permission.jarjar.@0
 rule com.android.permission.flags.*FeatureFlags* com.android.permission.jarjar.@0
 rule com.android.permission.flags.FeatureFlags* com.android.permission.jarjar.@0
@@ -60,4 +99,14 @@ rule com.android.server.telecom.flags.*FeatureFlags* com.android.permission.jarj
 rule com.android.server.telecom.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule com.android.server.telecom.flags.FeatureFlags com.android.permission.jarjar.@0
 rule com.android.server.telecom.flags.Flags com.android.permission.jarjar.@0
+rule android.media.audio.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.media.audio.FeatureFlags* com.android.permission.jarjar.@0
+rule android.media.audio.FeatureFlags com.android.permission.jarjar.@0
+rule android.media.audio.Flags com.android.permission.jarjar.@0
+# com.android.internal.** cannot be jarjared altogether because of its
+# flagging lib.
+rule com.android.internal.telephony.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule com.android.internal.telephony.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule com.android.internal.telephony.flags.FeatureFlags com.android.permission.jarjar.@0
+rule com.android.internal.telephony.flags.Flags com.android.permission.jarjar.@0
 # LINT.ThenChange(PermissionController/role-controller/java/com/android/role/controller/model/RoleParser.java:applyJarjarTransform)

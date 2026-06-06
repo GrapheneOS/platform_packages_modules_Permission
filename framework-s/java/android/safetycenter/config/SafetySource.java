@@ -23,6 +23,7 @@ import static android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM;
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -46,8 +47,6 @@ import java.util.Set;
 
 /**
  * Data class used to represent the initial configuration of a safety source.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -83,9 +82,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible safety source types.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SAFETY_SOURCE_TYPE_"},
             value = {
@@ -115,9 +113,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible profile configurations for a safety source.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"PROFILE_"},
             value = {PROFILE_NONE, PROFILE_PRIMARY, PROFILE_ALL})
@@ -144,9 +141,8 @@ public final class SafetySource implements Parcelable {
 
     /**
      * All possible initial display states for a dynamic safety source.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"INITIAL_DISPLAY_STATE_"},
             value = {
@@ -476,6 +472,9 @@ public final class SafetySource implements Parcelable {
      * <p>The id refers to a string resource that is either accessible from any resource context or
      * that is accessible from the same resource context that was used to load the Safety Center
      * configuration. The id is {@link Resources#ID_NULL} when search terms are not provided.
+     *
+     * <p>Note: When Safety Center UI is fully migrated to the Settings app, the UI won't rely on
+     * this data anymore.
      *
      * @throws UnsupportedOperationException if the source is of type {@link
      *     SafetySource#SAFETY_SOURCE_TYPE_ISSUE_ONLY}

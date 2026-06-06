@@ -21,12 +21,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 import android.os.Bundle
+import android.os.UserHandle
 import android.safetycenter.SafetyCenterData
 import android.safetycenter.SafetyCenterEntry
 import android.safetycenter.SafetyCenterEntryGroup
 import android.safetycenter.SafetyCenterEntryOrGroup
 import android.safetycenter.SafetyCenterIssue
-import android.safetycenter.SafetyCenterStaticEntry
 import android.safetycenter.SafetyCenterStaticEntryGroup
 import android.safetycenter.SafetyCenterStatus
 import androidx.test.core.app.ApplicationProvider
@@ -40,6 +40,9 @@ import com.android.safetycenter.internaldata.SafetyCenterBundles.STATIC_ENTRIES_
 import com.android.safetycenter.testing.EqualsHashCodeToStringTester
 import com.android.safetycenter.testing.SafetyCenterTestData.Companion.withDismissedIssuesIfAtLeastU
 import com.android.safetycenter.testing.SafetyCenterTestData.Companion.withExtrasIfAtLeastU
+import com.android.safetycenter.testing.SafetyCenterTestHelper.Companion.createSafetyCenterEntryBuilder
+import com.android.safetycenter.testing.SafetyCenterTestHelper.Companion.createSafetyCenterIssueBuilder
+import com.android.safetycenter.testing.SafetyCenterTestHelper.Companion.createSafetyCenterStaticEntryBuilder
 import com.google.common.truth.Truth.assertThat
 import kotlin.test.assertFailsWith
 import org.junit.Test
@@ -63,21 +66,47 @@ class SafetyCenterDataTest {
             .build()
 
     private val issue1 =
-        SafetyCenterIssue.Builder("iSsUe_iD_oNe", "An issue title", "An issue summary")
+        createSafetyCenterIssueBuilder(
+                "iSsUe_iD_oNe",
+                "An issue title",
+                "An issue summary",
+                UserHandle.of(1),
+                setOf("safety_source_id_1"),
+                "issue_type_id_1",
+                "safety_source_issue_id_1",
+            )
             .setSeverityLevel(SafetyCenterIssue.ISSUE_SEVERITY_LEVEL_OK)
             .build()
     private val issue2 =
-        SafetyCenterIssue.Builder("iSsUe_iD_tWo", "Another issue title", "Another issue summary")
+        createSafetyCenterIssueBuilder(
+                "iSsUe_iD_tWo",
+                "Another issue title",
+                "Another issue summary",
+                UserHandle.of(1),
+                setOf("safety_source_id_2"),
+                "issue_type_id_2",
+                "safety_source_issue_id_2",
+            )
             .setSeverityLevel(SafetyCenterIssue.ISSUE_SEVERITY_LEVEL_RECOMMENDATION)
             .build()
 
     private val entry1 =
-        SafetyCenterEntry.Builder("eNtRy_iD_OnE", "An entry title")
+        createSafetyCenterEntryBuilder(
+                "eNtRy_iD_OnE",
+                "An entry title",
+                UserHandle.of(1),
+                "source_id",
+            )
             .setPendingIntent(pendingIntent)
             .setSeverityLevel(SafetyCenterEntry.ENTRY_SEVERITY_LEVEL_OK)
             .build()
     private val entry2 =
-        SafetyCenterEntry.Builder("eNtRy_iD_TwO", "Another entry title")
+        createSafetyCenterEntryBuilder(
+                "eNtRy_iD_TwO",
+                "Another entry title",
+                UserHandle.of(1),
+                "source_id",
+            )
             .setPendingIntent(pendingIntent)
             .setSeverityLevel(SafetyCenterEntry.ENTRY_SEVERITY_LEVEL_RECOMMENDATION)
             .build()
@@ -92,12 +121,16 @@ class SafetyCenterDataTest {
     private val entryOrGroup2 = SafetyCenterEntryOrGroup(entryGroup1)
 
     private val staticEntry1 =
-        SafetyCenterStaticEntry.Builder("A static entry title")
+        createSafetyCenterStaticEntryBuilder("A static entry title", "sourceId", UserHandle.of(0))
             .setSummary("A static entry summary")
             .setPendingIntent(pendingIntent)
             .build()
     private val staticEntry2 =
-        SafetyCenterStaticEntry.Builder("Another static entry title")
+        createSafetyCenterStaticEntryBuilder(
+                "Another static entry title",
+                "sourceId",
+                UserHandle.of(0),
+            )
             .setSummary("Another static entry summary")
             .setPendingIntent(pendingIntent)
             .build()

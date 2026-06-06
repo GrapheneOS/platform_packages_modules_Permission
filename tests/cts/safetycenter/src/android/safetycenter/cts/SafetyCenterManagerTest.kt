@@ -16,11 +16,18 @@
 
 package android.safetycenter.cts
 
+import android.app.privatecompute.flags.Flags as PccFlags
 import android.content.Context
+import android.content.Intent
+import android.os.Build.VERSION_CODES.BAKLAVA
+import android.os.Build.VERSION_CODES.CINNAMON_BUN
 import android.os.Build.VERSION_CODES.TIRAMISU
 import android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 import android.os.UserHandle.USER_NULL
 import android.os.UserManager
+import android.permission.flags.Flags
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.safetycenter.SafetyCenterData
 import android.safetycenter.SafetyCenterErrorDetails
 import android.safetycenter.SafetyCenterManager
@@ -39,6 +46,8 @@ import android.safetycenter.cts.testing.FakeExecutor
 import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
+import androidx.test.platform.app.InstrumentationRegistry
+import com.android.permission.flags.Flags as MainlineFlags
 import com.android.safetycenter.resources.SafetyCenterResourcesApk
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_LONG
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
@@ -89,6 +98,8 @@ import com.android.safetycenter.testing.SafetySourceTestData.Companion.CRITICAL_
 import com.android.safetycenter.testing.SafetySourceTestData.Companion.EVENT_SOURCE_STATE_CHANGED
 import com.android.safetycenter.testing.SafetySourceTestData.Companion.RECOMMENDATION_ISSUE_ID
 import com.android.safetycenter.testing.SupportsSafetyCenterRule
+import com.android.safetycenter.testing.TestActivity
+import com.android.safetycenter.testing.TestActivity2
 import com.google.common.base.Preconditions.checkState
 import com.google.common.truth.Truth.assertThat
 import com.google.common.util.concurrent.MoreExecutors.directExecutor
@@ -111,8 +122,9 @@ class SafetyCenterManagerTest {
     private val safetyCenterTestConfigs = SafetyCenterTestConfigs(context)
     private val safetyCenterManager = context.getSystemService(SafetyCenterManager::class.java)!!
 
-    @get:Rule(order = 1) val supportsSafetyCenterRule = SupportsSafetyCenterRule(context)
-    @get:Rule(order = 2) val safetyCenterTestRule = SafetyCenterTestRule(safetyCenterTestHelper)
+    @get:Rule(order = 1) val flagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+    @get:Rule(order = 2) val supportsSafetyCenterRule = SupportsSafetyCenterRule(context)
+    @get:Rule(order = 3) val safetyCenterTestRule = SafetyCenterTestRule(safetyCenterTestHelper)
 
     @Test
     fun isSafetyCenterEnabled_withFlagEnabled_returnsTrue() {
@@ -1320,6 +1332,172 @@ class SafetyCenterManagerTest {
     }
 
     @Test
+    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    fun refreshSafetySources_withCalculatedUntrackedSourceThatTimesOut_doesNotTimeOut() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
+        val listener = safetyCenterTestHelper.addListener()
+        // Seed SOURCE_ID_1 with data during a user initiated refresh.
+        SafetySourceReceiver.setResponse(
+            Request.Rescan(SOURCE_ID_1),
+            Response.SetData(safetySourceTestData.information),
+        )
+        // Initial user initiated refresh
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+        listener.waitForSafetyCenterRefresh(withErrorEntry = true)
+        // Reset the responses for the second refresh
+        SafetySourceReceiver.clearResponses()
+        safetyCenterTestHelper.setData(SOURCE_ID_2, null)
+        safetyCenterTestHelper.setData(SOURCE_ID_3, null)
+
+        // SOURCE_ID_2 and SOURCE_ID_3 have no data, therefore they are untracked.
+        // SOURCE_ID_2 will timeout
+        for (sourceId in listOf(SOURCE_ID_1, SOURCE_ID_3)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+
+        listener.waitForSafetyCenterRefresh(withErrorEntry = false)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    fun refreshSafetySources_refreshCompletionMarksUserInitiatedRefreshComplete_doesNotTimeOut() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
+        val listener = safetyCenterTestHelper.addListener()
+
+        // Set SOURCE_ID_3 as untracked via flag. Give data to SOURCE_ID_1 and SOURCE_ID_2.
+        SafetyCenterFlags.untrackedSources = setOf(SOURCE_ID_3)
+        for (sourceId in listOf(SOURCE_ID_1, SOURCE_ID_2)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+        // No error entry because SOURCE_ID_3 was explicitly untracked.
+        listener.waitForSafetyCenterRefresh(withErrorEntry = false)
+
+        // Clear flag. Now SOURCE_ID_3 still untracked because no data, and 1st
+        // user initiated refresh is completed.
+        SafetyCenterFlags.untrackedSources = emptySet()
+        SafetySourceReceiver.clearResponses()
+        for (sourceId in listOf(SOURCE_ID_1, SOURCE_ID_2)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+
+        listener.waitForSafetyCenterRefresh(withErrorEntry = false)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    fun refreshSafetySources_refreshCompletionDoesntMarkUserInitiatedRefreshComplete_timesOut() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
+        val listener = safetyCenterTestHelper.addListener()
+        // Seed SOURCE_ID_1 with data during a user initiated refresh.
+        SafetySourceReceiver.setResponse(
+            Request.Refresh(SOURCE_ID_1),
+            Response.SetData(safetySourceTestData.information),
+        )
+        // Initial user initiated refresh
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_PERIODIC
+        )
+        listener.waitForSafetyCenterRefresh(withErrorEntry = false)
+        // Reset the responses for the second refresh
+        SafetySourceReceiver.clearResponses()
+        safetyCenterTestHelper.setData(SOURCE_ID_2, null)
+        safetyCenterTestHelper.setData(SOURCE_ID_3, null)
+
+        // SOURCE_ID_2 and SOURCE_ID_3 have no data, therefore they are untracked.
+        // SOURCE_ID_2 will timeout
+        for (sourceId in listOf(SOURCE_ID_1, SOURCE_ID_3)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+
+        // Times out because the first refresh was not user initiated.
+        listener.waitForSafetyCenterRefresh(withErrorEntry = true)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    fun refreshSafetySources_withCalculatedTrackedSourceThatTimesOut_timesOut() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
+        val listener = safetyCenterTestHelper.addListener()
+        // Seed SOURCE_ID_1 and SOURCE_ID_2 with data during a user initiated refresh.
+        for (sourceId in listOf(SOURCE_ID_1, SOURCE_ID_2)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+        // Initial user initiated refresh
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+        listener.waitForSafetyCenterRefresh(withErrorEntry = true)
+        // Reset the responses for the second refresh
+        SafetySourceReceiver.clearResponses()
+        safetyCenterTestHelper.setData(SOURCE_ID_3, null)
+
+        // SOURCE_ID_1 and SOURCE_ID_2 are tracked because they have data.
+        // SOURCE_ID_1 will timeout
+        for (sourceId in listOf(SOURCE_ID_2, SOURCE_ID_3)) {
+            SafetySourceReceiver.setResponse(
+                Request.Rescan(sourceId),
+                Response.SetData(safetySourceTestData.information),
+            )
+        }
+
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+
+        listener.waitForSafetyCenterRefresh(withErrorEntry = true)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    fun refreshSafetySources_initialRefresh_usesFlagUntrackedSources() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
+        // SINGLE_SOURCE_ID will timeout
+        val listener = safetyCenterTestHelper.addListener()
+
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+
+        listener.waitForSafetyCenterRefresh(withErrorEntry = true)
+    }
+
+    @Test
     fun refreshSafetySources_withEmptyUntrackedSourceConfigAndSourceThatTimesOut_timesOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
@@ -2349,5 +2527,86 @@ class SafetyCenterManagerTest {
         assertFailsWith(SecurityException::class) {
             safetyCenterManager.clearSafetyCenterConfigForTests()
         }
+    }
+
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+    @SdkSuppress(minSdkVersion = BAKLAVA)
+    fun executeSafetyCenterIssueAction_withTaskId_launchesInTask() {
+        // 1. Set up the config and data with a redirecting issue action.
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
+        // This data creates a PendingIntent that will launch TestActivity
+        val dataWithRedirect = safetySourceTestData.criticalWithRedirectingIssue
+        safetyCenterTestHelper.setData(SINGLE_SOURCE_ID, dataWithRedirect)
+
+        // 2. Start an unrelated, blank activity to create the target task.
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val blankActivityMonitor =
+            instrumentation.addMonitor(TestActivity2::class.java.name, null, false)
+
+        val blankActivityIntent =
+            Intent(context, TestActivity2::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        context.startActivity(blankActivityIntent)
+
+        // Wait for the blank activity and get its task ID.
+        val blankActivity =
+            blankActivityMonitor.waitForActivityWithTimeout(TIMEOUT_LONG.toMillis())
+                as TestActivity2?
+        assertThat(blankActivity).isNotNull()
+        val expectedTaskId = blankActivity!!.taskId
+        instrumentation.removeMonitor(blankActivityMonitor)
+
+        // 3. Execute the action, which should launch TestActivity into the blank activity's task.
+        val issueId = SafetyCenterTestData.issueId(SINGLE_SOURCE_ID, CRITICAL_ISSUE_ID)
+        val actionId =
+            SafetyCenterTestData.issueActionId(
+                SINGLE_SOURCE_ID,
+                CRITICAL_ISSUE_ID,
+                CRITICAL_ISSUE_ACTION_ID,
+            )
+        val testActivityMonitor =
+            instrumentation.addMonitor(TestActivity::class.java.name, null, false)
+
+        safetyCenterManager.executeSafetyCenterIssueActionWithPermission(
+            issueId,
+            actionId,
+            expectedTaskId, // Explicitly target the task of BlankActivity.
+        )
+
+        // 4. Verify that TestActivity was launched into the same task.
+        val launchedTestActivity =
+            testActivityMonitor.waitForActivityWithTimeout(TIMEOUT_LONG.toMillis()) as TestActivity?
+        assertThat(launchedTestActivity).isNotNull()
+
+        assertThat(launchedTestActivity!!.taskId).isEqualTo(expectedTaskId)
+        instrumentation.removeMonitor(testActivityMonitor)
+
+        launchedTestActivity.finish()
+        blankActivity.finish()
+    }
+
+    @Test
+    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
+    fun setSafetySourceData_withPccFlagEnabled_exercisesEnforcePackage() {
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
+
+        val dataToSet = safetySourceTestData.unspecified
+        safetyCenterTestHelper.setData(SINGLE_SOURCE_ID, dataToSet)
+
+        val apiSafetySourceData =
+            safetyCenterManager.getSafetySourceDataWithPermission(SINGLE_SOURCE_ID)
+
+        assertThat(apiSafetySourceData).isEqualTo(dataToSet)
+    }
+
+    @Test
+    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
+    @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
+    fun getSafetyCenterData_withPccFlagEnabled_exercisesEnforcePackage() {
+        val safetyCenterData = safetyCenterManager.getSafetyCenterDataWithPermission()
+
+        assertThat(safetyCenterData).isNotNull()
     }
 }

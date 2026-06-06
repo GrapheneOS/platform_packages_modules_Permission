@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -53,33 +54,37 @@ import com.android.permissioncontroller.wear.permission.components.rememberDrawa
  * Note: This builder uses a private constructor and is initialized through the `builder()`
  * companion object method.
  */
-class WearPermissionIconBuilder private constructor() {
-    var iconResource: Any? = null
-        private set
+@Immutable
+class WearPermissionIconBuilder
+private constructor(
+    val iconResource: Any? = null,
+    val contentDescription: String? = null,
+    val modifier: Modifier = Modifier.size(IconButtonDefaults.LargeIconSize),
+    val tint: Color = Color.Unspecified,
+) {
+    fun contentDescription(description: String?): WearPermissionIconBuilder =
+        WearPermissionIconBuilder(
+            iconResource = iconResource,
+            contentDescription = description,
+            modifier = modifier,
+            tint = tint,
+        )
 
-    var contentDescription: String? = null
-        private set
+    fun modifier(modifier: Modifier): WearPermissionIconBuilder =
+        WearPermissionIconBuilder(
+            iconResource = iconResource,
+            contentDescription = contentDescription,
+            modifier = this.modifier then modifier,
+            tint = tint,
+        )
 
-    var modifier: Modifier = Modifier.size(IconButtonDefaults.LargeIconSize)
-        private set
-
-    var tint: Color = Color.Unspecified
-        private set
-
-    fun contentDescription(description: String?): WearPermissionIconBuilder {
-        contentDescription = description
-        return this
-    }
-
-    fun modifier(modifier: Modifier): WearPermissionIconBuilder {
-        this.modifier = modifier then this.modifier
-        return this
-    }
-
-    fun tint(tint: Color): WearPermissionIconBuilder {
-        this.tint = tint
-        return this
-    }
+    fun tint(tint: Color): WearPermissionIconBuilder =
+        WearPermissionIconBuilder(
+            iconResource = iconResource,
+            contentDescription = contentDescription,
+            modifier = modifier,
+            tint = tint,
+        )
 
     // To be used for non tintable images.
     // MultiColored assets such as Badged app icons are not tintable. They are not rendered properly
@@ -90,14 +95,14 @@ class WearPermissionIconBuilder private constructor() {
         when (iconResource) {
             is ImageVector ->
                 Image(
-                    imageVector = iconResource as ImageVector,
+                    imageVector = iconResource,
                     contentDescription,
                     modifier,
                     colorFilter = colorFilter,
                 )
             is Int ->
                 Image(
-                    painterResource(id = iconResource as Int),
+                    painterResource(id = iconResource),
                     contentDescription,
                     modifier,
                     colorFilter = colorFilter,
@@ -105,19 +110,14 @@ class WearPermissionIconBuilder private constructor() {
 
             is Drawable ->
                 Image(
-                    rememberDrawablePainter(iconResource as Drawable),
+                    rememberDrawablePainter(iconResource),
                     contentDescription,
                     modifier,
                     colorFilter = colorFilter,
                 )
 
             is ImageBitmap ->
-                Image(
-                    iconResource as ImageBitmap,
-                    contentDescription,
-                    modifier,
-                    colorFilter = colorFilter,
-                )
+                Image(iconResource, contentDescription, modifier, colorFilter = colorFilter)
             else -> throw IllegalArgumentException("Type not supported.")
         }
     }
@@ -128,25 +128,36 @@ class WearPermissionIconBuilder private constructor() {
     @Composable
     fun build() {
         when (iconResource) {
-            is ImageVector -> Icon(iconResource as ImageVector, contentDescription, modifier, tint)
-            is Int ->
-                Icon(painterResource(id = iconResource as Int), contentDescription, modifier, tint)
+            is ImageVector -> Icon(iconResource, contentDescription, modifier, tint)
+            is Int -> Icon(painterResource(id = iconResource), contentDescription, modifier, tint)
 
             is Drawable ->
-                Icon(
-                    rememberDrawablePainter(iconResource as Drawable),
-                    contentDescription,
-                    modifier,
-                    tint,
-                )
+                Icon(rememberDrawablePainter(iconResource), contentDescription, modifier, tint)
 
-            is ImageBitmap -> Icon(iconResource as ImageBitmap, contentDescription, modifier, tint)
+            is ImageBitmap -> Icon(iconResource, contentDescription, modifier, tint)
             else -> throw IllegalArgumentException("Type not supported.")
         }
     }
 
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is WearPermissionIconBuilder) return false
+        return iconResource == other.iconResource &&
+            contentDescription == other.contentDescription &&
+            modifier == other.modifier &&
+            tint == other.tint
+    }
+
+    override fun hashCode(): Int {
+        var result = iconResource?.hashCode() ?: 0
+        result = 31 * result + (contentDescription?.hashCode() ?: 0)
+        result = 31 * result + modifier.hashCode()
+        result = 31 * result + tint.hashCode()
+        return result
+    }
+
     companion object {
-        fun builder(icon: Any) = WearPermissionIconBuilder().apply { iconResource = icon }
+        fun builder(icon: Any) = WearPermissionIconBuilder(iconResource = icon)
     }
 }
 

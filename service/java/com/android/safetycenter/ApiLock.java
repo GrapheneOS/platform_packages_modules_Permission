@@ -16,15 +16,16 @@
 
 package com.android.safetycenter;
 
+import android.annotation.Hide;
+
 /**
  * A class that is used to strongly type the {@link Object} used to synchronize the Safety Center
  * APIs.
  *
  * <p>This lock is instantiated once by the {@link SafetyCenterService} and guards any access to the
  * Safety Center mutable state.
- *
- * @hide
  */
+@Hide
 public final class ApiLock {
     ApiLock() {}
 }

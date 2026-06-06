@@ -16,6 +16,7 @@
 
 package com.android.ecm;
 
+import android.annotation.Hide;
 import android.permission.flags.Flags;
 import android.util.Log;
 
@@ -25,14 +26,13 @@ import com.android.permissioncontroller.PermissionControllerStatsLog;
 
 /**
  * Provides ECM-related metrics logging for Permission APEX services.
- *
- * @hide
  */
+@Hide
 @Keep
 public class EnhancedConfirmationStatsLogUtils {
     private static final String LOG_TAG = EnhancedConfirmationStatsLogUtils.class.getSimpleName();
 
-    /** @hide */
+    @Hide
     public static void logRestrictionCleared(int uid) {
         if (!SdkLevel.isAtLeastV() || !Flags.enhancedConfirmationModeApisEnabled()) {
             return;

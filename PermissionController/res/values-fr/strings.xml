@@ -126,8 +126,24 @@
     <string name="message_staging" msgid="9110563899955511866">"Pré-production de l\'application…"</string>
     <string name="app_name_unknown" msgid="1319665005754048952">"Inconnu"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Tableau de bord Confidentialité"</string>
+    <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Autorisations des applications"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Activité liée à l\'assistant IA"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Aucun assistant IA installé"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Aucun accès les dernières 24 h"</string>
+    <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Aucun accès les 7 derniers jours"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Activité <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"Au cours des dernières 24 heures"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"au cours des 7 derniers jours"</string>
+    <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Aujourd\'hui"</string>
+    <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Hier"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Dernier accès : <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Afficher"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Aucun accès"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Cet assistant IA a accédé aux applis ci-dessous pour obtenir des infos ou effectuer des actions pour vous. Vous pouvez modifier ces accès à tout moment dans les paramètres <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Le tableau de bord Confidentialité ne s\'affiche que lorsque les applis sont consultées via des fonctionnalités Android pour les assistants IA."</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Assistance Appareil"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Voir les applis qui ont récemment utilisé des autorisations"</string>
-    <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> : utilisation"</string>
+    <string name="permission_group_usage_title" msgid="2595013198075285173">"Utilisation <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Voir les autres autorisations"</string>
     <string name="perm_usage_adv_info_summary_2_items" msgid="3702175198750127822">"<xliff:g id="PERMGROUP_0">%1$s</xliff:g>, <xliff:g id="PERMGROUP_1">%2$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_summary_more_items" msgid="949055326299562218">"<xliff:g id="PERMGROUP_0">%1$s</xliff:g>, <xliff:g id="PERMGROUP_1">%2$s</xliff:g> et <xliff:g id="NUM">%3$s</xliff:g> autres"</string>
@@ -165,6 +181,7 @@
     <string name="permission_usage_preference_summary_not_used_in_past_n_days" msgid="4771868094611359651">"{count,plural, =1{Pas d\'utilisation sur le dernier jour (#)}one{Pas d\'utilisation sur le dernier jour (#)}many{Pas d\'utilisation sur les # derniers jours}other{Pas d\'utilisation sur les # derniers jours}}"</string>
     <string name="permission_usage_preference_summary_not_used_in_past_n_hours" msgid="3828973177433435742">"{count,plural, =1{Pas d\'utilisation sur la dernière heure (#)}one{Pas d\'utilisation sur la dernière heure (#)}many{Pas d\'utilisation sur les # dernières heures}other{Pas d\'utilisation sur les # dernières heures}}"</string>
     <string name="permission_usage_preference_label" msgid="8343167938128676378">"{count,plural, =1{Utilisation par 1 appli}one{Utilisation par # appli}many{Utilisation par # applis}other{Utilisation par # applis}}"</string>
+    <string name="agent_usage_preference_label" msgid="3123976176446237103">"{count,plural, =1{1 application consultée}one{# application consultée}many{# d\'applications consultées}other{# applications consultées}}"</string>
     <string name="permission_usage_view_details" msgid="6675335735468752787">"Tout afficher dans le tableau de bord"</string>
     <string name="app_permission_usage_filter_label" msgid="7182861154638631550">"Données filtrées par : <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_usage_remove_filter" msgid="2926157607436428207">"Supprimer le filtre"</string>
@@ -189,23 +206,25 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Autoriser l\'accès aux fichiers multimédias uniquement"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Toujours autoriser"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Autoriser seulement lorsque l\'appli est utilisée"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Autoriser pour assurer le fonctionnement de l\'appli"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Toujours autoriser"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Toujours demander"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Demander à chaque fois ou autoriser lorsque vous partagez"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"Ne pas autoriser"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Autoriser un accès limité"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Position exacte"</string>
     <string name="approximate_image_description" msgid="938803699637069884">"Position approximative"</string>
     <string name="app_permission_location_accuracy" msgid="7166912915040018669">"Position exacte"</string>
     <string name="app_permission_location_accuracy_subtitle" msgid="2654077606404987210">"Si la position exacte est désactivée, les applis ont accès à votre position approximative"</string>
-    <string name="app_permission_title" msgid="2090897901051370711">"Autorisation d\'accès à \"<xliff:g id="PERM">%1$s</xliff:g>\""</string>
-    <string name="app_permission_header" msgid="2951363137032603806">"Accès à \"<xliff:g id="PERM">%1$s</xliff:g>\" pour cette appli"</string>
+    <string name="app_permission_title" msgid="2090897901051370711">"Autorisation accès <xliff:g id="PERM">%1$s</xliff:g>"</string>
+    <string name="app_permission_header" msgid="2951363137032603806">"Accès à <xliff:g id="PERM">%1$s</xliff:g> pour cette appli"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"Accès à <xliff:g id="PERM">%1$s</xliff:g> pour cette application sur <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"Voir toutes les autorisations pour <xliff:g id="APP">%1$s</xliff:g>"</string>
     <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"Voir toutes les applis ayant cette autorisation"</string>
     <string name="app_permission_info_button" msgid="8973692370208562556">"Informations"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"Paramètres"</string>
     <string name="assistant_mic_label" msgid="1011432357152323896">"Afficher l\'utilisation du micro par l\'Assistant"</string>
-    <string name="unused_apps_category_title" msgid="2988455616845243901">"Paramètres des applis inutilisées"</string>
+    <string name="unused_apps_category_title" msgid="2988455616845243901">"Paramètres de l\'appli si inutilisée"</string>
     <string name="auto_revoke_label" msgid="5068393642936571656">"Supprimer les autorisations si l\'application n\'est pas utilisée"</string>
     <string name="unused_apps_label" msgid="2595428768404901064">"Supprimer autorisations et libérer espace"</string>
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Suspendre activité appli si inutilisée"</string>
@@ -251,16 +270,19 @@
     <string name="app_permission_most_recent_summary" msgid="4292074449384040590">"Dernier accès : <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_permission_most_recent_denied_summary" msgid="7659497197737708112">"Accès actuellement refusé/Dernier accès : <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_permission_never_accessed_summary" msgid="401346181461975090">"Aucun accès enregistré"</string>
-    <string name="app_permission_never_accessed_denied_summary" msgid="6596000497490905146">"Accès refusé/aucune tentative d\'accès"</string>
+    <string name="app_permission_never_accessed_denied_summary" msgid="6596000497490905146">"Accès refusé/Aucune tentative d\'accès"</string>
     <string name="allowed_header" msgid="7769277978004790414">"Autorisé"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"Toujours autorisé"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"Autorisé seulement pendant l\'utilisation"</string>
+    <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"Accès autorisé pour le fonctionnement de l\'appli"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"Autorisées à gérer les fichiers multimédias"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"Autorisées à gérer tous les fichiers"</string>
     <string name="ask_header" msgid="2633816846459944376">"Toujours demander"</string>
     <string name="denied_header" msgid="903209608358177654">"Non autorisé"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> sur <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Voir plus d\'applis pouvant accéder à tous les fichiers"</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Autoriser pour assurer le fonctionnement de l\'appli&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pour qu\'une appli continue de fonctionner, elle peut être autorisée à accéder à votre réseau local et à se connecter uniquement aux appareils de ce réseau.&lt;br&gt;&lt;br&gt;L\'appli ne peut pas se connecter aux appareils à l\'aide de Bluetooth ni d\'autres technologies, sauf si vous l\'autorisez à rechercher tous les appareils à proximité et à s\'y connecter."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Accès autorisé pour le fonctionnement de l\'appli&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pour qu\'une appli continue de fonctionner, elle peut être autorisée à accéder à votre réseau local et à se connecter uniquement aux appareils de ce réseau.&lt;br&gt;&lt;br&gt;L\'appli ne peut pas se connecter aux appareils à l\'aide du Bluetooth ni d\'autres technologies, sauf si vous l\'autorisez à rechercher tous les appareils à proximité et à s\'y connecter."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 jour}one{# jour}many{# jours}other{# jours}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# heure}one{# heure}many{# heures}other{# heures}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{# minute}one{# minute}many{# minutes}other{# minutes}}"</string>
@@ -443,6 +465,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Aucune"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Application système par défaut)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Aucune application"</string>
+    <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Modifier"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Garder l\'assistant actuel"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Autres services NFC"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"Sélectionnée"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"Sélectionnée – <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -451,8 +475,13 @@
     <string name="no_special_app_access" msgid="6950277571805106247">"Pas d\'accès spécial des applis"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"Aucune application"</string>
     <string name="home_missing_work_profile_support" msgid="1756855847669387977">"Non compatible avec le profil professionnel"</string>
+    <string name="home_confirmation_title" msgid="8070603501839126093">"Définir &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; comme appli d\'accueil par défaut ?"</string>
+    <string name="home_confirmation_message" msgid="248811491851505593">"Cela remplacera votre écran d\'accueil et peut affecter l\'accès aux fonctionnalités de votre appareil.&lt;br&gt;&lt;br&gt;Vous pouvez modifier cette sélection à tout moment dans les paramètres de l\'&lt;b&gt;appli d\'accueil par défaut&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Remarque : Si vous redémarrez votre appareil et que le verrouillage de l\'écran est activé, vous ne pouvez pas lancer cette application tant que vous n\'avez pas déverrouillé votre appareil."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"L\'assistant pourra accéder aux informations relatives aux applications en cours d\'utilisation sur votre système, y compris aux informations visibles à l\'écran ou accessibles dans les applications."</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"Définir &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; comme appli d\'assistant numérique ?"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Cet assistant pourra accéder à des informations comme vos messages et aux données que les applis ont choisi de partager avec lui."</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Cet assistant pourra accéder à des informations comme vos messages et les données que les applications ont choisi de partager avec lui.&lt;br&gt;&lt;br&gt;Comme vous avez déjà activé les données d\'écran et d\'applications pour <xliff:g id="APP_NAME">%1$s</xliff:g>, il pourra accéder au contenu de l\'application ouverte sur votre écran."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Partager les données de débogage"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"Partager les données de débogage détaillées ?"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"L\'application <xliff:g id="APP_NAME">%1$s</xliff:g> souhaite transférer des informations de débogage."</string>
@@ -559,14 +588,14 @@
     <string name="exempt_info_label" msgid="6286190981253476699">"L\'application <xliff:g id="APP_NAME">%1$s</xliff:g> est protégée par Android. Comme vos données sont traitées sur cet appareil, l\'utilisation des autorisations de cette appli n\'est pas affichée sur votre tableau de bord Confidentialité."</string>
     <string name="blocked_camera_title" msgid="1128510551791284384">"La caméra de l\'appareil est bloquée"</string>
     <string name="blocked_microphone_title" msgid="1631517143648232585">"Le micro de l\'appareil est bloqué"</string>
-    <string name="blocked_location_title" msgid="2005608279812892383">"La localisation de l\'appareil est désactivée"</string>
+    <string name="blocked_location_title" msgid="2005608279812892383">"La position de l\'appareil est désactivée"</string>
     <string name="blocked_sensor_summary" msgid="4443707628305027375">"Pour les applis et services"</string>
     <string name="blocked_mic_summary" msgid="8960466941528458347">"Il est cependant possible que les données du micro soient partagées lorsque vous appelez un numéro d\'urgence."</string>
     <string name="blocked_sensor_button_label" msgid="6742092634984289658">"Modifier"</string>
     <string name="automotive_blocked_camera_title" msgid="6142362431548829416">"L\'accès à l\'appareil photo est désactivé"</string>
     <string name="automotive_blocked_microphone_title" msgid="3956311098238620220">"L\'accès au micro est désactivé"</string>
     <string name="automotive_blocked_location_title" msgid="6047574747593264689">"L\'accès à la position est désactivé"</string>
-    <string name="automotive_blocked_infotainment_app_summary" msgid="8217099645064950860">"Pour les applis d\'infoloisirs"</string>
+    <string name="automotive_blocked_infotainment_app_summary" msgid="8217099645064950860">"Pour les applis d\'infodivertissement"</string>
     <string name="automotive_blocked_required_app_summary" msgid="8591513745681168088">"Pour les applis requises"</string>
     <string name="automotive_required_app_title" msgid="2992168288249988735">"Cette appli est requise"</string>
     <string name="automotive_required_app_summary" msgid="6514902316658090465">"Cette appli est requise par votre constructeur automobile"</string>
@@ -687,10 +716,10 @@
     <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"L\'appli s\'est vu refuser l\'accès à <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Cette appli a demandé l\'accès à une autorisation sensible susceptible d\'exposer vos informations financières et personnelles à un risque.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Si elle ne dispose pas d\'un accès à cette autorisation restreinte, l\'appli peut ne pas fonctionner correctement. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Découvrez comment autoriser l\'accès&lt;/a&gt;"</string>
-    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"L\'appli s\'est vu refuser l\'accès au statut de <xliff:g id="ROLE_NAME">%1$s</xliff:g> par défaut"</string>
-    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"Cette appli a demandé l\'accès à des autorisations sensibles susceptibles d\'exposer vos informations financières et personnelles à un risque.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Si elle ne dispose pas d\'un accès à ces autorisations restreintes, l\'appli peut ne pas fonctionner correctement. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Découvrez comment autoriser l\'accès&lt;/a&gt;"</string>
-    <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"L\'appli s\'est vu refuser l\'accès"</string>
-    <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"L\'accès à cette autorisation peut exposer vos informations financières et personnelles à un risque.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Si elle ne dispose pas d\'un accès à cette autorisation restreinte, l\'appli peut ne pas fonctionner correctement. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Découvrez comment autoriser l\'accès&lt;/a&gt;"</string>
+    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"L\'accès au statut <xliff:g id="ROLE_NAME">%1$s</xliff:g> par défaut a été refusé à l\'appli"</string>
+    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"Cette appli a demandé l\'accès à des autorisations sensibles susceptibles d\'exposer vos informations financières et personnelles à un risque.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>L\'appli risque de ne pas fonctionner correctement si elle ne dispose pas d\'un accès à ces autorisations restreintes.  &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Découvrez comment autoriser l\'accès&lt;/a&gt;"</string>
+    <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"L\'accès a été refusé à cette appli"</string>
+    <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"L\'accès à cette autorisation peut exposer vos informations financières et personnelles à un risque.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>L\'appli risque de ne pas fonctionner correctement si elle ne dispose pas de cette autorisation restreinte. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Découvrez comment autoriser l\'accès&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_learn_more" msgid="5226619861379095709">"En savoir plus"</string>
     <string name="enhanced_confirmation_dialog_ok" msgid="8560373821598619924">"OK"</string>
     <string name="permission_grant_dialog_streaming_blocked_title" msgid="8905241017017043649">"Demande d\'autorisation supprimée"</string>
@@ -714,9 +743,31 @@
     <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Applis"</string>
     <string name="app_function_target_access_title" msgid="7415628605578155761">"Accès des agents"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agents pouvant accéder aux informations et effectuer des actions pour vous dans cette appli"</string>
+    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Autorisé"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Accès non autorisé"</string>
+    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Aucun accès d\'agent autorisé"</string>
+    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Aucun accès d\'agent refusé"</string>
+    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Aucun accès à l\'appli autorisé"</string>
+    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Aucun accès à l\'appli refusé"</string>
+    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Accès à l\'application"</string>
+    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Accéder à <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Accès <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> à <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Autoriser"</string>
+    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Ne pas autoriser"</string>
     <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Paramètres de l\'appareil"</string>
-    <string name="request_app_function_access_dialog_title" msgid="6549957496184641967">"Autoriser <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> à accéder à <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="8841298093381343286">"Cette opération permet à <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> d\'accéder aux informations de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> et d\'effectuer des actions au nom de l\'utilisateur."</string>
+    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Autoriser <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> à être agent pour <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ?"</string>
+    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Cet agent pourra accéder à <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> pour obtenir des informations et effectuer des actions pour vous"</string>
     <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Autoriser"</string>
     <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Ne pas autoriser"</string>
+    <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Autoriser &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; à utiliser les données de l\'écran et de l\'appli ?"</string>
+    <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Cet assistant pourra accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
+    <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Autoriser"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Ne pas autoriser"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Utiliser les données de l\'écran et de l\'appli"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Autoriser l\'Assistant à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Autoriser <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
+    <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Autoriser"</string>
+    <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ne pas autoriser"</string>
+    <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Autoriser &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; à accéder à la position exacte lorsque vous choisissez de la partager ?"</string>
+    <string name="request_location_button_permissions_dialog_subtitle" msgid="4401187641885414225">"Lorsque vous partagerez votre position, cette appli aura accès à votre position exacte jusqu\'à sa fermeture"</string>
 </resources>

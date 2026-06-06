@@ -24,7 +24,6 @@ import static android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM;
 import static android.view.WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS;
 
 import static com.android.permissioncontroller.Constants.EXTRA_IS_ECM_IN_APP;
-import static com.android.permissioncontroller.flags.Flags.grantActivityPauseHandover;
 import static com.android.permissioncontroller.permission.ui.GrantPermissionsViewHandler.CANCELED;
 import static com.android.permissioncontroller.permission.ui.GrantPermissionsViewHandler.DENIED;
 import static com.android.permissioncontroller.permission.ui.GrantPermissionsViewHandler.DENIED_DO_NOT_ASK_AGAIN;
@@ -80,6 +79,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 import androidx.core.util.Preconditions;
+import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.Lifecycle;
 
 import com.android.modules.utils.build.SdkLevel;
@@ -112,7 +112,7 @@ import java.util.Set;
 /**
  * An activity which displays runtime permission prompts on behalf of an app.
  */
-public class GrantPermissionsActivity extends SettingsActivity
+public class GrantPermissionsActivity extends FragmentActivity
         implements GrantPermissionsViewHandler.ResultListener, ExpressiveDesignEnabledProvider {
 
     private static final String LOG_TAG = "GrantPermissionsActivity";
@@ -232,6 +232,9 @@ public class GrantPermissionsActivity extends SettingsActivity
     private float mOriginalDimAmount;
     private View mRootView;
     private int mStoragePermGroupIcon = R.drawable.ic_empty_icon;
+
+    // Used in logging to determine if user has changed coarse/precise location animation
+    private Prompt mInitialPrompt;
 
     /** Which device the permission will affect. Default is the primary device. */
     private int mTargetDeviceId = ContextCompat.DEVICE_ID_DEFAULT;
@@ -668,10 +671,9 @@ public class GrantPermissionsActivity extends SettingsActivity
     @Override
     public void onPause() {
         super.onPause();
-        if (!grantActivityPauseHandover()) {
+        if (isFinishing()) {
             return;
         }
-
         synchronized (sCurrentGrantRequests) {
             for (GrantPermissionsActivity follower: mFollowerActivities) {
                 if (follower.getLifecycle().getCurrentState() == Lifecycle.State.RESUMED) {
@@ -679,6 +681,7 @@ public class GrantPermissionsActivity extends SettingsActivity
                     // activities is resumed. That means that activity needs to be made the leader
                     follower.mDelegated = false;
                     follower.onNewFollowerActivityLocked(this, mRequestedPermissions, true);
+                    sCurrentGrantRequests.put(follower.mKey, follower);
                     mViewModel.getRequestInfosLiveData()
                             .observe(follower, follower::onRequestInfoLoad);
                     if (!mViewModel.getRequestInfosLiveData().isStale()) {
@@ -827,6 +830,7 @@ public class GrantPermissionsActivity extends SettingsActivity
 
         mButtonVisibilities = getButtonsForPrompt(info.getPrompt(), info.getDeny(),
                 info.getShowRationale());
+        mInitialPrompt = info.getPrompt();
 
         CharSequence permissionRationaleMessage = null;
         if (isPermissionRationaleVisible()) {
@@ -875,6 +879,7 @@ public class GrantPermissionsActivity extends SettingsActivity
 
     private int getDetailMessageId(String permGroupName, Prompt prompt) {
         return switch (prompt) {
+            case BASIC -> Utils.getRequestDetail(permGroupName);
             case UPGRADE_SETTINGS_LINK, OT_UPGRADE_SETTINGS_LINK ->
                     Utils.getUpgradeRequestDetail(permGroupName);
             case SETTINGS_LINK_FOR_BG, SETTINGS_LINK_WITH_OT ->
@@ -1272,17 +1277,47 @@ public class GrantPermissionsActivity extends SettingsActivity
                 break;
         }
 
-        int selectedPrecision = 0;
+        int initialLocationPrecision = 0;
+        int selectedLocationPrecision = 0;
+        boolean locationAccuracyButtonClicked = false;
+
+        if (android.Manifest.permission_group.LOCATION.equals(permissionGroupName)) {
+            initialLocationPrecision =
+                    calculateLocationPrecisionBitmask(getPermissionsForPrompt(mInitialPrompt));
+            selectedLocationPrecision =
+                    calculateLocationPrecisionBitmask(affectedForegroundPermissions);
+            locationAccuracyButtonClicked = mViewHandler.hasLocationAccuracyButtonBeenClicked();
+        }
+
+        mViewModel.logClickedButtons(permissionGroupName, clickedButton, presentedButtons,
+                isPermissionRationaleVisible(), mInitialPrompt, initialLocationPrecision,
+                selectedLocationPrecision, locationAccuracyButtonClicked);
+    }
+
+    private List<String> getPermissionsForPrompt(Prompt prompt) {
+        if (prompt == null) {
+            return List.of();
+        }
+        return switch (prompt) {
+            case LOCATION_COARSE_ONLY, LOCATION_TWO_BUTTON_COARSE_HIGHLIGHT -> List.of(
+                    ACCESS_COARSE_LOCATION);
+            case LOCATION_FINE_UPGRADE -> List.of(ACCESS_FINE_LOCATION);
+            case LOCATION_TWO_BUTTON_FINE_HIGHLIGHT -> List.of(ACCESS_COARSE_LOCATION,
+                    ACCESS_FINE_LOCATION);
+            default -> List.of();
+        };
+    }
+
+    private int calculateLocationPrecisionBitmask(List<String> affectedForegroundPermissions) {
+        int locationPrecision = 0;
         if (affectedForegroundPermissions != null) {
             for (Map.Entry<String, Integer> entry : PERMISSION_TO_BIT_SHIFT.entrySet()) {
                 if (affectedForegroundPermissions.contains(entry.getKey())) {
-                    selectedPrecision |= 1 << entry.getValue();
+                    locationPrecision |= 1 << entry.getValue();
                 }
             }
         }
-
-        mViewModel.logClickedButtons(permissionGroupName, selectedPrecision, clickedButton,
-                presentedButtons, isPermissionRationaleVisible());
+        return locationPrecision;
     }
 
     private int getButtonState() {

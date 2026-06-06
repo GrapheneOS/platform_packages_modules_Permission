@@ -31,7 +31,6 @@ import org.junit.After
 import org.junit.Assert.assertNull
 import org.junit.Assume.assumeFalse
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -48,7 +47,7 @@ class HealthConnectAllAppPermissionFragmentTest : BasePermissionUiTest() {
 
     @Before
     fun wakeScreenUp() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
     }
 
     @After

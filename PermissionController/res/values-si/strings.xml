@@ -126,6 +126,22 @@
     <string name="message_staging" msgid="9110563899955511866">"යෙදුම වේදිකාගත කරමින්..."</string>
     <string name="app_name_unknown" msgid="1319665005754048952">"නොදනී"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"පෞද්ගලිකත්ව උපකරණ පුවරුව"</string>
+    <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"යෙදුම් අවසර"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI සහායක ක්‍රියාකාරකම්"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI සහායකයින් ස්ථාපනය කර නැත"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"පසුගිය පැය 24 තුළ ප්‍රවේශ නැත"</string>
+    <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"පසුගිය දින 7 තුළ ප්‍රවේශ නැත"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g> ක්‍රියාකාරකම"</string>
+    <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"පසුගිය පැය 24 තුළ"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"පසුගිය දින 7 තුළ"</string>
+    <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"අද"</string>
+    <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"ඊයේ"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"අවසන් ප්‍රවේශය <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"බලන්න"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"ප්‍රවේශ නැත"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"මෙම AI සහායකයා ඔබ වෙනුවෙන් තතු ලබා ගැනීමට හෝ ක්‍රියාමාර්ග ගැනීමට මෙම යෙදුම් වෙත ප්‍රවේශ විය. ඔබට <xliff:g id="APP_NAME">%1$s</xliff:g> සැකසීම් තුළ ඕනෑම වේලාවක මෙම ප්‍රවේශය වෙනස් කළ හැක."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"පෞද්ගලිකත්ව උපකරණ පුවරුව පෙන්වන්නේ AI සහායකයින් සඳහා Android විශේෂාංග භාවිතයෙන් යෙදුම් වෙත ප්‍රවේශ වූ විට පමණි."</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"උපාංග සහාය"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"මෑතකදී අවසර භාවිත කළ යෙදුම් බලන්න"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> භාවිතය"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"වෙනත් අවසර බලන්න"</string>
@@ -165,6 +181,7 @@
     <string name="permission_usage_preference_summary_not_used_in_past_n_days" msgid="4771868094611359651">"{count,plural, =1{පසුගිය දින # තුළ භාවිතා කර නැත}one{පසුගිය දින # තුළ භාවිතා කර නැත}other{පසුගිය දින # තුළ භාවිතා කර නැත}}"</string>
     <string name="permission_usage_preference_summary_not_used_in_past_n_hours" msgid="3828973177433435742">"{count,plural, =1{පසුගිය පැය # තුළ භාවිතා කර නැත}one{පසුගිය පැය # තුළ භාවිතා කර නැත}other{පසුගිය පැය # තුළ භාවිතා කර නැත}}"</string>
     <string name="permission_usage_preference_label" msgid="8343167938128676378">"{count,plural, =1{යෙදුම් 1කින් භාවිත කෙරේ}one{යෙදුම් #කින් භාවිත කෙරේ}other{යෙදුම් #කින් භාවිත කෙරේ}}"</string>
+    <string name="agent_usage_preference_label" msgid="3123976176446237103">"{count,plural, =1{1 යෙදුමකට ප්‍රවේශ විය}one{යෙදුම් #කට ප්‍රවේශ විය}other{යෙදුම් #කට ප්‍රවේශ විය}}"</string>
     <string name="permission_usage_view_details" msgid="6675335735468752787">"උපකරණ පුවරුවේ ඇති සියල්ල බලන්න"</string>
     <string name="app_permission_usage_filter_label" msgid="7182861154638631550">"මේ අනුව පෙරහන්න: <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_usage_remove_filter" msgid="2926157607436428207">"පෙරහන ඉවත් කරන්න"</string>
@@ -189,8 +206,10 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"මාධ්‍ය වෙත ප්‍රවේශය පමණක් ඉඩ දෙන්න"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"සැම විටම ඉඩ දෙන්න"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"යෙදුම භාවිතයේදී පමණක් ඉඩ දෙන්න"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දෙන්න"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"සැම විටම සියල්ලට ඉඩ දෙන්න"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"සෑම විටම ඉල්ලන්න"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"සෑම විට ම අසන්න හෝ ඔබ බෙදා ගන්නා විට ඉඩ දෙන්න"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"ඉඩ නොදෙන්න"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"සීමිත ප්‍රවේශයට ඉඩ දෙන්න"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"ඉතා නිවැරදි ස්ථානය"</string>
@@ -255,12 +274,15 @@
     <string name="allowed_header" msgid="7769277978004790414">"ඉඩ දුන්"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"සැම විටම ඉඩ දෙනු ලැබේ"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"භාවිත කෙරෙන විට පමණක් අනුමත කෙරේ"</string>
+    <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දී ඇත"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"මාධ්‍ය වෙත පමණක් ප්‍රවේශය ඉඩ දී ඇත"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"සියලු පාලන කළමනාකරණය කිරීමට ඉඩ දී ඇත"</string>
     <string name="ask_header" msgid="2633816846459944376">"සෑම විටම ඉල්ලන්න"</string>
     <string name="denied_header" msgid="903209608358177654">"ඉඩ නොදේ"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> මත <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"සියලු ගොනු වෙත ප්‍රවේශ විය හැකි තව යෙදුම් බලන්න"</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දෙන්න&lt;/b&gt;&lt;br&gt;&lt;br&gt;යෙදුමක් ක්‍රියාත්මකව තබා ගැනීමට, එයට ඔබේ දේශීය ජාලයට ප්‍රවේශ වීමට සහ මෙම ජාලයේ උපාංග සමග පමණක් සම්බන්ධ වීමට ඉඩ දිය හැක.&lt;br&gt;&lt;br&gt;ඔබ එයට අවට ඇති සියලු උපාංග සොයා ගැනීමට සහ සම්බන්ධ වීමට ඉඩ නොදෙන්නේ නම් යෙදුමට බ්ලූටූත් සහ වෙනත් තාක්ෂණයන් භාවිතයෙන් උපාංග වෙත සම්බන්ධ විය නොහැක."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;යෙදුම ක්‍රියාත්මකව තබා ගැනීමට ඉඩ දී ඇත&lt;/b&gt;&lt;br&gt;&lt;br&gt;යෙදුමක් ක්‍රියාත්මකව තබා ගැනීමට, එයට ඔබේ දේශීය ජාලයට ප්‍රවේශ වීමට සහ මෙම ජාලයේ උපාංග සමග පමණක් සම්බන්ධ වීමට ඉඩ දිය හැක.&lt;br&gt;&lt;br&gt;ඔබ එයට අවට ඇති සියලු උපාංග සොයා ගැනීමට සහ සම්බන්ධ වීමට ඉඩ නොදෙන්නේ නම් යෙදුමට බ්ලූටූත් සහ වෙනත් තාක්ෂණයන් භාවිතයෙන් උපාංග වෙත සම්බන්ධ විය නොහැක."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{දින 1ක්}one{දින #ක්}other{දින #ක්}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{පැය #ක්}one{පැය #ක්}other{පැය #ක්}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{මිනිත්තු #ක්}one{මිනිත්තු #ක්}other{මිනිත්තු #ක්}}"</string>
@@ -443,6 +465,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"කිසිවක් නැත"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(පද්ධතිය පෙරනිමි)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"යෙදුම් නොමැත"</string>
+    <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"වෙනස් කරන්න"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"වත්මන් එක තබා ගන්න"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"වෙනත් NFC සේවා"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"තේරිණි"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"තේරිණි - <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -451,8 +475,13 @@
     <string name="no_special_app_access" msgid="6950277571805106247">"විශේෂිත යෙදුම් ප්‍රවේශයක් නැත"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"යෙදුම් නැත"</string>
     <string name="home_missing_work_profile_support" msgid="1756855847669387977">"වැඩ පැතිකඩට සහය නොදක්වයි"</string>
+    <string name="home_confirmation_title" msgid="8070603501839126093">"ඔබේ පෙරනිමි මුල් යෙදුම &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; වෙත වෙනස් කරන්න ද?"</string>
+    <string name="home_confirmation_message" msgid="248811491851505593">"මෙය ඔබේ මුල් තිරය ප්‍රතිස්ථාපනය කරන අතර ඔබේ උපාංගයේ විශේෂාංග වෙත ප්‍රවේශයට බලපෑ හැක.&lt;br&gt;&lt;br&gt;ඔබට &lt;b&gt;පෙරනිමි මුල් යෙදුම්&lt;/b&gt; සැකසීම් තුළ ඕනෑම වේලාවක මෙම තේරීම වෙනස් කළ හැක."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"සටහන: ඔබ ඔබේ උපාංගය යළි අරඹන්නේ නම් සහ තිර අඟුලක් සකසා තිබේ නම්, ඔබ ඔබේ උපාංගය අඟුලු අරින තෙක් මෙම යෙදුම ආරම්භ විය නොහැක."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"සහකරුට ඔබේ තිරය මත දෘශ්‍යමාන වන හෝ යෙදුම් තුළ ප්‍රවේශ විය හැකි තොරතුරු ඇතුළුව, ඔබේ පද්ධතිය මත භාවිතයේ ඇති යෙදුම් ගැන කියවීමට හැකි වෙයි."</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"ඔබේ ඩිජිටල් සහයක යෙදුම &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; වෙත වෙනස් කරන්න ද?"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"මෙම සහයකට ඔබේ පණිවිඩ වැනි තතු සහ යෙදුම් ඔබේ සහයක සමග බෙදා ගැනීමට තෝරාගෙන ඇති දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත."</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"මෙම සහයකට ඔබේ පණිවිඩ වැනි තතු සහ යෙදුම් ඔබේ සහයක සමග බෙදා ගැනීමට තෝරා ඇති දත්ත වෙත ප්‍රවේශ වීමට හැකි වනු ඇත.&lt;br&gt;&lt;br&gt;ඔබ මීට පෙර <xliff:g id="APP_NAME">%1$s</xliff:g> සඳහා තිර සහ යෙදුම් දත්ත ක්‍රියාත්මක කර ඇති බැවින්, ඔබේ තිරය මත විවෘත යෙදුමෙන් අන්තර්ගතයට ප්‍රවේශ වීමට ද එයට ඉඩ දෙනු ඇත."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"නිදොසීම් දත්ත බෙදා ගන්න"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"විස්තරාත්මක නිදොසීම් දත්ත බෙදා ගන්න ද?"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"<xliff:g id="APP_NAME">%1$s</xliff:g> නිදොසීම් තොරතුරු උඩුගත කිරීමට කැමතිය."</string>
@@ -714,9 +743,31 @@
     <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"යෙදුම්"</string>
     <string name="app_function_target_access_title" msgid="7415628605578155761">"නියෝජිත ප්‍රවේශය"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"මෙම යෙදුම තුළ තතු වෙත ප්‍රවේශ විය හැකි සහ ඔබ වෙනුවෙන් ක්‍රියාමාර්ග ගත හැකි නියෝජිතයන්"</string>
+    <string name="app_function_access_allowed_header" msgid="139473645426829908">"ඉඩ දී ඇත"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ඉඩ නොදෙන"</string>
+    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"නියෝජිත ප්‍රවේශයන් සඳහා ඉඩ නැත"</string>
+    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"කිසිදු නියෝජිත ප්‍රවේශයක් ප්‍රතික්ෂේප කර නැත"</string>
+    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"යෙදුම් ප්‍රවේශයන් සඳහා ඉඩ නැත"</string>
+    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"යෙදුම් ප්‍රවේශය ප්‍රතික්ෂේප කර නැත"</string>
+    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"යෙදුමට ප්‍රවේශය"</string>
+    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> වෙත ප්‍රවේශය"</string>
+    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> වෙත <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ප්‍රවේශය"</string>
+    <string name="manage_app_function_access_allow" msgid="957884395966109578">"ඉඩ දෙන්න"</string>
+    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ඉඩ නොදෙන්න"</string>
     <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"උපාංග සැකසීම්"</string>
-    <string name="request_app_function_access_dialog_title" msgid="6549957496184641967">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> වෙත ප්‍රවේශයට ඉඩ දෙන්න ද?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="8841298093381343286">"මෙය <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> තොරතුරු වෙත ප්‍රවේශ වීමට සහ පරිශීලකයා වෙනුවෙන් ක්‍රියාමාර්ග ගැනීමට ඉඩ සලසයි."</string>
+    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> සඳහා නියෝජිතයෙකු වීමට ඉඩ දෙන්න ද?"</string>
+    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"මෙම නියෝජිතයාට තතු ලබා ගැනීමට සහ ඔබ වෙනුවෙන් ක්‍රියාමාර්ග ගැනීමට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> වෙත ප්‍රවේශ විය හැක"</string>
     <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"ඉඩ දෙන්න"</string>
     <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ඉඩ නොදෙන්න"</string>
+    <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට තිරය සහ යෙදුම් දත්ත භාවිත කිරීමට ඉඩ දෙන්න ද?"</string>
+    <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"මෙම සහයකට ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට හැකි වනු ඇත"</string>
+    <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ඉඩ දෙන්න"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"ඉඩ නොදෙන්න"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"තිරය සහ යෙදුම් දත්ත භාවිතා කරන්න"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට සහායකට ඉඩ දෙන්න"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> හට ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට ඉඩ දෙන්න"</string>
+    <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ඉඩ දෙන්න"</string>
+    <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ඉඩ නොදෙන්න"</string>
+    <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ඔබ එය බෙදා ගැනීමට තෝරා ගත් විට &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට නිශ්චිත ස්ථානයට ප්‍රවේශ වීමට ඉඩ දෙන්න ද?"</string>
+    <string name="request_location_button_permissions_dialog_subtitle" msgid="4401187641885414225">"ඔබ බෙදා ගන්නා විට, ඔබ යෙදුම වසා දමන තෙක් මෙම යෙදුමට නිශ්චිත ස්ථානයට ප්‍රවේශය ඇත"</string>
 </resources>

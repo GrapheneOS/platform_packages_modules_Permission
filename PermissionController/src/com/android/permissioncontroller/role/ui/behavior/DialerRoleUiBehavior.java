@@ -26,7 +26,6 @@ import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 
 import com.android.permissioncontroller.R;
-import com.android.permissioncontroller.role.model.EncryptionUnawareConfirmationMixin;
 import com.android.role.controller.model.Role;
 
 import java.util.Objects;
@@ -51,9 +50,9 @@ public class DialerRoleUiBehavior implements RoleUiBehavior {
 
     @Nullable
     @Override
-    public CharSequence getConfirmationMessage(@NonNull Role role, @NonNull String packageName,
-            @NonNull Context context) {
-        return EncryptionUnawareConfirmationMixin.getConfirmationMessage(role, packageName,
+    public ConfirmationDialogInfo getConfirmationDialogInfo(@NonNull Role role,
+            @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
+        return EncryptionUnawareConfirmationMixin.getConfirmationDialogInfo(role, packageName,
                 context);
     }
 }

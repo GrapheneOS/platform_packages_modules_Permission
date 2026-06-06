@@ -35,6 +35,7 @@ import com.android.role.controller.model.Roles;
 import com.android.role.controller.util.CollectionUtils;
 import com.android.role.controller.util.LegacyRoleFallbackEnabledUtils;
 import com.android.role.controller.util.PackageUtils;
+import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.util.RoleFlags;
 import com.android.role.controller.util.UserUtils;
 
@@ -133,8 +134,7 @@ public class RoleControllerServiceImpl extends RoleControllerService {
 
             String roleName = role.getName();
 
-            if (RoleFlags.isProfileGroupExclusivityAvailable()
-                    && role.getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+            if (SdkLevel.isAtLeastB() && role.getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
                 if (mUserRoleManager.getActiveUserForRole(roleName) == null) {
                     UserHandle profileParent = UserUtils.getProfileParentOrSelf(mUser, mContext);
                     if (Objects.equals(mUser, profileParent)) {
@@ -278,6 +278,15 @@ public class RoleControllerServiceImpl extends RoleControllerService {
                     continue;
                 }
 
+                // If the role does not allow revoking the current holder, we cannot add the new
+                // holder.
+                if (!role.shouldAllowRevocationAsUser(currentPackageName, mUser, mContext)) {
+                    Log.e(LOG_TAG, "Role does not allow revocation, role: " + role.getName()
+                            + ", package: " + currentPackageName
+                            + ", user: " + mUser.getIdentifier());
+                    return false;
+                }
+
                 boolean removed = removeRoleHolderInternal(role, currentPackageName, false);
                 if (!removed) {
                     // TODO: Clean up?
@@ -314,6 +323,12 @@ public class RoleControllerServiceImpl extends RoleControllerService {
         }
         if (!role.isAvailableAsUser(mUser, mContext)) {
             Log.e(LOG_TAG, "Role is unavailable: " + roleName + ", user: " + mUser.getIdentifier());
+            return false;
+        }
+
+        if (!role.shouldAllowRevocationAsUser(packageName, mUser, mContext)) {
+            Log.e(LOG_TAG, "Role does not allow revocation, role: " + role.getName()
+                    + ", package: " + packageName + ", user: " + mUser.getIdentifier());
             return false;
         }
 
@@ -422,6 +437,14 @@ public class RoleControllerServiceImpl extends RoleControllerService {
         int packageNamesSize = packageNames.size();
         for (int i = 0; i < packageNamesSize; i++) {
             String packageName = packageNames.get(i);
+
+            if (!role.shouldAllowRevocationAsUser(packageName, mUser, mContext)) {
+                Log.e(LOG_TAG, "Role does not allow revocation, role: " + role.getName()
+                        + ", package: " + packageName + ", user: " + mUser.getIdentifier());
+                cleared = false;
+                continue;
+            }
+
             boolean removed = removeRoleHolderInternal(role, packageName, dontKillApp);
             if (!removed) {
                 cleared = false;

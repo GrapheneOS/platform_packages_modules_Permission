@@ -70,7 +70,7 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
 
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
         assumeTrue("Location Accuracy is only available on S+", SdkLevel.isAtLeastS())
         installTestAppThatRequestsFineLocation()
         grantPermission(USER_PKG_V2, ACCESS_FINE_LOCATION)

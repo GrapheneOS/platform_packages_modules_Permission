@@ -25,6 +25,7 @@ import android.os.Build
 import android.os.UserHandle
 import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.DumpableLog
+import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permission.data.HibernatedPackagesLiveData
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 
@@ -33,7 +34,7 @@ import com.android.permissioncontroller.permission.model.livedatatypes.LightPack
 class HibernationController(
     private val context: Context,
     private val unusedThreshold: Long,
-    private val targetsPreS: Boolean
+    private val targetsPreS: Boolean,
 ) {
 
     companion object {
@@ -94,14 +95,17 @@ class HibernationController(
             hibernationManager.setHibernatingGlobally(pkgName, true)
             globallyHibernatedApps.add(pkgName)
         }
-        if (hibernatedApps.isNotEmpty()) {
-            HibernatedPackagesLiveData.update()
+
+        if (!Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+            if (hibernatedApps.isNotEmpty()) {
+                HibernatedPackagesLiveData.update()
+            }
         }
         if (DEBUG_HIBERNATION) {
             DumpableLog.i(
                 LOG_TAG,
                 "Done hibernating apps $hibernatedApps \n " +
-                    "Globally hibernating apps $globallyHibernatedApps"
+                    "Globally hibernating apps $globallyHibernatedApps",
             )
         }
 

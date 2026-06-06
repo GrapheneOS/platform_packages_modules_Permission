@@ -24,6 +24,11 @@ data class PackageInfoModel(
     val requestedPermissions: List<String> = emptyList(),
     val requestedPermissionsFlags: List<Int> = emptyList(),
     val applicationFlags: Int = 0,
+    val uid: Int = 0,
+    val firstInstallTime: Long = 0L,
+    val targetSdkVersion: Int = 0,
+    val enabled: Boolean = true,
+    val isInstantApp: Boolean = false,
 ) {
     constructor(
         packageInfo: PackageInfo
@@ -31,7 +36,12 @@ data class PackageInfoModel(
         packageInfo.packageName,
         packageInfo.requestedPermissions?.toList() ?: emptyList(),
         packageInfo.requestedPermissionsFlags?.toList() ?: emptyList(),
-        requireNotNull(packageInfo.applicationInfo).flags
+        requireNotNull(packageInfo.applicationInfo).flags,
+        requireNotNull(packageInfo.applicationInfo).uid,
+        packageInfo.firstInstallTime,
+        requireNotNull(packageInfo.applicationInfo).targetSdkVersion,
+        requireNotNull(packageInfo.applicationInfo).enabled,
+        requireNotNull(packageInfo.applicationInfo).isInstantApp,
     )
 }
 

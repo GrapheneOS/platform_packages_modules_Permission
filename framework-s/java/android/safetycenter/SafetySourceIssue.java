@@ -24,6 +24,7 @@ import static com.android.internal.util.Preconditions.checkArgument;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -56,8 +57,6 @@ import java.util.Set;
  * <p>The safety issue will contain localized messages to be shown in UI explaining the potential
  * threat or warning and suggested fixes, as well as actions a user is allowed to take from the UI
  * to resolve the issue.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -96,10 +95,9 @@ public final class SafetySourceIssue implements Parcelable {
      *
      * <p>An issue can only have one associated category. If the issue relates to multiple areas of
      * safety, then choose the closest area or default to {@link #ISSUE_CATEGORY_GENERAL}.
-     *
-     * @hide
      * @see Builder#setIssueCategory(int)
      */
+    @Hide
     @IntDef(
             prefix = {"ISSUE_CATEGORY_"},
             value = {
@@ -138,10 +136,9 @@ public final class SafetySourceIssue implements Parcelable {
      *
      * <p>The notification behavior of a {@link SafetySourceIssue} determines if and when Safety
      * Center should notify the user about it.
-     *
-     * @hide
      * @see Builder#setNotificationBehavior(int)
      */
+    @Hide
     @IntDef(
             prefix = {"NOTIFICATION_BEHAVIOR_"},
             value = {
@@ -193,10 +190,9 @@ public final class SafetySourceIssue implements Parcelable {
      * <p>If the issue does not need to be resolved manually by the user, it is possible not to
      * provide any {@link Action}. However, this may still be desirable to e.g. to "learn more"
      * about it or acknowledge it.
-     *
-     * @hide
      * @see Builder#setIssueActionability(int)
      */
+    @Hide
     @IntDef(
             prefix = {"ISSUE_ACTIONABILITY_"},
             value = {
@@ -332,6 +328,9 @@ public final class SafetySourceIssue implements Parcelable {
      * <p>This is displayed in the UI and helps to attribute issue cards to a particular source. If
      * this value is {@code null}, the title of the group that contains the Safety Source will be
      * used.
+     *
+     * <p>Note: On SDKs where Safety Center UI is fully migrated to the Settings app, the UI won't
+     * rely on this data anymore.
      */
     @Nullable
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -412,7 +411,7 @@ public final class SafetySourceIssue implements Parcelable {
      * issue when no custom notification has been set. See {@link #getNotificationBehavior()} for
      * details
      *
-     * @see Builder#setCustomNotification(android.safetycenter.SafetySourceIssue.Notification
+     * @see Builder#setCustomNotification(android.safetycenter.SafetySourceIssue.Notification)
      * @see #getNotificationBehavior()
      */
     @Nullable
@@ -1272,6 +1271,9 @@ public final class SafetySourceIssue implements Parcelable {
          * <p>This is displayed in the UI and helps to attribute an issue to a particular source. If
          * this value is {@code null}, the title of the group that contains the Safety Source will
          * be used.
+         *
+         * <p>Note: On SDKs where Safety Center UI is fully migrated to the Settings app, the UI
+         * won't rely on this data anymore.
          */
         @NonNull
         @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

@@ -2,11 +2,39 @@ package: "com.android.permissioncontroller.flags"
 container: "com.android.permission"
 
 flag {
-    name: "grant_activity_pause_handover"
+    name: "privacy_dashboard_agent_activity_enabled"
     namespace: "permissions"
-    description: "This flag controls the onPause behavior in the grant activity, which handles a rare edge case when two dialogs start at the same time"
-    bug: "420375604"
+    description: "Flag to enable showing agent access activities in privacy dashboard"
+    bug: "436261702"
+}
+
+flag {
+    name: "support_new_safety_center_ui_in_settings"
+    namespace: "safety_center"
+    description: "Guard minor changes to old UI code to support new Safety Center UI in Settings"
+    bug: "408241976"
+}
+
+flag {
+    name: "automotive_privacy_dashboard_agent_activity_enabled"
+    namespace: "permissions"
+    description: "Flag to show the update dashboard with agent access activity in automotive"
+    bug: "428696180"
+}
+
+flag {
+    name: "permission_settings_hsu_app_management"
+    namespace: "permissions"
+    description: "Enables managing apps installed on the headless system user in privacy dashboard"
+    bug: "500576871"
+}
+
+flag {
+    name: "auto_revoke_and_hibernation_live_data_refactor"
+    namespace: "permissions"
+    description: "Refactor Auto Revoke and Hibernation jobs to use modern Coroutines and Repositories instead of LiveData"
+    bug: "344461182"
     metadata {
-       purpose: PURPOSE_BUGFIX
+        purpose: PURPOSE_BUGFIX
     }
 }

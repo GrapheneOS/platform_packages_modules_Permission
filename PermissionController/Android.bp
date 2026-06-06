@@ -193,18 +193,20 @@ android_library {
 
 android_app {
     name: "PermissionController",
+    defaults: ["mainline-module-lowest-min-sdk-version"],
     // Compiling against "module_current" would allow using non-APIs within the permission APEX
     // boundaries, which may be unsafe because PermissionController is also shipped as a standalone
     // artifact. See also b/209458854.
     sdk_version: "system_current",
-    min_sdk_version: "30",
     updatable: true,
     privileged: true,
     certificate: "platform",
     use_resource_processor: true,
     rename_resources_package: false,
+    preinstall_allowlist: ":preinstalled-packages-com.android.permissioncontroller.xml",
     privapp_allowlist: ":privapp_allowlist_com.android.permissioncontroller.xml",
     flags_packages: [
+        "android.permission.flags-aconfig",
         "com.android.permission.flags-aconfig",
     ],
 
@@ -212,10 +214,10 @@ android_app {
 
     lint: {
         error_checks: ["Recycle"],
+        baseline_filename: "lint-baseline2.xml",
     },
 
     optimize: {
-        proguard_compatibility: false, // TODO(b/215530220): remove when this is default behavior
         proguard_flags_files: ["proguard.flags"],
     },
 

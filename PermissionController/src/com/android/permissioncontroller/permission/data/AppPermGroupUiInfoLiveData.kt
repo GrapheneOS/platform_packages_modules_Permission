@@ -26,6 +26,8 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import android.os.Build
 import android.os.UserHandle
+import android.permission.flags.Flags
+import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.model.livedatatypes.AppPermGroupUiInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.AppPermGroupUiInfo.PermGrantState
@@ -33,6 +35,7 @@ import com.android.permissioncontroller.permission.model.livedatatypes.LightPack
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPermGroupInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPermInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.PermState
+import com.android.permissioncontroller.permission.utils.LightAppPermGroupUtils
 import com.android.permissioncontroller.permission.utils.LocationUtils
 import com.android.permissioncontroller.permission.utils.PermissionMapping.isPlatformPermissionGroup
 import com.android.permissioncontroller.permission.utils.Utils
@@ -56,7 +59,7 @@ private constructor(
     private val app: Application,
     private val packageName: String,
     private val permGroupName: String,
-    private val user: UserHandle
+    private val user: UserHandle,
 ) : SmartAsyncMediatorLiveData<AppPermGroupUiInfo>(), LocationUtils.LocationListener {
 
     private var isSpecialLocation = false
@@ -67,8 +70,13 @@ private constructor(
     private val isHealth = Utils.isHealthPermissionGroup(permGroupName)
 
     init {
-        isSpecialLocation = LightAppPermGroupLiveData
-            .isSpecialLocationGranted(app, packageName, permGroupName, user) != null
+        isSpecialLocation =
+            LightAppPermGroupUtils.isSpecialLocationGranted(
+                app,
+                packageName,
+                permGroupName,
+                user,
+            ) != null
 
         addSource(packageInfoLiveData) { update() }
 
@@ -102,7 +110,7 @@ private constructor(
                 packageInfo,
                 permissionGroup.groupInfo,
                 permissionGroup.permissionInfos,
-                permissionState
+                permissionState,
             )
         )
     }
@@ -121,7 +129,7 @@ private constructor(
         packageInfo: LightPackageInfo,
         groupInfo: LightPermGroupInfo,
         allPermInfos: Map<String, LightPermInfo>,
-        permissionState: Map<String, PermState>
+        permissionState: Map<String, PermState>,
     ): AppPermGroupUiInfo {
         /*
          * Filter out any permission infos in the permission group that this package
@@ -140,11 +148,45 @@ private constructor(
 
         val isUserSet = isUserSet(permissionState)
 
-        val permGrantState =
+        var permGrantState =
             getGrantedIncludingBackground(permissionState, allPermInfos, packageInfo)
+
+        if (
+            isAllowedForCompatibilityCategoryInNearbyDevicesGroup(groupInfo.name, permissionState)
+        ) {
+            permGrantState = PermGrantState.PERMS_ALLOWED_FOR_COMPATIBILITY
+        }
 
         return AppPermGroupUiInfo(shouldShow, permGrantState, isSystemApp, isUserSet)
     }
+
+    // LINT.IfChange
+    private fun isAllowedForCompatibilityCategoryInNearbyDevicesGroup(
+        groupName: String,
+        permissionState: Map<String, PermState>,
+    ): Boolean {
+        if (
+            !Flags.accessLocalNetworkPermissionEnabled() ||
+                groupName != Manifest.permission_group.NEARBY_DEVICES
+        ) {
+            return false
+        }
+
+        // TODO(b/479896440): Support TV form factor
+        if (DeviceUtils.isTelevision(app.applicationContext)) {
+            return false
+        }
+
+        val flags = permissionState[Manifest.permission.ACCESS_LOCAL_NETWORK]?.permFlags ?: 0
+        val isImplicitGrant = (flags and PackageManager.FLAG_PERMISSION_REVOKE_WHEN_REQUESTED) != 0
+        if (!isImplicitGrant) return false
+
+        return permissionState.none { (permission, state) ->
+            permission != Manifest.permission.ACCESS_LOCAL_NETWORK && state.granted
+        }
+    }
+
+    // LINT.ThenChange(./LightAppPermGroupUtils.kt)
 
     /**
      * Determines if a package permission group is able to be granted, and whether or not it is a
@@ -160,7 +202,7 @@ private constructor(
     private fun isGrantableAndNotLegacyPlatform(
         packageInfo: LightPackageInfo,
         groupInfo: LightPermGroupInfo,
-        permissionInfos: Collection<LightPermInfo>
+        permissionInfos: Collection<LightPermInfo>,
     ): Boolean {
         if (groupInfo.packageName == Utils.OS_PKG && !isPlatformPermissionGroup(groupInfo.name)) {
             return false
@@ -201,6 +243,12 @@ private constructor(
      *   permission group
      */
     private fun isUserSensitive(permissionState: Map<String, PermState>): Boolean {
+        // In Headless System User Mode (HSUM), apps running on the Headless System User (User 0)
+        // are not user-sensitive.
+        if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
+            return false
+        }
+
         if (!isPlatformPermissionGroup(permGroupName)) {
             return true
         }
@@ -229,8 +277,10 @@ private constructor(
      *   user
      */
     private fun isUserSet(permissionState: Map<String, PermState>): Boolean {
-        val flagMask = PackageManager.FLAG_PERMISSION_USER_SET or
-            PackageManager.FLAG_PERMISSION_USER_FIXED or PackageManager.FLAG_PERMISSION_ONE_TIME
+        val flagMask =
+            PackageManager.FLAG_PERMISSION_USER_SET or
+                PackageManager.FLAG_PERMISSION_USER_FIXED or
+                PackageManager.FLAG_PERMISSION_ONE_TIME
         return permissionState.any { (it.value.permFlags and flagMask) != 0 }
     }
 
@@ -252,12 +302,17 @@ private constructor(
     private fun getGrantedIncludingBackground(
         permissionState: Map<String, PermState>,
         allPermInfos: Map<String, LightPermInfo>,
-        pkg: LightPackageInfo
+        pkg: LightPackageInfo,
     ): PermGrantState {
-        val specialLocationState = LightAppPermGroupLiveData
-            .isSpecialLocationGranted(app, packageName, permGroupName, user)
-        val specialFixedStorage = LightAppPermGroupLiveData
-            .isSpecialFixedStorageGranted(app, packageName, permGroupName, pkg.uid)
+        val specialLocationState =
+            LightAppPermGroupUtils.isSpecialLocationGranted(app, packageName, permGroupName, user)
+        val specialFixedStorage =
+            LightAppPermGroupUtils.isSpecialFixedStorageGranted(
+                app,
+                packageName,
+                permGroupName,
+                pkg.uid,
+            )
         if (isStorage && isFullFilesAccessGranted(pkg)) {
             return PermGrantState.PERMS_ALLOWED
         } else if (permGroupName == READ_MEDIA_VISUAL && specialFixedStorage) {
@@ -388,7 +443,7 @@ private constructor(
                 PermissionControllerApplication.get(),
                 key.first,
                 key.second,
-                key.third
+                key.third,
             )
         }
     }

@@ -37,7 +37,7 @@ class UsageStatsLiveData
 private constructor(
     private val app: Application,
     private val searchTimeMs: Long,
-    private val interval: Int = INTERVAL_MONTHLY
+    private val interval: Int = INTERVAL_MONTHLY,
 ) : SmartAsyncMediatorLiveData<Map<UserHandle, List<UsageStats>>>() {
 
     init {
@@ -55,6 +55,10 @@ private constructor(
             // If the user is not enabled, or if the user is a managed profile, and this is not an
             // android TV (where parental control accounts are managed profiles), do not get stats.
             if (Utils.isUserDisabledOrWorkProfile(user)) {
+                continue
+            }
+            // In HSUM, ignore system user for usage stats because it's for unused apps.
+            if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
                 continue
             }
             val statsManager =

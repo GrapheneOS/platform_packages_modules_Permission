@@ -25,7 +25,6 @@ import android.permission.flags.Flags;
 import android.telecom.Call;
 
 /**
- * @hide
  *
  * In-process API for the Enhanced Confirmation Service
  */

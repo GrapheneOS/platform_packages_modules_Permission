@@ -17,9 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.app.admin.DevicePolicyManager
 import android.os.UserHandle
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -37,12 +37,8 @@ class EnabledDeviceAdminsLiveData(private val app: Application, private val user
             return
         }
 
-        val packageNames =
-            Utils.getUserContext(app, user)
-                .getSystemService(DevicePolicyManager::class.java)!!
-                .activeAdmins
-                ?.map { component -> component.packageName }
-                ?: emptyList()
+        val userContext = Utils.getUserContext(app, user)
+        val packageNames = EnabledServicesUtils.getEnabledDeviceAdmins(userContext).toList()
 
         postValue(packageNames)
     }

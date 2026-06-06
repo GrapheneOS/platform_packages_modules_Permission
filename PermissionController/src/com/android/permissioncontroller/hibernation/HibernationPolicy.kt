@@ -81,6 +81,7 @@ import android.view.inputmethod.InputMethod
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
+import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.MutableLiveData
 import androidx.preference.PreferenceManager
 import com.android.modules.utils.build.SdkLevel
@@ -89,6 +90,7 @@ import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.hibernation.v31.HibernationController
 import com.android.permissioncontroller.hibernation.v31.InstallerPackagesLiveData
 import com.android.permissioncontroller.permission.data.AllPackageInfosLiveData
@@ -104,19 +106,23 @@ import com.android.permissioncontroller.permission.data.UsageStatsLiveData
 import com.android.permissioncontroller.permission.data.get
 import com.android.permissioncontroller.permission.data.getUnusedPackages
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
-import com.android.permissioncontroller.permission.service.revokeAppPermissions
+import com.android.permissioncontroller.permission.service.LegacyPermissionAutoRevokeController
+import com.android.permissioncontroller.permission.service.PermissionAutoRevokeController
+import com.android.permissioncontroller.permission.service.PermissionAutoRevokeControllerImpl
 import com.android.permissioncontroller.permission.utils.IPC
 import com.android.permissioncontroller.permission.utils.KotlinUtils
 import com.android.permissioncontroller.permission.utils.StringUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.permission.utils.forEachInParallel
-import kotlinx.coroutines.Dispatchers.Main
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
+import com.android.permissioncontroller.safetycenter.trySetSafetySourceData
 import java.util.Date
 import java.util.Random
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers.Main
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 private const val LOG_TAG = "HibernationPolicy"
 
@@ -128,7 +134,7 @@ fun getUnusedThresholdMs() =
     DeviceConfig.getLong(
         DeviceConfig.NAMESPACE_PERMISSIONS,
         Utils.PROPERTY_HIBERNATION_UNUSED_THRESHOLD_MILLIS,
-        DEFAULT_UNUSED_THRESHOLD_MS
+        DEFAULT_UNUSED_THRESHOLD_MS,
     )
 
 private val DEFAULT_CHECK_FREQUENCY_MS = TimeUnit.DAYS.toMillis(15)
@@ -137,7 +143,7 @@ private fun getCheckFrequencyMs() =
     DeviceConfig.getLong(
         DeviceConfig.NAMESPACE_PERMISSIONS,
         Utils.PROPERTY_HIBERNATION_CHECK_FREQUENCY_MILLIS,
-        DEFAULT_CHECK_FREQUENCY_MS
+        DEFAULT_CHECK_FREQUENCY_MS,
     )
 
 // Intentionally kept value of the key same as before because we want to continue reading value of
@@ -158,7 +164,7 @@ fun isHibernationEnabled(): Boolean {
         DeviceConfig.getBoolean(
             NAMESPACE_APP_HIBERNATION,
             Utils.PROPERTY_APP_HIBERNATION_ENABLED,
-            true /* defaultValue */
+            true, /* defaultValue */
         )
 }
 
@@ -170,7 +176,7 @@ fun hibernationTargetsPreSApps(): Boolean {
     return DeviceConfig.getBoolean(
         NAMESPACE_APP_HIBERNATION,
         Utils.PROPERTY_HIBERNATION_TARGETS_PRE_S_APPS,
-        false /* defaultValue */
+        false, /* defaultValue */
     )
 }
 
@@ -180,7 +186,7 @@ fun isSystemExemptFromHibernationEnabled(): Boolean {
         DeviceConfig.getBoolean(
             NAMESPACE_APP_HIBERNATION,
             Utils.PROPERTY_SYSTEM_EXEMPT_HIBERNATION_ENABLED,
-            true /* defaultValue */
+            true, /* defaultValue */
         )
 }
 
@@ -198,11 +204,7 @@ fun cancelUnusedAppsNotification(context: Context) {
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Suppress("MissingPermission")
-fun rescanAndPushDataToSafetyCenter(
-    context: Context,
-    sessionId: Long,
-    safetyEvent: SafetyEvent,
-) {
+fun rescanAndPushDataToSafetyCenter(context: Context, sessionId: Long, safetyEvent: SafetyEvent) {
     val safetyCenterManager: SafetyCenterManager =
         context.getSystemService(SafetyCenterManager::class.java)!!
     if (getUnusedAppsReviewNeeded(context)) {
@@ -210,7 +212,7 @@ fun rescanAndPushDataToSafetyCenter(
             Action.Builder(
                     Constants.UNUSED_APPS_SAFETY_CENTER_SEE_UNUSED_APPS_ID,
                     context.getString(R.string.unused_apps_safety_center_action_title),
-                    makeUnusedAppsIntent(context, sessionId)
+                    makeUnusedAppsIntent(context, sessionId),
                 )
                 .build()
 
@@ -220,7 +222,7 @@ fun rescanAndPushDataToSafetyCenter(
                     context.getString(R.string.unused_apps_safety_center_card_title),
                     context.getString(R.string.unused_apps_safety_center_card_content),
                     SafetySourceData.SEVERITY_LEVEL_INFORMATION,
-                    Constants.UNUSED_APPS_SAFETY_CENTER_ISSUE_ID
+                    Constants.UNUSED_APPS_SAFETY_CENTER_ISSUE_ID,
                 )
                 .addAction(seeUnusedAppsAction)
                 .setOnDismissPendingIntent(makeDismissIntent(context, sessionId))
@@ -228,16 +230,16 @@ fun rescanAndPushDataToSafetyCenter(
                 .build()
 
         val safetySourceData = SafetySourceData.Builder().addIssue(issue).build()
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             safetySourceData,
-            safetyEvent
+            safetyEvent,
         )
     } else {
-        safetyCenterManager.setSafetySourceData(
+        safetyCenterManager.trySetSafetySourceData(
             Constants.UNUSED_APPS_SAFETY_CENTER_SOURCE_ID,
             /* safetySourceData= */ null,
-            safetyEvent
+            safetyEvent,
         )
     }
 }
@@ -291,21 +293,26 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                     /* notifyForDescendants= */ false,
                     object : ContentObserver(/* handler= */ null) {
                         override fun onChange(selfChange: Boolean, uri: Uri?) {
-                            if (uri == Settings.Secure.getUriFor(USER_SETUP_COMPLETE)
-                                && isUserSetupComplete(contentResolver)) {
+                            if (
+                                uri == Settings.Secure.getUriFor(USER_SETUP_COMPLETE) &&
+                                    isUserSetupComplete(contentResolver)
+                            ) {
                                 contentResolver.unregisterContentObserver(this)
                                 maybeInitStartTimeUnusedAppTracking(context.sharedPreferences)
 
                                 // Retail mode is set during set-up wizard so we need to check
                                 // after if the job should actually be scheduled
-                                if (Settings.Global.getInt(contentResolver, DEVICE_DEMO_MODE, 0)
-                                    != 0) {
-                                    context.getSystemService(JobScheduler::class.java)!!.cancel(
-                                        Constants.HIBERNATION_JOB_ID)
+                                if (
+                                    Settings.Global.getInt(contentResolver, DEVICE_DEMO_MODE, 0) !=
+                                        0
+                                ) {
+                                    context
+                                        .getSystemService(JobScheduler::class.java)!!
+                                        .cancel(Constants.HIBERNATION_JOB_ID)
                                 }
                             }
                         }
-                    }
+                    },
                 )
             }
             if (Log.isLoggable(LOG_TAG, Log.INFO)) {
@@ -313,10 +320,11 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                     LOG_TAG,
                     "scheduleHibernationJob " +
                         "with frequency ${getCheckFrequencyMs()}ms " +
-                        "and threshold ${getUnusedThresholdMs()}ms"
+                        "and threshold ${getUnusedThresholdMs()}ms",
                 )
             }
 
+            adjustSnapshotTimesIfClockJumpDetected(context.sharedPreferences)
             setSystemTimeSnapshots(context.sharedPreferences)
 
             // If this user is a profile, then its hibernation/auto-revoke will be handled by the
@@ -326,7 +334,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                     DumpableLog.i(
                         LOG_TAG,
                         "user ${Process.myUserHandle().identifier} is a profile." +
-                            " Not running hibernation job."
+                            " Not running hibernation job.",
                     )
                 }
                 return
@@ -334,7 +342,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                 DumpableLog.i(
                     LOG_TAG,
                     "user ${Process.myUserHandle().identifier} is a profile" +
-                        "owner. Running hibernation job."
+                        "owner. Running hibernation job.",
                 )
             }
 
@@ -345,7 +353,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                 val jobInfo =
                     JobInfo.Builder(
                             Constants.HIBERNATION_JOB_ID,
-                            ComponentName(context, HibernationJobService::class.java)
+                            ComponentName(context, HibernationJobService::class.java),
                         )
                         .setPeriodic(getCheckFrequencyMs())
                         // persist this job across boots
@@ -356,7 +364,7 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
                     DumpableLog.e(
                         LOG_TAG,
                         "Could not schedule " +
-                            "${HibernationJobService::class.java.simpleName}: $status"
+                            "${HibernationJobService::class.java.simpleName}: $status",
                     )
                 }
             }
@@ -410,9 +418,8 @@ class HibernationBroadcastReceiver : BroadcastReceiver() {
  */
 @MainThread
 @Suppress("MissingPermission")
-private suspend fun getAppsToHibernate(
-    context: Context,
-): Map<UserHandle, List<LightPackageInfo>> {
+@VisibleForTesting
+suspend fun getAppsToHibernate(context: Context): Map<UserHandle, List<LightPackageInfo>> {
     val now = System.currentTimeMillis()
     val startTimeOfUnusedAppTracking = getStartTimeOfUnusedAppTracking(context.sharedPreferences)
 
@@ -423,10 +430,7 @@ private suspend fun getAppsToHibernate(
     val unusedApps = allPackagesByUser.toMutableMap()
 
     val userStats =
-        UsageStatsLiveData[
-                getUnusedThresholdMs(),
-                INTERVAL_MONTHLY]
-            .getInitializedValue()
+        UsageStatsLiveData[getUnusedThresholdMs(), INTERVAL_MONTHLY].getInitializedValue()
             ?: emptyMap()
     if (Log.isLoggable(LOG_TAG, Log.INFO)) {
         for ((user, stats) in userStats) {
@@ -435,7 +439,7 @@ private suspend fun getAppsToHibernate(
                 "Usage stats for user ${user.identifier}: " +
                     stats
                         .map { stat -> stat.packageName to Date(stat.lastTimePackageUsed()) }
-                        .toMap()
+                        .toMap(),
             )
         }
     }
@@ -458,13 +462,12 @@ private suspend fun getAppsToHibernate(
                 val uidPackages =
                     allPackagesByUserByUid[user]!![packageInfo.uid]?.map { info ->
                         info.packageName
-                    }
-                        ?: emptyList()
+                    } ?: emptyList()
                 if (pkgName !in uidPackages) {
                     Log.wtf(
                         LOG_TAG,
                         "Package $pkgName not among packages for " +
-                            "its uid ${packageInfo.uid}: $uidPackages"
+                            "its uid ${packageInfo.uid}: $uidPackages",
                     )
                 }
                 var lastTimePkgUsed: Long = stats.lastTimePackageUsed(uidPackages)
@@ -495,7 +498,7 @@ private suspend fun getAppsToHibernate(
             DumpableLog.i(
                 LOG_TAG,
                 "Unused apps for user ${user.identifier}: " +
-                    "${unusedUserApps.map { it.packageName }}"
+                    "${unusedUserApps.map { it.packageName }}",
             )
         }
     }
@@ -507,7 +510,11 @@ private suspend fun getAppsToHibernate(
             DumpableLog.w(LOG_TAG, "Skipping $user - locked direct boot state")
             continue
         }
-        var userAppsToHibernate = mutableListOf<LightPackageInfo>()
+
+        // Note: Headless system user is already filtered out above because it is skipped
+        // in UsageStatsLiveData, and any user not in userStats is removed from unusedApps.
+
+        val userAppsToHibernate = mutableListOf<LightPackageInfo>()
         userApps.forEachInParallel(Main) { pkg: LightPackageInfo ->
             if (isPackageHibernationExemptBySystem(pkg, user)) {
                 return@forEachInParallel
@@ -527,7 +534,7 @@ private suspend fun getAppsToHibernate(
                 DumpableLog.i(
                     LOG_TAG,
                     "Skipping hibernation - $packageName running with importance " +
-                        "$packageImportance"
+                        "$packageImportance",
                 )
                 return@forEachInParallel
             }
@@ -536,7 +543,7 @@ private suspend fun getAppsToHibernate(
                 DumpableLog.i(
                     LOG_TAG,
                     "unused app $packageName - last used on " +
-                        userStats[user]?.lastTimePackageUsed(packageName)?.let(::Date)
+                        userStats[user]?.lastTimePackageUsed(packageName)?.let(::Date),
                 )
             }
 
@@ -576,10 +583,7 @@ private fun List<UsageStats>.lastTimePackageUsed(pkgName: String): Long {
 
 /** Checks if the given package is exempt from hibernation in a way that's not user-overridable */
 @Suppress("MissingPermission")
-suspend fun isPackageHibernationExemptBySystem(
-    pkg: LightPackageInfo,
-    user: UserHandle,
-): Boolean {
+suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: UserHandle): Boolean {
     val launcherPkgs = LauncherPackagesLiveData.getInitializedValue() ?: emptyList()
     if (!launcherPkgs.contains(pkg.packageName)) {
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
@@ -593,7 +597,7 @@ suspend fun isPackageHibernationExemptBySystem(
             DumpableLog.i(
                 LOG_TAG,
                 "Exempted ${pkg.packageName} - Has exempt components:" +
-                        "${exemptServicePkgs[pkg.packageName]?.joinToString()}",
+                    "${exemptServicePkgs[pkg.packageName]?.joinToString()}",
             )
         }
         return true
@@ -602,7 +606,7 @@ suspend fun isPackageHibernationExemptBySystem(
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(
                 LOG_TAG,
-                "Exempted ${pkg.packageName} - $user is disabled or a work profile"
+                "Exempted ${pkg.packageName} - $user is disabled or a work profile",
             )
         }
         return true
@@ -636,7 +640,7 @@ suspend fun isPackageHibernationExemptBySystem(
     ) {
         DumpableLog.w(
             LOG_TAG,
-            "Error carrier privileged status for ${pkg.packageName}: " + carrierPrivilegedStatus
+            "Error carrier privileged status for ${pkg.packageName}: " + carrierPrivilegedStatus,
         )
     }
     if (carrierPrivilegedStatus == CARRIER_PRIVILEGE_STATUS_HAS_ACCESS) {
@@ -655,7 +659,7 @@ suspend fun isPackageHibernationExemptBySystem(
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(
                 LOG_TAG,
-                "Exempted ${pkg.packageName} " + "- holder of READ_PRIVILEGED_PHONE_STATE"
+                "Exempted ${pkg.packageName} " + "- holder of READ_PRIVILEGED_PHONE_STATE",
             )
         }
         return true
@@ -676,14 +680,14 @@ suspend fun isPackageHibernationExemptBySystem(
     // introduced before auto-revoke / hibernation in R.
     val hasCallRelatedPermissions =
         context.checkPermission(Manifest.permission.MANAGE_OWN_CALLS, -1 /* pid */, pkg.uid) ==
-            PERMISSION_GRANTED
-        && context.checkPermission(Manifest.permission.RECORD_AUDIO, -1 /* pid */, pkg.uid) ==
-            PERMISSION_GRANTED
-        && context.checkPermission(Manifest.permission.WRITE_CALL_LOG, -1 /* pid */, pkg.uid) ==
-            PERMISSION_GRANTED
+            PERMISSION_GRANTED &&
+            context.checkPermission(Manifest.permission.RECORD_AUDIO, -1 /* pid */, pkg.uid) ==
+                PERMISSION_GRANTED &&
+            context.checkPermission(Manifest.permission.WRITE_CALL_LOG, -1 /* pid */, pkg.uid) ==
+                PERMISSION_GRANTED
     if (hasCallRelatedPermissions) {
-        val phoneAccounts = context.getSystemService(TelecomManager::class.java)!!
-                .selfManagedPhoneAccounts
+        val phoneAccounts =
+            context.getSystemService(TelecomManager::class.java)!!.selfManagedPhoneAccounts
         var hasRegisteredPhoneAccount = false
         for (phoneAccount in phoneAccounts) {
             if (pkg.packageName == phoneAccount.componentName.packageName) {
@@ -693,10 +697,7 @@ suspend fun isPackageHibernationExemptBySystem(
         }
         if (hasRegisteredPhoneAccount) {
             if (Log.isLoggable(LOG_TAG, Log.INFO)) {
-                DumpableLog.i(
-                        LOG_TAG,
-                        "Exempted ${pkg.packageName} - caller app"
-                )
+                DumpableLog.i(LOG_TAG, "Exempted ${pkg.packageName} - caller app")
             }
             return true
         }
@@ -709,7 +710,7 @@ suspend fun isPackageHibernationExemptBySystem(
                 context.checkPermission(
                     Manifest.permission.INSTALL_PACKAGE_UPDATES,
                     -1 /* pid */,
-                    pkg.uid
+                    pkg.uid,
                 ) == PERMISSION_GRANTED
         val hasUpdatePackagesWithoutUserActionPermission =
             context.checkPermission(UPDATE_PACKAGES_WITHOUT_USER_ACTION, -1 /* pid */, pkg.uid) ==
@@ -761,7 +762,7 @@ suspend fun isPackageHibernationExemptBySystem(
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
             DumpableLog.i(
                 LOG_TAG,
-                "Exempted ${pkg.packageName} - has OP_SYSTEM_EXEMPT_FROM_HIBERNATION"
+                "Exempted ${pkg.packageName} - has OP_SYSTEM_EXEMPT_FROM_HIBERNATION",
             )
         }
         return true
@@ -774,10 +775,7 @@ suspend fun isPackageHibernationExemptBySystem(
  * Checks if the given package is exempt from hibernation/auto revoke in a way that's
  * user-overridable
  */
-suspend fun isPackageHibernationExemptByUser(
-    context: Context,
-    pkg: LightPackageInfo,
-): Boolean {
+suspend fun isPackageHibernationExemptByUser(context: Context, pkg: LightPackageInfo): Boolean {
     val packageName = pkg.packageName
     val packageUid = pkg.uid
 
@@ -853,7 +851,7 @@ fun getStartTimeOfUnusedAppTracking(sharedPreferences: SharedPreferences): Long 
     val startTimeOfUnusedAppTracking =
         sharedPreferences.getLong(
             PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
-            SNAPSHOT_UNINITIALIZED
+            SNAPSHOT_UNINITIALIZED,
         )
 
     // If the preference is not initialized then use the current system time.
@@ -866,32 +864,34 @@ fun getStartTimeOfUnusedAppTracking(sharedPreferences: SharedPreferences): Long 
         return actualSystemTime
     }
 
-    val diffSystemTime = getSystemTime(sharedPreferences).diffSystemTime
-    // If the value stored is older than a day adjust start time.
-    if (diffSystemTime > ONE_DAY_MS) {
-        adjustSnapshotTimes(sharedPreferences)
-    }
+    adjustSnapshotTimesIfClockJumpDetected(sharedPreferences)
     return sharedPreferences.getLong(
         PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
-        SNAPSHOT_UNINITIALIZED
+        SNAPSHOT_UNINITIALIZED,
     )
 }
 
-/**
- * Init the start time of unused apps tracking if it has not been initialized before
- */
+/** Init the start time of unused apps tracking if it has not been initialized before */
 private fun maybeInitStartTimeUnusedAppTracking(sharedPreferences: SharedPreferences) {
     val systemTimeSnapshot = System.currentTimeMillis()
     if (
         sharedPreferences.getLong(
             PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
-            SNAPSHOT_UNINITIALIZED
+            SNAPSHOT_UNINITIALIZED,
         ) == SNAPSHOT_UNINITIALIZED
     ) {
         sharedPreferences
             .edit()
             .putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING, systemTimeSnapshot)
             .apply()
+    }
+}
+
+private fun adjustSnapshotTimesIfClockJumpDetected(sharedPreferences: SharedPreferences) {
+    val systemTime = getSystemTime(sharedPreferences)
+    if (Math.abs(systemTime.diffSystemTime) > ONE_DAY_MS) {
+        DumpableLog.i(LOG_TAG, "Clock jump detected! Adjusting snapshots.")
+        adjustSnapshotTimes(sharedPreferences)
     }
 }
 
@@ -907,23 +907,26 @@ private fun setSystemTimeSnapshots(sharedPreferences: SharedPreferences) {
 
 private fun adjustSnapshotTimes(sharedPreferences: SharedPreferences) {
     val systemTime = getSystemTime(sharedPreferences)
-    val editor = sharedPreferences
-        .edit()
-        .putLong(PREF_KEY_SYSTEM_TIME_SNAPSHOT, systemTime.actualSystemTime)
-        .putLong(PREF_KEY_ELAPSED_REALTIME_SNAPSHOT, systemTime.actualRealtime)
+    val editor =
+        sharedPreferences
+            .edit()
+            .putLong(PREF_KEY_SYSTEM_TIME_SNAPSHOT, systemTime.actualSystemTime)
+            .putLong(PREF_KEY_ELAPSED_REALTIME_SNAPSHOT, systemTime.actualRealtime)
 
     val startTimeOfUnusedAppTracking =
         sharedPreferences.getLong(
             PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
-            SNAPSHOT_UNINITIALIZED
+            SNAPSHOT_UNINITIALIZED,
         )
     if (startTimeOfUnusedAppTracking == SNAPSHOT_UNINITIALIZED) {
         DumpableLog.w(LOG_TAG, "PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING is not initialized")
     } else {
         val adjustedStartTimeOfUnusedAppTracking =
-                startTimeOfUnusedAppTracking + systemTime.diffSystemTime
-        editor.putLong(PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
-                adjustedStartTimeOfUnusedAppTracking)
+            startTimeOfUnusedAppTracking + systemTime.diffSystemTime
+        editor.putLong(
+            PREF_KEY_START_TIME_OF_UNUSED_APP_TRACKING,
+            adjustedStartTimeOfUnusedAppTracking,
+        )
     }
     editor.apply()
 }
@@ -955,7 +958,7 @@ private fun makeDismissIntent(context: Context, sessionId: Long): PendingIntent 
         context,
         /* requestCode= */ 0,
         dismissIntent,
-        FLAG_ONE_SHOT or FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE
+        FLAG_ONE_SHOT or FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE,
     )
 }
 
@@ -974,6 +977,11 @@ class DismissHandler : BroadcastReceiver() {
 class HibernationJobService : JobService() {
     var job: Job? = null
     var jobStartTime: Long = -1L
+
+    private val jobScope =
+        kotlinx.coroutines.CoroutineScope(
+            kotlinx.coroutines.Dispatchers.Default + kotlinx.coroutines.SupervisorJob()
+        )
 
     override fun onStartJob(params: JobParameters?): Boolean {
         if (Log.isLoggable(LOG_TAG, Log.INFO)) {
@@ -1001,32 +1009,52 @@ class HibernationJobService : JobService() {
 
         jobStartTime = System.currentTimeMillis()
         job =
-            GlobalScope.launch(Main) {
+            jobScope.launch {
                 try {
                     var sessionId = Constants.INVALID_SESSION_ID
                     while (sessionId == Constants.INVALID_SESSION_ID) {
                         sessionId = Random().nextLong()
                     }
 
-                    val appsToHibernate = getAppsToHibernate(this@HibernationJobService)
+                    val getUnusedApps: GetUnusedAppsUseCase =
+                        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+                            GetUnusedAppsUseCaseImpl()
+                        } else {
+                            LegacyGetUnusedAppsUseCaseImpl()
+                        }
+
+                    val unusedApps = getUnusedApps(this@HibernationJobService)
                     var hibernatedApps: Set<Pair<String, UserHandle>> = emptySet()
                     if (isHibernationEnabled()) {
                         val hibernationController =
                             HibernationController(
                                 this@HibernationJobService,
                                 getUnusedThresholdMs(),
-                                hibernationTargetsPreSApps()
+                                hibernationTargetsPreSApps(),
                             )
-                        hibernatedApps = hibernationController.hibernateApps(appsToHibernate)
+                        hibernatedApps = hibernationController.hibernateApps(unusedApps)
                     }
+
+                    val revokePermissions: PermissionAutoRevokeController =
+                        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+                            PermissionAutoRevokeControllerImpl()
+                        } else {
+                            LegacyPermissionAutoRevokeController()
+                        }
                     val revokedApps =
-                        revokeAppPermissions(appsToHibernate, this@HibernationJobService, sessionId)
-                    val unusedApps: Set<Pair<String, UserHandle>> = hibernatedApps + revokedApps
-                    if (unusedApps.isNotEmpty()) {
-                        showUnusedAppsNotification(
-                            unusedApps.size,
+                        revokePermissions.revokeAppPermissions(
+                            unusedApps,
+                            this@HibernationJobService,
                             sessionId,
-                            Process.myUserHandle()
+                        )
+
+                    val allUnusedApps: Set<Pair<String, UserHandle>> =
+                        hibernatedApps.union(revokedApps)
+                    if (allUnusedApps.isNotEmpty()) {
+                        showUnusedAppsNotification(
+                            allUnusedApps.size,
+                            sessionId,
+                            Process.myUserHandle(),
                         )
                         if (
                             SdkLevel.isAtLeastT() &&
@@ -1041,7 +1069,7 @@ class HibernationJobService : JobService() {
                                 SafetyEvent.Builder(
                                         SafetyEvent.SAFETY_EVENT_TYPE_SOURCE_STATE_CHANGED
                                     )
-                                    .build()
+                                    .build(),
                             )
                         }
                     }
@@ -1060,7 +1088,7 @@ class HibernationJobService : JobService() {
             NotificationChannel(
                 Constants.PERMISSION_REMINDER_CHANNEL_ID,
                 getString(R.string.permission_reminders),
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_LOW,
             )
         notificationManager.createNotificationChannel(permissionReminderChannel)
 
@@ -1071,7 +1099,7 @@ class HibernationJobService : JobService() {
                 StringUtils.getIcuPluralsString(
                     this,
                     R.string.unused_apps_notification_title,
-                    numUnused
+                    numUnused,
                 )
             notifContent = getString(R.string.unused_apps_notification_content)
         } else {
@@ -1117,11 +1145,16 @@ class HibernationJobService : JobService() {
         notificationManager.notify(
             HibernationJobService::class.java.simpleName,
             Constants.UNUSED_APPS_NOTIFICATION_ID,
-            b.build()
+            b.build(),
         )
         GlobalScope.launch(IPC) {
-            // Preload the unused packages
-            getUnusedPackages().getInitializedValue(staleOk = true)
+            if (
+                !com.android.permissioncontroller.flags.Flags
+                    .autoRevokeAndHibernationLiveDataRefactor()
+            ) {
+                // Preload the legacy unused packages
+                getUnusedPackages().getInitializedValue(staleOk = true)
+            }
         }
     }
 
@@ -1129,6 +1162,11 @@ class HibernationJobService : JobService() {
         DumpableLog.w(LOG_TAG, "onStopJob after ${System.currentTimeMillis() - jobStartTime}ms")
         job?.cancel()
         return true
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        jobScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
     }
 }
 
@@ -1169,7 +1207,7 @@ class ExemptServicesLiveData(private val user: UserHandle) :
             BroadcastReceiverLiveData[
                 DeviceAdminReceiver.ACTION_DEVICE_ADMIN_ENABLED,
                 Manifest.permission.BIND_DEVICE_ADMIN,
-                user]
+                user],
         )
 
     init {
@@ -1212,7 +1250,7 @@ object HibernationEnabledLiveData : MutableLiveData<Boolean>() {
                 DeviceConfig.getBoolean(
                     NAMESPACE_APP_HIBERNATION,
                     Utils.PROPERTY_APP_HIBERNATION_ENABLED,
-                    true /* defaultValue */
+                    true, /* defaultValue */
                 )
         )
         DeviceConfig.addOnPropertiesChangedListener(
@@ -1227,7 +1265,7 @@ object HibernationEnabledLiveData : MutableLiveData<Boolean>() {
                         break
                     }
                 }
-            }
+            },
         )
     }
 }

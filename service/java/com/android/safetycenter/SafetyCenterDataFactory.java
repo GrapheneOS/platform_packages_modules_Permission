@@ -26,6 +26,7 @@ import static com.android.safetycenter.internaldata.SafetyCenterBundles.STATIC_E
 
 import static java.util.Collections.emptyList;
 
+import android.annotation.Hide;
 import android.annotation.TargetApi;
 import android.annotation.UserIdInt;
 import android.app.PendingIntent;
@@ -34,6 +35,7 @@ import android.icu.text.ListFormatter;
 import android.icu.text.MessageFormat;
 import android.icu.util.ULocale;
 import android.os.Bundle;
+import android.os.UserHandle;
 import android.safetycenter.SafetyCenterData;
 import android.safetycenter.SafetyCenterEntry;
 import android.safetycenter.SafetyCenterEntryGroup;
@@ -79,9 +81,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * with Safety Center listeners, including PermissionController.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterDataFactory {
 
@@ -324,10 +325,17 @@ public final class SafetyCenterDataFactory {
         int safetyCenterIssueSeverityLevel =
                 toSafetyCenterIssueSeverityLevel(safetySourceIssue.getSeverityLevel());
         SafetyCenterIssue.Builder safetyCenterIssueBuilder =
-                new SafetyCenterIssue.Builder(
+                createSafetyCenterIssueBuilder(
                                 SafetyCenterIds.encodeToString(safetyCenterIssueId),
                                 safetySourceIssue.getTitle(),
-                                safetySourceIssue.getSummary())
+                                safetySourceIssue.getSummary(),
+                                UserHandle.of(safetyCenterIssueKey.getUserId()),
+                                mSafetyCenterDataManager.getSafetySourceIdsForIssue(
+                                        safetyCenterIssueKey),
+                                safetySourceIssue.getIssueTypeId(),
+                                safetyCenterIssueId
+                                        .getSafetyCenterIssueKey()
+                                        .getSafetySourceIssueId())
                         .setSeverityLevel(safetyCenterIssueSeverityLevel)
                         .setShouldConfirmDismissal(
                                 safetyCenterIssueSeverityLevel
@@ -710,9 +718,11 @@ public final class SafetyCenterDataFactory {
                                         safetySourceStatus.getSeverityLevel())
                                 : SafetyCenterEntry.ENTRY_SEVERITY_LEVEL_UNSPECIFIED;
                 SafetyCenterEntry.Builder builder =
-                        new SafetyCenterEntry.Builder(
+                        createSafetyCenterEntryBuilder(
                                         SafetyCenterIds.encodeToString(safetyCenterEntryId),
-                                        safetySourceStatus.getTitle())
+                                        safetySourceStatus.getTitle(),
+                                        UserHandle.of(userId),
+                                        safetySource.getId())
                                 .setSeverityLevel(severityLevel)
                                 .setSummary(
                                         inQuietMode
@@ -779,10 +789,11 @@ public final class SafetyCenterDataFactory {
         boolean enabled =
                 pendingIntent != null && !SafetySources.isDefaultEntryDisabled(safetySource);
         CharSequence title = getTitleForProfileType(profileType, safetySource);
-        boolean hasError = mSafetyCenterDataManager.sourceHasError(
-                                SafetySourceKey.of(safetySource.getId(), userId));
+        boolean hasError =
+                mSafetyCenterDataManager.sourceHasError(
+                        SafetySourceKey.of(safetySource.getId(), userId));
         CharSequence summary =
-                        hasError
+                hasError
                         ? getRefreshErrorString()
                         : mSafetyCenterResourcesApk.getOptionalString(
                                 safetySource.getSummaryResId());
@@ -790,13 +801,17 @@ public final class SafetyCenterDataFactory {
             enabled = false;
             summary = DevicePolicyResources.getWorkProfilePausedString(mSafetyCenterResourcesApk);
         }
-        SafetyCenterEntry.Builder builder = new SafetyCenterEntry.Builder(
-                        SafetyCenterIds.encodeToString(safetyCenterEntryId), title)
-                .setSeverityLevel(entrySeverityLevel)
-                .setSummary(summary)
-                .setEnabled(enabled)
-                .setPendingIntent(pendingIntent)
-                .setSeverityUnspecifiedIconType(severityUnspecifiedIconType);
+        SafetyCenterEntry.Builder builder =
+                createSafetyCenterEntryBuilder(
+                                SafetyCenterIds.encodeToString(safetyCenterEntryId),
+                                title,
+                                UserHandle.of(userId),
+                                safetySource.getId())
+                        .setSeverityLevel(entrySeverityLevel)
+                        .setSummary(summary)
+                        .setEnabled(enabled)
+                        .setPendingIntent(pendingIntent)
+                        .setSeverityUnspecifiedIconType(severityUnspecifiedIconType);
         if (android.permission.flags.Flags.openSafetyCenterApis()) {
             builder.setHasError(hasError);
         }
@@ -919,7 +934,10 @@ public final class SafetyCenterDataFactory {
                         //  null.
                         return null;
                     }
-                    return new SafetyCenterStaticEntry.Builder(safetySourceStatus.getTitle())
+                    return createSafetyCenterStaticEntryBuilder(
+                                    safetySourceStatus.getTitle(),
+                                    UserHandle.of(userId),
+                                    safetySource.getId())
                             .setSummary(
                                     inQuietMode
                                             ? DevicePolicyResources.getWorkProfilePausedString(
@@ -980,7 +998,9 @@ public final class SafetyCenterDataFactory {
         if (isQuietModeEnabled) {
             summary = DevicePolicyResources.getWorkProfilePausedString(mSafetyCenterResourcesApk);
         }
-        return new SafetyCenterStaticEntry.Builder(title)
+
+        return createSafetyCenterStaticEntryBuilder(
+                        title, UserHandle.of(userId), safetySource.getId())
                 .setSummary(summary)
                 .setPendingIntent(pendingIntent)
                 .build();
@@ -1324,9 +1344,56 @@ public final class SafetyCenterDataFactory {
         }
     }
 
+    private static SafetyCenterEntry.Builder createSafetyCenterEntryBuilder(
+            String id, CharSequence title, UserHandle user, String safetySourceId) {
+        SafetyCenterEntry.Builder builder;
+        if (android.permission.flags.Flags.openSafetyCenterApis()) {
+            builder = new SafetyCenterEntry.Builder(id, title, user, safetySourceId);
+        } else {
+            builder = new SafetyCenterEntry.Builder(id, title);
+        }
+        return builder;
+    }
+
+    private static SafetyCenterStaticEntry.Builder createSafetyCenterStaticEntryBuilder(
+            CharSequence title, UserHandle user, String safetySourceId) {
+        SafetyCenterStaticEntry.Builder builder;
+        if (android.permission.flags.Flags.openSafetyCenterApis()) {
+            builder = new SafetyCenterStaticEntry.Builder(title, user, safetySourceId);
+        } else {
+            builder = new SafetyCenterStaticEntry.Builder(title);
+        }
+        return builder;
+    }
+
     private static SafetySourceKey toSafetySourceKey(String safetyCenterEntryIdString) {
         SafetyCenterEntryId id = SafetyCenterIds.entryIdFromString(safetyCenterEntryIdString);
         return SafetySourceKey.of(id.getSafetySourceId(), id.getUserId());
+    }
+
+    private static SafetyCenterIssue.Builder createSafetyCenterIssueBuilder(
+            String id,
+            CharSequence title,
+            CharSequence summary,
+            UserHandle user,
+            Set<String> safetySourceIds,
+            String issueTypeId,
+            String safetySourceIssueId) {
+        SafetyCenterIssue.Builder builder;
+        if (android.permission.flags.Flags.openSafetyCenterApis()) {
+            builder =
+                    new SafetyCenterIssue.Builder(
+                            id,
+                            title,
+                            summary,
+                            user,
+                            safetySourceIds,
+                            issueTypeId,
+                            safetySourceIssueId);
+        } else {
+            builder = new SafetyCenterIssue.Builder(id, title, summary);
+        }
+        return builder;
     }
 
     /**

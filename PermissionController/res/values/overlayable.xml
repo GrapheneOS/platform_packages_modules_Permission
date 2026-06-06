@@ -84,6 +84,56 @@
 
             <!-- END PREFERENCE STYLES -->
 
+            <!-- START EXPRESSIVE PREFERENCE STYLES -->
+
+            <item type="attr" name="expressivePreferenceTheme" />
+            <item type="attr" name="expressivePreferenceRootLayoutStyle" />
+            <item type="attr" name="expressivePreferenceWidgetFrameStyle" />
+
+            <item type="attr" name="expressivePreferenceIconFrameStyle" />
+            <item type="attr" name="expressivePreferenceIconStyle" />
+
+            <item type="attr" name="expressivePreferenceTextFrameStyle" />
+            <item type="attr" name="expressivePreferenceTextFrameTitleStyle" />
+            <item type="attr" name="expressivePreferenceTextFrameSummaryStyle" />
+
+            <item type="attr" name="expressiveTwoTargetPreferenceTheme" />
+            <item type="attr" name="expressiveTwoTargetPreferenceRootStyle" />
+            <item type="attr" name="expressiveTwoTargetPreferenceWidgetFrameStyle" />
+
+            <item type="attr" name="expressiveTwoTargetDividerStyle" />
+            <item type="attr" name="expressiveTwoTargetDividerImageViewStyle" />
+            <item type="attr" name="expressiveTwoTargetDividerViewStyle" />
+
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceTheme" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceRootLayoutStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceWidgetFrameStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceIconStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceTextContainerStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceTitleStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceSummaryContainerStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceSummaryStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceAppendixStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceExtraWidgetContainerStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceExtraWidgetDividerStyle" />
+            <item type="attr" name="expressiveSelectorWithWidgetPreferenceExtraWidgetImageStyle" />
+
+            <item type="attr" name="expressiveFooterPreferenceTheme" />
+            <item type="attr" name="expressiveFooterPreferenceRootLayoutStyle" />
+            <item type="attr" name="expressiveFooterPreferenceIconFrameStyle" />
+            <item type="attr" name="expressiveFooterPreferenceIconStyle" />
+            <item type="attr" name="expressiveFooterPreferenceLinearLayoutStyle" />
+            <item type="attr" name="expressiveFooterPreferenceTitleStyle" />
+            <item type="attr" name="expressiveFooterPreferenceLearnMoreStyle" />
+
+            <item type="attr" name="expressivePreferenceCategoryTheme" />
+            <item type="attr" name="expressivePreferenceCategoryRootLayoutStyle" />
+            <item type="attr" name="expressivePreferenceCategoryRelativeLayoutStyle" />
+            <item type="attr" name="expressivePreferenceCategoryTitleStyle" />
+            <item type="attr" name="expressivePreferenceCategorySummaryStyle" />
+
+            <!-- END EXPRESSIVE PREFERENCE STYLES -->
+
             <!-- START AUTO PERMISSION GRANT DIALOG -->
 
             <item type="style" name="AutoPermissionLocationAccuracyRadioFine" />
@@ -191,6 +241,28 @@
             <item type="style" name="Theme.EnhancedConfirmationDialogActivityExpressive" />
 
             <!-- END EXPRESSIVE PERMISSION DIALOG -->
+
+            <!-- START GRANT LOCATION BUTTON PERMISSION DIALOG -->
+            <item type="style" name="RequestLocationButtonPermissionsDialogScrollView" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogContent" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogIcon" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogTitle" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogSubtitle" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogIllustration" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogAllowButton" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogDontAllowButton" />
+            <item type="style" name="RequestLocationButtonPermissionsDialogButton" />
+            <!-- END GRANT LOCATION BUTTON PERMISSION DIALOG -->
+
+            <!-- START LOCATION PERMISSION GRANT DIALOG -->
+
+            <item type="style" name="PermissionLocationAccuracyContainer" />
+            <item type="style" name="PermissionLocationAccuracyRadioGroupNewLocationDesign" />
+            <item type="style" name="PermissionLocationAccuracyRadioFineNewLocationDesign" />
+            <item type="style" name="PermissionLocationAccuracyRadioNewLocationDesign" />
+            <item type="style" name="PermissionLocationAccuracySingleRadio" />
+
+            <!-- END LOCATION PERMISSION GRANT DIALOG -->
 
             <!-- END PERMISSION GRANT DIALOG -->
 
@@ -419,6 +491,7 @@
             <item type="string" name="config_recommendedAssistantsBy" />
             <item type="string" name="config_recommendedAssistantsDescription" />
             <item type="string" name="config_recommendedAssistants" />
+            <item type="bool" name="config_showHomeConfirmationDialog" />
             <!-- END ROLE CONFIGS -->
 
             <!-- START CAR DIMENS -->
@@ -450,6 +523,7 @@
             <item type="bool" name="config_useAlternativePermGroupSummary" />
             <item type="bool" name="config_useMaterial3PermissionGrantDialog" />
             <item type="string" name="config_headlineFontFamily" />
+            <item type="bool" name="config_useFocusIndicatorInPermissionDialogBeforeUserSetupComplete"/>
             <!-- END GENERAL CONFIGS -->
 
             <!-- START WARNING BANNER PREFERENCE STYLE -->
@@ -527,6 +601,8 @@
 
             <!-- START EXPRESSIVE DESIGN CONFIGS -->
             <item type="bool" name="config_enableExpressiveDesignInPermissionSettings"/>
+            <!-- config for opting out of the 2dp spacing between preferences -->
+            <item type="bool" name="config_usePreferenceSpacingInPermissionSettings"/>
             <!-- config for opting out of expressive permission dialogs -->
             <item type="bool" name="config_enableExpressiveDesignInRequestPermissionDialog"/>
             <!-- config for opting out of expressive enhanced confirmation dialogs -->

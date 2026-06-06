@@ -39,8 +39,6 @@ import java.util.Set;
 
 /**
  * Data class used to represent the initial configuration of the Safety Center.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

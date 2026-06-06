@@ -18,9 +18,8 @@ package com.android.permissioncontroller.permission.data
 
 import android.app.Application
 import android.os.UserHandle
-import android.view.inputmethod.InputMethodInfo
-import android.view.inputmethod.InputMethodManager
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -38,11 +37,8 @@ class EnabledInputMethodsLiveData(private val app: Application, private val user
             return
         }
 
-        val packageNames =
-            Utils.getUserContext(app, user)
-                .getSystemService(InputMethodManager::class.java)!!
-                .enabledInputMethodList
-                .map { info: InputMethodInfo -> info.component.packageName }
+        val userContext = Utils.getUserContext(app, user)
+        val packageNames = EnabledServicesUtils.getEnabledInputMethods(userContext).toList()
 
         postValue(packageNames)
     }

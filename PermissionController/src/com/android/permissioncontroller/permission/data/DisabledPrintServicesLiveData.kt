@@ -17,10 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.content.ComponentName
 import android.os.UserHandle
-import android.provider.Settings
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -38,18 +37,8 @@ class DisabledPrintServicesLiveData(private val app: Application, private val us
             return
         }
 
-        val packageNames =
-            Settings.Secure.getString(Utils.getUserContext(app, user).contentResolver, SETTING)
-                ?.split(":")
-                ?.map { pkgOrComponent ->
-                    if ('/' in pkgOrComponent) {
-                        ComponentName.unflattenFromString(pkgOrComponent)?.packageName
-                            ?: pkgOrComponent
-                    } else {
-                        pkgOrComponent
-                    }
-                }
-                ?: emptyList()
+        val userContext = Utils.getUserContext(app, user)
+        val packageNames = EnabledServicesUtils.getDisabledPrintServices(userContext).toList()
 
         postValue(packageNames)
     }
@@ -60,9 +49,6 @@ class DisabledPrintServicesLiveData(private val app: Application, private val us
      * <p> Key value is a user, value is its corresponding LiveData.
      */
     companion object : DataRepositoryForPackage<UserHandle, DisabledPrintServicesLiveData>() {
-        /* Settings.Secure.DISABLED_PRINT_SERVICES */
-        private const val SETTING = "disabled_print_services"
-
         override fun newValue(key: UserHandle): DisabledPrintServicesLiveData {
             return DisabledPrintServicesLiveData(PermissionControllerApplication.get(), key)
         }

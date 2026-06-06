@@ -24,7 +24,7 @@
     <string name="dialog_close" msgid="6840699812532384661">"Cerrar"</string>
     <string name="available" msgid="6007778121920339498">"Disponible"</string>
     <string name="blocked" msgid="9195547604866033708">"Bloqueado"</string>
-    <string name="on" msgid="280241003226755921">"Activada"</string>
+    <string name="on" msgid="280241003226755921">"Sí"</string>
     <string name="off" msgid="1438489226422866263">"No"</string>
     <string name="uninstall_or_disable" msgid="4496612999740858933">"Desinstalar o inhabilitar"</string>
     <string name="app_not_found_dlg_title" msgid="6029482906093859756">"No se encontró la app"</string>
@@ -88,8 +88,8 @@
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"<xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g> apps permitidas"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"Mostrar sistema"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"Ocultar sistema"</string>
-    <string name="menu_show_7_days_data" msgid="8979611198508523706">"Mostrar los 7 días"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"Mostrar las 24 horas"</string>
+    <string name="menu_show_7_days_data" msgid="8979611198508523706">"Mostrar los últimos 7 días"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"Mostrar las últimas 24 horas"</string>
     <string name="manage_permission" msgid="2895385393037061964">"Administrar permiso"</string>
     <string name="no_apps" msgid="2412612731628386816">"Ninguna app"</string>
     <string name="location_settings" msgid="3624412509133422562">"Configuración de la ubicación"</string>
@@ -126,6 +126,22 @@
     <string name="message_staging" msgid="9110563899955511866">"Preparando app…"</string>
     <string name="app_name_unknown" msgid="1319665005754048952">"Desconocida"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"Panel de privacidad"</string>
+    <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Permisos de apps"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Actividad del asistente de IA"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"No hay asistentes de IA instalados"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Sin accesos en las últimas 24 horas"</string>
+    <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sin accesos en los últimos 7 d"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"Actividad en <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"En las últimas 24 horas"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"En los últimos 7 días"</string>
+    <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"Hoy"</string>
+    <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Ayer"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Último acceso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Ver"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sin accesos"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"El asistente de IA accedió a estas apps para obtener datos o realizar acciones por ti. Puedes cambiar este acceso cuando quieras en la configuración de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El panel de privacidad solo se muestra cuando se accede a las apps con funciones de Android para asistentes de IA."</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Asistencia para dispositivos"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Consulta qué apps usaron permisos recientemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Uso de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Ver otros permisos"</string>
@@ -165,6 +181,7 @@
     <string name="permission_usage_preference_summary_not_used_in_past_n_days" msgid="4771868094611359651">"{count,plural, =1{No se usó en el último día (#)}many{No se usó en los últimos # de días}other{No se usó en los últimos # días}}"</string>
     <string name="permission_usage_preference_summary_not_used_in_past_n_hours" msgid="3828973177433435742">"{count,plural, =1{No se usó en la última hora (#)}many{No se usó en las últimas # de horas}other{No se usó en las últimas # horas}}"</string>
     <string name="permission_usage_preference_label" msgid="8343167938128676378">"{count,plural, =1{En uso por parte de 1 app}many{En uso por parte de # de apps}other{En uso por parte de # apps}}"</string>
+    <string name="agent_usage_preference_label" msgid="3123976176446237103">"{count,plural, =1{Accedió a 1 app}many{Accedió a # de apps}other{Accedió a # apps}}"</string>
     <string name="permission_usage_view_details" msgid="6675335735468752787">"Ver todo en el panel"</string>
     <string name="app_permission_usage_filter_label" msgid="7182861154638631550">"Filtrado por: <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_usage_remove_filter" msgid="2926157607436428207">"Quitar filtro"</string>
@@ -189,8 +206,10 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Solo permitir acceso al contenido multimedia"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Permitir todo el tiempo"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Permitir solo con la app en uso"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Permitir que la app siga funcionando"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Permitir todo siempre"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Preguntar siempre"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"Preguntar siempre o permitir cuando compartas"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"No permitir"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"Permitir el acceso limitado"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"Ubicación precisa"</string>
@@ -255,12 +274,15 @@
     <string name="allowed_header" msgid="7769277978004790414">"Con permiso"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"Con permiso permanente"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"Con permiso solo durante el uso"</string>
+    <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"Permitido para que la app siga funcionando"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"Pueden acceder solo a contenido multimedia"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"Pueden administrar todos los archivos"</string>
     <string name="ask_header" msgid="2633816846459944376">"Preguntar siempre"</string>
     <string name="denied_header" msgid="903209608358177654">"Sin permiso"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> en <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Ver más apps que pueden acceder a todos los archivos"</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Permite que la app siga funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que una app siga funcionando, es posible que se le permita acceder a tu red local y conectarse solo con los dispositivos de esta red.&lt;br&gt;&lt;br&gt;La app no puede conectarse a dispositivos a través de Bluetooth ni otras tecnologías, a menos que le permitas encontrar todos los dispositivos cercanos y conectarse a ellos."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Permite que la app siga funcionando&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para que una app siga funcionando, es posible que se le permita acceder a tu red local y conectarse solo con los dispositivos de esta red.&lt;br&gt;&lt;br&gt;La app no puede conectarse a dispositivos a través de Bluetooth ni otras tecnologías, a menos que le permitas encontrar todos los dispositivos cercanos y conectarse a ellos."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 día}many{# de días}other{# días}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# hora}many{# de horas}other{# horas}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{# minuto}many{# de minutos}other{# minutos}}"</string>
@@ -443,6 +465,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ninguna"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Predeterminada del sistema)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Sin apps"</string>
+    <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Cambiar"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Mantener actual"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Otros servicios de NFC"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"Seleccionada"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"Se seleccionó: <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -451,8 +475,13 @@
     <string name="no_special_app_access" msgid="6950277571805106247">"No hay acceso especial a apps"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"No hay apps"</string>
     <string name="home_missing_work_profile_support" msgid="1756855847669387977">"No admite el perfil de trabajo"</string>
+    <string name="home_confirmation_title" msgid="8070603501839126093">"¿Quieres cambiar tu app de inicio predeterminada a &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="home_confirmation_message" msgid="248811491851505593">"Esto reemplazará tu pantalla principal y podría afectar el acceso a las funciones de tu dispositivo.&lt;br&gt;&lt;br&gt;Puedes cambiar esta selección en cualquier momento en la configuración de &lt;b&gt;App de inicio predeterminada&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"Nota: Si reinicias el dispositivo y tienes configurado un bloqueo de pantalla, no podrá iniciarse la app hasta que lo desbloquees."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"El asistente podrá leer información sobre las apps del sistema en uso, incluidos los datos visibles en la pantalla o a los que se puede acceder mediante apps."</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"¿Quieres cambiar la app de asistente digital a &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"Este asistente podrá acceder a información, como tus mensajes y los datos que las apps hayan elegido compartir con él."</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"Este asistente podrá acceder a información como tus mensajes y los datos que las apps hayan elegido compartir con él.&lt;br&gt;&lt;br&gt;Como ya activaste los datos de pantalla y de apps para <xliff:g id="APP_NAME">%1$s</xliff:g>, esta app también podrá acceder al contenido de la app que esté abierta en la pantalla."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"Compartir datos de depuración"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"¿Compartir datos detallados de depuración?"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"<xliff:g id="APP_NAME">%1$s</xliff:g> quiere subir información de depuración."</string>
@@ -479,7 +508,7 @@
     <string name="permgroupbackgroundrequest_location" msgid="1085680897265734809">"¿Quieres permitir que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; acceda a la ubicación de este dispositivo?"</string>
     <string name="permgroupbackgroundrequest_device_aware_location" msgid="1264484517831380016">"¿Quieres permitir que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; acceda a la ubicación de &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="permgroupbackgroundrequestdetail_location" msgid="8021219324989662957">"Es posible que esta app quiera acceder a tu ubicación todo el tiempo, incluso cuando no la uses. "<annotation id="link">"Permite el acceso en Configuración."</annotation></string>
-    <string name="permgroupupgraderequest_location" msgid="8328408946822691636">"¿Quieres cambiar el acceso a la ubicación de &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="permgroupupgraderequest_location" msgid="8328408946822691636">"¿Quieres cambiar el acceso a la ubicación del &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="permgroupupgraderequest_device_aware_location" msgid="1812338666887726191">"¿Quieres cambiar el acceso a la ubicación de &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; en &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="permgroupupgraderequestdetail_location" msgid="1550899076845189165">"Esta app quiere acceder a tu ubicación todo el tiempo, incluso cuando no la uses. "<annotation id="link">"Permite el acceso en Configuración."</annotation></string>
     <string name="permgrouprequest_nearby_devices" msgid="2272829282660436700">"¿Permitir que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; encuentre dispositivos cercanos, se conecte a ellos y determine su ubicación relativa?"</string>
@@ -632,8 +661,8 @@
     <string name="perm_toggle_description" msgid="7801326363741451379">"Para apps y servicios"</string>
     <string name="mic_toggle_description" msgid="9163104307990677157">"Para apps y servicios. Aunque se desactive este parámetro de configuración, es posible que se sigan compartiendo los datos del micrófono cuando llames a un número de emergencia."</string>
     <string name="location_settings_subtitle" msgid="2328360561197430695">"Consulta las apps y los servicios que tienen acceso a la ubicación"</string>
-    <string name="show_clip_access_notification_title" msgid="5168467637351109096">"Mostrar acceso a portapapeles"</string>
-    <string name="show_clip_access_notification_summary" msgid="3532020182782112687">"Muestra un mensaje cuando las apps accedan a texto, imágenes y otro contenido que hayas copiado"</string>
+    <string name="show_clip_access_notification_title" msgid="5168467637351109096">"Mostrar acceso al portapapeles"</string>
+    <string name="show_clip_access_notification_summary" msgid="3532020182782112687">"Muestra un mensaje cuando las apps accedan a texto, imágenes u otro contenido que hayas copiado"</string>
     <string name="show_password_title" msgid="2877269286984684659">"Mostrar contraseñas"</string>
     <string name="show_password_summary" msgid="1110166488865981610">"Muestra los caracteres brevemente mientras escribes"</string>
     <string name="permission_rationale_message_location" msgid="2153841534298068414">"Esta app indicó que podría compartir datos de ubicación con terceros"</string>
@@ -714,9 +743,31 @@
     <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Apps"</string>
     <string name="app_function_target_access_title" msgid="7415628605578155761">"Acceso del agente"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agentes que pueden acceder a información y realizar acciones por ti en esta app"</string>
+    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Permitido"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"No se permite"</string>
+    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"No se permiten accesos de agentes"</string>
+    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"No se denegaron accesos de agentes"</string>
+    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"No se permite el acceso a ninguna app"</string>
+    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"No se rechazó el acceso a ninguna app"</string>
+    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Acceso a la app"</string>
+    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Acceso a <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Acceso de <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Permitir"</string>
+    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"No permitir"</string>
     <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Configuración del dispositivo"</string>
-    <string name="request_app_function_access_dialog_title" msgid="6549957496184641967">"¿Puede <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> acceder a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="8841298093381343286">"Permite que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> acceda a información de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> y realice acciones por el usuario."</string>
+    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"¿Quieres permitir que <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sea un agente de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Este agente podrá acceder a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> para obtener información y realizar acciones por ti"</string>
     <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Permitir"</string>
     <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"No permitir"</string>
+    <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"¿Quieres permitir que &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; use datos de la pantalla y de las apps?"</string>
+    <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Este asistente podrá acceder a la información y el contenido de la app abierta en la pantalla"</string>
+    <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Permitir"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"No permitir"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usar datos de la pantalla y de las apps"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permitir que el asistente acceda a la información y el contenido de la app abierta en la pantalla"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permitir que <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> acceda a la información y el contenido de la app abierta en la pantalla"</string>
+    <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permitir"</string>
+    <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"No permitir"</string>
+    <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"¿Quieres permitir que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; acceda a la ubicación precisa cuando elijas compartirla?"</string>
+    <string name="request_location_button_permissions_dialog_subtitle" msgid="4401187641885414225">"Cuando compartas la ubicación precisa, esta app tendrá acceso a ella hasta que la cierres"</string>
 </resources>

@@ -26,8 +26,6 @@ import android.permission.flags.Flags;
 
 /**
  * Class holding initialization code for enhanced confirmation code in the permission module.
- *
- * @hide
  */
 @FlaggedApi(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
 @TargetApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)

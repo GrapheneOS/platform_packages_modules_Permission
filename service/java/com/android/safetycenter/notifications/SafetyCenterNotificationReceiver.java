@@ -16,6 +16,7 @@
 
 package com.android.safetycenter.notifications;
 
+import android.annotation.Hide;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -48,9 +49,8 @@ import com.android.safetycenter.logging.SafetyCenterStatsdLogger;
  * and use the {@link #newNotificationDismissedIntent(Context, SafetyCenterIssueKey)} and {@link
  * #newNotificationActionClickedIntent(Context, SafetyCenterIssueActionId)} factory methods to
  * create new {@link PendingIntent} instances for this receiver.
- *
- * @hide
  */
+@Hide
 public final class SafetyCenterNotificationReceiver extends BroadcastReceiver {
 
     private static final String TAG = "SafetyCenterNR";

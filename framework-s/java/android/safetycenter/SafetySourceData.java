@@ -24,6 +24,7 @@ import static com.android.internal.util.Preconditions.checkArgument;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
@@ -47,8 +48,6 @@ import java.util.Set;
 /**
  * Data class used by safety sources to propagate safety information such as their safety status and
  * safety issues.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -140,9 +139,8 @@ public final class SafetySourceData implements Parcelable {
      * <p>For a {@link SafetySourceIssue}, not all severity levels can be used. The severity level
      * also determines how a {@link SafetySourceIssue}s is "dismissible" by the user, i.e. how the
      * user can choose to ignore the issue and remove it from view in the Safety Center.
-     *
-     * @hide
      */
+    @Hide
     @IntDef(
             prefix = {"SEVERITY_LEVEL_"},
             value = {

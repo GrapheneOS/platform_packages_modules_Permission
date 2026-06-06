@@ -1,5 +1,13 @@
 include platform/frameworks/base:/core/java/android/permission/OWNERS
 
+# For roles related changes
+per-file ROLE_OWNERS = set noparent
+per-file ROLE_OWNERS = file:/PermissionController/ROLE_OWNERS
+per-file res/xml/roles.xml = set noparent
+per-file res/xml/roles.xml = file:/PermissionController/ROLE_OWNERS
+per-file role-controller/java/com/android/role/controller/behavior/** = set noparent
+per-file role-controller/java/com/android/role/controller/behavior/** = file:/PermissionController/ROLE_OWNERS
+
 # For automotive related changes
 stenning@google.com
 
@@ -22,4 +30,5 @@ per-file src/com/android/permissioncontroller/permission/ui/wear/** = file:/Perm
 per-file src/com/android/permissioncontroller/role/ui/wear/** = file:/PermissionController/WEAR_OWNERS
 per-file src/com/android/permissioncontroller/incident/wear/** = file:/PermissionController/WEAR_OWNERS
 per-file res/*-watch/* = file:/PermissionController/WEAR_OWNERS
+per-file res/*-watch-*/* = file:/PermissionController/WEAR_OWNERS
 per-file tests/permissionui/src/com/android/permissioncontroller/permissionui/ui/wear/** = file:/PermissionController/WEAR_OWNERS

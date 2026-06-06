@@ -318,9 +318,13 @@ public final class Utils {
                 R.string.permgrouprequest_device_aware_notifications);
 
         PERM_GROUP_REQUEST_DETAIL_RES = new ArrayMap<>();
-        PERM_GROUP_REQUEST_DETAIL_RES.put(LOCATION, R.string.permgrouprequestdetail_location);
-        PERM_GROUP_REQUEST_DETAIL_RES.put(MICROPHONE, R.string.permgrouprequestdetail_microphone);
-        PERM_GROUP_REQUEST_DETAIL_RES.put(CAMERA, R.string.permgrouprequestdetail_camera);
+        // This string resource is non-empty in resources directory v36.1+, which is the version we
+        // start to show details for this permission group. SDK_INT_FULL doesn't exist until B, so
+        // check isAtLeastB first
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+                && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.BAKLAVA_1) {
+            PERM_GROUP_REQUEST_DETAIL_RES.put(CONTACTS, R.string.permgrouprequestdetail_contacts);
+        }
 
         PERM_GROUP_BACKGROUND_REQUEST_RES = new ArrayMap<>();
         PERM_GROUP_BACKGROUND_REQUEST_RES
@@ -1701,6 +1705,18 @@ public final class Utils {
     }
 
     /**
+     * Check whether a user is a headless system user.
+     *
+     * @param user the user to check
+     * @return whether the user is a headless system user
+     */
+    public static boolean isHeadlessSystemUser(@NonNull UserHandle user) {
+        return SdkLevel.isAtLeastS()
+                && UserManager.isHeadlessSystemUserMode()
+                && user.equals(UserHandle.SYSTEM);
+    }
+
+    /**
      * Get {@link PackageInfo} for this ComponentName.
      *
      * @param context The current Context
@@ -1789,5 +1805,17 @@ public final class Utils {
             }
         }
         return null;
+    }
+
+    /**
+     * Checks whether HSU App Management is enabled.
+     * This includes checking both the aconfig flag and a full SDK version check to ensure
+     * the feature does not run on platforms older than 26Q3 (even if the Mainline module updates).
+     */
+    public static boolean isHsuAppManagementEnabled() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+                && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+                && com.android.permissioncontroller.flags.Flags
+                        .permissionSettingsHsuAppManagement();
     }
 }

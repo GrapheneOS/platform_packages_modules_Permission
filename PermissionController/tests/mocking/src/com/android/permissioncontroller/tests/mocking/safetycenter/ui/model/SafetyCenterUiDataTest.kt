@@ -33,6 +33,7 @@ import com.android.permissioncontroller.safetycenter.ui.model.ActionId
 import com.android.permissioncontroller.safetycenter.ui.model.IssueId
 import com.android.permissioncontroller.safetycenter.ui.model.IssueUiData
 import com.android.permissioncontroller.safetycenter.ui.model.SafetyCenterUiData
+import com.android.permissioncontroller.tests.mocking.safetycenter.SafetyCenterTestUtil.createSafetyCenterIssueBuilder
 import com.android.safetycenter.internaldata.SafetyCenterBundles.ISSUES_TO_GROUPS_BUNDLE_KEY
 import com.android.safetycenter.internaldata.SafetyCenterIds
 import com.android.safetycenter.internaldata.SafetyCenterIssueId
@@ -341,7 +342,15 @@ class SafetyCenterUiDataTest {
             groupId: String,
             severityLevel: Int = ISSUE_SEVERITY_LEVEL_RECOMMENDATION,
         ) =
-            SafetyCenterIssue.Builder(encodedIssueId, "issue title", "issue summary")
+            createSafetyCenterIssueBuilder(
+                    encodedIssueId,
+                    "issue title",
+                    "issue summary",
+                    UserHandle.of(UserHandle.myUserId()),
+                    setOf("defaultSourceId"),
+                    "defaultIssueTypeId",
+                    "defaultSafetySourceIssueId",
+                )
                 .setSeverityLevel(severityLevel)
                 .setGroupId(groupId)
                 .build()

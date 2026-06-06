@@ -35,6 +35,8 @@ import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriend
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.app.PendingIntent;
@@ -99,9 +101,8 @@ import java.util.List;
 
 /**
  * Service for the safety center.
- *
- * @hide
  */
+@Hide
 @Keep
 public final class SafetyCenterService extends SystemService {
 
@@ -581,6 +582,29 @@ public final class SafetyCenterService extends SystemService {
         @Override
         public void executeSafetyCenterIssueAction(
                 String issueId, String issueActionId, @UserIdInt int userId) {
+            executeSafetyCenterIssueActionWithOptionalTaskId(
+                    issueId,
+                    issueActionId,
+                    /* optionalTaskId= */ null,
+                    userId);
+        }
+
+        @FlaggedApi(android.permission.flags.Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+        @Override
+        public void executeSafetyCenterIssueActionWithTaskId(
+                String issueId, String issueActionId, int taskId, @UserIdInt int userId) {
+            executeSafetyCenterIssueActionWithOptionalTaskId(
+                    issueId,
+                    issueActionId,
+                    taskId,
+                    userId);
+        }
+
+        private void executeSafetyCenterIssueActionWithOptionalTaskId(
+                String issueId,
+                String issueActionId,
+                @Nullable Integer optionalTaskId,
+                @UserIdInt int userId) {
             requireNonNull(issueId);
             requireNonNull(issueActionId);
             getContext()
@@ -608,8 +632,13 @@ public final class SafetyCenterService extends SystemService {
                     "executeSafetyCenterIssueAction",
                     userProfileGroup,
                     safetyCenterIssueKey.getUserId());
-            Integer taskId =
-                    safetyCenterIssueId.hasTaskId() ? safetyCenterIssueId.getTaskId() : null;
+
+            Integer taskId = null;
+            if (optionalTaskId != null) {
+                taskId = optionalTaskId;
+            } else {
+                taskId = safetyCenterIssueId.hasTaskId() ? safetyCenterIssueId.getTaskId() : null;
+            }
             executeIssueActionInternal(safetyCenterIssueActionId, userProfileGroup, taskId);
         }
 
@@ -743,7 +772,8 @@ public final class SafetyCenterService extends SystemService {
             if (callingUid == Process.ROOT_UID || callingUid == Process.SYSTEM_UID) {
                 return true;
             }
-            if (UserHandle.getAppId(callingUid) != UserHandle.getAppId(actualUid)) {
+
+            if (!isSameAppIncludingPccUid(getContext(), callingUid, actualUid)) {
                 throw new SecurityException(
                         "Package: "
                                 + packageName
@@ -751,6 +781,21 @@ public final class SafetyCenterService extends SystemService {
                                 + callingUid);
             }
             return true;
+        }
+
+        private boolean isSameAppIncludingPccUid(Context context, int uid1, int uid2) {
+            int appUid1 = getAppUid(context, uid1);
+            int appUid2 = getAppUid(context, uid2);
+            return UserHandle.getAppId(appUid1) == UserHandle.getAppId(appUid2);
+        }
+
+        private int getAppUid(Context context, int uid) {
+            if (SdkLevel.isAtLeastC()
+                    && android.app.privatecompute.flags.Flags.enablePccFrameworkSupport()
+                    && Process.isPrivateComputeCoreUid(uid)) {
+                return context.getPackageManager().getAppUidForPrivateComputeCoreUid(uid);
+            }
+            return uid;
         }
 
         private boolean checkApiEnabled(String message) {
@@ -1345,7 +1390,7 @@ public final class SafetyCenterService extends SystemService {
     private void clearDataLocked() {
         mSafetyCenterDataManager.clear();
         mSafetyCenterTimeouts.clear();
-        mSafetyCenterRefreshTracker.clearRefresh();
+        mSafetyCenterRefreshTracker.clear();
         mNotificationSender.cancelAllNotifications();
     }
 

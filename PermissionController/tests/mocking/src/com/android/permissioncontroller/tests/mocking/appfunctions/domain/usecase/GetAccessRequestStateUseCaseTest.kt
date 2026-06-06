@@ -21,7 +21,7 @@ import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
-import com.android.permissioncontroller.tests.mocking.appfunctions.data.repository.FakeAppFunctionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -34,7 +34,7 @@ import org.junit.runner.RunWith
 class GetAccessRequestStateUseCaseTest {
     @Test
     fun getAccessRequestStates_forAgent() = runTest {
-        val repository = FakeAppFunctionRepository(accessFlags = accessFlags)
+        val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
         val useCase = GetAccessRequestStateUseCase(repository)
 
         assertThat(
@@ -68,7 +68,7 @@ class GetAccessRequestStateUseCaseTest {
 
     @Test
     fun getAccessRequestStates_forTarget() = runTest {
-        val repository = FakeAppFunctionRepository(accessFlags = accessFlags)
+        val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
         val useCase = GetAccessRequestStateUseCase(repository)
 
         assertThat(
@@ -94,7 +94,7 @@ class GetAccessRequestStateUseCaseTest {
 
     @Test
     fun getAccessRequestStates_unrequestableFilteredOut() = runTest {
-        val repository = FakeAppFunctionRepository(accessFlags = accessFlags)
+        val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
         val useCase = GetAccessRequestStateUseCase(repository)
 
         assertThat(

@@ -38,6 +38,8 @@
     <target_preparer class="com.android.tradefed.targetprep.PushFilePreparer">
         <option name="push-file" key="AppThatUsesCameraPermission.apk"
                 value="/data/local/tmp/pc-inprocess/AppThatUsesCameraPermission.apk" />
+        <option name="push-file" key="HibernationTestApp.apk"
+                value="/data/local/tmp/pc-inprocess/HibernationTestApp.apk" />
     </target_preparer>
 
     <!-- Uninstall test-apps -->

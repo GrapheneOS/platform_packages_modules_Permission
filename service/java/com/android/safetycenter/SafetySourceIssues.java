@@ -16,6 +16,7 @@
 
 package com.android.safetycenter;
 
+import android.annotation.Hide;
 import android.safetycenter.SafetySourceIssue;
 
 import androidx.annotation.Nullable;
@@ -26,9 +27,8 @@ import java.util.List;
 
 /**
  * A helper class to facilitate working with {@link SafetySourceIssue} objects.
- *
- * @hide
  */
+@Hide
 public final class SafetySourceIssues {
 
     /**

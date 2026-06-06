@@ -37,6 +37,7 @@ import com.android.permissioncontroller.permission.domain.model.v31.PermissionTi
 import com.android.permissioncontroller.permission.domain.usecase.v31.GetPermissionGroupUsageDetailsUseCase
 import com.android.permissioncontroller.permission.domain.usecase.v31.TELECOM_PACKAGE
 import com.android.permissioncontroller.permission.utils.LocationUtils
+import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.pm.data.model.v31.PackageAttributionModel
 import com.android.permissioncontroller.pm.data.model.v31.PackageInfoModel
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
@@ -77,9 +78,9 @@ class GetPermissionGroupUsageDetailsUseCaseTest {
     private var mockitoSession: MockitoSession? = null
     private lateinit var packageInfos: MutableMap<String, PackageInfoModel>
 
-    private val currentUser = UserHandle.of(0)
-    private val privateProfile = UserHandle.of(10)
-    private val guestUser = UserHandle.of(20)
+    private val currentUser = UserHandle.of(10)
+    private val privateProfile = UserHandle.of(20)
+    private val guestUser = UserHandle.of(30)
 
     private val testPackageName = "test.package"
     private val guestUserPkgName = "test.package.guest"
@@ -94,6 +95,7 @@ class GetPermissionGroupUsageDetailsUseCaseTest {
             ExtendedMockito.mockitoSession()
                 .mockStatic(PermissionControllerApplication::class.java)
                 .mockStatic(LocationUtils::class.java)
+                .mockStatic(Utils::class.java)
                 .strictness(Strictness.LENIENT)
                 .startMocking()
 
@@ -696,6 +698,38 @@ class GetPermissionGroupUsageDetailsUseCaseTest {
         Truth.assertThat(permissionTimelineUsages.size).isEqualTo(1)
         Truth.assertThat(permissionTimelineUsages.first().packageName).isEqualTo(TELECOM_PACKAGE)
         Truth.assertThat(permissionTimelineUsages.first().isUserSensitive).isEqualTo(true)
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+    fun verifyHeadlessSystemUserIsNeverUserSensitive() = runTest {
+        // Headless system users (like User 0 on HSUM devices) should not have their
+        // permission usages flagged as user-sensitive.
+        whenever(Utils.isHeadlessSystemUser(UserHandle.of(0))).thenReturn(true)
+        whenever(Utils.isHsuAppManagementEnabled()).thenReturn(true)
+        val appOpEvents =
+            listOf(DiscreteOpModel(AppOpsManager.OPSTR_COARSE_LOCATION, MINUTES.toMillis(1), -1))
+        val discretePackageOps = flow {
+            emit(listOf(DiscretePackageOpsModel(systemPackageName, 0, appOpEvents)))
+        }
+        val permissionFlags =
+            mapOf<String, Int>(
+                COARSE_LOCATION_PERMISSION to
+                    PackageManager.FLAG_PERMISSION_USER_SENSITIVE_WHEN_GRANTED
+            )
+
+        val underTest =
+            getPermissionGroupUsageDetailsUseCase(
+                LOCATION_PERMISSION_GROUP,
+                discretePackageOps,
+                permissionFlags = permissionFlags,
+                userRepository = FakeUserRepository(listOf(0)),
+            )
+        val permissionTimelineUsages = getResult(underTest, this)
+
+        Truth.assertThat(permissionTimelineUsages.size).isEqualTo(1)
+        Truth.assertThat(permissionTimelineUsages.first().packageName).isEqualTo(systemPackageName)
+        Truth.assertThat(permissionTimelineUsages.first().isUserSensitive).isEqualTo(false)
     }
 
     @Test

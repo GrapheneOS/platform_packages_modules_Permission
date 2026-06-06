@@ -135,14 +135,12 @@ class PermissionDecisionsTest : BaseUsePermissionTest() {
     }
 
     private fun openPermissionDecisions() {
-        doAndWaitForWindowTransition {
-            SystemUtil.runWithShellPermissionIdentity {
-                context.startActivity(
-                    Intent(PermissionManager.ACTION_REVIEW_PERMISSION_DECISIONS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    }
-                )
+        val intent =
+            Intent(PermissionManager.ACTION_REVIEW_PERMISSION_DECISIONS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             }
+        waitForTargetActivity(intent) {
+            SystemUtil.runWithShellPermissionIdentity { context.startActivity(intent) }
         }
     }
 }

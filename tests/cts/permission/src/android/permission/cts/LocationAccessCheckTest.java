@@ -34,8 +34,10 @@ import static com.android.compatibility.common.util.SystemUtil.runShellCommandOr
 import static com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity;
 import static com.android.compatibility.common.util.SystemUtil.waitForBroadcasts;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
 import static org.junit.Assume.assumeTrue;
@@ -600,8 +602,10 @@ public class LocationAccessCheckTest {
 
         clearPackageData(TEST_APP_PKG);
 
-        // Wait until package is cleared and permission controller has cleared the state
-        Thread.sleep(10000);
+        // Wait until package is cleared and permissions are revoked
+        eventually(() -> assertEquals(PackageManager.PERMISSION_DENIED,
+                sPackageManager.checkPermission(ACCESS_FINE_LOCATION, TEST_APP_PKG)),
+                UNEXPECTED_TIMEOUT_MILLIS);
         waitForBroadcasts();
 
         // Clearing removed the permissions, hence grant them again
@@ -624,8 +628,10 @@ public class LocationAccessCheckTest {
 
         uninstallTestApp();
 
-        // Wait until package permission controller has cleared the state
-        Thread.sleep(2000);
+        // Wait until package is uninstalled
+        eventually(() -> assertThrows(PackageManager.NameNotFoundException.class,
+                () -> sPackageManager.getPackageInfo(TEST_APP_PKG, 0)),
+                UNEXPECTED_TIMEOUT_MILLIS);
 
         installBackgroundAccessApp();
         waitForBroadcasts();
@@ -646,8 +652,10 @@ public class LocationAccessCheckTest {
         eventually(() -> assertNotNull(getNotification(false)), EXPECTED_TIMEOUT_MILLIS);
 
         uninstallTestApp();
-        // wait for permission controller (broadcast receiver) to clean up things
-        Thread.sleep(5000);
+        // Wait until package is uninstalled
+        eventually(() -> assertThrows(PackageManager.NameNotFoundException.class,
+                () -> sPackageManager.getPackageInfo(TEST_APP_PKG, 0)),
+                UNEXPECTED_TIMEOUT_MILLIS);
         waitForBroadcasts();
 
         try {

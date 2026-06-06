@@ -19,13 +19,12 @@ package com.android.role.controller.model;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
-import android.os.Build;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.util.UserUtils;
 
 import java.util.Objects;
@@ -51,19 +50,19 @@ public class Permission {
     /**
      * The minimum SDK version for this permission to be granted.
      */
-    private final int mMinSdkVersion;
+    private final int mMinSdkVersionFull;
 
     /**
      * The minimum SDK version for this permission to be optionally granted (when it is grantable).
      */
-    private final int mOptionalMinSdkVersion;
+    private final int mOptionalMinSdkVersionFull;
 
     public Permission(@NonNull String name, @Nullable Supplier<Boolean> featureFlag,
-            int minSdkVersion, int optionalMinSdkVersion) {
+            int minSdkVersionFull, int optionalMinSdkVersionFull) {
         mName = name;
         mFeatureFlag = featureFlag;
-        mMinSdkVersion = minSdkVersion;
-        mOptionalMinSdkVersion = optionalMinSdkVersion;
+        mMinSdkVersionFull = minSdkVersionFull;
+        mOptionalMinSdkVersionFull = optionalMinSdkVersionFull;
     }
 
     @NonNull
@@ -76,12 +75,12 @@ public class Permission {
         return mFeatureFlag;
     }
 
-    public int getMinSdkVersion() {
-        return mMinSdkVersion;
+    public int getMinSdkVersionFull() {
+        return mMinSdkVersionFull;
     }
 
-    public int getOptionalMinSdkVersion() {
-        return mOptionalMinSdkVersion;
+    public int getOptionalMinSdkVersionFull() {
+        return mOptionalMinSdkVersionFull;
     }
 
     /**
@@ -96,12 +95,10 @@ public class Permission {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
-        if (Build.VERSION.SDK_INT >= mMinSdkVersion
-                // Workaround to match the value 36 for B in roles.xml before SDK finalization.
-                || (mMinSdkVersion == 36 && SdkLevel.isAtLeastB())) {
+        if (BuildCompat.SDK_INT_FULL >= mMinSdkVersionFull) {
             return true;
         }
-        if (Build.VERSION.SDK_INT >= mOptionalMinSdkVersion) {
+        if (BuildCompat.SDK_INT_FULL >= mOptionalMinSdkVersionFull) {
             Context userContext = UserUtils.getUserContext(context, user);
             PackageManager userPackageManager = userContext.getPackageManager();
             PermissionInfo permissionInfo;
@@ -129,12 +126,12 @@ public class Permission {
      */
     @NonNull
     public Permission withFeatureFlagAndSdkVersions(@Nullable Supplier<Boolean> featureFlag,
-            int minSdkVersion, int optionalMinSdkVersion) {
-        if (mFeatureFlag == featureFlag && mMinSdkVersion == minSdkVersion
-                && mOptionalMinSdkVersion == optionalMinSdkVersion) {
+            int minSdkVersionFull, int optionalMinSdkVersionFull) {
+        if (mFeatureFlag == featureFlag && mMinSdkVersionFull == minSdkVersionFull
+                && mOptionalMinSdkVersionFull == optionalMinSdkVersionFull) {
             return this;
         }
-        return new Permission(mName, featureFlag, minSdkVersion, optionalMinSdkVersion);
+        return new Permission(mName, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull);
     }
 
     @Override
@@ -142,8 +139,8 @@ public class Permission {
         return "Permission{"
                 + "mName='" + mName + '\''
                 + ", mFeatureFlag=" + mFeatureFlag
-                + ", mMinSdkVersion=" + mMinSdkVersion
-                + ", mOptionalMinSdkVersion=" + mOptionalMinSdkVersion
+                + ", mMinSdkVersionFull=" + mMinSdkVersionFull
+                + ", mOptionalMinSdkVersionFull=" + mOptionalMinSdkVersionFull
                 + '}';
     }
 
@@ -156,14 +153,14 @@ public class Permission {
             return false;
         }
         Permission that = (Permission) object;
-        return mMinSdkVersion == that.mMinSdkVersion
-                && mOptionalMinSdkVersion == that.mOptionalMinSdkVersion
+        return mMinSdkVersionFull == that.mMinSdkVersionFull
+                && mOptionalMinSdkVersionFull == that.mOptionalMinSdkVersionFull
                 && Objects.equals(mName, that.mName)
                 && Objects.equals(mFeatureFlag, that.mFeatureFlag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(mName, mFeatureFlag, mMinSdkVersion, mOptionalMinSdkVersion);
+        return Objects.hash(mName, mFeatureFlag, mMinSdkVersionFull, mOptionalMinSdkVersionFull);
     }
 }

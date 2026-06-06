@@ -17,6 +17,7 @@
 package com.android.role.persistence;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.SystemApi;
@@ -32,7 +33,6 @@ import java.util.Set;
  * State of all roles for a user.
  *
  * TODO(b/147914847): Remove @hide when it becomes the default.
- * @hide
  */
 @SystemApi(client = Client.SYSTEM_SERVER)
 public final class RolesState {
@@ -99,8 +99,8 @@ public final class RolesState {
      * @param roles the roles
      * @param fallbackEnabledRoles the roles with fallback enabled
      * @param activeUserIds the active users for cross user roles
-     * @hide
      */
+    @Hide
     public RolesState(int version, @Nullable String packagesHash,
             @NonNull Map<String, Set<String>> roles, @NonNull Set<String> fallbackEnabledRoles,
             @NonNull Map<String, Integer> activeUserIds) {
@@ -155,8 +155,8 @@ public final class RolesState {
      * Get the active users for cross user roles.
      *
      * @return active users for cross user roles
-     * @hide
      */
+    @Hide
     @NonNull
     public Map<String, Integer> getActiveUserIds() {
         return mActiveUserIds;

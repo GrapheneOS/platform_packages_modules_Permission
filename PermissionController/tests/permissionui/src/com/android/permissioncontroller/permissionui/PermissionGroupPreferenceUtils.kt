@@ -29,7 +29,8 @@ private const val SUMMARY_TEXT = "apps allowed"
  * @return usage counts for the group of the permission
  */
 fun getUsageCountsFromUi(groupLabel: CharSequence): UsageCount {
-    waitFindObject(By.text(groupLabel.toString()))
+    // Wear times out before checking the entire list of groups with default timeout
+    waitFindObject(By.text(groupLabel.toString()), 60000)
 
     return getEventually {
         val summaryText =
@@ -54,5 +55,5 @@ data class UsageCount(
     /** Number of apps with permission granted */
     val granted: Int,
     /** Number of apps that request permissions */
-    val total: Int
+    val total: Int,
 )

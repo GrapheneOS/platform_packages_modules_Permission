@@ -22,6 +22,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.pm.PackageManager.FEATURE_MANAGED_USERS
 import android.os.Build
 import android.os.Process
 import android.os.UserHandle
@@ -43,7 +44,7 @@ import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.DeviceState
 import com.android.bedstead.harrier.UserType.INITIAL_USER
 import com.android.bedstead.harrier.UserType.WORK_PROFILE
-import com.android.bedstead.multiuser.annotations.EnsureCanAddUser
+import com.android.bedstead.harrier.annotations.RequireFeature
 import com.android.bedstead.multiuser.annotations.EnsureHasAdditionalUser
 import com.android.bedstead.multiuser.annotations.EnsureHasPrivateProfile
 import com.android.bedstead.multiuser.annotations.EnsureHasSecondaryUser
@@ -108,15 +109,12 @@ class RoleManagerMultiUserTest {
 
     @After
     fun tearDown() {
-        uninstallAppForAllUsers()
-
         // If "none" selected in test, ensure we re-enable fallback for other test runs
         permissions().withPermission(MANAGE_ROLE_HOLDERS, INTERACT_ACROSS_USERS_FULL).use {
             setRoleFallbackEnabledForAllUsers()
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile(installInstrumentedApp = OptionalBoolean.TRUE)
     @EnsureHasPrivateProfile(installInstrumentedApp = OptionalBoolean.TRUE)
@@ -134,7 +132,6 @@ class RoleManagerMultiUserTest {
             .isFalse()
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @Test
     @Throws(Exception::class)
@@ -144,7 +141,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(MANAGE_ROLE_HOLDERS)
     @EnsureDoesNotHavePermission(INTERACT_ACROSS_USERS_FULL)
     @Test
@@ -155,7 +151,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL)
     @EnsureDoesNotHavePermission(MANAGE_ROLE_HOLDERS, MANAGE_DEFAULT_APPLICATIONS)
     @Test
@@ -166,7 +161,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @Test
     @Throws(Exception::class)
@@ -180,7 +174,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(MANAGE_ROLE_HOLDERS)
     @EnsureDoesNotHavePermission(INTERACT_ACROSS_USERS_FULL)
     @Test
@@ -195,7 +188,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL)
     @EnsureDoesNotHavePermission(MANAGE_ROLE_HOLDERS, MANAGE_DEFAULT_APPLICATIONS)
     @Test
@@ -210,7 +202,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @Test
     @Throws(Exception::class)
@@ -222,7 +213,6 @@ class RoleManagerMultiUserTest {
             .isNotEqualTo(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasPrivateProfile(installInstrumentedApp = OptionalBoolean.TRUE)
     @Test
@@ -235,7 +225,6 @@ class RoleManagerMultiUserTest {
             .isNotEqualTo(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasAdditionalUser(installInstrumentedApp = OptionalBoolean.TRUE)
     @EnsureHasSecondaryUser
@@ -250,7 +239,6 @@ class RoleManagerMultiUserTest {
             .isNotEqualTo(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @EnsureHasAdditionalUser(installInstrumentedApp = OptionalBoolean.TRUE)
@@ -276,7 +264,6 @@ class RoleManagerMultiUserTest {
             .isNotNull()
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureDoesNotHavePermission(MANAGE_DEFAULT_APPLICATIONS)
     @EnsureHasWorkProfile(installInstrumentedApp = OptionalBoolean.TRUE)
@@ -294,7 +281,6 @@ class RoleManagerMultiUserTest {
             .isEqualTo(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_DEFAULT_APPLICATIONS)
     @EnsureDoesNotHavePermission(MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile(installInstrumentedApp = OptionalBoolean.TRUE)
@@ -312,7 +298,6 @@ class RoleManagerMultiUserTest {
             .isEqualTo(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile(installInstrumentedApp = OptionalBoolean.TRUE)
     @Test
@@ -350,7 +335,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile(installInstrumentedApp = OptionalBoolean.TRUE)
     @Test
@@ -376,7 +360,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(MANAGE_ROLE_HOLDERS)
     @EnsureDoesNotHavePermission(INTERACT_ACROSS_USERS_FULL)
     @EnsureHasWorkProfile
@@ -422,7 +405,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @Test
@@ -450,7 +432,6 @@ class RoleManagerMultiUserTest {
         assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
@@ -481,10 +462,6 @@ class RoleManagerMultiUserTest {
         assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -522,7 +499,6 @@ class RoleManagerMultiUserTest {
             .isTrue()
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(MANAGE_DEFAULT_APPLICATIONS)
     @EnsureDoesNotHavePermission(INTERACT_ACROSS_USERS_FULL)
     @EnsureHasWorkProfile
@@ -560,7 +536,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_DEFAULT_APPLICATIONS)
     @EnsureHasWorkProfile
     @Test
@@ -587,7 +562,6 @@ class RoleManagerMultiUserTest {
         eventually { assertExpectedProfileHasRoleUsingGetDefaultApplication(targetActiveUser) }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_DEFAULT_APPLICATIONS)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
@@ -616,10 +590,6 @@ class RoleManagerMultiUserTest {
         eventually { assertExpectedProfileHasRoleUsingGetDefaultApplication(targetActiveUser) }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(
         INTERACT_ACROSS_USERS_FULL,
         MANAGE_DEFAULT_APPLICATIONS,
@@ -660,12 +630,12 @@ class RoleManagerMultiUserTest {
             .isTrue()
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
-    @EnsureCanAddUser
+    // TODO(b/442891661) Check that Managed Profile is supported?
     @EnsureHasNoWorkProfile
     @RequireRunOnPrimaryUser
     @EnsureDoesNotHaveUserRestriction(DISALLOW_ADD_MANAGED_PROFILE)
+    @RequireFeature(FEATURE_MANAGED_USERS)
     @Test
     @Throws(Exception::class)
     fun ensureActiveUserSetToParentOnUserRemoved() {
@@ -694,7 +664,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -706,39 +675,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
+            selectDefaultApp(targetAppLabel)
 
-            if (isWatch) {
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -752,7 +695,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -764,39 +706,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
+            selectDefaultApp(targetAppLabel)
 
-            if (isWatch) {
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -810,7 +726,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -822,46 +737,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(deviceState.initialUser().userHandle())
@@ -875,7 +757,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -887,46 +768,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(deviceState.initialUser().userHandle())
@@ -940,7 +788,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -952,35 +799,12 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
             pressBack()
 
             waitFindObject(By.text(targetAppLabel))
@@ -996,7 +820,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -1008,35 +831,12 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
             pressBack()
 
             waitFindObject(By.text(targetAppLabel))
@@ -1052,7 +852,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -1064,42 +863,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
             pressBack()
 
             waitFindObject(
@@ -1119,7 +889,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -1131,42 +900,13 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             val targetActiveUser = deviceState.workProfile().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                getUiDevice().waitForIdle()
-                waitFindObject(By.clickable(true).hasDescendant(By.text(NONE_LABEL))).click()
-                waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(NONE_LABEL)))
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                getUiDevice().waitForIdle()
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(NONE_LABEL))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(NONE_LABEL))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            selectDefaultApp(NONE_LABEL)
+            assertDefaultAppIsSelected(NONE_LABEL)
             pressBack()
 
             waitFindObject(
@@ -1186,7 +926,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -1213,12 +952,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1230,7 +964,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
@@ -1257,12 +990,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1274,10 +1002,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
@@ -1304,12 +1028,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1321,7 +1040,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
@@ -1348,12 +1066,7 @@ class RoleManagerMultiUserTest {
                 .isEqualTo(targetActiveUser)
             assertExpectedProfileHasRoleUsingGetRoleHoldersAsUser(targetActiveUser)
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openDefaultAppsSettings()
 
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
             waitFindObject(By.text(targetAppLabel))
@@ -1365,7 +1078,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
     @Test
@@ -1418,7 +1130,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
     @Test
@@ -1471,7 +1182,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnPrimaryUser
     @Test
@@ -1522,7 +1232,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
     @Test
@@ -1575,7 +1284,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
     @Test
@@ -1628,7 +1336,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED)
     @EnsureHasWorkProfile
     @RequireRunOnWorkProfile
     @Test
@@ -1679,10 +1386,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = false)
@@ -1695,14 +1398,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             waitFindObject(By.desc(PROFILE_GROUP_EXCLUSIVITY_ROLE_LABEL))
@@ -1715,10 +1411,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
@@ -1731,14 +1423,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             assertNull(
@@ -1756,10 +1441,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = WORK_PROFILE)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
@@ -1772,14 +1453,7 @@ class RoleManagerMultiUserTest {
             setDefaultHoldersForTestForAllUsers()
             setRoleVisibleForTestForAllUsers()
 
-            context.startActivity(
-                Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
-            waitFindObject(By.text(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)).click()
-            getUiDevice().waitForIdle()
+            openDefaultAppSettings(PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL)
 
             // CollapsingToolbar title can't be found by text, so using description instead.
             assertNull(
@@ -1797,10 +1471,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = false)
@@ -1827,34 +1497,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-                waitFindObject(
-                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel))
-                )
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-                waitFindObject(
-                    By.clickable(true)
-                        .hasDescendant(By.checkable(true).checked(true))
-                        .hasDescendant(By.text(targetAppLabel))
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppIsSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(targetActiveUser)
@@ -1868,10 +1516,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
@@ -1898,44 +1542,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            } else {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true).checked(true))
-                            .hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppNotSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(initialActiveUser)
@@ -1949,10 +1561,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasPermission(INTERACT_ACROSS_USERS_FULL, MANAGE_ROLE_HOLDERS)
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = WORK_PROFILE)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
@@ -1979,44 +1587,12 @@ class RoleManagerMultiUserTest {
             )
             assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
 
-            context.startActivity(
-                Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            )
-            getUiDevice().waitForIdle()
+            openProfileGroupExclusiveDefaultAppSettingsDirect()
 
             val targetActiveUser = users().current().userHandle()
             val targetAppLabel = "$APP_LABEL@${targetActiveUser.identifier}"
-            if (isWatch) {
-                waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
-            } else {
-                waitFindObject(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true))
-                            .hasDescendant(By.text(targetAppLabel))
-                    )
-                    .click()
-            }
-
-            if (isWatch) {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            } else {
-                assertNull(
-                    waitFindObjectOrNull(
-                        By.clickable(true)
-                            .hasDescendant(By.checkable(true).checked(true))
-                            .hasDescendant(By.text(targetAppLabel)),
-                        IDLE_TIMEOUT_MILLIS,
-                    )
-                )
-            }
+            selectDefaultApp(targetAppLabel)
+            assertDefaultAppNotSelected(targetAppLabel)
 
             assertThat(roleManager.getActiveUserForRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME))
                 .isEqualTo(initialActiveUser)
@@ -2030,10 +1606,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = false)
     @RequireRunOnPrimaryUser
@@ -2049,18 +1621,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2087,10 +1650,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = INITIAL_USER)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
     @RequireRunOnPrimaryUser
@@ -2106,18 +1665,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2133,10 +1683,6 @@ class RoleManagerMultiUserTest {
         }
     }
 
-    @RequireFlagsEnabled(
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_ENABLED,
-        com.android.permission.flags.Flags.FLAG_CROSS_USER_ROLE_UX_BUGFIX_ENABLED,
-    )
     @EnsureHasUserRestriction(value = DISALLOW_CONFIG_DEFAULT_APPS, onUser = WORK_PROFILE)
     @EnsureHasWorkProfile(isOrganizationOwned = true)
     @RequireRunOnPrimaryUser
@@ -2152,18 +1698,9 @@ class RoleManagerMultiUserTest {
                 setDefaultHoldersForTestForAllUsers()
                 setRoleVisibleForTestForAllUsers()
 
-                // Ensure non-primary selected first. Request exits early if user and package
+                // Ensure none selected first. Request exits early if user and package
                 // already the role holder
-                val future = CallbackFuture()
-                roleManager.addRoleHolderAsUser(
-                    PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
-                    APP_PACKAGE_NAME,
-                    0,
-                    deviceState.workProfile().userHandle(),
-                    context.mainExecutor,
-                    future,
-                )
-                assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+                clearProfileExclusiveRoleAndDisableFallbackForAllUsers()
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
@@ -2180,11 +1717,36 @@ class RoleManagerMultiUserTest {
     }
 
     private fun installAppForAllUsers() {
-        SystemUtil.runShellCommandOrThrow("pm install -r --user all $APP_APK_PATH")
+        val packageName = APP_PACKAGE_NAME
+        val instrumentedUser = users().instrumented()
+
+        // 1. Verify it is installed on primary/instrumented user (should be pre-installed by
+        // Tradefed)
+        if (!isPackageInstalledForUser(packageName, instrumentedUser.id())) {
+            Log.e(
+                LOG_TAG,
+                "Expected $packageName to be pre-installed on user ${instrumentedUser.id()}",
+            )
+        }
+
+        // 2. For all other active users/profiles, use fast install-existing
+        for (user in users().all()) {
+            if (user.id() == instrumentedUser.id()) continue
+            if (!isPackageInstalledForUser(packageName, user.id())) {
+                try {
+                    SystemUtil.runShellCommandOrThrow(
+                        "pm install-existing --user ${user.id()} $packageName"
+                    )
+                } catch (e: Exception) {
+                    Log.e(LOG_TAG, "Failed to install-existing for user ${user.id()}", e)
+                }
+            }
+        }
     }
 
-    private fun uninstallAppForAllUsers() {
-        SystemUtil.runShellCommand("pm uninstall $APP_PACKAGE_NAME")
+    private fun isPackageInstalledForUser(packageName: String, userId: Int): Boolean {
+        val output = SystemUtil.runShellCommand("pm list packages --user $userId $packageName")
+        return output.contains("package:$packageName")
     }
 
     private fun pressBack() {
@@ -2228,6 +1790,10 @@ class RoleManagerMultiUserTest {
         val requestRoleItem =
             waitFindObjectOrNull(By.textStartsWith(APP_LABEL), IDLE_TIMEOUT_MILLIS)
         assertNull(requestRoleItem)
+
+        val requestRoleTitle =
+            waitFindObjectOrNull(By.textStartsWith(ROLE_REQUEST_TITLE), IDLE_TIMEOUT_MILLIS)
+        assertNull(requestRoleTitle)
 
         val result: Pair<Int, Intent?> = waitForResult()
         assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
@@ -2361,6 +1927,93 @@ class RoleManagerMultiUserTest {
         }
     }
 
+    private fun clearProfileExclusiveRoleAndDisableFallbackForAllUsers() {
+        for (userReference in users().profileGroup(users().current())) {
+            val userRoleManager = getRoleManagerForUser(userReference)
+            userRoleManager.setRoleFallbackEnabled(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME, false)
+            val future = CallbackFuture()
+            userRoleManager.clearRoleHoldersAsUser(
+                PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME,
+                0,
+                userReference.userHandle(),
+                context.mainExecutor,
+                future,
+            )
+            assertThat(future.get(TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)).isTrue()
+        }
+    }
+
+    private fun openDefaultAppsSettings() {
+        context.startActivity(
+            Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        getUiDevice().waitForIdle()
+    }
+
+    private fun openProfileGroupExclusiveDefaultAppSettingsDirect() {
+        context.startActivity(
+            Intent(Intent.ACTION_MANAGE_DEFAULT_APP)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .putExtra(Intent.EXTRA_ROLE_NAME, PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        getUiDevice().waitForIdle()
+    }
+
+    private fun openDefaultAppSettings(roleLabel: String) {
+        openDefaultAppsSettings()
+        waitFindObject(By.text(roleLabel)).click()
+        getUiDevice().waitForIdle()
+    }
+
+    private fun selectDefaultApp(targetAppLabel: String) {
+        if (isWatch) {
+            waitFindObject(By.clickable(true).hasDescendant(By.text(targetAppLabel))).click()
+        } else {
+            waitFindObject(
+                    By.clickable(true)
+                        .hasDescendant(By.checkable(true))
+                        .hasDescendant(By.text(targetAppLabel))
+                )
+                .click()
+        }
+        getUiDevice().waitForIdle()
+    }
+
+    private fun assertDefaultAppIsSelected(targetAppLabel: String) {
+        if (isWatch) {
+            waitFindObject(By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)))
+        } else {
+            waitFindObject(
+                By.clickable(true)
+                    .hasDescendant(By.checkable(true).checked(true))
+                    .hasDescendant(By.text(targetAppLabel))
+            )
+        }
+    }
+
+    private fun assertDefaultAppNotSelected(targetAppLabel: String) {
+        if (isWatch) {
+            assertNull(
+                waitFindObjectOrNull(
+                    By.clickable(true).checked(true).hasDescendant(By.text(targetAppLabel)),
+                    IDLE_TIMEOUT_MILLIS,
+                )
+            )
+        } else {
+            assertNull(
+                waitFindObjectOrNull(
+                    By.clickable(true)
+                        .hasDescendant(By.checkable(true).checked(true))
+                        .hasDescendant(By.text(targetAppLabel)),
+                    IDLE_TIMEOUT_MILLIS,
+                )
+            )
+        }
+    }
+
     private fun getRoleManagerForUser(user: UserReference): RoleManager {
         val userContext = context().androidContextAsUser(user)
         return userContext.getSystemService(RoleManager::class.java)
@@ -2384,11 +2037,12 @@ class RoleManagerMultiUserTest {
         private const val PROFILE_GROUP_EXCLUSIVITY_ROLE_SHORT_LABEL =
             "Test profile group exclusive role app"
         private const val PRIVATE_PROFILE_TYPE_NAME = "android.os.usertype.profile.PRIVATE"
-        private const val APP_APK_PATH = "/data/local/tmp/cts-role/CtsRoleTestApp.apk"
         private const val APP_PACKAGE_NAME = "android.app.role.cts.app"
         private const val APP_LABEL = "CtsRoleTestApp"
         private const val APP_REQUEST_ROLE_ACTIVITY_NAME = APP_PACKAGE_NAME + ".RequestRoleActivity"
         private const val NONE_LABEL = "None"
+        private const val ROLE_REQUEST_TITLE =
+            "Set $APP_LABEL as your default test profile group exclusive role app?"
 
         private val context: Context = context().instrumentedContext()
         private val roleManager: RoleManager = context.getSystemService(RoleManager::class.java)

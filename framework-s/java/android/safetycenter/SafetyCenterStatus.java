@@ -20,6 +20,7 @@ import static android.os.Build.VERSION_CODES.TIRAMISU;
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.SystemApi;
@@ -35,8 +36,6 @@ import java.util.Objects;
 
 /**
  * The overall status of the Safety Center.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -61,11 +60,10 @@ public final class SafetyCenterStatus implements Parcelable {
      *
      * <p>The overall severity level is calculated from the severity level and statuses of all
      * issues and entries in the Safety Center.
-     *
-     * @hide
      * @see #getSeverityLevel()
      * @see Builder#setSeverityLevel(int)
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "OVERALL_SEVERITY_LEVEL_",
@@ -101,11 +99,10 @@ public final class SafetyCenterStatus implements Parcelable {
 
     /**
      * All possible refresh states for the Safety Center.
-     *
-     * @hide
      * @see #getRefreshStatus()
      * @see Builder#setRefreshStatus(int)
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "REFRESH_STATUS_",

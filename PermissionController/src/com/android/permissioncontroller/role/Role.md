@@ -81,7 +81,8 @@ title. This attribute is required if the role is `visible`.
 - `maxSdkVersion`: The maximum SDK version for the role to be available (inclusive), e.g. `31` for
 Android S. This attribute is optional and defaults to `Build.VERSION_CODES.CUR_DEVELOPMENT`.
 - `minSdkVersion`: The minimum SDK version for the role to be available (inclusive), e.g. `31` for
-Android S. This attribute is optional and defaults to `Build.VERSION_CODES.BASE`.
+Android S or `36.1` for Android 25Q4. This attribute is optional and defaults to
+`Build.VERSION_CODES_FULL.BASE`.
 - `onlyGrantWhenAdded`: Whether the role should only grant privileges when a role holder is actively
 added. This attribute is optional and defaults to `false`.
 - `overrideUserWhenGranting`: Whether the role should override user's choice about privileges when
@@ -104,8 +105,8 @@ label is always implicitly included in search keywords.
 the default app list page as the title for the default app item. This attribute is required if the
 role is `visible`.
 - `showNone`: Whether this role will show a "None" option. This allows user to explicitly select
-none of the apps for a role. This attribute is optional, only applies to `exclusive` roles and
-defaults to `false`.
+none of the apps for a role. This attribute is optional, only applies to exclusive roles (where
+`exclusivity` is not `none`) and defaults to `false`.
 - `static`: Whether this role is static, i.e. the role will always be assigned to its default
 holders. This attribute is optional and defaults to `false`.
 - `systemOnly`: Whether this role only allows system apps to hold it. This attribute is optional and
@@ -119,10 +120,10 @@ when the XML syntax cannot express certain UI behavior specific to the role.
 
 The following tags can be specified inside a `<role>` tag:
 
-- `<required-components>`: Child tags like `<activity>`, `<service>`, `<provider>`, `<receiver>` and
-`<meta-data>` can be used to specified the app manifest requirements of the role, and an app is only
-qualified when it declares all these components. They follow a similar syntax as in typical
-`AndroidManifest.xml`.
+- `<required-components>`: Child tags like `<uses-permission>`, `<activity>`, `<service>`,
+`<provider>`, `<receiver>` and `<meta-data>` can be used to specified the app manifest requirements
+of the role, and an app is only qualified when it satisfies all these requirements. They follow a
+similar syntax as in typical `AndroidManifest.xml`.
 - `<permissions>`: Child tags like `<permission-set>` and `<permission>` can be used to specify the
 permissions that should be granted to the app when it has the role. Several `<permission-set>` are
 defined at the beginning of `roles.xml`.

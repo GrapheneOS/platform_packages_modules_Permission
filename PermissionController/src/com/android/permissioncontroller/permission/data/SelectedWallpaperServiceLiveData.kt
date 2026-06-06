@@ -17,9 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.app.WallpaperManager
 import android.os.UserHandle
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -37,15 +37,8 @@ class SelectedWallpaperServiceLiveData(private val app: Application, private val
             return
         }
 
-        val packageName =
-            try {
-                Utils.getUserContext(app, user)
-                    .getSystemService(WallpaperManager::class.java)
-                    ?.wallpaperInfo
-                    ?.packageName
-            } catch (e: NullPointerException) {
-                null
-            }
+        val userContext = Utils.getUserContext(app, user)
+        val packageName = EnabledServicesUtils.getSelectedWallpaperService(userContext)
 
         postValue(packageName)
     }

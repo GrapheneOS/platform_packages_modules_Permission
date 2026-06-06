@@ -20,7 +20,7 @@
     <string name="safetyCenterResourcesAppLabel" msgid="4043334186295695930">"安全中心资源"</string>
     <string name="lock_screen_sources_title" msgid="3317906280484627707">"设备锁定"</string>
     <string name="lock_screen_sources_summary" msgid="7220439741282516496"></string>
-    <string name="lock_screen_title" msgid="4069104894527169877">"屏幕锁定"</string>
+    <string name="lock_screen_title" msgid="4069104894527169877">"屏幕解锁"</string>
     <string name="lock_screen_summary_disabled" msgid="354071230916616692">"尚无任何信息"</string>
     <string name="lock_screen_search_terms" msgid="2678486357779794826">"设备锁定, 屏幕锁定, 锁屏状态, 锁定的屏幕, 密码, PIN 码, 图案, Device lock, Screen lock, Lock screen, Lockscreen, Password, Pin, Pattern"</string>
     <string name="biometrics_title" msgid="5859504610285212938">"生物识别"</string>
@@ -38,7 +38,7 @@
     <string name="privacy_controls_search_terms" msgid="3774472175934304165">"隐私权, 隐私控制, Privacy, Privacy controls"</string>
     <string name="advanced_title" msgid="8745436380690561172">"更多设置"</string>
     <string name="advanced_security_title" msgid="1126833338772188155">"更多安全设置"</string>
-    <string name="advanced_security_summary" msgid="6172253327022425123">"加密、凭据等"</string>
+    <string name="advanced_security_summary" msgid="6172253327022425123">"加密、凭证等"</string>
     <string name="advanced_security_search_terms" msgid="3350609555814362075"></string>
     <string name="advanced_privacy_title" msgid="1117725225706176643">"更多隐私设置"</string>
     <string name="advanced_privacy_summary" msgid="2281203390575069543">"自动填充、活动记录控制选项等"</string>

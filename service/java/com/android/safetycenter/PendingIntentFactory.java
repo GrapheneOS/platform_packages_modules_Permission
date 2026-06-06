@@ -18,6 +18,7 @@ package com.android.safetycenter;
 
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -38,9 +39,8 @@ import java.util.Arrays;
 
 /**
  * Helps build or retrieve {@link PendingIntent} instances.
- *
- * @hide
  */
+@Hide
 public final class PendingIntentFactory {
 
     private static final String TAG = "PendingIntentFactory";

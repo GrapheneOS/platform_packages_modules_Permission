@@ -18,6 +18,7 @@ package com.android.permissioncontroller.permission.ui.wear
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.wear.compose.material3.Dialog
@@ -39,7 +40,10 @@ fun LocationProviderDialogScreen(
         args?.run {
             WearPermissionScaffold(
                 showTimeText = false,
-                imageBuilder = WearPermissionIconBuilder.builder(iconId).tint(tintColor),
+                imageBuilder =
+                    remember(iconId, tintColor) {
+                        WearPermissionIconBuilder.builder(iconId).tint(tintColor)
+                    },
                 title = stringResource(titleId),
                 subtitle = message,
                 isLoading = false,

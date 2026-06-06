@@ -40,8 +40,6 @@ import java.util.Set;
 
 /**
  * A representation of the safety state of the device.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

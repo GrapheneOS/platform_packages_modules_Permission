@@ -18,6 +18,7 @@ package com.android.safetycenter;
 
 import static com.android.safetycenter.internaldata.SafetyCenterIds.toUserFriendlyString;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.safetycenter.SafetySourceIssue;
 import android.safetycenter.config.SafetySource;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * Contains various information about a {@link SafetySourceIssue}.
- *
- * @hide
  */
+@Hide
 public final class SafetySourceIssueInfo {
 
     private final SafetySourceIssue mSafetySourceIssue;

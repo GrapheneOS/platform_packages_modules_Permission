@@ -140,10 +140,14 @@ object PermissionMapping {
             PLATFORM_PERMISSIONS[Manifest.permission.NEARBY_WIFI_DEVICES] =
                 Manifest.permission_group.NEARBY_DEVICES
         }
-        // Ranging permission will be supported from Android B+, update this when isAtLeastB()
-        // is available.
-        if (SdkLevel.isAtLeastV() && Flags.rangingPermissionEnabled()) {
+        if (SdkLevel.isAtLeastB() && Flags.rangingPermissionEnabled()) {
             PLATFORM_PERMISSIONS[Manifest.permission.RANGING] =
+                Manifest.permission_group.NEARBY_DEVICES
+        }
+        // Local network permission will be supported from Android C+, update this when
+        // isAtLeastC() is available.
+        if (SdkLevel.isAtLeastB() && Flags.accessLocalNetworkPermissionEnabled()) {
+            PLATFORM_PERMISSIONS[Manifest.permission.ACCESS_LOCAL_NETWORK] =
                 Manifest.permission_group.NEARBY_DEVICES
         }
         // Android XR permissions

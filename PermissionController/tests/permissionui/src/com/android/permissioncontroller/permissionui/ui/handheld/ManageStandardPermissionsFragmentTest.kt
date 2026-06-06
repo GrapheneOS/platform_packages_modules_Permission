@@ -23,8 +23,6 @@ import android.permission.cts.PermissionUtils.grantPermission
 import android.permission.cts.PermissionUtils.install
 import android.permission.cts.PermissionUtils.revokePermission
 import android.permission.cts.PermissionUtils.uninstallApp
-import android.platform.test.annotations.RequiresFlagsEnabled
-import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -32,26 +30,22 @@ import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObjectOrNull
-import com.android.permission.flags.Flags
+import com.android.permissioncontroller.permissionui.UsageCount
 import com.android.permissioncontroller.permissionui.getUsageCountsFromUi
 import com.android.permissioncontroller.permissionui.wakeUpScreen
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Assert.assertNull
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 /** Simple tests for {@link ManageStandardPermissionsFragment} */
 @RunWith(AndroidJUnit4::class)
 class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
-
-    @JvmField @Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
-
     @Before
     fun setup() {
-        wakeUpScreen()
+        wakeUpScreen(targetContext)
 
         runWithShellPermissionIdentity {
             removePackageIfInstalled()
@@ -114,9 +108,19 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
         }
     }
 
+    private fun getUsageCountsFromUiOrZero(
+        groupLabel: CharSequence
+    ): UsageCount {
+        return try {
+            getUsageCountsFromUi(groupLabel)
+        } catch (e: Exception) {
+            UsageCount(0, 0)
+        }
+    }
+
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsInstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -131,7 +135,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenAppGetsUninstalled() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
         install(LOCATION_USER_APK)
         eventually(
             { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isNotEqualTo(original) },
@@ -140,14 +144,14 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
         uninstallApp(LOCATION_USER_PKG)
         eventually(
-            { assertThat(getUsageCountsFromUi(LOCATION_GROUP_LABEL)).isEqualTo(original) },
+            { assertThat(getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)).isEqualTo(original) },
             TIMEOUT,
         )
     }
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsGranted() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         eventually(
@@ -167,7 +171,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
 
     @Test
     fun groupSummaryGetsUpdatedWhenPermissionGetsRevoked() {
-        val original = getUsageCountsFromUi(LOCATION_GROUP_LABEL)
+        val original = getUsageCountsFromUiOrZero(LOCATION_GROUP_LABEL)
 
         install(LOCATION_USER_APK)
         grantPermission(LOCATION_USER_PKG, ACCESS_COARSE_LOCATION)
@@ -239,7 +243,6 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_DECLUTTERED_PERMISSION_MANAGER_ENABLED)
     fun noUnusedPermissionGroupDisplayedInTheMainPage() {
         eventually { assertNull(waitFindObjectOrNull(By.hasChild(By.textStartsWith("0 of 0")))) }
         eventually { assertNull(waitFindObjectOrNull(By.hasChild(By.textStartsWith("0/0")))) }

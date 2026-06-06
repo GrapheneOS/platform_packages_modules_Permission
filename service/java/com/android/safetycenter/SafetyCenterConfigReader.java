@@ -24,6 +24,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Objects.requireNonNull;
 
+import android.annotation.Hide;
 import android.content.res.Resources;
 import android.safetycenter.config.SafetyCenterConfig;
 import android.safetycenter.config.SafetySource;
@@ -43,6 +44,7 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import javax.annotation.concurrent.NotThreadSafe;
 
@@ -50,9 +52,8 @@ import javax.annotation.concurrent.NotThreadSafe;
  * A class that reads the {@link SafetyCenterConfig} and allows overriding it for tests.
  *
  * <p>This class isn't thread safe. Thread safety must be handled by the caller.
- *
- * @hide
  */
+@Hide
 @NotThreadSafe
 public final class SafetyCenterConfigReader {
 
@@ -120,6 +121,13 @@ public final class SafetyCenterConfigReader {
      */
     public List<SafetySourcesGroup> getLoggableSafetySourcesGroups() {
         return getCurrentConfigInternal().getLoggableSourcesGroups();
+    }
+
+    /**
+     * Returns all external safety sources in the active config.
+     */
+    public ArrayMap<String, ExternalSafetySource> getExternalSafetySources() {
+        return getCurrentConfigInternal().getExternalSafetySources();
     }
 
     /**
@@ -446,9 +454,8 @@ public final class SafetyCenterConfigReader {
 
     /**
      * A wrapper class around a {@link SafetySource} that is providing data externally.
-     *
-     * @hide
      */
+    @Hide
     public static final class ExternalSafetySource {
         private final SafetySource mSafetySource;
         private final boolean mHasEntryInStatelessGroup;

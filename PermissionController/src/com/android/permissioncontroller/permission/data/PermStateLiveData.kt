@@ -17,14 +17,13 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.content.pm.PackageInfo
-import android.content.pm.PackageManager
 import android.os.UserHandle
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 import com.android.permissioncontroller.permission.model.livedatatypes.PermState
 import com.android.permissioncontroller.permission.utils.ContextCompat
 import com.android.permissioncontroller.permission.utils.KotlinUtils
+import com.android.permissioncontroller.permission.utils.LightAppPermGroupUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -44,7 +43,7 @@ private constructor(
     private val packageName: String,
     private val permGroupName: String,
     private val user: UserHandle,
-    private val deviceId: Int
+    private val deviceId: Int,
 ) :
     SmartAsyncMediatorLiveData<Map<String, PermState>>(),
     PermissionListenerMultiplexer.PermissionChangeCallback {
@@ -86,22 +85,9 @@ private constructor(
             postValue(null)
             return
         }
-        val permissionStates = mutableMapOf<String, PermState>()
-        for ((index, permissionName) in packageInfo.requestedPermissions.withIndex()) {
-            permissionGroup.permissionInfos[permissionName]?.let { permInfo ->
-                val packageFlags = packageInfo.requestedPermissionsFlags[index]
-                val permFlags =
-                    context.packageManager.getPermissionFlags(permInfo.name, packageName, user)
-                val granted =
-                    packageFlags and PackageInfo.REQUESTED_PERMISSION_GRANTED != 0 &&
-                        permFlags and PackageManager.FLAG_PERMISSION_REVOKED_COMPAT == 0
 
-                if (job.isCancelled) {
-                    return
-                }
-                permissionStates[permissionName] = PermState(permFlags, granted)
-            }
-        }
+        val permissionStates =
+            LightAppPermGroupUtils.getPermStates(context, packageInfo, permissionGroup, user)
 
         postValue(permissionStates)
     }
@@ -146,18 +132,19 @@ private constructor(
      */
     companion object :
         DataRepositoryForDevice<
-            KotlinUtils.Quadruple<String, String, UserHandle, Int>, PermStateLiveData
+            KotlinUtils.Quadruple<String, String, UserHandle, Int>,
+            PermStateLiveData,
         >() {
         override fun newValue(
             key: KotlinUtils.Quadruple<String, String, UserHandle, Int>,
-            deviceId: Int
+            deviceId: Int,
         ): PermStateLiveData {
             return PermStateLiveData(
                 PermissionControllerApplication.get(),
                 key.first,
                 key.second,
                 key.third,
-                deviceId
+                deviceId,
             )
         }
     }

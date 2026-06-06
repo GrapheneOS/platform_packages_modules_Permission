@@ -19,6 +19,7 @@ package android.permissionpolicy.cts
 import android.Manifest.permission.ACCEPT_HANDOVER
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.Manifest.permission.ACCESS_LOCAL_NETWORK
 import android.Manifest.permission.ACTIVITY_RECOGNITION
 import android.Manifest.permission.ADD_VOICEMAIL
 import android.Manifest.permission.ANSWER_PHONE_CALLS
@@ -28,7 +29,12 @@ import android.Manifest.permission.BLUETOOTH_SCAN
 import android.Manifest.permission.BODY_SENSORS
 import android.Manifest.permission.CALL_PHONE
 import android.Manifest.permission.CAMERA
+import android.Manifest.permission.EYE_TRACKING_COARSE
+import android.Manifest.permission.EYE_TRACKING_FINE
+import android.Manifest.permission.FACE_TRACKING
 import android.Manifest.permission.GET_ACCOUNTS
+import android.Manifest.permission.HAND_TRACKING
+import android.Manifest.permission.HEAD_TRACKING
 import android.Manifest.permission.NEARBY_WIFI_DEVICES
 import android.Manifest.permission.PACKAGE_USAGE_STATS
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -47,6 +53,8 @@ import android.Manifest.permission.RECEIVE_MMS
 import android.Manifest.permission.RECEIVE_SMS
 import android.Manifest.permission.RECEIVE_WAP_PUSH
 import android.Manifest.permission.RECORD_AUDIO
+import android.Manifest.permission.SCENE_UNDERSTANDING_COARSE
+import android.Manifest.permission.SCENE_UNDERSTANDING_FINE
 import android.Manifest.permission.SEND_SMS
 import android.Manifest.permission.USE_SIP
 import android.Manifest.permission.UWB_RANGING
@@ -69,6 +77,7 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.android.modules.utils.build.SdkLevel
 
 @RunWith(AndroidJUnit4::class)
 class RuntimePermissionProperties {
@@ -185,6 +194,9 @@ class RuntimePermissionProperties {
         // runtime permission
         expectedPerms.add(POST_NOTIFICATIONS)
         expectedPerms.add(NEARBY_WIFI_DEVICES)
+        if (Flags.accessLocalNetworkPermissionEnabled()) {
+            expectedPerms.add(ACCESS_LOCAL_NETWORK)
+        }
 
         // Add runtime permissions added in U which were _not_ split from a previously existing
         // runtime permission
@@ -197,7 +209,7 @@ class RuntimePermissionProperties {
         }
 
         // Separately check health permissions.
-        if (Flags.replaceBodySensorPermissionEnabled()) {
+        if (SdkLevel.isAtLeastB()) {
             assertThat(expectedPerms).contains(HealthPermissions.READ_HEART_RATE);
             assertThat(expectedPerms).contains(HealthPermissions.READ_HEALTH_DATA_IN_BACKGROUND);
 
@@ -206,6 +218,16 @@ class RuntimePermissionProperties {
             // in the list of platform runtime permissions.
             expectedPerms.remove(HealthPermissions.READ_HEART_RATE);
             expectedPerms.remove(HealthPermissions.READ_HEALTH_DATA_IN_BACKGROUND);
+        }
+
+        if (android.xr.Flags.xrManifestEntries()) {
+            expectedPerms.add(EYE_TRACKING_COARSE)
+            expectedPerms.add(EYE_TRACKING_FINE)
+            expectedPerms.add(FACE_TRACKING)
+            expectedPerms.add(HAND_TRACKING)
+            expectedPerms.add(HEAD_TRACKING)
+            expectedPerms.add(SCENE_UNDERSTANDING_COARSE)
+            expectedPerms.add(SCENE_UNDERSTANDING_FINE)
         }
 
         assertThat(platformRuntimePerms.map { it.name }).containsExactlyElementsIn(expectedPerms)

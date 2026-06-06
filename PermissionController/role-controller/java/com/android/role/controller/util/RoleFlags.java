@@ -27,11 +27,12 @@ public final class RoleFlags {
     private RoleFlags() { /* cannot be instantiated */ }
 
     /**
-     * Returns whether profile group exclusive roles are available. Profile exclusive roles are
-     * available on B+
+     * Returns whether the role managers can manage {@link android.app.role.RoleManager#ROLE_NOTES}
+     * via {@link android.app.role.RoleManager#getDefaultApplication(String)} and
+     * {@link android.app.role.RoleManager#setDefaultApplication(String, String, int,
+     * java.util.concurrent.Executor, java.util.function.Consumer)}.
      */
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.BAKLAVA)
-    public static boolean isProfileGroupExclusivityAvailable() {
-        return SdkLevel.isAtLeastB() && com.android.permission.flags.Flags.crossUserRoleEnabled();
+    public static boolean canManageDefaultNotesRolePackage() {
+        return android.permission.flags.Flags.manageDefaultNotesRolePackageEnabled();
     }
 }

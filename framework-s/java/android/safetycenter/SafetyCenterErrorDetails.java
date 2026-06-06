@@ -32,8 +32,6 @@ import java.util.Objects;
 
 /**
  * Details of an error that the Safety Center should display to the user.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

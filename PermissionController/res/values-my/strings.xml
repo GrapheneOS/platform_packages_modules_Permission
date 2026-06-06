@@ -89,7 +89,7 @@
     <string name="menu_show_system" msgid="4254021607027872504">"စနစ်ကိုပြရန်"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"စနစ်ကို ဖျောက်ရန်"</string>
     <string name="menu_show_7_days_data" msgid="8979611198508523706">"၇ ရက်စာ ပြရန်"</string>
-    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"၂၄ နာရီအတွက် ပြရန်"</string>
+    <string name="menu_show_24_hours_data" msgid="8228054833323380780">"၂၄ နာရီစာ ပြရန်"</string>
     <string name="manage_permission" msgid="2895385393037061964">"ခွင့်ပြုချက် စီမံရန်"</string>
     <string name="no_apps" msgid="2412612731628386816">"အက်ပ် မရှိပါ"</string>
     <string name="location_settings" msgid="3624412509133422562">"တည်နေရာ ဆက်တင်များ"</string>
@@ -126,6 +126,22 @@
     <string name="message_staging" msgid="9110563899955511866">"အက်ပ်ကို ပြင်ဆင်နေသည်…"</string>
     <string name="app_name_unknown" msgid="1319665005754048952">"အမည်မသိ"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"ကိုယ်ရေးဒေတာ ဒက်ရှ်ဘုတ်"</string>
+    <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"အက်ပ်ခွင့်ပြုချက်များ"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI လက်ထောက် လုပ်ဆောင်ချက်"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI လက်ထောက် ထည့်သွင်းမထားပါ"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ပြီးခဲ့သော ၂၄ နာရီအတွင်း သုံးမထားပါ"</string>
+    <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ပြီးခဲ့သော ၇ ရက်အတွင်း သုံးမထားပါ"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"<xliff:g id="APP_NAME">%1$s</xliff:g> လုပ်ဆောင်ချက်"</string>
+    <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"ပြီးခဲ့သော ၂၄ နာရီအတွင်း"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"ပြီးခဲ့သည့် ၇ ရက်အတွင်း"</string>
+    <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"ယနေ့"</string>
+    <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"မနေ့က"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"နောက်ဆုံး အသုံးပြုချိန် <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"ကြည့်ရန်"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"သုံးမထားပါ"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"ဤ AI လက်ထောက်သည် သင့်အတွက် အချက်အလက်ရယူရန်/လုပ်ဆောင်ရန် ဤအက်ပ်များ သုံးထားသည်။ ၎င်းကို <xliff:g id="APP_NAME">%1$s</xliff:g> ဆက်တင်၌ အချိန်မရွေးပြောင်းနိုင်သည်။"</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"ကိုယ်ရေးအချက်အလက်လုံခြုံမှုဒက်ရှ်ဘုတ်ကို AI လက်ထောက်အတွက် Android အင်္ဂါရပ်သုံး၍ အက်ပ်သုံးချိန်၌သာပြသည်။"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"စက်ပစ္စည်း အကူအညီ"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"ခွင့်ပြုချက်များ လတ်တလောသုံးထားသည့် အက်ပ်ကိုကြည့်နိုင်သည်"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> အသုံးပြုမှု"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"အခြားခွင့်ပြုချက်များ ကြည့်ပါ"</string>
@@ -165,6 +181,7 @@
     <string name="permission_usage_preference_summary_not_used_in_past_n_days" msgid="4771868094611359651">"{count,plural, =1{ပြီးခဲ့သော # ရက်အတွင်း သုံးမထားပါ}other{ပြီးခဲ့သော # ရက်အတွင်း သုံးမထားပါ}}"</string>
     <string name="permission_usage_preference_summary_not_used_in_past_n_hours" msgid="3828973177433435742">"{count,plural, =1{ပြီးခဲ့သော # နာရီအတွင်း သုံးမထားပါ}other{ပြီးခဲ့သော # နာရီအတွင်း သုံးမထားပါ}}"</string>
     <string name="permission_usage_preference_label" msgid="8343167938128676378">"{count,plural, =1{အက်ပ် ၁ ခုက အသုံးပြုထားသည်}other{အက်ပ် # ခုက အသုံးပြုထားသည်}}"</string>
+    <string name="agent_usage_preference_label" msgid="3123976176446237103">"{count,plural, =1{အက်ပ် ၁ ခု သုံးထားသည်}other{အက်ပ် # ခု သုံးထားသည်}}"</string>
     <string name="permission_usage_view_details" msgid="6675335735468752787">"အားလုံးကို \'ဒက်ရှ်ဘုတ်\' တွင်ကြည့်ရန်"</string>
     <string name="app_permission_usage_filter_label" msgid="7182861154638631550">"စစ်ထုတ်စနစ်- <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_usage_remove_filter" msgid="2926157607436428207">"စစ်ထုတ်ခြင်းကို ဖယ်ရှားရန်"</string>
@@ -189,8 +206,10 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"မီဒီယာကိုသာ သုံးခွင့်ပြုရန်"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"အမြဲ ခွင့်ပြုရန်"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"အက်ပ်ကိုသုံးစဉ်သာ ခွင့်ပြုရန်"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"အက်ပ်ဆက်လုပ်ဆောင်ရန် ခွင့်ပြုပါ"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"အားလုံးကို အမြဲခွင့်ပြုရန်"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"အမြဲမေးရန်"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"အကြိမ်တိုင်း မေးရန် (သို့) သင်မျှဝေသည့်အခါ ခွင့်ပြုရန်"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"ခွင့်မပြုပါ"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"ကန့်သတ်သုံးခြင်းကို ခွင့်ပြုရန်"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"နေရာအတိအကျ"</string>
@@ -252,15 +271,18 @@
     <string name="app_permission_most_recent_denied_summary" msgid="7659497197737708112">"လက်ရှိငြင်းပယ်ထားသည် / နောက်ဆုံးဝင်သုံးချိန်− <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_permission_never_accessed_summary" msgid="401346181461975090">"တစ်ခါမှ အသုံးပြုမထားပါ"</string>
     <string name="app_permission_never_accessed_denied_summary" msgid="6596000497490905146">"ငြင်းထားသည် / တစ်ခါမှ အသုံးပြုမထားပါ"</string>
-    <string name="allowed_header" msgid="7769277978004790414">"ခွင့်ပြုထားသည်"</string>
+    <string name="allowed_header" msgid="7769277978004790414">"ခွင့်ပြုထားသည်များ"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"အမြဲ ခွင့်ပြုထားသည်"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"အသုံးပြုစဉ်တွင်သာ ခွင့်ပြုထားသည်"</string>
+    <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"အက်ပ်ဆက်လုပ်ဆောင်ရန် ခွင့်ပြုထားသည်"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"မီဒီယာကိုသာ သုံးခွင့်ပြုထားသည်"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"ဖိုင်အားလုံးကို စီမံခွင့်ပြုထားသည်"</string>
     <string name="ask_header" msgid="2633816846459944376">"အမြဲမေးရန်"</string>
-    <string name="denied_header" msgid="903209608358177654">"ခွင့်ပြုမထားပါ"</string>
+    <string name="denied_header" msgid="903209608358177654">"ခွင့်ပြုမထားသည်များ"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> ရှိ <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"ဖိုင်အားလုံးသုံးနိုင်သည့် နောက်ထပ်အက်ပ်များ ကြည့်ရန်"</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်ရန် ခွင့်ပြုပါ&lt;/b&gt;&lt;br&gt;&lt;br&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်နိုင်ရန် ၎င်းကို သင့်အိမ်သုံးကွန်ရက် သုံးခွင့်ပြုပြီး ဤကွန်ရက်ရှိ စက်များနှင့်သာ ချိတ်ဆက်ခွင့်ပြုနိုင်သည်။&lt;br&gt;&lt;br&gt;အနီးတစ်ဝိုက်ရှိ စက်အားလုံးကို ရှာဖွေပြီး ချိတ်ဆက်ရန် အက်ပ်အား ခွင့်မပြုပါက ၎င်းသည် ဘလူးတုသ်နှင့် အခြားနည်းပညာများသုံး၍ စက်များနှင့် ချိတ်ဆက်၍မရပါ။"</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်ရန် ခွင့်ပြုထားသည်&lt;/b&gt;&lt;br&gt;&lt;br&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်နိုင်ရန် ၎င်းကို သင့်ဒေသတွင်းကွန်ရက် သုံးခွင့်ပြုပြီး ဤကွန်ရက်ရှိ စက်များနှင့်သာ ချိတ်ဆက်ခွင့်ပြုနိုင်သည်။&lt;br&gt;&lt;br&gt;အနီးတစ်ဝိုက်ရှိ စက်အားလုံးကို ရှာဖွေပြီး ချိတ်ဆက်ရန် အက်ပ်အား ခွင့်မပြုပါက ၎င်းသည် ဘလူးတုသ်နှင့် အခြားနည်းပညာများသုံး၍ စက်များနှင့် ချိတ်ဆက်၍မရပါ။"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 ရက်}other{# ရက်}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{# နာရီ}other{# နာရီ}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{# မိနစ်}other{# မိနစ်}}"</string>
@@ -443,6 +465,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"မရှိ"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(စနစ်မူရင်း)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"အက်ပ် မရှိပါ"</string>
+    <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"ပြောင်းရန်"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"လက်ရှိကို ဆက်ထားရန်"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"အခြား NFC ဝန်ဆောင်မှုများ"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"ရွေးထားသည်"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"ရွေးထားသည် - <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -451,8 +475,13 @@
     <string name="no_special_app_access" msgid="6950277571805106247">"အထူးအက်ပ်များ သုံးခွင့်မရှိပါ"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"အက်ပ် မရှိပါ"</string>
     <string name="home_missing_work_profile_support" msgid="1756855847669387977">"အလုပ်ပရိုဖိုင်ကို မပံ့ပိုးပါ"</string>
+    <string name="home_confirmation_title" msgid="8070603501839126093">"သင်၏ မူရင်းပင်မအက်ပ်ကို &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; သို့ ပြောင်းမလား"</string>
+    <string name="home_confirmation_message" msgid="248811491851505593">"၎င်းသည် သင့်ပင်မစာမျက်နှာကို အစားထိုးမည်ဖြစ်ပြီး သင့်စက်ရှိ ဝန်ဆောင်မှုများ သုံးခွင့်ပေါ် သက်ရောက်နိုင်သည်။&lt;br&gt;&lt;br&gt;ဤရွေးချယ်မှုကို &lt;b&gt;မူရင်းပင်မအက်ပ်&lt;/b&gt; ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်။"</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"မှတ်ချက်- သင်၏စက်ပစ္စည်းကို ပြန်လည်စတင်ပြီး မျက်နှာပြင်လော့ခ်ချထားလျှင် ၎င်းကို လော့ခ်မဖွင့်မချင်း ဤအက်ပ်ကို အသုံးပြု၍မရပါ။"</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"ဤ assistant သည် သင်၏ မျက်နှာပြင်ပေါ်တွင် မြင်ရသည့် သို့မဟုတ် အက်ပ်များအတွင်း ရယူအသုံးပြုနိုင်သည့် အချက်အလက်များအပါအဝင် သင်၏ စနစ်ထဲတွင် အသုံးပြုနေသည့် အက်ပ်များနှင့် ပတ်သက်သည့် အချက်အလက်များကို ဖတ်ရှုနိုင်မည်ဖြစ်သည်။"</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို သင်၏ ဒစ်ဂျစ်တယ် အထောက်အကူအက်ပ် အဖြစ် သတ်မှတ်မလား"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"ဤအထောက်အကူသည် သင်၏မက်ဆေ့ဂျ်များ၊ အက်ပ်များက သင့်အထောက်အကူနှင့် မျှဝေရန် ရွေးထားသော ဒေတာများကို သုံးနိုင်ပါမည်။"</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"ဤအထောက်အကူသည် သင်၏မက်ဆေ့ဂျ်များကဲ့သို့သော အချက်အလက်များ၊ အက်ပ်များက သင့်အထောက်အကူနှင့် မျှဝေရန် ရွေးထားသော ဒေတာတို့ကို သုံးနိုင်ပါမည်။&lt;br&gt;&lt;br&gt;<xliff:g id="APP_NAME">%1$s</xliff:g> အတွက် စခရင်နှင့် အက်ပ်ဒေတာကို သင် ယခင်က ဖွင့်ထားသဖြင့် ၎င်းအား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အကြောင်းအရာကိုလည်း ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါမည်။"</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"အမှားရှာပြင်သည့် ဒေတာ မျှဝေခြင်း"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"အမှားရှာပြင်သည့် ဒေတာ အသေးစိတ်ကို မျှဝေလိုသလား။"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"<xliff:g id="APP_NAME">%1$s</xliff:g> က အမှားရှာပြင်သည့် အချက်အလက်ကို အပ်လုဒ်လုပ်လိုသည်။"</string>
@@ -468,15 +497,15 @@
     <string name="adjust_user_sensitive_globally_summary" msgid="129467818433773912">"စက်စနစ်အက်ပ်၏ ခွင့်ပြုချက်များ အသုံးပြုမှုကို အခြေအနေဘား၊ ဒက်ရှ်ဘုတ်နှင့် အခြားနေရာများတွင် ပြပါ"</string>
     <string name="adjust_user_sensitive_per_app_header" msgid="4543506440989005648">"အောက်ပါအတွက် အသုံးပြုမှုကို အထူးအသားပေးခြင်း"</string>
     <string name="assistant_record_audio_user_sensitive_title" msgid="5532123360322362378">"အကူအညီစတင်ရန် သိရှိမှုစနစ်ကို ပြပါ"</string>
-    <string name="assistant_record_audio_user_sensitive_summary" msgid="6482937591816401619">"အသံအကူအညီ စတင်ရန် မိုက်ခရိုဖုန်းအသုံးပြုသည့်အခါ သင်္ကေတကို အခြေအနေဘားတွင် ပြပါ"</string>
+    <string name="assistant_record_audio_user_sensitive_summary" msgid="6482937591816401619">"အသံအထောက်အကူ စတင်ရန် မိုက်ခရိုဖုန်းအသုံးပြုသည့်အခါ သင်္ကေတကို အခြေအနေဘားတွင် ပြပါ"</string>
     <string name="permgrouprequest_storage_isolated" msgid="4892154224026852295">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား သင့်စက်ပေါ်ရှိ ဓာတ်ပုံနှင့် မီဒီယာဖိုင်များ ဝင်သုံးခွင့်ပေးလိုပါသလား။"</string>
     <string name="permgrouprequest_device_aware_storage_isolated" msgid="6463062962458809752">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt; ရှိ ဓာတ်ပုံ၊ မီဒီယာ သုံးခွင့်ပြုမလား။"</string>
     <string name="permgrouprequest_contacts" msgid="8391550064551053695">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား သင်၏အဆက်အသွယ်များကို သုံးခွင့်ပေးလိုပါသလား။"</string>
     <string name="permgrouprequest_device_aware_contacts" msgid="731025863972535928">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt; ရှိ သင့်အဆက်အသွယ်များကို ဝင်ကြည့်ခွင့်ပြုမလား။"</string>
-    <string name="permgrouprequest_location" msgid="6990232580121067883">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား ဤစက်ပစ္စည်း၏တည်နေရာကို သုံးခွင့်ပေးမလား။"</string>
+    <string name="permgrouprequest_location" msgid="6990232580121067883">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို ဤစက်တည်နေရာ ကြည့်ခွင့်ပေးမလား"</string>
     <string name="permgrouprequest_device_aware_location" msgid="6075412127429878638">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g> ၏ &lt;/b&gt; တည်နေရာ ရယူခွင့်ပြုမလား။"</string>
     <string name="permgrouprequestdetail_location" msgid="2635935335778429894">"အက်ပ်ကိုအသုံးပြုသည့် အချိန်တွင်သာ ၎င်းကတည်နေရာကို အသုံးပြုခွင့်ရပါမည်"</string>
-    <string name="permgroupbackgroundrequest_location" msgid="1085680897265734809">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား ဤစက်ပစ္စည်း၏တည်နေရာကို သုံးခွင့်ပေးလိုပါသလား။"</string>
+    <string name="permgroupbackgroundrequest_location" msgid="1085680897265734809">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား ဤစက်ပစ္စည်း၏တည်နေရာကို သုံးခွင့်ပေးမလား"</string>
     <string name="permgroupbackgroundrequest_device_aware_location" msgid="1264484517831380016">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g> ၏ &lt;/b&gt; တည်နေရာ ရယူခွင့်ပြုမလား။"</string>
     <string name="permgroupbackgroundrequestdetail_location" msgid="8021219324989662957">"သင် အသုံးမပြုနေလျှင်တောင်မှ ဤအက်ပ်က သင့်တည်နေရာကို သုံးခွင့်ရနေပါမည်။ "<annotation id="link">"ဆက်တင်များတွင် ခွင့်ပြုပါ။"</annotation></string>
     <string name="permgroupupgraderequest_location" msgid="8328408946822691636">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&amp;gt တို့အတွက် တည်နေရာ ဝင်ခွင့် ပြောင်းပေးမလား။"</string>
@@ -573,7 +602,7 @@
     <string name="safety_center_dashboard_page_title" msgid="2810774008694315854">"စက်နှင့်အချက်အလက်လုံခြုံရေး"</string>
     <string name="safety_center_rescan_button" msgid="4517514567809409596">"စက်ကိုစစ်ဆေးရန်"</string>
     <string name="safety_center_issue_card_dismiss_button" msgid="5113965506144222402">"ပယ်ရန်"</string>
-    <string name="safety_center_issue_card_dismiss_confirmation_title" msgid="2734809473425036382">"ဤသတိပေးချက်ကို ပယ်မလား။"</string>
+    <string name="safety_center_issue_card_dismiss_confirmation_title" msgid="2734809473425036382">"ဤသတိပေးချက်ကို ပယ်မလား"</string>
     <string name="safety_center_issue_card_dismiss_confirmation_message" msgid="3775418736671093563">"ကာကွယ်မှုထပ်ထည့်ရန် သင့်လုံခြုံရေးနှင့် ကိုယ်ရေးအချက်အလက်လုံခြုံမှု ဆက်တင်များကို အချိန်မရွေးကြည့်နိုင်သည်"</string>
     <string name="safety_center_issue_card_confirm_dismiss_button" msgid="5884137843083634556">"ပယ်ရန်"</string>
     <string name="safety_center_issue_card_cancel_dismiss_button" msgid="2874578798877712346">"မလုပ်တော့"</string>
@@ -658,7 +687,7 @@
     <string name="app_location_permission_rationale_title" msgid="925420340572401350">"တည်နေရာဒေတာကို မျှဝေနိုင်သည်"</string>
     <string name="app_location_permission_rationale_subtitle" msgid="6986985722752868692">"ဤအက်ပ်က ၎င်းသည် သင်၏ တည်နေရာဒေတာကို ပြင်ပကုမ္ပဏီများနှင့် မျှဝေနိုင်ကြောင်း ဖော်ပြထားသည်"</string>
     <string name="data_sharing_updates_title" msgid="7996933386875213859">"တည်နေရာအတွက် ဒေတာမျှဝေခြင်း အပ်ဒိတ်"</string>
-    <string name="data_sharing_updates_summary" msgid="764113985772233889">"သင်၏ တည်နေရာဒေတာ မျှဝေနည်း ပြောင်းထားသော အက်ပ်များကို စိစစ်သည်"</string>
+    <string name="data_sharing_updates_summary" msgid="764113985772233889">"သင်၏ တည်နေရာဒေတာ မျှဝေသည့်ပုံစံ ပြောင်းထားနိုင်သော အက်ပ်များကို စိစစ်သည်"</string>
     <string name="data_sharing_updates_subtitle" msgid="6311537708950632329">"ဤအက်ပ်များက သင်၏ တည်နေရာဒေတာ မျှဝေပုံကို ပြောင်းလိုက်ပါပြီ။ ၎င်းတို့သည် ယခင်က မျှဝေခြင်း မရှိသော်လည်း ယခုအခါ ကြော်ငြာ၊ အရောင်းမြှင့်တင်ခြင်းတို့အတွက် ဒေတာကို မျှဝေနိုင်သည်။"</string>
     <string name="data_sharing_updates_footer_message" msgid="1582711655172892107">"ဤအက်ပ်များ၏ ဆော့ဖ်ဝဲရေးသူများသည် ၎င်းတို့၏ ဒေတာမျှဝေခြင်း လုပ်ထုံးလုပ်နည်းများအကြောင်း အချက်အလက်ကို အက်ပ်စတိုးသို့ ပေးထားသည်။ သူတို့သည် ၎င်းကို အပ်ဒိတ်လုပ်ထားနိုင်သည်။\n\nဒေတာမျှဝေခြင်း လုပ်ထုံးလုပ်နည်းများသည် သင်၏ အက်ပ်ဗားရှင်း၊ အသုံးပြုမှု၊ ဒေသနှင့် အသက်အရွယ်ပေါ် အခြေခံ၍ ကွဲပြားနိုင်သည်။"</string>
     <string name="learn_about_data_sharing" msgid="4200480587079488045">"ဒေတာမျှဝေခြင်းအကြောင်း လေ့လာရန်"</string>
@@ -688,7 +717,7 @@
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"အက်ပ်ကို <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> သုံးခွင့် ငြင်းပယ်ထားသည်"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"အက်ပ်သည် သင်၏ ပုဂ္ဂိုလ်ရေးနှင့် ငွေကြေးဆိုင်ရာ အချက်အလက်များကို အန္တရာယ်ဖြစ်စေနိုင်သော သတိထားရမည့် ခွင့်ပြုချက်သုံးရန် တောင်းဆိုထားသည်။<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>အက်ပ်သည် ဤကန့်သတ်ထားသော ခွင့်ပြုချက်မရှိပါက ကောင်းစွာမလုပ်ဆောင်ခြင်း ဖြစ်နိုင်သည်။ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;သုံးခွင့်ပြုနည်းကို လေ့လာရန်&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"အက်ပ်အား မူရင်း <xliff:g id="ROLE_NAME">%1$s</xliff:g> အဖြစ် လုပ်ဆောင်ခွင့် ငြင်းပယ်ထားသည်"</string>
-    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"အက်ပ်သည် သင်၏ ပုဂ္ဂိုလ်ရေးနှင့် ငွေကြေးဆိုင်ရာ အချက်အလက်များကို အန္တရာယ်ဖြစ်စေနိုင်သော သတိထားရမည့် ခွင့်ပြုချက်များသုံးရန် တောင်းဆိုထားသည်။<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>အက်ပ်သည် ဤကန့်သတ်ထားသော ခွင့်ပြုချက်များမရှိပါက ကောင်းစွာမလုပ်ဆောင်ခြင်း ဖြစ်နိုင်သည်။ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;သုံးခွင့်ပြုနည်းကို လေ့လာရန်&lt;/a&gt;"</string>
+    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"သင်၏ ပုဂ္ဂိုလ်ရေးနှင့် ငွေကြေးဆိုင်ရာ အချက်အလက်များကို အန္တရာယ်ဖြစ်စေနိုင်သော သတိထားရမည့် ခွင့်ပြုချက်များသုံးရန် ဤအက်ပ်က တောင်းဆိုထားသည်။<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>ဤကန့်သတ်ထားသော ခွင့်ပြုချက်များမရှိပါက ဤအက်ပ်သည် ကောင်းစွာမလုပ်ဆောင်ခြင်း ဖြစ်နိုင်သည်။ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;သုံးခွင့်ပြုနည်းကို လေ့လာရန်&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"အက်ပ်ကို သုံးခွင့် ငြင်းပယ်ထားသည်"</string>
     <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"ဤခွင့်ပြုချက်သုံးခြင်းသည် သင်၏ ပုဂ္ဂိုလ်ရေးနှင့် ငွေကြေးဆိုင်ရာ အချက်အလက်များကို အန္တရာယ်ဖြစ်စေနိုင်သည်။<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>အက်ပ်သည် ဤကန့်သတ်ထားသော ခွင့်ပြုချက်မရှိပါက ကောင်းစွာမလုပ်ဆောင်ခြင်း ဖြစ်နိုင်သည်။ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;သုံးခွင့်ပြုနည်းကို လေ့လာရန်&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_learn_more" msgid="5226619861379095709">"ပိုလေ့လာရန်"</string>
@@ -714,9 +743,31 @@
     <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"အက်ပ်များ"</string>
     <string name="app_function_target_access_title" msgid="7415628605578155761">"ကိုယ်စားလှယ်သုံးခွင့်"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"ဤအက်ပ်တွင် အချက်အလက်သုံးနိုင်ပြီး သင့်အတွက် လုပ်ဆောင်နိုင်သော ကိုယ်စားလှယ်များ"</string>
+    <string name="app_function_access_allowed_header" msgid="139473645426829908">"ခွင့်ပြုထားသည်"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ခွင့်ပြုမထားပါ"</string>
+    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"အေးဂျင့်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
+    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"အေးဂျင့်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
+    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"အက်ပ်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
+    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"အက်ပ်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
+    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"အက်ပ်သုံးခွင့်"</string>
+    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> သုံးခွင့်"</string>
+    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ၏ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> သုံးခွင့်"</string>
+    <string name="manage_app_function_access_allow" msgid="957884395966109578">"ခွင့်ပြုရန်"</string>
+    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ခွင့်မပြုပါ"</string>
     <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"စက်ဆက်တင်များ"</string>
-    <string name="request_app_function_access_dialog_title" msgid="6549957496184641967">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> သုံးခွင့် ပြုမလား။"</string>
-    <string name="request_app_function_access_dialog_description" msgid="8841298093381343286">"၎င်းသည် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> အချက်အလက်သုံးရန်၊ အသုံးပြုသူကိုယ်စား လုပ်ဆောင်ရန် <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို ခွင့်ပြုသည်။"</string>
+    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> အတွက် အေးဂျင့်ဖြစ်ခွင့်ပြုမလား"</string>
+    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"ဤအေးဂျင့်သည် အချက်အလက်ရယူရန်နှင့် သင့်အတွက် လုပ်ဆောင်ရန် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ကို သုံးနိုင်မည်"</string>
     <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"ခွင့်ပြုရန်"</string>
     <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ခွင့်မပြုပါနှင့်"</string>
+    <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို စခရင်နှင့် အက်ပ်ဒေတာ သုံးခွင့်ပြုမလား"</string>
+    <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ဤအထောက်အကူသည် သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုနိုင်မည်"</string>
+    <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ခွင့်ပြုရန်"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"ခွင့်မပြုပါ"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"စခရင်နှင့် အက်ပ်ဒေတာ သုံးရန်"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"အထောက်အကူအား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါ"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> အား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါ"</string>
+    <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ခွင့်ပြုရန်"</string>
+    <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ခွင့်မပြုပါ"</string>
+    <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"နေရာအတိအကျကို မျှဝေရန် သင်ရွေးချယ်သောအခါ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား ၎င်းကို သုံးခွင့်ပြုမလား။"</string>
+    <string name="request_location_button_permissions_dialog_subtitle" msgid="4401187641885414225">"သင်မျှဝေသောအခါ အက်ပ်ကို မပိတ်မချင်း ဤအက်ပ်သည် သင့်နေရာအတိအကျကို သုံးခွင့်ရပါမည်"</string>
 </resources>

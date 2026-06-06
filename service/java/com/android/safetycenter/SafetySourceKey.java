@@ -16,6 +16,7 @@
 
 package com.android.safetycenter;
 
+import android.annotation.Hide;
 import android.annotation.UserIdInt;
 import android.safetycenter.SafetySourceData;
 
@@ -24,9 +25,8 @@ import java.util.Objects;
 /**
  * A key to identify a safety source providing {@link SafetySourceData}; based on the {@code
  * sourceId} and {@code userId}.
- *
- * @hide
  */
+@Hide
 // TODO(b/219697341): Look into using AutoValue for this data class.
 
 public final class SafetySourceKey {

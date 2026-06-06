@@ -1,7 +1,8 @@
-// Signature format: 2.0
+// Signature format: 6.0
+// - style=java
 package android.app.role {
 
-  @RestrictedForEnvironment(environments=android.annotation.RestrictedForEnvironment.ENVIRONMENT_SDK_RUNTIME, from=android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) public final class RoleManager {
+  public final class RoleManager {
     method @NonNull public android.content.Intent createRequestRoleIntent(@NonNull String);
     method public boolean isRoleAvailable(@NonNull String);
     method public boolean isRoleHeld(@NonNull String);
@@ -9,6 +10,7 @@ package android.app.role {
     field public static final String ROLE_BROWSER = "android.app.role.BROWSER";
     field public static final String ROLE_CALL_REDIRECTION = "android.app.role.CALL_REDIRECTION";
     field public static final String ROLE_CALL_SCREENING = "android.app.role.CALL_SCREENING";
+    field @FlaggedApi("android.permission.flags.content_restriction_role_enabled") public static final String ROLE_CONTENT_SAFETY = "android.app.role.CONTENT_SAFETY";
     field public static final String ROLE_DIALER = "android.app.role.DIALER";
     field public static final String ROLE_EMERGENCY = "android.app.role.EMERGENCY";
     field public static final String ROLE_HOME = "android.app.role.HOME";

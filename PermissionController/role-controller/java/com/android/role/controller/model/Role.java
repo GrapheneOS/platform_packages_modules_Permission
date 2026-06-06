@@ -24,6 +24,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.SharedLibraryInfo;
 import android.content.res.Resources;
@@ -45,11 +46,11 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 
 import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
+import com.android.role.controller.compat.IntentCompat;
+import com.android.role.controller.compat.RoleManagerCompat;
 import com.android.role.controller.util.CollectionUtils;
-import com.android.role.controller.util.IntentCompat;
 import com.android.role.controller.util.PackageUtils;
-import com.android.role.controller.util.RoleFlags;
-import com.android.role.controller.util.RoleManagerCompat;
 import com.android.role.controller.util.SignedPackageUtils;
 import com.android.role.controller.util.UserUtils;
 
@@ -111,8 +112,7 @@ public class Role {
     static {
         sExclusivityValues.put(EXCLUSIVITY_NONE, true);
         sExclusivityValues.put(EXCLUSIVITY_USER, true);
-        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP,
-                RoleFlags.isProfileGroupExclusivityAvailable());
+        sExclusivityValues.put(EXCLUSIVITY_PROFILE_GROUP, SdkLevel.isAtLeastB());
     }
 
     /**
@@ -172,7 +172,7 @@ public class Role {
     /**
      * The minimum SDK version for this role to be available.
      */
-    private final int mMinSdkVersion;
+    private final int mMinSdkVersionFull;
 
     /**
      * Whether this role should only grant privileges when a role holder is actively added.
@@ -240,10 +240,10 @@ public class Role {
     private final boolean mVisible;
 
     /**
-     * The required components for an application to qualify for this role.
+     * The requirements for an application to qualify for this role.
      */
     @NonNull
-    private final List<RequiredComponent> mRequiredComponents;
+    private final List<Requirement> mRequirements;
 
     /**
      * The permissions to be granted by this role.
@@ -276,12 +276,12 @@ public class Role {
             @Nullable RoleBehavior behavior, @Nullable String defaultHoldersResourceName,
             @StringRes int descriptionResource, @Exclusivity int exclusivity,
             boolean fallBackToDefaultHolder, @Nullable Supplier<Boolean> featureFlag,
-            @StringRes int labelResource, int maxSdkVersion, int minSdkVersion,
+            @StringRes int labelResource, int maxSdkVersion, int minSdkVersionFull,
             boolean onlyGrantWhenAdded, boolean overrideUserWhenGranting,
             @StringRes int requestDescriptionResource, @StringRes int requestTitleResource,
             boolean requestable, @StringRes int searchKeywordsResource,
             @StringRes int shortLabelResource, boolean showNone, boolean statik, boolean systemOnly,
-            boolean visible, @NonNull List<RequiredComponent> requiredComponents,
+            boolean visible, @NonNull List<Requirement> requirements,
             @NonNull List<Permission> permissions, @NonNull List<Permission> appOpPermissions,
             @NonNull List<AppOp> appOps, @NonNull List<PreferredActivity> preferredActivities,
             @Nullable String uiBehaviorName) {
@@ -295,7 +295,7 @@ public class Role {
         mFeatureFlag = featureFlag;
         mLabelResource = labelResource;
         mMaxSdkVersion = maxSdkVersion;
-        mMinSdkVersion = minSdkVersion;
+        mMinSdkVersionFull = minSdkVersionFull;
         mOnlyGrantWhenAdded = onlyGrantWhenAdded;
         mOverrideUserWhenGranting = overrideUserWhenGranting;
         mRequestDescriptionResource = requestDescriptionResource;
@@ -307,7 +307,7 @@ public class Role {
         mStatic = statik;
         mSystemOnly = systemOnly;
         mVisible = visible;
-        mRequiredComponents = requiredComponents;
+        mRequirements = requirements;
         mPermissions = permissions;
         mAppOpPermissions = appOpPermissions;
         mAppOps = appOps;
@@ -336,7 +336,7 @@ public class Role {
 
     @Exclusivity
     public int getExclusivity() {
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled() && mBehavior != null) {
+        if (mBehavior != null) {
             Integer exclusivity = mBehavior.getExclusivity();
             if (exclusivity != null) {
                 if (!sExclusivityValues.get(exclusivity)) {
@@ -420,8 +420,8 @@ public class Role {
     }
 
     @NonNull
-    public List<RequiredComponent> getRequiredComponents() {
-        return mRequiredComponents;
+    public List<Requirement> getRequirements() {
+        return mRequirements;
     }
 
     @NonNull
@@ -502,9 +502,7 @@ public class Role {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
-        return (Build.VERSION.SDK_INT >= mMinSdkVersion
-                // Workaround to match the value 36 for B in roles.xml before SDK finalization.
-                || (mMinSdkVersion == 36 && SdkLevel.isAtLeastB()))
+        return BuildCompat.SDK_INT_FULL >= mMinSdkVersionFull
                 && Build.VERSION.SDK_INT <= mMaxSdkVersion;
     }
 
@@ -603,8 +601,7 @@ public class Role {
 
     private boolean isNonActiveUserForProfileGroupExclusiveRole(@NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             Context userContext = UserUtils.getUserContext(context, user);
             RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
             return !Objects.equals(userRoleManager.getActiveUserForRole(mName), user);
@@ -649,15 +646,22 @@ public class Role {
     public boolean isPackageQualifiedAsUser(@NonNull String packageName, @NonNull UserHandle user,
             @NonNull Context context) {
         if (isBypassingQualification(context)) {
+            if (mBehavior != null) {
+                boolean isPackageAllowedToBypassQualification =
+                        mBehavior.isPackageAllowedToBypassQualificationAsUser(packageName, user,
+                                context);
+                return isPackageAllowedToBypassQualification;
+            }
             return true;
         }
 
-        ApplicationInfo applicationInfo = PackageUtils.getApplicationInfoAsUser(packageName, user,
-                context);
-        if (applicationInfo == null) {
-            Log.w(LOG_TAG, "Cannot get ApplicationInfo for package: " + packageName);
+        PackageInfo packageInfo = getPackageInfoAsUser(packageName, hasRequiredUsesPermission(),
+                null, user, context);
+        if (packageInfo == null) {
             return false;
         }
+        ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+
         if (!isPackageMinimallyQualifiedAsUser(applicationInfo, user, context)) {
             return false;
         }
@@ -670,18 +674,17 @@ public class Role {
             }
         }
 
-        int requiredComponentsSize = mRequiredComponents.size();
-        for (int i = 0; i < requiredComponentsSize; i++) {
-            RequiredComponent requiredComponent = mRequiredComponents.get(i);
+        int requirementsSize = mRequirements.size();
+        for (int i = 0; i < requirementsSize; i++) {
+            Requirement requirement = mRequirements.get(i);
 
-            if (!requiredComponent.isRequired(applicationInfo)) {
+            if (!requirement.isRequired(applicationInfo)) {
                 continue;
             }
 
-            if (requiredComponent.getQualifyingComponentForPackageAsUser(packageName, user, context)
-                    == null) {
-                Log.i(LOG_TAG, packageName + " not qualified for " + mName
-                        + " due to missing " + requiredComponent);
+            if (!requirement.isQualifiedAsUser(packageInfo, user, context)) {
+                Log.i(LOG_TAG, packageName + " not qualified for " + mName + " due to missing "
+                        + requirement);
                 return false;
             }
         }
@@ -691,6 +694,19 @@ public class Role {
         }
 
         return true;
+    }
+
+    private boolean hasRequiredUsesPermission() {
+        for (int i = 0; i < mRequirements.size(); i++) {
+            Requirement requirement = mRequirements.get(i);
+
+            if (requirement instanceof RequiredUsesPermission requiredUsesPermission) {
+                if (requiredUsesPermission.isAvailable()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**
@@ -711,38 +727,79 @@ public class Role {
             qualifyingPackages = mBehavior.getQualifyingPackagesAsUser(this, user, context);
         }
 
-        ArrayMap<String, ApplicationInfo> packageApplicationInfoMap = new ArrayMap<>();
+        ArrayMap<String, PackageInfo> packageInfoCache = new ArrayMap<>();
         if (qualifyingPackages == null) {
+            // Gather all the packages with all the required components they have by querying each
+            // of the required components, instead of spending one binder call to check for each
+            // pair of package and required component later, so that we have predictable/better
+            // performance.
+            // As a special case, if we don't have any required components, but we do have at least
+            // one required uses-permission, this will be populated with all installed package names
+            // and a {@code null} for set of required components, so that we can reuse the same
+            // logic later on.
             ArrayMap<String, ArraySet<RequiredComponent>> packageRequiredComponentsMap =
                     new ArrayMap<>();
-            int requiredComponentsSize = mRequiredComponents.size();
-            for (int requiredComponentsIndex = 0; requiredComponentsIndex < requiredComponentsSize;
-                    requiredComponentsIndex++) {
-                RequiredComponent requiredComponent = mRequiredComponents.get(
-                        requiredComponentsIndex);
+            boolean hasRequiredUsesPermission = false;
+            boolean hasRequiredComponent = false;
+            int requirementsSize = mRequirements.size();
+            for (int requirementIndex = 0; requirementIndex < requirementsSize;
+                    requirementIndex++) {
+                Requirement requirement = mRequirements.get(requirementIndex);
 
-                if (!requiredComponent.isAvailable()) {
+                if (!requirement.isAvailable()) {
                     continue;
                 }
 
-                // This returns at most one component per package.
-                List<ComponentName> qualifyingComponents =
-                        requiredComponent.getQualifyingComponentsAsUser(user, context);
-                int qualifyingComponentsSize = qualifyingComponents.size();
-                for (int qualifyingComponentsIndex = 0;
-                        qualifyingComponentsIndex < qualifyingComponentsSize;
-                        ++qualifyingComponentsIndex) {
-                    ComponentName componentName = qualifyingComponents.get(
-                            qualifyingComponentsIndex);
+                switch (requirement) {
+                    case RequiredUsesPermission requiredUsesPermission:
+                        hasRequiredUsesPermission = true;
+                        break;
+                    case RequiredComponent requiredComponent: {
+                        hasRequiredComponent = true;
+                        // This returns at most one component per package.
+                        List<ComponentName> qualifyingComponents =
+                                requiredComponent.getQualifyingComponentsAsUser(user, context);
+                        int qualifyingComponentsSize = qualifyingComponents.size();
+                        for (int qualifyingComponentsIndex = 0;
+                                qualifyingComponentsIndex < qualifyingComponentsSize;
+                                ++qualifyingComponentsIndex) {
+                            ComponentName componentName = qualifyingComponents.get(
+                                    qualifyingComponentsIndex);
 
-                    String packageName = componentName.getPackageName();
-                    ArraySet<RequiredComponent> packageRequiredComponents =
-                            packageRequiredComponentsMap.get(packageName);
-                    if (packageRequiredComponents == null) {
-                        packageRequiredComponents = new ArraySet<>();
-                        packageRequiredComponentsMap.put(packageName, packageRequiredComponents);
+                            String packageName = componentName.getPackageName();
+                            ArraySet<RequiredComponent> packageRequiredComponents =
+                                    packageRequiredComponentsMap.get(packageName);
+                            if (packageRequiredComponents == null) {
+                                packageRequiredComponents = new ArraySet<>();
+                                packageRequiredComponentsMap.put(packageName,
+                                        packageRequiredComponents);
+                            }
+                            packageRequiredComponents.add(requiredComponent);
+                        }
+                        break;
                     }
-                    packageRequiredComponents.add(requiredComponent);
+                    default:
+                        throw new IllegalStateException("Unknown requirement: " + requirement);
+                }
+            }
+
+            if (!hasRequiredComponent && hasRequiredUsesPermission) {
+                // If we don't have any required components, but we do have at least one required
+                // uses-permission, we'll have to check against all installed packages despite being
+                // much slower.
+                List<PackageInfo> packageInfos = PackageUtils.getInstalledPackagesAsUser(
+                        PackageManager.GET_PERMISSIONS, user, context);
+                int packageInfosSize = packageInfos.size();
+                for (int packageInfosIndex = 0; packageInfosIndex < packageInfosSize;
+                        packageInfosIndex++) {
+                    PackageInfo packageInfo = packageInfos.get(packageInfosIndex);
+
+                    if (packageInfo.applicationInfo == null) {
+                        continue;
+                    }
+
+                    packageInfoCache.put(packageInfo.packageName, packageInfo);
+                    packageRequiredComponentsMap.put(packageInfo.packageName, null);
                 }
             }
 
@@ -756,66 +813,85 @@ public class Role {
                 ArraySet<RequiredComponent> packageRequiredComponents =
                         packageRequiredComponentsMap.valueAt(packageRequiredComponentsMapIndex);
 
-                ApplicationInfo applicationInfo = packageApplicationInfoMap.get(packageName);
-                if (applicationInfo == null) {
-                    applicationInfo = PackageUtils.getApplicationInfoAsUser(packageName, user,
-                            context);
-                    if (applicationInfo == null) {
-                        Log.w(LOG_TAG, "Cannot get ApplicationInfo for package: " + packageName
-                                + ", user: " + user.getIdentifier());
-                        continue;
-                    }
-                    packageApplicationInfoMap.put(packageName, applicationInfo);
+                PackageInfo packageInfo = getPackageInfoAsUser(packageName,
+                        hasRequiredUsesPermission, packageInfoCache, user, context);
+                if (packageInfo == null) {
+                    continue;
                 }
+                ApplicationInfo applicationInfo = packageInfo.applicationInfo;
 
-                boolean hasAllRequiredComponents = true;
-                for (int requiredComponentsIndex = 0;
-                        requiredComponentsIndex < requiredComponentsSize;
-                        requiredComponentsIndex++) {
-                    RequiredComponent requiredComponent = mRequiredComponents.get(
-                            requiredComponentsIndex);
+                boolean isPackageQualified = true;
+                for (int requirementIndex = 0; requirementIndex < requirementsSize;
+                        requirementIndex++) {
+                    Requirement requirement = mRequirements.get(requirementIndex);
 
-                    if (!requiredComponent.isRequired(applicationInfo)) {
+                    if (!requirement.isRequired(applicationInfo)) {
                         continue;
                     }
 
-                    if (!packageRequiredComponents.contains(requiredComponent)) {
-                        hasAllRequiredComponents = false;
-                        break;
+                    if (requirement instanceof RequiredComponent requiredComponent) {
+                        if (!CollectionUtils.contains(packageRequiredComponents,
+                                requiredComponent)) {
+                            isPackageQualified = false;
+                            break;
+                        }
+                    } else {
+                        if (!requirement.isQualifiedAsUser(packageInfo, user, context)) {
+                            isPackageQualified = false;
+                            break;
+                        }
                     }
                 }
 
-                if (hasAllRequiredComponents) {
+                if (isPackageQualified) {
                     qualifyingPackages.add(packageName);
                 }
             }
         }
 
-        int qualifyingPackagesSize = qualifyingPackages.size();
-        for (int i = 0; i < qualifyingPackagesSize; ) {
+        for (int i = qualifyingPackages.size() - 1; i >= 0; i--) {
             String packageName = qualifyingPackages.get(i);
 
-            ApplicationInfo applicationInfo = packageApplicationInfoMap.get(packageName);
-            if (applicationInfo == null) {
-                applicationInfo = PackageUtils.getApplicationInfoAsUser(packageName, user,
-                        context);
-                if (applicationInfo == null) {
-                    Log.w(LOG_TAG, "Cannot get ApplicationInfo for package: " + packageName
-                            + ", user: " + user.getIdentifier());
-                    continue;
-                }
-                packageApplicationInfoMap.put(packageName, applicationInfo);
+            PackageInfo packageInfo = getPackageInfoAsUser(packageName, false, packageInfoCache,
+                    user, context);
+            if (packageInfo == null) {
+                qualifyingPackages.remove(i);
+                continue;
             }
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
 
             if (!isPackageMinimallyQualifiedAsUser(applicationInfo, user, context)) {
                 qualifyingPackages.remove(i);
-                qualifyingPackagesSize--;
-            } else {
-                i++;
             }
         }
 
         return qualifyingPackages;
+    }
+
+    @NonNull
+    private PackageInfo getPackageInfoAsUser(@NonNull String packageName,
+            boolean getPermissions, @Nullable ArrayMap<String, PackageInfo> packageInfoCache,
+            @NonNull UserHandle user, @NonNull Context context) {
+        PackageInfo packageInfo = packageInfoCache != null ? packageInfoCache.get(packageName)
+                : null;
+        if (packageInfo == null) {
+            packageInfo = PackageUtils.getPackageInfoAsUser(packageName,
+                    getPermissions ? PackageManager.GET_PERMISSIONS : 0, user, context);
+            if (packageInfo == null) {
+                Log.w(LOG_TAG, "Cannot get PackageInfo for package: " + packageName + ", user: "
+                        + user.getIdentifier());
+                return null;
+            }
+            if (packageInfo.applicationInfo == null) {
+                Log.w(LOG_TAG, "Cannot get ApplicationInfo for package: " + packageName + ", user: "
+                        + user.getIdentifier());
+                return null;
+            }
+            if (packageInfoCache != null) {
+                packageInfoCache.put(packageName, packageInfo);
+            }
+        }
+        return packageInfo;
     }
 
     private boolean isPackageMinimallyQualifiedAsUser(@NonNull ApplicationInfo applicationInfo,
@@ -840,11 +916,11 @@ public class Role {
 
         PackageManager userPackageManager = UserUtils.getUserContext(context, user)
                 .getPackageManager();
-        List<SharedLibraryInfo> declaredLibraries = userPackageManager.getDeclaredSharedLibraries(
+        List<SharedLibraryInfo> sharedLibraries = userPackageManager.getDeclaredSharedLibraries(
                 packageName, 0);
-        final int libCount = declaredLibraries.size();
-        for (int i = 0; i < libCount; i++) {
-            SharedLibraryInfo sharedLibrary = declaredLibraries.get(i);
+        final int sharedLibrariesSize = sharedLibraries.size();
+        for (int i = 0; i < sharedLibrariesSize; i++) {
+            SharedLibraryInfo sharedLibrary = sharedLibraries.get(i);
             if (sharedLibrary.getType() != SharedLibraryInfo.TYPE_DYNAMIC) {
                 return false;
             }
@@ -890,13 +966,28 @@ public class Role {
         }
 
         if (mBehavior != null) {
-            mBehavior.grantAsUser(this, packageName, user, context);
+            mBehavior.grantAsUser(this, packageName, overrideUser, user, context);
         }
 
         if (!dontKillApp && permissionOrAppOpChanged
                 && !Permissions.isRuntimePermissionsSupportedAsUser(packageName, user, context)) {
             killAppAsUser(packageName, user, context);
         }
+    }
+
+    /**
+     * Check whether this role should allow revocation as user.
+     *
+     * @param packageName the package name of the application to be granted this role to
+     * @param user the user of the application
+     * @param context the {@code Context} to retrieve system services
+     */
+    public boolean shouldAllowRevocationAsUser(@NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        if (mBehavior == null) {
+            return true;
+        }
+        return mBehavior.shouldAllowRevocationAsUser(this, packageName, user, context);
     }
 
     /**
@@ -996,9 +1087,7 @@ public class Role {
      */
     public void onHolderAddedAsUser(@NonNull String packageName, @NonNull UserHandle user,
             @NonNull Context context) {
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             UserHandle profileParent = UserUtils.getProfileParentOrSelf(user, context);
             RoleManagerCompat.setRoleFallbackEnabledAsUser(this, true, profileParent, context);
         } else {
@@ -1042,8 +1131,7 @@ public class Role {
      */
     public void onNoneHolderSelectedAsUser(@NonNull UserHandle user, @NonNull Context context) {
         RoleManagerCompat.setRoleFallbackEnabledAsUser(this, false, user, context);
-        if (RoleFlags.isProfileGroupExclusivityAvailable()
-                && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
+        if (SdkLevel.isAtLeastB() && getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
             RoleManager roleManager = context.getSystemService(RoleManager.class);
             roleManager.setActiveUserForRole(mName, user, 0);
         }
@@ -1111,9 +1199,7 @@ public class Role {
     @Nullable
     public Intent getRestrictionIntentAsUser(@NonNull UserHandle user, @NonNull Context context) {
         if (SdkLevel.isAtLeastU() && isExclusive()) {
-            boolean crossUserRoleUxBugfixEnabled =
-                    com.android.permission.flags.Flags.crossUserRoleUxBugfixEnabled();
-            if (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
+            if (getExclusivity() == EXCLUSIVITY_PROFILE_GROUP) {
                 DevicePolicyManager devicePolicyManager =
                         context.getSystemService(DevicePolicyManager.class);
                 if (!devicePolicyManager.isOrganizationOwnedDeviceWithManagedProfile()) {
@@ -1125,10 +1211,8 @@ public class Role {
 
             // Otherwise if role is profileGroup exclusive check DISALLOW_CONFIG_DEFAULT_APPS for
             // all users
-            List<UserHandle> profiles =
-                    (crossUserRoleUxBugfixEnabled && getExclusivity() == EXCLUSIVITY_PROFILE_GROUP)
-                            ? UserUtils.getUserProfiles(user, context, true)
-                            : List.of(user);
+            List<UserHandle> profiles = getExclusivity() == EXCLUSIVITY_PROFILE_GROUP
+                    ? UserUtils.getUserProfiles(user, context, true) : List.of(user);
             final int profilesSize = profiles.size();
             for (int i = 0; i < profilesSize; i++) {
                 UserHandle profile = profiles.get(i);
@@ -1203,7 +1287,7 @@ public class Role {
                 + ", mFeatureFlag=" + mFeatureFlag
                 + ", mLabelResource=" + mLabelResource
                 + ", mMaxSdkVersion=" + mMaxSdkVersion
-                + ", mMinSdkVersion=" + mMinSdkVersion
+                + ", mMinSdkVersionFull=" + mMinSdkVersionFull
                 + ", mOnlyGrantWhenAdded=" + mOnlyGrantWhenAdded
                 + ", mOverrideUserWhenGranting=" + mOverrideUserWhenGranting
                 + ", mRequestDescriptionResource=" + mRequestDescriptionResource
@@ -1215,7 +1299,7 @@ public class Role {
                 + ", mStatic=" + mStatic
                 + ", mSystemOnly=" + mSystemOnly
                 + ", mVisible=" + mVisible
-                + ", mRequiredComponents=" + mRequiredComponents
+                + ", mRequirements=" + mRequirements
                 + ", mPermissions=" + mPermissions
                 + ", mAppOpPermissions=" + mAppOpPermissions
                 + ", mAppOps=" + mAppOps

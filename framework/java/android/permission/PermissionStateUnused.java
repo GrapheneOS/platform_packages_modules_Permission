@@ -16,7 +16,7 @@
 
 package android.permission;
 
-/**
- * @hide
- */
+import android.annotation.Hide;
+
+@Hide
 public class PermissionStateUnused {}

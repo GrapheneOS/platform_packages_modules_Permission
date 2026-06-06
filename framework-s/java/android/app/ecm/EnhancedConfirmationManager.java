@@ -19,6 +19,7 @@ package android.app.ecm;
 import static android.annotation.SdkConstant.SdkConstantType.BROADCAST_INTENT_ACTION;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.RequiresPermission;
@@ -137,8 +138,6 @@ import java.lang.annotation.Retention;
  *   <li>The user clicks "Allow"
  *   <li>The downloaded app now has full control of the device.
  * </ol>
- *
- * @hide
  */
 @SystemApi
 @FlaggedApi(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
@@ -205,14 +204,14 @@ public final class EnhancedConfirmationManager {
 
     /**
      * The setting is restricted because of the phone state of the device
-     * @hide
      */
+    @Hide
     public static final String REASON_PHONE_STATE = "phone_state";
 
     /**
      * The setting is restricted because the restricted app op is set for the given package
-     * @hide
      */
+    @Hide
     public static final String REASON_PACKAGE_RESTRICTED = "package_restricted";
 
 
@@ -242,9 +241,7 @@ public final class EnhancedConfirmationManager {
 
     private final @NonNull IEnhancedConfirmationManager mService;
 
-    /**
-     * @hide
-     */
+    @Hide
     public EnhancedConfirmationManager(@NonNull Context context,
             @NonNull IEnhancedConfirmationManager service) {
         mContext = context;

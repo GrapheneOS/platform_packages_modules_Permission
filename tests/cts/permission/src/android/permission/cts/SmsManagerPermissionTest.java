@@ -57,8 +57,11 @@ public class SmsManagerPermissionTest {
         mTelephonyManager = mContext.getSystemService(TelephonyManager.class);
         int subId = SubscriptionManager.getDefaultSmsSubscriptionId();
         mHasTelephony = mContext.getPackageManager().hasSystemFeature(
-                PackageManager.FEATURE_TELEPHONY_MESSAGING);
-        assumeTrue(mHasTelephony); // Don't run these tests if messaging is not available.
+                PackageManager.FEATURE_TELEPHONY_MESSAGING)
+                && mContext.getPackageManager().hasSystemFeature(
+                        PackageManager.FEATURE_TELEPHONY);
+        // Don't run these tests if messaging or telephony is not available.
+        assumeTrue(mHasTelephony);
 
         Log.d("SmsManagerPermissionTest", "mSubId=" + subId);
 

@@ -15,17 +15,23 @@
  */
 package com.android.permissioncontroller.wear.permission.components.material3
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material3.AlertDialog as Material3AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.Text
 import com.android.permissioncontroller.wear.permission.components.material2.AlertDialog
+import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
 import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 data class DialogButtonContent(
@@ -35,8 +41,7 @@ data class DialogButtonContent(
 
 @Composable
 fun WearPermissionConfirmationDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion =
-        WearPermissionMaterialUIVersion.MATERIAL2_5,
+    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     show: Boolean,
     iconRes: WearPermissionIconBuilder? = null,
     title: String? = null,
@@ -46,6 +51,11 @@ fun WearPermissionConfirmationDialog(
 ) {
 
     if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL3) {
+        val scrollPaddingDefaults = rememberPaddingDefaults()
+        val dialogPaddingDefaults =
+            remember(iconRes) {
+                scrollPaddingDefaults.scrollContentPaddingForDialogs(iconRes == null)
+            }
         if (
             (positiveButtonContent == null && negativeButtonContent != null) ||
                 (positiveButtonContent != null && negativeButtonContent == null)
@@ -57,6 +67,7 @@ fun WearPermissionConfirmationDialog(
                 iconRes = iconRes,
                 title = title,
                 message = message,
+                contentPadding = dialogPaddingDefaults,
             )
         } else {
             WearPermissionConfirmationDialogInternal(
@@ -66,6 +77,7 @@ fun WearPermissionConfirmationDialog(
                 iconRes = iconRes,
                 title = title,
                 message = message,
+                contentPadding = dialogPaddingDefaults,
             )
         }
     } else {
@@ -85,6 +97,7 @@ fun WearPermissionConfirmationDialog(
 private fun WearPermissionConfirmationDialogInternal(
     show: Boolean,
     edgeButtonContent: DialogButtonContent,
+    contentPadding: PaddingValues,
     iconRes: WearPermissionIconBuilder?,
     title: String?,
     message: String?,
@@ -94,27 +107,38 @@ private fun WearPermissionConfirmationDialogInternal(
             { it.modifier(Modifier.size(36.dp).align(Alignment.CenterVertically)).build() }
         } ?: AlertDialogDefaults.ConfirmIcon
 
+    val edgeButtonDescription = stringResource(android.R.string.ok)
+
     Material3AlertDialog(
         visible = show,
         onDismissRequest = edgeButtonContent.onClick,
         edgeButton = {
-            AlertDialogDefaults.EdgeButton(onClick = edgeButtonContent.onClick, content = edgeIcon)
+            AlertDialogDefaults.EdgeButton(
+                modifier = Modifier.semantics { contentDescription = edgeButtonDescription },
+                onClick = edgeButtonContent.onClick,
+                content = edgeIcon,
+            )
         },
         icon = { iconRes?.build() },
         title = title?.let { { Text(text = title) } } ?: {},
         text = message?.let { { Text(text = message) } },
+        contentPadding = contentPadding,
     )
 }
 
 @Composable
 private fun WearPermissionConfirmationDialogInternal(
     show: Boolean,
+    contentPadding: PaddingValues,
     positiveButtonContent: DialogButtonContent?,
     negativeButtonContent: DialogButtonContent?,
     iconRes: WearPermissionIconBuilder?,
     title: String?,
     message: String?,
 ) {
+    val positiveButtonDescription = stringResource(android.R.string.ok)
+    val negativeButtonDescription = stringResource(android.R.string.cancel)
+
     val positiveButton: (@Composable RowScope.() -> Unit)? =
         positiveButtonContent?.let {
             {
@@ -127,6 +151,8 @@ private fun WearPermissionConfirmationDialogInternal(
                     } ?: AlertDialogDefaults.ConfirmIcon
 
                 AlertDialogDefaults.ConfirmButton(
+                    modifier =
+                        Modifier.semantics { contentDescription = positiveButtonDescription },
                     onClick = positiveButtonContent.onClick,
                     content = positiveIcon,
                 )
@@ -145,6 +171,8 @@ private fun WearPermissionConfirmationDialogInternal(
                     } ?: AlertDialogDefaults.DismissIcon
 
                 AlertDialogDefaults.DismissButton(
+                    modifier =
+                        Modifier.semantics { contentDescription = negativeButtonDescription },
                     onClick = negativeButtonContent.onClick,
                     content = negativeIcon,
                 )
@@ -159,5 +187,6 @@ private fun WearPermissionConfirmationDialogInternal(
         icon = { iconRes?.build() },
         title = title?.let { { Text(text = title) } } ?: {},
         text = message?.let { { Text(text = message) } },
+        contentPadding = contentPadding,
     )
 }

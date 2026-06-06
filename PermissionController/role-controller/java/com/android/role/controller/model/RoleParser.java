@@ -33,6 +33,7 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.behavior.BrowserRoleBehavior;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.util.ResourceUtils;
 
 import org.xmlpull.v1.XmlPullParserException;
@@ -65,7 +66,10 @@ public class RoleParser {
     private static final String TAG_PERMISSION_SET = "permission-set";
     private static final String TAG_PERMISSION = "permission";
     private static final String TAG_ROLE = "role";
-    private static final String TAG_REQUIRED_COMPONENTS = "required-components";
+    // We cannot actually rename the tag in APK resources because the APK may need to work on an
+    // older platform with an older APEX.
+    private static final String TAG_REQUIREMENTS = "required-components";
+    private static final String TAG_USES_PERMISSION = "uses-permission";
     private static final String TAG_ACTIVITY = "activity";
     private static final String TAG_PROVIDER = "provider";
     private static final String TAG_RECEIVER = "receiver";
@@ -88,7 +92,6 @@ public class RoleParser {
     private static final String ATTRIBUTE_BEHAVIOR = "behavior";
     private static final String ATTRIBUTE_DEFAULT_HOLDERS = "defaultHolders";
     private static final String ATTRIBUTE_DESCRIPTION = "description";
-    private static final String ATTRIBUTE_EXCLUSIVE = "exclusive";
     private static final String ATTRIBUTE_EXCLUSIVITY = "exclusivity";
     private static final String ATTRIBUTE_FALL_BACK_TO_DEFAULT_HOLDER = "fallBackToDefaultHolder";
     private static final String ATTRIBUTE_FEATURE_FLAG = "featureFlag";
@@ -300,10 +303,10 @@ public class RoleParser {
         Supplier<Boolean> featureFlag = getAttributeMethodValue(parser, ATTRIBUTE_FEATURE_FLAG,
                 boolean.class, sFeatureFlagFallback, TAG_PERMISSION_SET);
 
-        int minSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
-                Build.VERSION_CODES.BASE);
-        int optionalMinSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION,
-                minSdkVersion);
+        int minSdkVersionFull = getAttributeSdkVersionFullValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
+                Build.VERSION_CODES_FULL.BASE);
+        int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
+                ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
 
         List<Permission> permissions = new ArrayList<>();
 
@@ -324,11 +327,12 @@ public class RoleParser {
                 }
                 Supplier<Boolean> mergedFeatureFlag =
                         mergeFeatureFlags(permission.getFeatureFlag(), featureFlag);
-                int mergedMinSdkVersion = Math.max(permission.getMinSdkVersion(), minSdkVersion);
-                int mergedOptionalMinSdkVersion = Math.max(permission.getOptionalMinSdkVersion(),
-                        optionalMinSdkVersion);
+                int mergedMinSdkVersionFull = Math.max(permission.getMinSdkVersionFull(),
+                        minSdkVersionFull);
+                int mergedOptionalMinSdkVersionFull = Math.max(
+                        permission.getOptionalMinSdkVersionFull(), optionalMinSdkVersionFull);
                 permission = permission.withFeatureFlagAndSdkVersions(mergedFeatureFlag,
-                        mergedMinSdkVersion, mergedOptionalMinSdkVersion);
+                        mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull);
                 validateNoDuplicateElement(permission, permissions, "permission");
                 permissions.add(permission);
             } else {
@@ -352,12 +356,12 @@ public class RoleParser {
         Supplier<Boolean> featureFlag = getAttributeMethodValue(parser, ATTRIBUTE_FEATURE_FLAG,
                 boolean.class, sFeatureFlagFallback, TAG_PERMISSION);
 
-        int minSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
-                Build.VERSION_CODES.BASE);
-        int optionalMinSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION,
-                minSdkVersion);
+        int minSdkVersionFull = getAttributeSdkVersionFullValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
+                Build.VERSION_CODES_FULL.BASE);
+        int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
+                ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
 
-        return new Permission(name, featureFlag, minSdkVersion, optionalMinSdkVersion);
+        return new Permission(name, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull);
     }
 
     @Nullable
@@ -422,40 +426,30 @@ public class RoleParser {
         }
 
         int exclusivity;
-        if (com.android.permission.flags.Flags.crossUserRoleEnabled()) {
-            String exclusivityName = requireAttributeValue(parser, ATTRIBUTE_EXCLUSIVITY, TAG_ROLE);
-            if (exclusivityName == null) {
+        String exclusivityName = requireAttributeValue(parser, ATTRIBUTE_EXCLUSIVITY, TAG_ROLE);
+        if (exclusivityName == null) {
+            skipCurrentTag(parser);
+            return null;
+        }
+        switch (exclusivityName) {
+            case EXCLUSIVITY_NONE:
+                exclusivity = Role.EXCLUSIVITY_NONE;
+                break;
+            case EXCLUSIVITY_USER:
+                exclusivity = Role.EXCLUSIVITY_USER;
+                break;
+            case EXCLUSIVITY_PROFILE_GROUP:
+                // EXCLUSIVITY_PROFILE behavior only available for B+
+                // fallback to default of EXCLUSIVITY_USER
+                exclusivity = SdkLevel.isAtLeastB()
+                        ? Role.EXCLUSIVITY_PROFILE_GROUP
+                        : Role.EXCLUSIVITY_USER;
+                break;
+            default:
+                throwOrLogMessage("Invalid value for \"exclusivity\" on <role>: " + name
+                        + ", exclusivity: " + exclusivityName);
                 skipCurrentTag(parser);
                 return null;
-            }
-            switch (exclusivityName) {
-                case EXCLUSIVITY_NONE:
-                    exclusivity = Role.EXCLUSIVITY_NONE;
-                    break;
-                case EXCLUSIVITY_USER:
-                    exclusivity = Role.EXCLUSIVITY_USER;
-                    break;
-                case EXCLUSIVITY_PROFILE_GROUP:
-                    // EXCLUSIVITY_PROFILE behavior only available for B+
-                    // fallback to default of EXCLUSIVITY_USER
-                    exclusivity = SdkLevel.isAtLeastB()
-                            ? Role.EXCLUSIVITY_PROFILE_GROUP
-                            : Role.EXCLUSIVITY_USER;
-                    break;
-                default:
-                    throwOrLogMessage("Invalid value for \"exclusivity\" on <role>: " + name
-                            + ", exclusivity: " + exclusivityName);
-                    skipCurrentTag(parser);
-                    return null;
-            }
-        } else {
-            Boolean exclusive =
-                    requireAttributeBooleanValue(parser, ATTRIBUTE_EXCLUSIVE, true, TAG_ROLE);
-            if (exclusive == null) {
-                skipCurrentTag(parser);
-                return null;
-            }
-            exclusivity = exclusive ? Role.EXCLUSIVITY_USER : Role.EXCLUSIVITY_NONE;
         }
 
 
@@ -467,10 +461,10 @@ public class RoleParser {
 
         int maxSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MAX_SDK_VERSION,
                 Build.VERSION_CODES.CUR_DEVELOPMENT);
-        int minSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
-                Build.VERSION_CODES.BASE);
-        if (minSdkVersion > maxSdkVersion) {
-            throwOrLogMessage("minSdkVersion " + minSdkVersion
+        int minSdkVersionFull = getAttributeSdkVersionFullValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
+                Build.VERSION_CODES_FULL.BASE);
+        if (BuildCompat.getMajorSdkVersion(minSdkVersionFull) > maxSdkVersion) {
+            throwOrLogMessage("minSdkVersion " + minSdkVersionFull
                     + " cannot be greater than maxSdkVersion " + maxSdkVersion + " for role: "
                     + name);
             skipCurrentTag(parser);
@@ -527,7 +521,7 @@ public class RoleParser {
 
         String uiBehaviorName = getAttributeValue(parser, ATTRIBUTE_UI_BEHAVIOR);
 
-        List<RequiredComponent> requiredComponents = null;
+        List<Requirement> requirements = null;
         List<Permission> permissions = null;
         List<Permission> appOpPermissions = null;
         List<AppOp> appOps = null;
@@ -544,13 +538,13 @@ public class RoleParser {
             }
 
             switch (parser.getName()) {
-                case TAG_REQUIRED_COMPONENTS:
-                    if (requiredComponents != null) {
-                        throwOrLogMessage("Duplicate <required-components> in role: " + name);
+                case TAG_REQUIREMENTS:
+                    if (requirements != null) {
+                        throwOrLogMessage("Duplicate <requirements> in role: " + name);
                         skipCurrentTag(parser);
                         continue;
                     }
-                    requiredComponents = parseRequiredComponents(parser);
+                    requirements = parseRequirements(parser);
                     break;
                 case TAG_PERMISSIONS:
                     if (permissions != null) {
@@ -596,8 +590,8 @@ public class RoleParser {
             }
         }
 
-        if (requiredComponents == null) {
-            requiredComponents = Collections.emptyList();
+        if (requirements == null) {
+            requirements = Collections.emptyList();
         }
         if (permissions == null) {
             permissions = Collections.emptyList();
@@ -613,17 +607,17 @@ public class RoleParser {
         }
         return new Role(name, allowBypassingQualification, behavior, defaultHoldersResourceName,
                 descriptionResource, exclusivity, fallBackToDefaultHolder, featureFlag,
-                labelResource, maxSdkVersion, minSdkVersion, onlyGrantWhenAdded,
+                labelResource, maxSdkVersion, minSdkVersionFull, onlyGrantWhenAdded,
                 overrideUserWhenGranting, requestDescriptionResource, requestTitleResource,
                 requestable, searchKeywordsResource, shortLabelResource, showNone, statik,
-                systemOnly, visible, requiredComponents, permissions, appOpPermissions, appOps,
+                systemOnly, visible, requirements, permissions, appOpPermissions, appOps,
                 preferredActivities, uiBehaviorName);
     }
 
     @NonNull
-    private List<RequiredComponent> parseRequiredComponents(
-            @NonNull XmlResourceParser parser) throws IOException, XmlPullParserException {
-        List<RequiredComponent> requiredComponents = new ArrayList<>();
+    private List<Requirement> parseRequirements(@NonNull XmlResourceParser parser)
+            throws IOException, XmlPullParserException {
+        List<Requirement> requirements = new ArrayList<>();
 
         int type;
         int depth;
@@ -637,6 +631,17 @@ public class RoleParser {
 
             String name = parser.getName();
             switch (name) {
+                case TAG_USES_PERMISSION: {
+                    RequiredUsesPermission requiredUsesPermission = parseRequiredUsesPermission(
+                            parser);
+                    if (requiredUsesPermission == null) {
+                        continue;
+                    }
+                    validateNoDuplicateElement(requiredUsesPermission, requirements,
+                            "required uses-permission");
+                    requirements.add(requiredUsesPermission);
+                    break;
+                }
                 case TAG_ACTIVITY:
                 case TAG_PROVIDER:
                 case TAG_RECEIVER:
@@ -645,9 +650,9 @@ public class RoleParser {
                     if (requiredComponent == null) {
                         continue;
                     }
-                    validateNoDuplicateElement(requiredComponent, requiredComponents,
-                            "require component");
-                    requiredComponents.add(requiredComponent);
+                    validateNoDuplicateElement(requiredComponent, requirements,
+                            "required component");
+                    requirements.add(requiredComponent);
                     break;
                 }
                 default:
@@ -656,17 +661,38 @@ public class RoleParser {
             }
         }
 
-        return requiredComponents;
+        return requirements;
+    }
+
+    @Nullable
+    private RequiredUsesPermission parseRequiredUsesPermission(@NonNull XmlResourceParser parser)
+            throws IOException, XmlPullParserException {
+        String name = requireAttributeValue(parser, ATTRIBUTE_NAME, TAG_USES_PERMISSION);
+        if (name == null) {
+            skipCurrentTag(parser);
+            return null;
+        }
+
+        Supplier<Boolean> featureFlag = getAttributeMethodValue(parser, ATTRIBUTE_FEATURE_FLAG,
+                boolean.class, sFeatureFlagFallback, TAG_PERMISSION);
+
+        int minTargetSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_TARGET_SDK_VERSION,
+                Build.VERSION_CODES.BASE);
+
+        return new RequiredUsesPermission(name, featureFlag, minTargetSdkVersion);
     }
 
     @Nullable
     private RequiredComponent parseRequiredComponent(@NonNull XmlResourceParser parser,
             @NonNull String name) throws IOException, XmlPullParserException {
+        Supplier<Boolean> featureFlag = getAttributeMethodValue(parser, ATTRIBUTE_FEATURE_FLAG,
+                boolean.class, sFeatureFlagFallback, name);
+        int flags = getAttributeIntValue(parser, ATTRIBUTE_FLAGS, 0);
         int minTargetSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_TARGET_SDK_VERSION,
                 Build.VERSION_CODES.BASE);
-        int flags = getAttributeIntValue(parser, ATTRIBUTE_FLAGS, 0);
         String permission = getAttributeValue(parser, ATTRIBUTE_PERMISSION);
         int queryFlags = getAttributeIntValue(parser, ATTRIBUTE_QUERY_FLAGS, 0);
+
         IntentFilterData intentFilterData = null;
         List<RequiredMetaData> metaData = new ArrayList<>();
         List<String> validationMetaDataNames = mThrowOnError ? new ArrayList<>() : null;
@@ -729,17 +755,17 @@ public class RoleParser {
         }
         switch (name) {
             case TAG_ACTIVITY:
-                return new RequiredActivity(intentFilterData, minTargetSdkVersion, flags,
-                        permission, queryFlags, metaData);
+                return new RequiredActivity(featureFlag, flags, intentFilterData, metaData,
+                        minTargetSdkVersion, permission, queryFlags);
             case TAG_PROVIDER:
-                return new RequiredContentProvider(intentFilterData, minTargetSdkVersion, flags,
-                        permission, queryFlags, metaData);
+                return new RequiredContentProvider(featureFlag, flags, intentFilterData, metaData,
+                        minTargetSdkVersion, permission, queryFlags);
             case TAG_RECEIVER:
-                return new RequiredBroadcastReceiver(intentFilterData, minTargetSdkVersion, flags,
-                        permission, queryFlags, metaData);
+                return new RequiredBroadcastReceiver(featureFlag, flags, intentFilterData, metaData,
+                        minTargetSdkVersion, permission, queryFlags);
             case TAG_SERVICE:
-                return new RequiredService(intentFilterData, minTargetSdkVersion, flags, permission,
-                        queryFlags, metaData);
+                return new RequiredService(featureFlag, flags, intentFilterData, metaData,
+                        minTargetSdkVersion, permission, queryFlags);
             default:
                 throwOrLogMessage("Unknown tag <" + name + ">");
                 return null;
@@ -860,10 +886,10 @@ public class RoleParser {
                     Supplier<Boolean> featureFlag = getAttributeMethodValue(parser,
                             ATTRIBUTE_FEATURE_FLAG, boolean.class, sFeatureFlagFallback,
                             TAG_PERMISSION_SET);
-                    int minSdkVersion = getAttributeIntValue(parser, ATTRIBUTE_MIN_SDK_VERSION,
-                            Build.VERSION_CODES.BASE);
-                    int optionalMinSdkVersion = getAttributeIntValue(parser,
-                            ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersion);
+                    int minSdkVersionFull = getAttributeSdkVersionFullValue(parser,
+                            ATTRIBUTE_MIN_SDK_VERSION, Build.VERSION_CODES_FULL.BASE);
+                    int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
+                            ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
                     List<Permission> permissionsInSet = permissionSet.getPermissions();
                     int permissionsInSetSize = permissionsInSet.size();
                     for (int permissionsInSetIndex = 0;
@@ -871,12 +897,13 @@ public class RoleParser {
                         Permission permission = permissionsInSet.get(permissionsInSetIndex);
                         Supplier<Boolean> mergedFeatureFlag =
                                 mergeFeatureFlags(permission.getFeatureFlag(), featureFlag);
-                        int mergedMinSdkVersion =
-                                Math.max(permission.getMinSdkVersion(), minSdkVersion);
-                        int mergedOptionalMinSdkVersion = Math.max(
-                                permission.getOptionalMinSdkVersion(), optionalMinSdkVersion);
+                        int mergedMinSdkVersionFull =
+                                Math.max(permission.getMinSdkVersionFull(), minSdkVersionFull);
+                        int mergedOptionalMinSdkVersionFull = Math.max(
+                                permission.getOptionalMinSdkVersionFull(),
+                                optionalMinSdkVersionFull);
                         permission = permission.withFeatureFlagAndSdkVersions(mergedFeatureFlag,
-                                mergedMinSdkVersion, mergedOptionalMinSdkVersion);
+                                mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull);
                         // We do allow intersection between permission sets.
                         permissions.add(permission);
                     }
@@ -965,8 +992,8 @@ public class RoleParser {
                     throwOrLogMessage("Invalid value for \"maxTargetSdkVersion\": "
                             + maxTargetSdkVersion);
                 }
-                int minSdkVersion = getAttributeIntValue(parser,
-                        ATTRIBUTE_MIN_SDK_VERSION, Build.VERSION_CODES.BASE);
+                int minSdkVersionFull = getAttributeSdkVersionFullValue(parser,
+                        ATTRIBUTE_MIN_SDK_VERSION, Build.VERSION_CODES_FULL.BASE);
                 String modeName = requireAttributeValue(parser, ATTRIBUTE_MODE, TAG_APP_OP);
                 if (modeName == null) {
                     continue;
@@ -977,7 +1004,7 @@ public class RoleParser {
                     continue;
                 }
                 int mode = sModeNameToMode.valueAt(modeIndex);
-                AppOp appOp = new AppOp(name, featureFlag, maxTargetSdkVersion, minSdkVersion,
+                AppOp appOp = new AppOp(name, featureFlag, maxTargetSdkVersion, minSdkVersionFull,
                         mode);
                 appOps.add(appOp);
             } else {
@@ -1247,6 +1274,30 @@ public class RoleParser {
             return featureFlag1;
         }
         return () -> featureFlag1.get() && featureFlag2.get();
+    }
+
+    private int getAttributeSdkVersionFullValue(@NonNull XmlResourceParser parser,
+            @NonNull String name, int defaultValue) {
+        String value = getAttributeValue(parser, name);
+        if (value == null) {
+            return defaultValue;
+        }
+        int indexOfDot = value.indexOf('.');
+        int majorSdkVersion;
+        int minorSdkVersion;
+        try {
+            if (indexOfDot == -1) {
+                majorSdkVersion = Integer.parseInt(value);
+                minorSdkVersion = 0;
+            } else {
+                majorSdkVersion = Integer.parseInt(value.substring(0, indexOfDot));
+                minorSdkVersion = Integer.parseInt(value.substring(indexOfDot + 1));
+            }
+        } catch (NumberFormatException e) {
+            throwOrLogMessage("Invalid SDK version: " + value, e);
+            return defaultValue;
+        }
+        return BuildCompat.getFullSdkVersion(majorSdkVersion, minorSdkVersion);
     }
 
     private <T> void validateNoDuplicateElement(@NonNull T element,

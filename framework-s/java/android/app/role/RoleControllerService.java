@@ -51,8 +51,6 @@ import java.util.concurrent.Executor;
  *
  * @deprecated The role controller service is an internal implementation detail inside role, and it
  *             may be replaced by other mechanisms in the future and no longer be called.
- *
- * @hide
  */
 @Deprecated
 @SystemApi

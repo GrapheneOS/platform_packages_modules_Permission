@@ -21,13 +21,16 @@ import static android.os.Build.VERSION_CODES.TIRAMISU;
 import static java.util.Objects.requireNonNull;
 
 import android.annotation.FlaggedApi;
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.SystemApi;
 import android.app.PendingIntent;
+import android.app.compat.CompatChanges;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.os.UserHandle;
 import android.permission.flags.Flags;
 import android.text.TextUtils;
 
@@ -46,8 +49,6 @@ import java.util.Objects;
  *
  * <p>Entries link to their corresponding component or an action on it via {@link
  * #getPendingIntent()}.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)
@@ -79,11 +80,10 @@ public final class SafetyCenterEntry implements Parcelable {
 
     /**
      * All possible severity levels for a {@link SafetyCenterEntry}.
-     *
-     * @hide
      * @see SafetyCenterEntry#getSeverityLevel()
      * @see Builder#setSeverityLevel(int)
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "ENTRY_SEVERITY_LEVEL_",
@@ -117,9 +117,8 @@ public final class SafetyCenterEntry implements Parcelable {
      *
      * <p>It is only relevant when the entry's severity level is {@link
      * #ENTRY_SEVERITY_LEVEL_UNSPECIFIED}.
-     *
-     * @hide
      */
+    @Hide
     @Retention(RetentionPolicy.SOURCE)
     @IntDef(
             prefix = "SEVERITY_UNSPECIFIED_ICON_TYPE_",
@@ -135,17 +134,31 @@ public final class SafetyCenterEntry implements Parcelable {
             new Creator<SafetyCenterEntry>() {
                 @Override
                 public SafetyCenterEntry createFromParcel(Parcel in) {
+                    SafetyCenterEntry.Builder builder;
+
                     String id = in.readString();
                     CharSequence title = TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(in);
-                    return new Builder(id, title)
-                            .setSummary(TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(in))
+                    if (Flags.openSafetyCenterApis()) {
+                        UserHandle user = in.readTypedObject(UserHandle.CREATOR);
+                        String safetySourceId = in.readString();
+                        if (user != null && safetySourceId != null) {
+                            builder = new Builder(id, title, user, safetySourceId);
+                        } else {
+                            builder = new Builder(id, title, /* checkTargetSdk= */ false);
+                        }
+                    } else {
+                        builder = new Builder(id, title);
+                    }
+
+                    builder.setSummary(TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(in))
                             .setSeverityLevel(in.readInt())
                             .setSeverityUnspecifiedIconType(in.readInt())
                             .setEnabled(in.readBoolean())
                             .setPendingIntent(in.readTypedObject(PendingIntent.CREATOR))
                             .setIconAction(in.readTypedObject(IconAction.CREATOR))
-                            .setHasError(in.readBoolean())
-                            .build();
+                            .setHasError(in.readBoolean());
+
+                    return builder.build();
                 }
 
                 @Override
@@ -163,6 +176,8 @@ public final class SafetyCenterEntry implements Parcelable {
     @Nullable private final PendingIntent mPendingIntent;
     @Nullable private final IconAction mIconAction;
     private final boolean mHasError;
+    @Nullable private final UserHandle mUser;
+    @Nullable private final String mSafetySourceId;
 
     private SafetyCenterEntry(
             @NonNull String id,
@@ -173,7 +188,9 @@ public final class SafetyCenterEntry implements Parcelable {
             boolean enabled,
             @Nullable PendingIntent pendingIntent,
             @Nullable IconAction iconAction,
-            boolean hasError) {
+            boolean hasError,
+            @Nullable UserHandle userHandle,
+            @Nullable String safetySourceId) {
         mId = id;
         mTitle = title;
         mSummary = summary;
@@ -183,6 +200,8 @@ public final class SafetyCenterEntry implements Parcelable {
         mPendingIntent = pendingIntent;
         mIconAction = iconAction;
         mHasError = hasError;
+        mUser = userHandle;
+        mSafetySourceId = safetySourceId;
     }
 
     /**
@@ -223,7 +242,8 @@ public final class SafetyCenterEntry implements Parcelable {
         return mEnabled;
     }
 
-    /** Returns whether this entry has an error.
+    /**
+     * Returns whether this entry has an error.
      *
      * <p>When an error is present, this object hasn't received the latest status from the safety
      * feature it's related to because of an error during the refresh process. This is to
@@ -233,6 +253,20 @@ public final class SafetyCenterEntry implements Parcelable {
     @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
     public boolean hasError() {
         return mHasError;
+    }
+
+    /** Returns the user handle related to this entry. */
+    @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+    @Nullable
+    public UserHandle getUser() {
+        return mUser;
+    }
+
+    /** Returns the safety source ID related to this entry. */
+    @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+    @Nullable
+    public String getSafetySourceId() {
+        return mSafetySourceId;
     }
 
     /**
@@ -264,6 +298,8 @@ public final class SafetyCenterEntry implements Parcelable {
                 && Objects.equals(mId, that.mId)
                 && TextUtils.equals(mTitle, that.mTitle)
                 && TextUtils.equals(mSummary, that.mSummary)
+                && Objects.equals(mUser, that.mUser)
+                && Objects.equals(mSafetySourceId, that.mSafetySourceId)
                 && Objects.equals(mPendingIntent, that.mPendingIntent)
                 && Objects.equals(mIconAction, that.mIconAction);
     }
@@ -279,7 +315,9 @@ public final class SafetyCenterEntry implements Parcelable {
                 mEnabled,
                 mPendingIntent,
                 mIconAction,
-                mHasError);
+                mHasError,
+                mUser,
+                mSafetySourceId);
     }
 
     @Override
@@ -298,6 +336,8 @@ public final class SafetyCenterEntry implements Parcelable {
                 + ", mEnabled="
                 + mEnabled
                 + (Flags.openSafetyCenterApis() ? ", mHasError=" + mHasError : "")
+                + (Flags.openSafetyCenterApis() ? ", mUser=" + mUser : "")
+                + (Flags.openSafetyCenterApis() ? ", mSafetySourceId=" + mSafetySourceId : "")
                 + ", mPendingIntent="
                 + mPendingIntent
                 + ", mIconAction="
@@ -314,6 +354,10 @@ public final class SafetyCenterEntry implements Parcelable {
     public void writeToParcel(@NonNull Parcel dest, int flags) {
         dest.writeString(mId);
         TextUtils.writeToParcel(mTitle, dest, flags);
+        if (Flags.openSafetyCenterApis()) {
+            dest.writeTypedObject(mUser, flags);
+            dest.writeString(mSafetySourceId);
+        }
         TextUtils.writeToParcel(mSummary, dest, flags);
         dest.writeInt(mSeverityLevel);
         dest.writeInt(mSeverityUnspecifiedIconType);
@@ -336,6 +380,8 @@ public final class SafetyCenterEntry implements Parcelable {
 
         private boolean mEnabled = true;
         private boolean mHasError = false;
+        @Nullable private UserHandle mUser;
+        @Nullable private String mSafetySourceId;
         @Nullable private PendingIntent mPendingIntent;
         @Nullable private IconAction mIconAction;
 
@@ -344,10 +390,53 @@ public final class SafetyCenterEntry implements Parcelable {
          *
          * @param id a unique encoded string ID, see {@link #getId()} for details
          * @param title a title that describes this entry
+         * @throws UnsupportedOperationException If the target SDK version of the app is above or
+         *     equal to Android C
+         * @deprecated Use the builder with the {@code user} field instead.
          */
+        @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+        @Deprecated
         public Builder(@NonNull String id, @NonNull CharSequence title) {
+            this(id, title, /* checkTargetSdk= */ true);
+        }
+
+        /**
+         * Creates a {@link SafetyCenterEntry.Builder} for a {@link SafetyCenterEntry}.
+         *
+         * @param checkTargetSdk whether to check for the target SDK level
+         * @throws UnsupportedOperationException If the target SDK version of the app is above or
+         *     equal to Android C, when the {@code checkTargetSdk} argument is true
+         */
+        private Builder(@NonNull String id, @NonNull CharSequence title, boolean checkTargetSdk) {
+            if (checkTargetSdk
+                    && Flags.openSafetyCenterApis()
+                    && CompatChanges.isChangeEnabled(
+                            SafetyCenterManager.RESTRICT_DEPRECATED_DATA_BUILDER_CONSTRUCTORS)) {
+                throw new UnsupportedOperationException(
+                        "Deprecated constructor no longer accessible.");
+            }
             mId = requireNonNull(id);
             mTitle = requireNonNull(title);
+        }
+
+        /**
+         * Creates a {@link Builder} for a {@link SafetyCenterEntry}.
+         *
+         * @param id a unique encoded string ID, see {@link #getId()} for details
+         * @param title a title that describes this entry
+         * @param user a user handle for this entry
+         * @param safetySourceId the safety source ID for this entry
+         */
+        @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+        public Builder(
+                @NonNull String id,
+                @NonNull CharSequence title,
+                @NonNull UserHandle user,
+                @NonNull String safetySourceId) {
+            mId = requireNonNull(id);
+            mTitle = requireNonNull(title);
+            mUser = requireNonNull(user);
+            mSafetySourceId = requireNonNull(safetySourceId);
         }
 
         /** Creates a {@link Builder} with the values from the given {@link SafetyCenterEntry}. */
@@ -359,6 +448,8 @@ public final class SafetyCenterEntry implements Parcelable {
             mSeverityUnspecifiedIconType = safetyCenterEntry.mSeverityUnspecifiedIconType;
             mEnabled = safetyCenterEntry.mEnabled;
             mHasError = safetyCenterEntry.mHasError;
+            mUser = safetyCenterEntry.mUser;
+            mSafetySourceId = safetyCenterEntry.mSafetySourceId;
             mPendingIntent = safetyCenterEntry.mPendingIntent;
             mIconAction = safetyCenterEntry.mIconAction;
         }
@@ -414,13 +505,38 @@ public final class SafetyCenterEntry implements Parcelable {
         }
 
         /**
+         * Sets the safety source ID for this entry.
+         *
+         * @param safetySourceId the safety source ID for this entry
+         */
+        @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+        @NonNull
+        public Builder setSafetySourceId(@NonNull String safetySourceId) {
+            mSafetySourceId = requireNonNull(safetySourceId);
+            return this;
+        }
+
+        /**
          * Sets whether this entry has an error. Defaults to {@code false}.
+         *
          * @param hasError whether this entry has an error
          */
         @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
         @NonNull
         public Builder setHasError(boolean hasError) {
             mHasError = hasError;
+            return this;
+        }
+
+        /**
+         * Sets the user handle for this entry.
+         *
+         * @param user the user handle for this entry
+         */
+        @FlaggedApi(Flags.FLAG_OPEN_SAFETY_CENTER_APIS)
+        @NonNull
+        public Builder setUser(@NonNull UserHandle user) {
+            mUser = requireNonNull(user);
             return this;
         }
 
@@ -446,7 +562,7 @@ public final class SafetyCenterEntry implements Parcelable {
             return this;
         }
 
-        /** Creates the {@link SafetyCenterEntry} defined by this {@link Builder}. */
+        /** Creates the {@link SafetyCenterEntry}. */
         @NonNull
         public SafetyCenterEntry build() {
             return new SafetyCenterEntry(
@@ -458,7 +574,9 @@ public final class SafetyCenterEntry implements Parcelable {
                     mEnabled,
                     mPendingIntent,
                     mIconAction,
-                    mHasError);
+                    mHasError,
+                    mUser,
+                    mSafetySourceId);
         }
     }
 
@@ -476,9 +594,8 @@ public final class SafetyCenterEntry implements Parcelable {
 
         /**
          * All possible icon action types.
-         *
-         * @hide
          */
+        @Hide
         @Retention(RetentionPolicy.SOURCE)
         @IntDef(
                 prefix = "ICON_ACTION_TYPE_",

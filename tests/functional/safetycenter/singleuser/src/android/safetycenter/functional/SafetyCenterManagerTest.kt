@@ -19,9 +19,9 @@ package android.safetycenter.functional
 import android.Manifest.permission.MANAGE_SAFETY_CENTER
 import android.content.Context
 import android.content.Intent
+import android.os.Build.VERSION_CODES.BAKLAVA
 import android.os.Build.VERSION_CODES.TIRAMISU
 import android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-import android.os.Build.VERSION_CODES.BAKLAVA
 import android.os.UserHandle
 import android.platform.test.annotations.RequiresFlagsDisabled
 import android.platform.test.annotations.RequiresFlagsEnabled
@@ -44,7 +44,6 @@ import android.safetycenter.SafetyCenterManager
 import android.safetycenter.SafetyCenterManager.REFRESH_REASON_OTHER
 import android.safetycenter.SafetyCenterManager.REFRESH_REASON_PAGE_OPEN
 import android.safetycenter.SafetyCenterManager.REFRESH_REASON_RESCAN_BUTTON_CLICK
-import android.safetycenter.SafetyCenterStaticEntry
 import android.safetycenter.SafetyCenterStaticEntryGroup
 import android.safetycenter.SafetyCenterStatus
 import android.safetycenter.SafetyCenterStatus.OVERALL_SEVERITY_LEVEL_CRITICAL_WARNING
@@ -122,6 +121,8 @@ import com.android.safetycenter.testing.SafetyCenterTestData.Companion.withAttri
 import com.android.safetycenter.testing.SafetyCenterTestData.Companion.withDismissedIssuesIfAtLeastU
 import com.android.safetycenter.testing.SafetyCenterTestData.Companion.withoutExtras
 import com.android.safetycenter.testing.SafetyCenterTestHelper
+import com.android.safetycenter.testing.SafetyCenterTestHelper.Companion.createSafetyCenterEntryBuilder
+import com.android.safetycenter.testing.SafetyCenterTestHelper.Companion.createSafetyCenterStaticEntryBuilder
 import com.android.safetycenter.testing.SafetyCenterTestRule
 import com.android.safetycenter.testing.SafetySourceIntentHandler.Request
 import com.android.safetycenter.testing.SafetySourceIntentHandler.Response
@@ -333,9 +334,11 @@ class SafetyCenterManagerTest {
                     .setEntries(
                         listOf(
                             safetyCenterTestData.safetyCenterEntryDefault(DYNAMIC_IN_STATEFUL_ID),
-                            SafetyCenterEntry.Builder(
+                            createSafetyCenterEntryBuilder(
                                     SafetyCenterTestData.entryId(STATIC_IN_STATEFUL_ID),
                                     "OK",
+                                    UserHandle.of(UserHandle.myUserId()),
+                                    STATIC_IN_STATEFUL_ID,
                                 )
                                 .setSeverityLevel(ENTRY_SEVERITY_LEVEL_UNSPECIFIED)
                                 .setSummary("OK")
@@ -361,14 +364,18 @@ class SafetyCenterManagerTest {
             SafetyCenterStaticEntryGroup(
                 "OK",
                 listOf(
-                    SafetyCenterStaticEntry.Builder("OK")
+                    createSafetyCenterStaticEntryBuilder("OK", "static_barebone", UserHandle.of(0))
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent(
                                 explicit = false
                             )
                         )
                         .build(),
-                    SafetyCenterStaticEntry.Builder("OK")
+                    createSafetyCenterStaticEntryBuilder(
+                            "OK",
+                            "static_all_optional",
+                            UserHandle.of(0),
+                        )
                         .setSummary("OK")
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent(
@@ -384,13 +391,21 @@ class SafetyCenterManagerTest {
             SafetyCenterStaticEntryGroup(
                 "OK",
                 listOf(
-                    SafetyCenterStaticEntry.Builder("OK")
+                    createSafetyCenterStaticEntryBuilder(
+                            "OK",
+                            "dynamic_in_stateless",
+                            UserHandle.of(0),
+                        )
                         .setSummary("OK")
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent()
                         )
                         .build(),
-                    SafetyCenterStaticEntry.Builder("OK")
+                    createSafetyCenterStaticEntryBuilder(
+                            "OK",
+                            "static_in_stateless",
+                            UserHandle.of(0),
+                        )
                         .setSummary("OK")
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent(
@@ -407,13 +422,21 @@ class SafetyCenterManagerTest {
             SafetyCenterStaticEntryGroup(
                 "OK",
                 listOf(
-                    SafetyCenterStaticEntry.Builder("Unspecified title")
+                    createSafetyCenterStaticEntryBuilder(
+                            "Unspecified title",
+                            "dynamic_in_stateless",
+                            UserHandle.of(0),
+                        )
                         .setSummary("Unspecified summary")
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent()
                         )
                         .build(),
-                    SafetyCenterStaticEntry.Builder("OK")
+                    createSafetyCenterStaticEntryBuilder(
+                            "OK",
+                            "static_in_stateless",
+                            UserHandle.of(0),
+                        )
                         .setSummary("OK")
                         .setPendingIntent(
                             safetySourceTestData.createTestActivityRedirectPendingIntent(
@@ -862,6 +885,7 @@ class SafetyCenterManagerTest {
         }
     }
 
+    @RequiresFlagsDisabled(Flags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     @Test
     fun refreshSafetySources_timeout_keepsShowingErrorUntilClearedBySource() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
@@ -887,6 +911,46 @@ class SafetyCenterManagerTest {
         val safetyCenterDataWhenTryingAgain = listener.receiveSafetyCenterData()
         assertThat(safetyCenterDataWhenTryingAgain)
             .isEqualTo(safetyCenterDataUnknownScanningWithError)
+        val safetyCenterDataWhenFinishingRefresh = listener.receiveSafetyCenterData()
+        assertThat(safetyCenterDataWhenFinishingRefresh).isEqualTo(safetyCenterDataOk)
+    }
+
+    @RequiresFlagsEnabled(Flags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
+    @Test
+    fun refreshSafetySources_timeout_withBetterTracking_keepsShowingErrorUntilClearedBySource() {
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
+        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
+        val listener = safetyCenterTestHelper.addListener()
+
+        // 1. Initial refresh that times out, putting the source into an error state.
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+        val scanningData = listener.receiveSafetyCenterData()
+        checkState(scanningData == safetyCenterDataFromConfigScanning)
+        val initialData = listener.receiveSafetyCenterData()
+        checkState(initialData == safetyCenterDataUnknownReviewError)
+
+        // 2. Intermediate refresh. The source is now "untracked" because its data was cleared.
+        // There's no tracked sources, so refresh terminates instantaneously.
+        // The error state persists, data isn't updated as there's no data change whatsoever (even
+        // "Scanning" won't be shown since no tracked sources").
+        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_LONG)
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
+        val apiSafetyCenterData = safetyCenterManager.getSafetyCenterDataWithPermission()
+        assertThat(apiSafetyCenterData).isEqualTo(safetyCenterDataUnknownReviewError)
+
+        // 3. Refresh where the source clears the error by responding with data.
+        // Again, no "Scanning" intermediate data change, because no tracked sources.
+        SafetySourceReceiver.setResponse(
+            Request.Rescan(SINGLE_SOURCE_ID),
+            Response.SetData(safetySourceTestData.information),
+        )
+        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
+            REFRESH_REASON_RESCAN_BUTTON_CLICK
+        )
         val safetyCenterDataWhenFinishingRefresh = listener.receiveSafetyCenterData()
         assertThat(safetyCenterDataWhenFinishingRefresh).isEqualTo(safetyCenterDataOk)
     }
@@ -1310,12 +1374,6 @@ class SafetyCenterManagerTest {
             SINGLE_SOURCE_ID,
             SafetySourceErrorDetails(EVENT_SOURCE_STATE_CHANGED),
         )
-        val expectedEntry =
-            SafetyCenterEntry.Builder(
-                    safetyCenterTestData.safetyCenterEntryError(SINGLE_SOURCE_ID)
-                )
-                .setHasError(true)
-                .build()
         val expectedSafetyCenterData =
             SafetyCenterData(
                 safetyCenterTestData.safetyCenterStatusUnknown,
@@ -1323,7 +1381,7 @@ class SafetyCenterManagerTest {
                 listOf(
                     safetyCenterTestData.singletonSafetyCenterEntryOrGroup(
                         SINGLE_SOURCE_GROUP_ID,
-                        expectedEntry,
+                        safetyCenterTestData.safetyCenterEntryError(SINGLE_SOURCE_ID),
                         "Couldn’t check setting",
                     )
                 ),
@@ -1342,9 +1400,7 @@ class SafetyCenterManagerTest {
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
         safetyCenterTestHelper.setData(SINGLE_SOURCE_ID, safetySourceTestData.information)
         val expectedEntry =
-            SafetyCenterEntry.Builder(
-                    safetyCenterTestData.safetyCenterEntryOk(SINGLE_SOURCE_ID)
-                )
+            SafetyCenterEntry.Builder(safetyCenterTestData.safetyCenterEntryOk(SINGLE_SOURCE_ID))
                 .setHasError(false)
                 .build()
         val expectedSafetyCenterData =
@@ -1915,6 +1971,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
     }
@@ -2116,6 +2173,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_4,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_4, SOURCE_ID_6, SOURCE_ID_7),
                 )
             )
     }
@@ -2148,6 +2206,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_5,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_2,
+                    safetySourceIds = setOf(SOURCE_ID_2, SOURCE_ID_5),
                 )
             )
     }
@@ -2215,6 +2274,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_5,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_2,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_2, SOURCE_ID_5),
                 ),
                 safetyCenterTestData.safetyCenterIssueRecommendation(
                     SOURCE_ID_3,
@@ -2223,6 +2283,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueRecommendation(
                     SOURCE_ID_4,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_4, SOURCE_ID_6, SOURCE_ID_7),
                 ),
             )
             .inOrder()
@@ -2265,6 +2326,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
     }
@@ -2302,6 +2364,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
         assertThat(apiSafetyCenterDismissedIssues).isEmpty()
@@ -2341,6 +2404,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
     }
@@ -2379,6 +2443,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
     }
@@ -2540,6 +2605,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
         assertFailsWith(TimeoutCancellationException::class) {
@@ -2552,6 +2618,7 @@ class SafetyCenterManagerTest {
                             safetyCenterTestData.safetyCenterIssueRecommendation(
                                 SOURCE_ID_5,
                                 groupId = MULTIPLE_SOURCES_GROUP_ID_2,
+                                safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                             )
                         )
                 hasResurfaced
@@ -2603,6 +2670,7 @@ class SafetyCenterManagerTest {
                 safetyCenterTestData.safetyCenterIssueCritical(
                     SOURCE_ID_1,
                     groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                    safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                 )
             )
         waitForWithTimeout(timeout = RESURFACE_TIMEOUT, checkPeriod = RESURFACE_CHECK) {
@@ -2614,6 +2682,7 @@ class SafetyCenterManagerTest {
                         safetyCenterTestData.safetyCenterIssueCritical(
                             SOURCE_ID_1,
                             groupId = MULTIPLE_SOURCES_GROUP_ID_1,
+                            safetySourceIds = setOf(SOURCE_ID_1, SOURCE_ID_5),
                         )
                     )
             hasResurfaced

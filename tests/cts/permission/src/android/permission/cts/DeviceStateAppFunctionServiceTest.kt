@@ -24,6 +24,7 @@ import android.app.appfunctions.ExecuteAppFunctionResponse
 import android.app.appsearch.GenericDocument
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.OutcomeReceiver
@@ -40,11 +41,13 @@ import com.android.compatibility.common.util.DeviceConfigStateChangerRule
 import com.android.compatibility.common.util.SystemUtil
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
+import java.security.MessageDigest
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert
+import org.junit.Assume
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -63,6 +66,10 @@ class DeviceStateAppFunctionServiceTest {
     private val packageManager = context.packageManager
     private val permissionControllerPackageName = packageManager.permissionControllerPackageName
 
+    private val isTv = packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+    private val isWatch = packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
+    private val isAutomotive = packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
+
     private lateinit var appFunctionManager: AppFunctionManager
 
     @get:Rule val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
@@ -76,8 +83,22 @@ class DeviceStateAppFunctionServiceTest {
             "3000",
         )
 
+    @get:Rule
+    val setAgentAllowlistRule: DeviceConfigStateChangerRule =
+        DeviceConfigStateChangerRule(
+            context,
+            "machine_learning",
+            "allowlisted_app_functions_agents",
+            context.packageName,
+        )
+
     @Before
     fun setUp() {
+        Assume.assumeFalse(isAutomotive)
+        Assume.assumeFalse(isTv)
+        Assume.assumeFalse(isWatch)
+
+        setAppFunctionAllowlist(permissionControllerPackageName)
         appFunctionManager = context.getSystemService(AppFunctionManager::class.java)
         assertThat(appFunctionManager).isNotNull()
         installTestAppAndGrantPermission()
@@ -85,13 +106,12 @@ class DeviceStateAppFunctionServiceTest {
 
     @After
     fun tearDown() {
+        clearAppFunctionAllowlist()
         SystemUtil.runShellCommand("pm uninstall " + TEST_PACKAGE_NAME)
     }
 
     @Test
     fun onExecuteFunction_withInvalidFunctionIdentifier_returnsFunctionNotFoundError() = runTest {
-        grantAppFunctionAccess(CURRENT_PKG, permissionControllerPackageName)
-
         val request =
             ExecuteAppFunctionRequest.Builder(
                     permissionControllerPackageName,
@@ -112,8 +132,6 @@ class DeviceStateAppFunctionServiceTest {
 
     @Test
     fun onExecuteFunction_withValidIdentifier_returnsSuccessfulResponse() = runTest {
-        grantAppFunctionAccess(CURRENT_PKG, permissionControllerPackageName)
-
         val request =
             ExecuteAppFunctionRequest.Builder(
                     permissionControllerPackageName,
@@ -145,10 +163,12 @@ class DeviceStateAppFunctionServiceTest {
                     assertPermissionManagerScreen(it, screenValidations)
                 } else if (description.startsWith("Permission Manager:")) {
                     assertPermissionAppsScreen(it, screenValidations)
-                } else if (description.startsWith("App Permissions:")) {
+                } else if (description.startsWith("App Permissions Screen")) {
                     assertAppPermissionsScreen(it, screenValidations)
+                } else if (description.contains("permission setting screen for a package")) {
+                    assertAppPermissionSettingScreen(it, screenValidations)
                 } else if (description.matches("""\w+\sPermission:\s.*""".toRegex())) {
-                    assertAppPermissionScreen(it, screenValidations)
+                    assertAppPermissionGrantStateScreen(it, screenValidations)
                 } else if (description == "Unused apps") {
                     assertUnusedAppsScreen(it, screenValidations)
                 } else if (description.startsWith("Unused app details:")) {
@@ -196,23 +216,39 @@ class DeviceStateAppFunctionServiceTest {
         screen: GenericDocument,
         screenValidations: MutableMap<String, Boolean>,
     ) {
-        val intent = Intent.parseUri(screen.getPropertyString("intentUri"), 0)
+        val description = screen.getPropertyString("description")
+        assertThat(description)
+            .contains("substitute \${package} with the package name in the intent uri")
+        val intentUri = screen.getPropertyString("intentUri")
+        val intent = Intent.parseUri(intentUri, 0)
         assertThat(intent.action).isEqualTo(ACTION_MANAGE_APP_PERMISSIONS)
+        assertThat(intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)).isEqualTo("\${package}")
         assertThat(intent.getStringExtra(EXTRA_DEVICE_STATE_KEY)).isNotNull()
-        assertThat(intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)).isNotNull()
+
         screenValidations.putIfAbsent("AppPermissionsScreen", true)
     }
 
-    private fun assertAppPermissionScreen(
+    private fun assertAppPermissionSettingScreen(
         screen: GenericDocument,
         screenValidations: MutableMap<String, Boolean>,
     ) {
-        val intent = Intent.parseUri(screen.getPropertyString("intentUri"), 0)
+        val description = screen.getPropertyString("description")
+        assertThat(description)
+            .contains("substitute \${package} with the package name in the intent uri")
+        val intentUri = screen.getPropertyString("intentUri")
+        val intent = Intent.parseUri(intentUri, 0)
         assertThat(intent.action).isEqualTo(ACTION_MANAGE_APP_PERMISSION)
+        assertThat(intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)).isEqualTo("\${package}")
         assertThat(intent.getStringExtra(Intent.EXTRA_PERMISSION_GROUP_NAME)).isNotNull()
-        assertThat(intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)).isNotNull()
         assertThat(intent.getStringExtra(EXTRA_DEVICE_STATE_KEY)).isNotNull()
 
+        screenValidations.putIfAbsent("AppPermissionSettingScreen", true)
+    }
+
+    private fun assertAppPermissionGrantStateScreen(
+        screen: GenericDocument,
+        screenValidations: MutableMap<String, Boolean>,
+    ) {
         if (screen.getPropertyString("description") == "Location Permission: $TEST_PACKAGE_NAME") {
             val deviceStateItem = screen.getPropertyDocumentArray("deviceStateItems")!![0]
             assertThat(deviceStateItem.getPropertyString("key"))
@@ -220,7 +256,7 @@ class DeviceStateAppFunctionServiceTest {
             assertThat(deviceStateItem.getPropertyString("jsonValue")).isEqualTo("Always Allowed")
             assertThat(deviceStateItem.getPropertyDocument("name")!!.getPropertyString("english"))
                 .isEqualTo("Location access for this app")
-            screenValidations.putIfAbsent("AppPermissionScreen", true)
+            screenValidations.putIfAbsent("AppPermissionGrantStateScreen", true)
         }
     }
 
@@ -278,10 +314,44 @@ class DeviceStateAppFunctionServiceTest {
         screenValidations.putIfAbsent("DefaultAppScreen", true)
     }
 
-    private fun grantAppFunctionAccess(agentPackage: String, targetPackage: String) {
+    private fun setAppFunctionAllowlist(targetPackage: String) {
+        val packageInfo =
+            context.packageManager.getPackageInfo(
+                context.packageName,
+                PackageManager.GET_SIGNING_CERTIFICATES,
+            )
+        val signatures = packageInfo.signingInfo?.signingCertificateHistory
+        val certificate =
+            if (!signatures.isNullOrEmpty()) {
+                val digest =
+                    MessageDigest.getInstance("SHA-256")
+                        .digest(signatures.last().toByteArray())
+                digest.joinToString("") { "%02X".format(it) }
+            } else {
+                throw IllegalStateException(
+                    "No signatures found for package ${context.packageName}"
+                )
+            }
+        val signedPackage = "${context.packageName}:$certificate"
+
+        SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
         SystemUtil.runShellCommand(
-            "cmd app_function grant-app-function-access --agent-package $agentPackage --target-package $targetPackage"
+            buildString {
+                append("cmd allowlist add-package-multimap")
+                append(" ")
+                append("$APP_FUNCTION_ALLOWLIST_TYPE")
+                append(" ")
+                append(signedPackage)
+                append(" ")
+                append(targetPackage)
+            }
         )
+    }
+
+    private fun clearAppFunctionAllowlist() {
+        SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
+        SystemUtil.runShellCommand(
+            "cmd allowlist clear-shell-allowlist $APP_FUNCTION_ALLOWLIST_TYPE")
     }
 
     private fun installTestAppAndGrantPermission() {
@@ -295,8 +365,8 @@ class DeviceStateAppFunctionServiceTest {
     }
 
     private companion object {
+        const val APP_FUNCTION_ALLOWLIST_TYPE = 2
         const val APP_FUNCTION_IDENTIFIER = "getPermissionsDeviceState"
-        const val CURRENT_PKG = "android.permission.cts"
         const val EXECUTE_APP_FUNCTIONS_PERMISSION = Manifest.permission.EXECUTE_APP_FUNCTIONS
         const val EXTRA_DEVICE_STATE_KEY = "com.android.permissioncontroller.devicestate.key"
         const val ACTION_MANAGE_PERMISSIONS =
@@ -330,7 +400,8 @@ class DeviceStateAppFunctionServiceTest {
                 "PermissionManagerScreen",
                 "PermissionAppsScreen",
                 "AppPermissionsScreen",
-                "AppPermissionScreen",
+                "AppPermissionSettingScreen",
+                "AppPermissionGrantStateScreen",
                 "UnusedAppsScreen",
                 "AdditionalPermissionsScreen",
                 "DefaultAppListScreen",

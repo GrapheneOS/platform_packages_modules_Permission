@@ -22,6 +22,7 @@ import android.content.res.Resources;
 import android.permission.flags.Flags;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.android.modules.utils.build.SdkLevel;
 
@@ -52,6 +53,24 @@ public class ResourceUtils {
             return context.createPackageContext(packageName, 0);
         } catch (PackageManager.NameNotFoundException e) {
             throw new RuntimeException("Cannot create PermissionController context", e);
+        }
+    }
+
+    /**
+     * Get a string from system resources dynamically by its name.
+     */
+    @Nullable
+    public static String getSystemResourcesString(@NonNull Context context,
+            @NonNull String resourceName) {
+        Resources resources = context.getResources();
+        int resourceId = resources.getIdentifier(resourceName, "string", "android");
+        if (resourceId == 0) {
+            return null;
+        }
+        try {
+            return resources.getString(resourceId);
+        } catch (Resources.NotFoundException e) {
+            return null;
         }
     }
 }

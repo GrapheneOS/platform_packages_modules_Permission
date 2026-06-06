@@ -17,10 +17,9 @@
 package com.android.permissioncontroller.permission.data
 
 import android.app.Application
-import android.content.ComponentName
 import android.os.UserHandle
-import android.provider.Settings
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -32,7 +31,7 @@ import kotlinx.coroutines.Job
  */
 class SelectedVoiceInteractionServiceLiveData(
     private val app: Application,
-    private val user: UserHandle
+    private val user: UserHandle,
 ) : SmartAsyncMediatorLiveData<String?>() {
 
     override suspend fun loadDataAndPostValue(job: Job) {
@@ -40,14 +39,8 @@ class SelectedVoiceInteractionServiceLiveData(
             return
         }
 
-        val packageName =
-            Settings.Secure.getString(
-                    Utils.getUserContext(app, user).contentResolver,
-                    // Settings.Secure.VOICE_INTERACTION_SERVICE
-                    "voice_interaction_service"
-                )
-                ?.let(ComponentName::unflattenFromString)
-                ?.packageName
+        val userContext = Utils.getUserContext(app, user)
+        val packageName = EnabledServicesUtils.getSelectedVoiceInteractionService(userContext)
 
         postValue(packageName)
     }
@@ -62,7 +55,7 @@ class SelectedVoiceInteractionServiceLiveData(
         override fun newValue(key: UserHandle): SelectedVoiceInteractionServiceLiveData {
             return SelectedVoiceInteractionServiceLiveData(
                 PermissionControllerApplication.get(),
-                key
+                key,
             )
         }
     }

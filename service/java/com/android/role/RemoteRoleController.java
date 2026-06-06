@@ -81,4 +81,7 @@ public class RemoteRoleController implements RoleController {
             @NonNull Consumer<List<String>> callback) {
         mRoleControllerManager.getLegacyFallbackDisabledRoles(executor, callback);
     }
+
+    @Override
+    public void close() {}
 }

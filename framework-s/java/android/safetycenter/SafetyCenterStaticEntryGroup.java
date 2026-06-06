@@ -35,8 +35,6 @@ import java.util.Objects;
 
 /**
  * A group of related {@link SafetyCenterStaticEntry} objects in the Safety Center.
- *
- * @hide
  */
 @SystemApi
 @RequiresApi(TIRAMISU)

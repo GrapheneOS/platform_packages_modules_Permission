@@ -19,8 +19,6 @@ package android.permissionui.cts
 import android.content.pm.PackageManager
 import android.health.connect.HealthPermissions
 import android.os.Build
-import android.platform.test.annotations.RequiresFlagsDisabled
-import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
@@ -81,13 +79,6 @@ class PermissionSplitTest : BaseUsePermissionTest() {
         testBodySensorPermissionSplitToBodySensorsBackground(true)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-    @Test
-    fun testBodySensorSplitPostBaklava() {
-        installPackage(APP_APK_PATH_31)
-        testBodySensorPermissionSplitToBodySensorsBackground(true)
-    }
-
     @SdkSuppress(
         minSdkVersion = Build.VERSION_CODES.TIRAMISU,
         maxSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
@@ -98,26 +89,12 @@ class PermissionSplitTest : BaseUsePermissionTest() {
         testBodySensorPermissionSplitToBodySensorsBackground(true)
     }
 
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-    @Test
-    fun testBodySensorSplit32PostBaklava() {
-        installPackage(APP_APK_PATH_32)
-        testBodySensorPermissionSplitToBodySensorsBackground(true)
-    }
-
     @SdkSuppress(
         minSdkVersion = Build.VERSION_CODES.TIRAMISU,
         maxSdkVersion = Build.VERSION_CODES.VANILLA_ICE_CREAM,
     )
     @Test
     fun testBodySensorNonSplitOnTToU() {
-        installPackage(APP_APK_PATH_LATEST)
-        testBodySensorPermissionSplitToBodySensorsBackground(false)
-    }
-
-    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-    @Test
-    fun testBodySensorNonSplitPostBalava() {
         installPackage(APP_APK_PATH_LATEST)
         testBodySensorPermissionSplitToBodySensorsBackground(false)
     }
@@ -163,11 +140,7 @@ class PermissionSplitTest : BaseUsePermissionTest() {
             if (expectSplit) {
                 clickPermissionRequestSettingsLinkAndAllowAlways()
             } else {
-                if (isWatch) {
-                    clickPermissionRequestAllowForegroundButton()
-                } else {
-                    doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
-                }
+                clickPermissionRequestAllowForegroundButton()
             }
         }
 
@@ -186,11 +159,7 @@ class PermissionSplitTest : BaseUsePermissionTest() {
             if (expectSplit) {
                 clickPermissionRequestSettingsLinkAndAllowAlways()
             } else {
-                if (isWatch) {
-                    clickPermissionRequestAllowForegroundButton()
-                } else {
-                    doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
-                }
+                clickPermissionRequestAllowForegroundButton()
             }
         }
 

@@ -18,8 +18,8 @@ package com.android.permissioncontroller.permission.data
 
 import android.app.Application
 import android.os.UserHandle
-import android.view.autofill.AutofillManager
 import com.android.permissioncontroller.PermissionControllerApplication
+import com.android.permissioncontroller.permission.utils.EnabledServicesUtils
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.Job
 
@@ -37,11 +37,8 @@ class SelectedAutofillServiceLiveData(private val app: Application, private val 
             return
         }
 
-        val packageName =
-            Utils.getUserContext(app, user)
-                .getSystemService(AutofillManager::class.java)
-                ?.autofillServiceComponentName
-                ?.packageName
+        val userContext = Utils.getUserContext(app, user)
+        val packageName = EnabledServicesUtils.getSelectedAutofillService(userContext)
 
         postValue(packageName)
     }

@@ -126,6 +126,22 @@
     <string name="message_staging" msgid="9110563899955511866">"האפליקציה בהכנה להתקנה…"</string>
     <string name="app_name_unknown" msgid="1319665005754048952">"לא ידוע"</string>
     <string name="permission_usage_title" msgid="1568233336351734538">"מרכז בקרת הפרטיות"</string>
+    <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"הרשאות שניתנות לאפליקציה"</string>
+    <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"‏הפעילות בעוזר מבוסס ה-AI"</string>
+    <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"‏לא הותקן עוזר אישי מבוסס-AI"</string>
+    <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"לא נרשמה גישה ב-24 השעות האחרונות"</string>
+    <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"לא נרשמה גישה ב-7 הימים האחרונים"</string>
+    <string name="agent_activity_timeline_title" msgid="5946267721775302726">"פעילות ב-<xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_category_title_24h" msgid="6534067957142090358">"ב-24 השעות האחרונות"</string>
+    <string name="agent_activity_timeline_category_title_7d" msgid="6957587886375942104">"ב-7 הימים האחרונים"</string>
+    <string name="agent_activity_timeline_category_title_today" msgid="557030782460256459">"היום"</string>
+    <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"אתמול"</string>
+    <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"גישה אחרונה: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
+    <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"הצגה"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"לא נרשמה גישה"</string>
+    <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"‏העוזר האישי מבוסס ה-AI ניגש לאפליקציות הבאות כדי לקבל מידע או לבצע פעולות בשבילך. תמיד אפשר לשנות את הרשאות הגישה שלו בהגדרות של <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
+    <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"‏מרכז הבקרה להגדרות הפרטיות מוצג רק כשהגישה לאפליקציות היא באמצעות תכונות Android לעוזרים אישיים מבוססי-AI."</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"עזרה במכשיר"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"הצגת האפליקציות שהשתמשו לאחרונה בהרשאות"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"שימוש ב<xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"הצגת הרשאות נוספות"</string>
@@ -165,6 +181,7 @@
     <string name="permission_usage_preference_summary_not_used_in_past_n_days" msgid="4771868094611359651">"{count,plural, =1{לא נעשה שימוש ביום האחרון}one{לא נעשה שימוש ב-# הימים האחרונים}two{לא נעשה שימוש ביומיים האחרונים}other{לא נעשה שימוש ב-# הימים האחרונים}}"</string>
     <string name="permission_usage_preference_summary_not_used_in_past_n_hours" msgid="3828973177433435742">"{count,plural, =1{לא נעשה שימוש בשעה האחרונה}one{לא נעשה שימוש ב-# השעות האחרונות}two{לא נעשה שימוש בשעתיים האחרונות}other{לא נעשה שימוש ב-# השעות האחרונות}}"</string>
     <string name="permission_usage_preference_label" msgid="8343167938128676378">"{count,plural, =1{בשימוש על ידי אפליקציה אחת}one{בשימוש על ידי # אפליקציות}two{בשימוש על ידי # אפליקציות}other{בשימוש על ידי # אפליקציות}}"</string>
+    <string name="agent_usage_preference_label" msgid="3123976176446237103">"{count,plural, =1{בוצעה כניסה לאפליקציה אחת}one{בוצעה כניסה ל-# אפליקציות}two{בוצעה כניסה ל-# אפליקציות}other{בוצעה כניסה ל-# אפליקציות}}"</string>
     <string name="permission_usage_view_details" msgid="6675335735468752787">"הצגת כל הפרטים במרכז השליטה"</string>
     <string name="app_permission_usage_filter_label" msgid="7182861154638631550">"סינון לפי: <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_usage_remove_filter" msgid="2926157607436428207">"הסרת המסנן"</string>
@@ -189,8 +206,10 @@
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"אישור גישה למדיה בלבד"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"כן, כל הזמן"</string>
     <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"רק כשהאפליקציה בשימוש"</string>
+    <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"יש הרשאה להמשיך להפעיל את האפליקציה"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"אישור של הכול תמיד"</string>
-    <string name="app_permission_button_ask" msgid="3342950658789427">"יש לשאול בכל פעם"</string>
+    <string name="app_permission_button_ask" msgid="3342950658789427">"אני רוצה לבחור בכל פעם"</string>
+    <string name="app_permission_button_ask_or_when_you_share" msgid="5609521340593096465">"לשאול בכל פעם או לאפשר בזמן השיתוף"</string>
     <string name="app_permission_button_deny" msgid="6016454069832050300">"אין אישור"</string>
     <string name="app_permission_button_allow_limited_access" msgid="8824410215149764113">"הרשאה לגישה מוגבלת"</string>
     <string name="precise_image_description" msgid="6349638632303619872">"מיקום מדויק"</string>
@@ -200,7 +219,7 @@
     <string name="app_permission_title" msgid="2090897901051370711">"הרשאה: <xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_header" msgid="2951363137032603806">"לאפליקציה תהיה גישה ל<xliff:g id="PERM">%1$s</xliff:g>"</string>
     <string name="app_permission_header_with_device_name" msgid="7193042925656173271">"גישה ל<xliff:g id="PERM">%1$s</xliff:g> לאפליקציה הזו ב<xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
-    <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"הצגת כל ההרשאות של \'<xliff:g id="APP">%1$s</xliff:g>\'"</string>
+    <string name="app_permission_footer_app_permissions_link" msgid="4926890342636587393">"כל ההרשאות של \"<xliff:g id="APP">%1$s</xliff:g>\""</string>
     <string name="app_permission_footer_permission_apps_link" msgid="3941988129992794327">"אני רוצה לראות את כל האפליקציות עם ההרשאה הזו"</string>
     <string name="app_permission_info_button" msgid="8973692370208562556">"מידע"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"הגדרות"</string>
@@ -225,7 +244,7 @@
     <string name="auto_revoked_app_summary_one" msgid="7093213590301252970">"ההרשאה <xliff:g id="PERMISSION_NAME">%s</xliff:g> הוסרה"</string>
     <string name="auto_revoked_app_summary_two" msgid="1910545340763709389">"הוסרו ההרשאות <xliff:g id="PERMISSION_NAME_0">%1$s</xliff:g> וכן <xliff:g id="PERMISSION_NAME_1">%2$s</xliff:g>"</string>
     <string name="auto_revoked_app_summary_many" msgid="5930976230827378798">"<xliff:g id="PERMISSION_NAME">%1$s</xliff:g> ו-<xliff:g id="NUMBER">%2$s</xliff:g> הרשאות נוספות הוסרו"</string>
-    <string name="unused_apps_page_title" msgid="6986983535677572559">"אפליקציות שמזמן לא השתמשת בהן"</string>
+    <string name="unused_apps_page_title" msgid="6986983535677572559">"אפליקציות שלא השתמשת בהן"</string>
     <string name="unused_apps_page_summary" msgid="1867593913217272155">"אם האפליקציה לא נמצאת בשימוש במשך מספר חודשים:\n\n• ההרשאות יבוטלו כדי להגן על הנתונים שלך\n• ההתראות יושבתו כדי לחסוך בצריכת הסוללה\n• הקבצים הזמניים יוסרו כדי לפנות מקום אחסון\n\nכדי לאשר שוב את מתן ההרשאות והפעלת ההתראות, צריך לפתוח את האפליקציה."</string>
     <string name="unused_apps_page_tv_summary" msgid="2624911608663778308">"אם האפליקציה לא בשימוש במשך חודש:\n\n• ההרשאות יבוטלו כדי להגן על הנתונים שלך\n• הקבצים הזמניים יוסרו כדי לפנות נפח אחסון\n\nכדי להעניק הרשאות שוב, צריך לפתוח את האפליקציה."</string>
     <string name="last_opened_category_title" msgid="8796557894614236128">"{count,plural, =1{נפתחו לאחרונה לפני יותר מחודש (#)}one{נפתחו לאחרונה לפני יותר מ-# חודשים}two{נפתחו לאחרונה לפני יותר מחודשיים (#)}other{נפתחו לאחרונה לפני יותר מ-# חודשים}}"</string>
@@ -255,12 +274,15 @@
     <string name="allowed_header" msgid="7769277978004790414">"יש הרשאה"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"מורשות תמיד"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"מורשות רק בזמן השימוש"</string>
+    <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"אפליקציות שממשיכות לפעול"</string>
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"הרשאת גישה למדיה בלבד"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"הרשאה לניהול כל הקבצים"</string>
-    <string name="ask_header" msgid="2633816846459944376">"יש לשאול בכל פעם"</string>
+    <string name="ask_header" msgid="2633816846459944376">"אני רוצה לבחור בכל פעם"</string>
     <string name="denied_header" msgid="903209608358177654">"אין הרשאה"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"‫<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> ב-<xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"לצפייה באפליקציות נוספות שיכולות לגשת לכל הקבצים"</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"‏&lt;b&gt;יש הרשאה להמשיך להפעיל את האפליקציה&lt;/b&gt;&lt;br&gt;&lt;br&gt;כדי שאפליקציה תמשיך לפעול, יכול להיות שתהיה לה הרשאת גישה לרשת המקומית שלך והיא תתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא יכולה להתחבר למכשירים באמצעות Bluetooth וטכנולוגיות אחרות, אלא אם נותנים לה הרשאה לאתר את כל המכשירים בקרבת מקום ולהתחבר אליהם."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"‏&lt;b&gt;אפליקציות שממשיכות לפעול&lt;/b&gt;&lt;br&gt;&lt;br&gt;אפליקציה כזו תוכל לגשת לרשת המקומית ולהתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא תוכל להתחבר למכשירים ב-Bluetooth וטכנולוגיות אחרות, אלא אם תהיה לה הרשאה לאתר את כל המכשירים בקרבת מקום ולהתחבר אליהם."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{יום אחד}one{# ימים}two{יומיים}other{# ימים}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{שעה}one{# שעות}two{שעתיים}other{# שעות}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{דקה אחת}one{# דקות}two{# דקות}other{# דקות}}"</string>
@@ -326,22 +348,22 @@
     <string name="app_perms_24h_access" msgid="99069906850627181">"הגישה האחרונה: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"הגישה האחרונה בוצעה אתמול בשעה <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_perms_7d_access" msgid="4945055548894683751">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
-    <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"הייתה גישה ב-24 השעות האחרונות"</string>
+    <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"הייתה גישה ב-7 הימים האחרונים"</string>
     <string name="app_perms_24h_access_background" msgid="3413674718969576843">"הגישה האחרונה <xliff:g id="TIME_DATE">%1$s</xliff:g> • מורשה תמיד"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"הגישה האחרונה בוצעה אתמול בשעה <xliff:g id="TIME_DATE">%1$s</xliff:g> • מורשה תמיד"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • מותרת תמיד"</string>
-    <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"הייתה גישה ב-24 השעות האחרונות • מותרת תמיד"</string>
+    <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות • מותרת תמיד"</string>
     <string name="app_perms_content_provider_7d_background" msgid="4818839672116463542">"הייתה גישה ב-7 הימים האחרונים • מותרת תמיד"</string>
     <string name="app_perms_24h_access_media_only" msgid="6651699644199132054">"הגישה האחרונה: <xliff:g id="TIME_DATE">%1$s</xliff:g> • מדיה"</string>
     <string name="app_perms_24h_access_yest_media_only" msgid="7213187706424998792">"הגישה האחרונה בוצעה אתמול בשעה <xliff:g id="TIME_DATE">%1$s</xliff:g> • מדיה"</string>
     <string name="app_perms_7d_access_media_only" msgid="1031096653668235200">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • מדיה"</string>
-    <string name="app_perms_content_provider_24h_media_only" msgid="7797963000596179491">"הייתה גישה ב-24 השעות האחרונות • מדיה"</string>
+    <string name="app_perms_content_provider_24h_media_only" msgid="7797963000596179491">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות • מדיה"</string>
     <string name="app_perms_content_provider_7d_media_only" msgid="8446239884570262243">"הייתה גישה ב-7 הימים האחרונים • מדיה"</string>
     <string name="app_perms_24h_access_all_files" msgid="8902360456978159091">"הגישה האחרונה: <xliff:g id="TIME_DATE">%1$s</xliff:g> • כל הקבצים"</string>
     <string name="app_perms_24h_access_yest_all_files" msgid="5708424073126844909">"הגישה האחרונה בוצעה אתמול בשעה <xliff:g id="TIME_DATE">%1$s</xliff:g> • כל הקבצים"</string>
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • כל הקבצים"</string>
-    <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"הייתה גישה ב-24 השעות האחרונות • כל הקבצים"</string>
+    <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות • כל הקבצים"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"הייתה גישה ב-7 הימים האחרונים • כל הקבצים"</string>
     <string name="no_permissions_allowed" msgid="6081976856354669209">"לא ניתנו הרשאות"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"אין הרשאות שנדחו"</string>
@@ -355,9 +377,9 @@
     <string name="accessibility_service_dialog_title_multiple" msgid="5527879210683548175">"ל-<xliff:g id="NUM_SERVICES">%s</xliff:g> אפליקציות נגישות יש גישה מלאה אל המכשיר שלך"</string>
     <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"השירות <xliff:g id="SERVICE_NAME">%s</xliff:g> יכול להציג את המסך, הפעולות ופריטי הפלט שלך, וכן לבצע פעולות ולשלוט בתצוגה."</string>
     <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"האפליקציות האלה יכולות להציג את המסך, הפעולות והקלט שלך, וכן לבצע פעולות ולשלוט בתצוגה."</string>
-    <string name="role_assistant_label" msgid="4727586018198208128">"עוזר דיגיטלי כברירת המחדל"</string>
+    <string name="role_assistant_label" msgid="4727586018198208128">"עוזר אישי כברירת המחדל"</string>
     <string name="role_assistant_short_label" msgid="3369003713187703399">"אפליקציית עוזר דיגיטלי"</string>
-    <string name="role_assistant_description" msgid="6622458130459922952">"אפליקציות של עוזרים אישיים יכולות לסייע לפי המידע שמופיע על במסך. יש אפליקציות שתומכות גם בשירותי מרכז אפליקציות וגם בקלט קולי כדי לספק סיוע משולב."</string>
+    <string name="role_assistant_description" msgid="6622458130459922952">"אפליקציות עזרה יכולות לסייע לפי המידע שמופיע על המסך. יש אפליקציות שמעניקות סיוע משולב דרך שירותי מרכז האפליקציות וקלט קולי."</string>
     <string name="role_assistant_recommended_title" msgid="2093873159106905257">"בהמלצת <xliff:g id="OEM_NAME">%s</xliff:g>"</string>
     <string name="role_browser_label" msgid="2877796144554070207">"אפליקציית ברירת מחדל לדפדפן"</string>
     <string name="role_browser_short_label" msgid="6745009127123292296">"אפליקציית דפדפן"</string>
@@ -404,9 +426,9 @@
     <string name="role_automotive_navigation_request_title" msgid="7525693151489384300">"להגדיר את <xliff:g id="APP_NAME">%1$s</xliff:g> כאפליקציית ברירת המחדל לניווט?"</string>
     <string name="role_automotive_navigation_request_description" msgid="7073023813249245540">"אין צורך בהרשאות"</string>
     <string name="role_watch_description" msgid="267003778693177779">"‏האפליקציה <xliff:g id="APP_NAME">%1$s</xliff:g> תוכל לבצע פעולות בהתראות ותקבל הרשאות גישה לטלפון, ל-SMS לאנשי הקשר וליומן."</string>
-    <string name="role_notes_label" msgid="7451627001058089536">"אפליקציית ברירת המחדל לפתקים"</string>
+    <string name="role_notes_label" msgid="7451627001058089536">"אפליקציית הפתקים שתיפתח"</string>
     <string name="role_notes_short_label" msgid="8796604147546125285">"אפליקציית פתקים"</string>
-    <string name="role_notes_description" msgid="8496852798616883551">"אפליקציות שמאפשרות לך לרשום הערות במכשיר"</string>
+    <string name="role_notes_description" msgid="8496852798616883551">"אפליקציות ליצירת פתקים ורשימות במכשיר"</string>
     <string name="role_notes_search_keywords" msgid="7710756695666744631">"הערות"</string>
     <string name="role_wallet_label" msgid="3719419175656204207">"ברירת המחדל של אפליקציית הארנק"</string>
     <string name="role_wallet_short_label" msgid="6521288403762457452">"אפליקציית ארנק"</string>
@@ -443,6 +465,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"ללא"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ברירת מחדל של המערכת)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"אין אפליקציות"</string>
+    <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"שינוי"</string>
+    <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"שמירת הנוכחית"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"‏שירותי NFC אחרים"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"נבחרה"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"נבחרה – <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
@@ -451,8 +475,13 @@
     <string name="no_special_app_access" msgid="6950277571805106247">"אין גישה מיוחדת לאפליקציה"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"אין אפליקציות"</string>
     <string name="home_missing_work_profile_support" msgid="1756855847669387977">"לא תומכת בפרופיל עבודה"</string>
+    <string name="home_confirmation_title" msgid="8070603501839126093">"‏לשנות את אפליקציית מסך הבית שמוגדרת כברירת מחדל ל-&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="home_confirmation_message" msgid="248811491851505593">"‏הפעולה הזו תחליף את מסך הבית שלך, והיא יכולה להשפיע על הגישה לתכונות במכשיר.&lt;br&gt;&lt;br&gt;אפשר לשנות את הבחירה בכל שלב, בהגדרות של &lt;b&gt;אפליקציית מסך הבית שהגדרת כברירת מחדל&lt;/b&gt;."</string>
     <string name="encryption_unaware_confirmation_message" msgid="8274491794636402484">"הערה: אם ביצעת הפעלה מחדש למכשיר ונעילת המסך מוגדרת, ניתן יהיה להפעיל את האפליקציה הזו רק לאחר ביטול נעילת המכשיר."</string>
     <string name="assistant_confirmation_message" msgid="7476540402884416212">"האסיסטנט יוכל לקרוא מידע על אפליקציות שבהן נעשה שימוש במערכת שלך, כולל מידע המופיע במסך או שניתן לגשת אליו באפליקציות."</string>
+    <string name="assistant_confirmation_title_v37" msgid="4998437583005547092">"‏לשנות את אפליקציית העוזר האישי ל-&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="assistant_confirmation_message_v37" msgid="4763150587952308197">"העוזר האישי יוכל לגשת למידע כמו ההודעות שלך, ולנתונים שהאפליקציות שלך משתפות איתו."</string>
+    <string name="assistant_confirmation_message_access_restored_v37" msgid="2731391781319881100">"‏העוזר האישי יוכל לגשת למידע כמו ההודעות שלך, ולנתונים שהאפליקציות שלך משתפות איתו.&lt;br&gt;&lt;br&gt;מכיוון שהפעלת בעבר את הגישה לנתוני המסך והאפליקציה ב-<xliff:g id="APP_NAME">%1$s</xliff:g>, לעוזר האישי תהיה גם הרשאה לגשת לתוכן באפליקציה שפתוחה במסך."</string>
     <string name="incident_report_channel_name" msgid="3144954065936288440">"שיתוף נתונים של ניפוי באגים"</string>
     <string name="incident_report_notification_title" msgid="4635984625656519773">"לשתף נתונים מפורטים של ניפוי באגים?"</string>
     <string name="incident_report_notification_text" msgid="3376480583513587923">"האפליקציה <xliff:g id="APP_NAME">%1$s</xliff:g> מבקשת להעלות נתונים של ניפוי באגים."</string>
@@ -630,12 +659,12 @@
     <string name="camera_toggle_title" msgid="1251201397431837666">"גישה למצלמה"</string>
     <string name="mic_toggle_title" msgid="2649991093496110162">"גישה למיקרופון"</string>
     <string name="perm_toggle_description" msgid="7801326363741451379">"לאפליקציות ולשירותים"</string>
-    <string name="mic_toggle_description" msgid="9163104307990677157">"לאפליקציות ולשירותים. אם ההגדרה מושבתת, ייתכן שנתוני המיקרופון ישותפו כשתתבצע שיחה למספר חירום."</string>
+    <string name="mic_toggle_description" msgid="9163104307990677157">"לאפליקציות ולשירותים. גם כשההגדרה מושבתת, הטלפון עשוי לשתף נתונים מהמיקרופון בשיחות למספרי חירום."</string>
     <string name="location_settings_subtitle" msgid="2328360561197430695">"הצגת אפליקציות ושירותים שיש להם גישה למיקום"</string>
     <string name="show_clip_access_notification_title" msgid="5168467637351109096">"הצגת גישה ללוח העריכה"</string>
     <string name="show_clip_access_notification_summary" msgid="3532020182782112687">"הצגת הודעה כשאפליקציות ניגשות לטקסט, לתמונות או לתכנים אחרים שהעתקת"</string>
     <string name="show_password_title" msgid="2877269286984684659">"הצגת סיסמאות"</string>
-    <string name="show_password_summary" msgid="1110166488865981610">"התווים יופיעו לכמה רגעים כשאתה מקליד"</string>
+    <string name="show_password_summary" msgid="1110166488865981610">"התווים יופיעו לכמה רגעים בזמן ההקלדה"</string>
     <string name="permission_rationale_message_location" msgid="2153841534298068414">"האפליקציה הזו הצהירה שהיא עשויה לשתף נתוני מיקום עם צדדים שלישיים"</string>
     <string name="permission_rationale_location_title" msgid="2404797182678793506">"שיתוף נתונים ומיקום"</string>
     <string name="permission_rationale_data_sharing_source_title" msgid="6874604543125814316">"מאיפה מגיע המידע לגבי שיתוף הנתונים"</string>
@@ -658,7 +687,7 @@
     <string name="app_location_permission_rationale_title" msgid="925420340572401350">"ייתכן שנתוני המיקום ישותפו"</string>
     <string name="app_location_permission_rationale_subtitle" msgid="6986985722752868692">"מפתחי האפליקציה הזו הצהירו שהאפליקציה עשויה לשתף את נתוני המיקום שלך עם צדדים שלישיים"</string>
     <string name="data_sharing_updates_title" msgid="7996933386875213859">"עדכונים לגבי שיתוף נתוני מיקום"</string>
-    <string name="data_sharing_updates_summary" msgid="764113985772233889">"בדוק את האפליקציות ששינו את שיתוף נתוני המיקום"</string>
+    <string name="data_sharing_updates_summary" msgid="764113985772233889">"בדיקת האפליקציות ששינו את שיתוף נתוני המיקום"</string>
     <string name="data_sharing_updates_subtitle" msgid="6311537708950632329">"באפליקציות האלה, השתנה האופן שבו הן עשויות לשתף את נתוני המיקום שלך. יכול להיות שהן לא שיתפו את הנתונים האלה בעבר, או שעכשיו הן משתפות את נתוני המיקום לצורכי פרסום ושיווק."</string>
     <string name="data_sharing_updates_footer_message" msgid="1582711655172892107">"המפתחים של האפליקציות האלה סיפקו מידע לגבי האופן שבו הנתונים משותפים עם חנות אפליקציות. המידע עשוי להתעדכן עם הזמן.\n\nנוהלי שיתוף הנתונים עשויים להשתנות בהתאם לגרסת האפליקציה, לשימוש בה, לאזור ולגיל המשתמש."</string>
     <string name="learn_about_data_sharing" msgid="4200480587079488045">"מידע נוסף על שיתוף נתונים"</string>
@@ -687,10 +716,10 @@
     <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"בקשת הגישה של האפליקציה ל<xliff:g id="PERMISSION_NAME">%1$s</xliff:g> נדחתה"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"‏האפליקציה ביקשה הרשאת גישה למידע רגיש שעלולה לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך ללא ההרשאה המוגבלת הזו. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
-    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"בקשת הגישה של האפליקציה לשמש כברירת המחדל של <xliff:g id="ROLE_NAME">%1$s</xliff:g> נדחתה"</string>
-    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"‏האפליקציה ביקשה הרשאת גישה למידע רגיש שעלולה לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך ללא ההרשאות המוגבלות האלו. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
-    <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"בקשת הגישה של האפליקציה נדחתה"</string>
-    <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"‏מתן גישה להרשאה הזו עלול לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך ללא ההרשאה המוגבלת הזו. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
+    <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"האפליקציה לא תוגדר כברירת המחדל של <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
+    <string name="enhanced_confirmation_dialog_desc_role" msgid="6369601947905234551">"‏האפליקציה ביקשה הרשאת גישה למידע רגיש שעלולה לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך בלי ההרשאות שהגבלת. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
+    <string name="enhanced_confirmation_dialog_title_settings_default" msgid="1858092969721041576">"האפליקציה לא תקבל גישה"</string>
+    <string name="enhanced_confirmation_dialog_desc_settings_default" msgid="6911632348359332981">"‏מתן גישה להרשאה הזו עלול לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך בלי ההרשאה שהגבלת. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_learn_more" msgid="5226619861379095709">"מידע נוסף"</string>
     <string name="enhanced_confirmation_dialog_ok" msgid="8560373821598619924">"הבנתי"</string>
     <string name="permission_grant_dialog_streaming_blocked_title" msgid="8905241017017043649">"בקשת ההרשאה בוטלה"</string>
@@ -714,9 +743,31 @@
     <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"אפליקציות"</string>
     <string name="app_function_target_access_title" msgid="7415628605578155761">"גישת סוכן"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"סוכנים שיכולים לגשת למידע ולבצע פעולות בשמך באפליקציה הזו"</string>
+    <string name="app_function_access_allowed_header" msgid="139473645426829908">"יש הרשאה"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"אין הרשאה"</string>
+    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"אין הרשאת גישה לסוכנים"</string>
+    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"אין הרשאות גישה לסוכנים שנדחו"</string>
+    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"אין הרשאת גישה לאפליקציות"</string>
+    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"אין אפליקציות שבקשות הגישה שלהן נדחו"</string>
+    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"גישה לאפליקציה"</string>
+    <string name="app_function_manage_access_title" msgid="5805361194157907463">"גישה אל <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"גישה של <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> אל <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_function_access_allow" msgid="957884395966109578">"אישור"</string>
+    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"אין אישור"</string>
     <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"הגדרות המכשיר"</string>
-    <string name="request_app_function_access_dialog_title" msgid="6549957496184641967">"לתת לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> גישה אל <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="8841298093381343286">"ההרשאה הזו מאפשרת ל-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> לגשת למידע של <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ולבצע פעולות בשם המשתמש."</string>
+    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"לאפשר לאפליקציה <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> לפעול כסוכנת ב-<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"הסוכן הזה יוכל להיכנס אל <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> כדי לקבל מידע ולבצע פעולות בשבילך"</string>
     <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"אישור"</string>
     <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"אין אישור"</string>
+    <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏לתת לאפליקציה &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; הרשאה להשתמש בנתוני המסך והאפליקציה?"</string>
+    <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"העוזר האישי יוכל לגשת למידע ולתוכן מהאפליקציה שפתוחה במסך"</string>
+    <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"אישור"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"אין אישור"</string>
+    <string name="read_screen_context_setting_title" msgid="5557279099665174872">"שימוש בנתונים מהמסך ומהאפליקציה"</string>
+    <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"מתן הרשאה לעוזר האישי לגשת למידע ולתוכן מהאפליקציה שפתוחה במסך"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"מתן הרשאה ל-<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> לגשת למידע ולתוכן מהאפליקציה שפתוחה במסך"</string>
+    <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"אישור"</string>
+    <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"אין אישור"</string>
+    <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"‏לתת לאפליקציה &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; הרשאת גישה למיקום המדויק כשהוא משותף על ידך?"</string>
+    <string name="request_location_button_permissions_dialog_subtitle" msgid="4401187641885414225">"כשמשתפים את המיקום, האפליקציה הזו יכולה לגשת למיקום המדויק עד שסוגרים אותה"</string>
 </resources>

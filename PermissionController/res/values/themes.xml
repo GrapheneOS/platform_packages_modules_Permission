@@ -55,6 +55,10 @@
         <!-- The following attributes change the behavior of the dialog, hence they should not be
              themed -->
         <item name="android:windowIsTranslucent">true</item>
+        <!-- Permission dialog window is already full-screen so the shadow due to window elevation
+             won't change anything visually, but it incorrectly makes SurfaceFlinger consider that
+             the window is cropped -->
+        <item name="android:windowElevation">0dp</item>
     </style>
 
     <style name="GrantPermissions.Car" parent="Theme.CarUi.NoToolbar">

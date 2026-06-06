@@ -22,8 +22,6 @@ import android.os.UserHandle;
 
 /**
  * Listener for role holder changes.
- *
- * @hide
  */
 @SystemApi
 public interface OnRoleHoldersChangedListener {

@@ -16,13 +16,13 @@
 
 package com.android.permission.persistence;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 
 /**
  * Utility class for IO.
- *
- * @hide
  */
+@Hide
 public class IoUtils {
 
     private IoUtils() {}

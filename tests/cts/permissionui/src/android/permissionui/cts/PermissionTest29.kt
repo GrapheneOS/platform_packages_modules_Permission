@@ -51,7 +51,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
     fun testRequestOnlyBackgroundNotPossible() {
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {}
 
         assertAppHasPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION, false)
@@ -62,7 +62,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to true,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             clickPermissionRequestSettingsLinkAndAllowAlways()
         }
@@ -82,7 +82,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         // Step 2: request background only
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to true,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             clickPermissionRequestSettingsLinkAndAllowAlways()
         }
@@ -95,7 +95,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         // Step 1: grant foreground only
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
-            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false
+            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
         ) {
             clickPermissionRequestAllowForegroundButton()
         }
@@ -104,7 +104,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to true,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             clickPermissionRequestSettingsLinkAndAllowAlways()
         }
@@ -117,7 +117,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         // Step 1: deny the first time
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to false,
-            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false
+            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
         ) {
             clickPermissionRequestDenyButton()
         }
@@ -125,7 +125,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         // Step 2: deny with prejudice
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to false,
-            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false
+            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
         ) {
             clickPermissionRequestDenyAndDontAskAgainButton()
         }
@@ -134,7 +134,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to false,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {}
     }
 
@@ -146,28 +146,28 @@ class PermissionTest29 : BaseUsePermissionTest() {
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             openSettingsThenDoNothingThenLeave()
 
             assertAppHasPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, false)
             assertAppHasPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION, false)
 
-            doAndWaitForWindowTransition { clickPermissionRequestAllowForegroundButton() }
+            waitForReturnToHostActivity { clickPermissionRequestAllowForegroundButton() }
         }
 
         // Step 2: Upgrade foreground to background, go to settings, do nothing
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             openSettingsThenDoNothingThenLeave()
 
             assertAppHasPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, true)
             assertAppHasPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION, false)
 
-            doAndWaitForWindowTransition { clickPermissionRequestNoUpgradeAndDontAskAgainButton() }
+            waitForReturnToHostActivity { clickPermissionRequestNoUpgradeButton() }
         }
     }
 
@@ -180,11 +180,14 @@ class PermissionTest29 : BaseUsePermissionTest() {
             } else if (isWatch) {
                 waitForIdleLong()
                 findAccessibilityNodeInfosByTextForSurfaceView(
-                        uiAutomation.rootInActiveWindow,
-                        "Allow in settings")
+                    uiAutomation.rootInActiveWindow,
+                    "Allow in settings",
+                )
             } else {
-                waitFindObject(By.res("com.android.permissioncontroller:id/grant_dialog")
-                        .displayId(displayId), 100)
+                waitFindObject(
+                    By.res("com.android.permissioncontroller:id/grant_dialog").displayId(displayId),
+                    100,
+                )
             }
         }
     }
@@ -195,7 +198,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         // Request upgrade, downgrade permission to denied in settings
         requestAppPermissionsAndAssertResult(
             android.Manifest.permission.ACCESS_FINE_LOCATION to true,
-            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false
+            android.Manifest.permission.ACCESS_BACKGROUND_LOCATION to false,
         ) {
             clickPermissionRequestAllowForegroundButton()
         }
@@ -203,7 +206,7 @@ class PermissionTest29 : BaseUsePermissionTest() {
         requestAppPermissions(
             android.Manifest.permission.ACCESS_FINE_LOCATION,
             android.Manifest.permission.ACCESS_BACKGROUND_LOCATION,
-            waitForWindowTransition = false
+            waitForWindowTransition = false,
         ) {
             clickPermissionRequestSettingsLinkAndDeny()
             pressBack()
@@ -218,23 +221,23 @@ class PermissionTest29 : BaseUsePermissionTest() {
     fun testAppCanOnlyShowOneDialog() {
         uninstallPackage(APP_PACKAGE_NAME, requireSuccess = true)
         installPackage(APP_APK_PATH_TWO_PERM_REQUESTS)
-        doAndWaitForWindowTransition {
-            val intent =
-                Intent(Intent.ACTION_MAIN)
-                    .setComponent(ComponentName(APP_PACKAGE_NAME, "$APP_PACKAGE_NAME.Activity1"))
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            context.startActivity(intent)
-        }
+        val intent =
+            Intent(Intent.ACTION_MAIN)
+                .setComponent(ComponentName(APP_PACKAGE_NAME, "$APP_PACKAGE_NAME.Activity1"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        context.startActivity(intent)
         waitFindObject(
-            By.textContains("contacts").pkg(packageManager.permissionControllerPackageName)
-                    .displayId(displayId)
+            By.textContains("contacts")
+                .pkg(packageManager.permissionControllerPackageName)
+                .displayId(displayId)
         )
         var didNotFindPhone = false
         try {
             waitFindObject(
-                By.textContains("phone calls").pkg(packageManager.permissionControllerPackageName)
-                        .displayId(displayId),
-                3000L
+                By.textContains("phone calls")
+                    .pkg(packageManager.permissionControllerPackageName)
+                    .displayId(displayId),
+                3000L,
             )
         } catch (expected: Exception) {
             didNotFindPhone = true

@@ -20,6 +20,11 @@ import android.app.Application
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.UserHandle
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.LifecycleOwner
 import com.android.permission.flags.Flags
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.model.v31.AppPermissionUsage
@@ -41,20 +46,67 @@ class WearPermissionAppsHelper(
     val context: Context,
     val permGroupName: String,
     val viewModel: PermissionAppsViewModel,
-    val wearViewModel: WearAppPermissionUsagesViewModel,
+    wearViewModel: WearAppPermissionUsagesViewModel,
     val locationProviderDialogViewModel: WearLocationProviderInterceptDialogViewModel,
     private val isStorageAndLessThanT: Boolean,
     private val onAppClick: (String, UserHandle, String) -> Unit,
     val onShowSystemClick: (Boolean) -> Unit,
-    val logFragmentCreated: (String, UserHandle, Long, Boolean, Boolean, Boolean) -> Unit
+    val logFragmentCreated: (String, UserHandle, Long, Boolean, Boolean, Boolean) -> Unit,
+    lifecycleOwner: LifecycleOwner,
 ) {
-    fun categorizedAppsLiveData() = viewModel.categorizedAppsLiveData
+    private var categorizedApps by
+        mutableStateOf<Map<Category, List<Pair<String, UserHandle>>>>(emptyMap())
+    private var appPermissionUsages by mutableStateOf<List<AppPermissionUsage>>(emptyList())
 
-    fun hasSystemAppsLiveData() = viewModel.hasSystemAppsLiveData
+    var showAlways by mutableStateOf(false)
+        private set
 
-    fun shouldShowSystemLiveData() = viewModel.shouldShowSystemLiveData
+    var hasSystemApps by mutableStateOf(false)
+        private set
 
-    fun showAlways() = viewModel.showAllowAlwaysStringLiveData.value ?: false
+    var showSystem by mutableStateOf(false)
+        private set
+
+    var showLocationProviderDialog by mutableStateOf(false)
+        private set
+
+    var locationProviderInterceptDialogArgs by
+        mutableStateOf<
+            com.android.permissioncontroller.permission.ui.wear.model.LocationProviderInterceptDialogArgs?
+        >(
+            null
+        )
+        private set
+
+    val chipsByCategory by derivedStateOf {
+        getChipsByCategory(categorizedApps, appPermissionUsages)
+    }
+
+    val isLoading by derivedStateOf { categorizedApps.isEmpty() }
+
+    val firstVisibleCategory by derivedStateOf {
+        categoryOrder.firstOrNull { !chipsByCategory[it].isNullOrEmpty() }
+    }
+
+    init {
+        viewModel.categorizedAppsLiveData.observe(lifecycleOwner) {
+            categorizedApps = it ?: emptyMap()
+        }
+        wearViewModel.appPermissionUsages.observe(lifecycleOwner) {
+            appPermissionUsages = it ?: emptyList()
+        }
+        viewModel.showAllowAlwaysStringLiveData.observe(lifecycleOwner) { showAlways = it }
+        viewModel.hasSystemAppsLiveData.observe(lifecycleOwner) { hasSystemApps = it }
+        viewModel.shouldShowSystemLiveData.observe(lifecycleOwner) { showSystem = it }
+        locationProviderDialogViewModel.dialogVisibilityLiveData.observe(lifecycleOwner) {
+            showLocationProviderDialog = it ?: false
+        }
+        locationProviderDialogViewModel.locationProviderInterceptDialogArgs.observe(
+            lifecycleOwner
+        ) {
+            locationProviderInterceptDialogArgs = it
+        }
+    }
 
     fun getTitle() = getPermGroupLabel(application, permGroupName).toString()
 
@@ -62,7 +114,7 @@ class WearPermissionAppsHelper(
 
     fun getChipsByCategory(
         categorizedApps: Map<Category, List<Pair<String, UserHandle>>>,
-        appPermissionUsages: List<AppPermissionUsage>
+        appPermissionUsages: List<AppPermissionUsage>,
     ): Map<String, List<ChipInfo>> {
         val chipsByCategory: MutableMap<String, MutableList<ChipInfo>> = HashMap()
 
@@ -89,7 +141,7 @@ class WearPermissionAppsHelper(
                                         it.first,
                                         viewIdForLogging,
                                         comparator,
-                                        groupUsageLastAccessTime
+                                        groupUsageLastAccessTime,
                                     )
                             }
                             if (it.second.isNotEmpty()) {
@@ -99,7 +151,7 @@ class WearPermissionAppsHelper(
                                         it.second,
                                         viewIdForLogging,
                                         comparator,
-                                        groupUsageLastAccessTime
+                                        groupUsageLastAccessTime,
                                     )
                             }
                         }
@@ -114,7 +166,7 @@ class WearPermissionAppsHelper(
                         list,
                         viewIdForLogging,
                         comparator,
-                        groupUsageLastAccessTime
+                        groupUsageLastAccessTime,
                     )
             }
         }
@@ -129,7 +181,7 @@ class WearPermissionAppsHelper(
         list: List<Pair<String, UserHandle>>,
         viewIdForLogging: Long,
         comparator: Comparator<ChipInfo>,
-        groupUsageLastAccessTime: Map<String, Long>
+        groupUsageLastAccessTime: Map<String, Long>,
     ) =
         list
             .map { p ->
@@ -141,7 +193,7 @@ class WearPermissionAppsHelper(
                     category,
                     onAppClick,
                     viewIdForLogging,
-                    lastAccessTime
+                    lastAccessTime,
                 )
             }
             .sortedWith(comparator)
@@ -158,7 +210,7 @@ class WearPermissionAppsHelper(
         category: Category,
         onClick: (packageName: String, user: UserHandle, category: String) -> Unit,
         viewIdForLogging: Long,
-        lastAccessTime: Long?
+        lastAccessTime: Long?,
     ): ChipInfo {
         if (!viewModel.creationLogged) {
             logFragmentCreated(
@@ -167,7 +219,7 @@ class WearPermissionAppsHelper(
                 viewIdForLogging,
                 category == Category.ALLOWED,
                 category == Category.ALLOWED_FOREGROUND,
-                category == Category.DENIED
+                category == Category.DENIED,
             )
         }
         val summary =
@@ -187,14 +239,14 @@ class WearPermissionAppsHelper(
                     LocationUtils.isLocationGroupAndProvider(
                         application.applicationContext,
                         permGroupName,
-                        packageName
+                        packageName,
                     )
                 ) {
                     locationProviderDialogViewModel.showDialog(context, packageName)
                 } else {
                     onClick(packageName, user, category.categoryName)
                 }
-            }
+            },
         )
     }
 
@@ -222,7 +274,7 @@ class WearPermissionAppsHelper(
     private fun addNoAppsTo(
         chipsByCategory: MutableMap<String, MutableList<ChipInfo>>,
         categoryName: String,
-        titleResId: Int
+        titleResId: Int,
     ) {
         if (chipsByCategory[categoryName].isNullOrEmpty()) {
             chipsByCategory[categoryName] =
@@ -244,7 +296,7 @@ class ChipInfo(
     val contentDescription: String? = null,
     val onClick: () -> Unit = {},
     val icon: Drawable? = null,
-    val enabled: Boolean = true
+    val enabled: Boolean = true,
 )
 
 internal class ChipComparator(val collator: Collator) : Comparator<ChipInfo> {
