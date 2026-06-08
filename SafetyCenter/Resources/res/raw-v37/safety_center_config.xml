@@ -170,6 +170,13 @@
                 profile="primary_profile_only"
                 notificationsAllowed="false"
                 refreshOnPageOpenAllowed="true"/>
+            <!-- Optional -->
+            <issue-only-safety-source
+                id="AndroidAppLock"
+                packageName="com.android.settings"
+                profile="primary_profile_only"
+                notificationsAllowed="false"
+                refreshOnPageOpenAllowed="true"/>
         </safety-sources-group>
         <safety-sources-group
             id="AndroidPrivacySourcesAdditional"
