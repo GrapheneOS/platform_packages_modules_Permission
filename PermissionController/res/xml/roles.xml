@@ -1664,6 +1664,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DATA_LEAK_PREVENTION"
                 featureFlag="android.app.dataleakprevention.flags.Flags.enableDataLeakPrevention" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_TASK_CONTINUITY_HANDOFF"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningTaskContinuityHandoff" />
         </permissions>
     </role>
 
