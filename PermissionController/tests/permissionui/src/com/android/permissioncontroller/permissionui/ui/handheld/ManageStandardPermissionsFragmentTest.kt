@@ -26,6 +26,8 @@ import android.permission.cts.PermissionUtils.uninstallApp
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
@@ -93,6 +95,15 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
      */
     private fun getAdditionalPermissionCount(): Int {
         waitFindObjectOrNull(By.textContains(ADDITIONAL_PERMISSIONS_LABEL)) ?: return 0
+
+        try {
+            // "Additional permissions" is at the end of the list. Force scroll to the bottom to
+            // bypass a UiScrollable bug where bottom-most items are not properly brought into view.
+            UiScrollable(UiSelector().scrollable(true)).scrollToEnd(/* maxSwipes= */ 1)
+        } catch (e: Exception) {
+            // Ignore
+        }
+
         // Sometimes the entire preference disappears while it's searching for the app count
         // (during uninstalling). Hence also return the count as 0 if count doesn't exist
         val additionalPermissionsSummary =
@@ -108,9 +119,7 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
         }
     }
 
-    private fun getUsageCountsFromUiOrZero(
-        groupLabel: CharSequence
-    ): UsageCount {
+    private fun getUsageCountsFromUiOrZero(groupLabel: CharSequence): UsageCount {
         return try {
             getUsageCountsFromUi(groupLabel)
         } catch (e: Exception) {
