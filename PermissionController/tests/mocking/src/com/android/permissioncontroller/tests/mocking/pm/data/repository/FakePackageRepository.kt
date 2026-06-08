@@ -18,17 +18,20 @@ package com.android.permissioncontroller.tests.mocking.pm.data.repository
 
 import android.graphics.drawable.Drawable
 import android.os.UserHandle
+import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
+import com.android.permissioncontroller.permission.utils.ContextCompat
 import com.android.permissioncontroller.pm.data.model.v31.PackageAttributionModel
 import com.android.permissioncontroller.pm.data.model.v31.PackageInfoModel
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 
-class FakePackageRepository(
+open class FakePackageRepository(
     private val packages: Map<String, PackageInfoModel> = emptyMap(),
     private val packageAttributions: Map<String, PackageAttributionModel> = emptyMap(),
     private val packagesAndLabels: Map<String, String> = emptyMap(),
     private val packageIcons: Map<String, Drawable> = emptyMap(),
     private val agents: List<String> = emptyList(),
     private val settingsPackageName: String? = null,
+    private val systemFeatures: Set<String> = emptySet(),
 ) : PackageRepository {
     override fun getPackageUid(packageName: String, user: UserHandle): Int = TEST_UID
 
@@ -43,6 +46,12 @@ class FakePackageRepository(
         user: UserHandle,
         flags: Int,
     ): PackageInfoModel? = packages[packageName]
+
+    override suspend fun getLightPackageInfo(
+        packageName: String,
+        user: UserHandle,
+        flags: Int,
+    ): LightPackageInfo? = packages[packageName]?.toLightPackageInfo()
 
     override suspend fun getPackageAttributionInfo(
         packageName: String,
@@ -62,6 +71,28 @@ class FakePackageRepository(
     ): List<PackageInfoModel> = packages.values.toList()
 
     override suspend fun getLauncherPackages(user: UserHandle): Set<String> = packages.keys
+
+    override fun hasSystemFeature(featureName: String): Boolean =
+        systemFeatures.contains(featureName)
+
+    private fun PackageInfoModel.toLightPackageInfo(): LightPackageInfo {
+        return LightPackageInfo(
+            packageName = packageName,
+            permissions = emptyList(),
+            requestedPermissions = requestedPermissions,
+            requestedPermissionsFlags = requestedPermissionsFlags,
+            uid = uid,
+            targetSdkVersion = targetSdkVersion,
+            isInstantApp = isInstantApp,
+            enabled = enabled,
+            appFlags = applicationFlags,
+            firstInstallTime = firstInstallTime,
+            lastUpdateTime = 0L,
+            areAttributionsUserVisible = false,
+            attributionTagsToLabels = emptyMap(),
+            deviceId = ContextCompat.DEVICE_ID_DEFAULT,
+        )
+    }
 
     companion object {
         const val TEST_UID = 100203

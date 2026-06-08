@@ -42,6 +42,10 @@ class FakeAppOpRepository(
     override fun checkOpNoThrow(op: String, uid: Int, packageName: String): Int =
         opModes.getOrDefault(op to uid, AppOpsManager.MODE_ERRORED)
 
+    override fun checkOpRawNoThrow(op: String, uid: Int, packageName: String): Int {
+        return opModes.getOrDefault(op to uid, AppOpsManager.MODE_DEFAULT)
+    }
+
     override fun setUidMode(op: String, uid: Int, mode: Int) {
         opModes.put(op to uid, mode)
         onOpChangedListeners.forEach { it.onOpChanged(op, "") }

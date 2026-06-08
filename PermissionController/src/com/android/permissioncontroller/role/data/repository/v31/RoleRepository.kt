@@ -18,7 +18,10 @@ package com.android.permissioncontroller.role.data.repository.v31
 
 import android.app.Application
 import android.app.role.RoleManager
+import android.os.UserHandle
+import com.android.permissioncontroller.permission.utils.Utils
 import kotlin.concurrent.Volatile
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -33,6 +36,9 @@ interface RoleRepository {
      */
     suspend fun getExemptedPackages(): Set<String>
 
+    /** Get package names holding a role for a specific user. */
+    suspend fun getRoleHolders(roleName: String, user: UserHandle): List<String>
+
     companion object {
         @Volatile private var instance: RoleRepository? = null
 
@@ -42,15 +48,25 @@ interface RoleRepository {
     }
 }
 
-class RoleRepositoryImpl(application: Application) : RoleRepository {
+class RoleRepositoryImpl(
+    private val application: Application,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : RoleRepository {
     private val roleManager = application.getSystemService(RoleManager::class.java)!!
 
     override suspend fun getExemptedPackages(): Set<String> =
-        withContext(Dispatchers.Default) {
+        withContext(dispatcher) {
             return@withContext buildSet {
                 add(OS_PKG)
                 addAll(EXEMPTED_ROLES.map { role -> roleManager.getRoleHolders(role) }.flatten())
             }
+        }
+
+    override suspend fun getRoleHolders(roleName: String, user: UserHandle): List<String> =
+        withContext(dispatcher) {
+            val userContext = Utils.getUserContext(application, user)
+            val userRoleManager = userContext.getSystemService(RoleManager::class.java)
+            userRoleManager?.getRoleHolders(roleName) ?: emptyList()
         }
 
     companion object {
