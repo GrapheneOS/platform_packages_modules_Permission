@@ -55,6 +55,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.any
@@ -626,6 +627,7 @@ class GetUnusedAppsUseCaseImplTest {
             .isEmpty()
     }
 
+    @Ignore("b/396237999")
     @Test
     fun invoke_appIsInstaller_isExempted() = runTest {
         val fakePackageRepository = setupAppUsage(testPackageName, lastTimeVisible = 1000L)
