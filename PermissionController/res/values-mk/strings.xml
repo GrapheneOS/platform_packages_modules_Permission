@@ -393,7 +393,7 @@
     <string name="role_dialer_request_description" msgid="6288839625724909320">"Апликацијава ќе има пристап до камерата, контактите, микрофонот, телефонот и SMS-пораките"</string>
     <string name="role_dialer_search_keywords" msgid="3324448983559188087">"бирач"</string>
     <string name="role_sms_label" msgid="8456999857547686640">"Стандардна апл. за SMS"</string>
-    <string name="role_sms_short_label" msgid="4371444488034692243">"Апликација за SMS"</string>
+    <string name="role_sms_short_label" msgid="4371444488034692243">"SMS-апликација"</string>
     <string name="role_sms_description" msgid="3424020199148153513">"Апликации што ви овозможуваат да го користите телефонскиот број за испраќање и примање кратки SMS-пораки, фотографии, видеа и друго"</string>
     <string name="role_sms_request_title" msgid="7953552109601185602">"Да се постави <xliff:g id="APP_NAME">%1$s</xliff:g> како ваша стандардна апликација за SMS?"</string>
     <string name="role_sms_request_description" msgid="2691004766132144886">"Апликацијава ќе има пристап до камерата, контактите, датотеките и аудиовизуелните содржини, микрофонот, телефонот и SMS-пораките"</string>

@@ -18,6 +18,6 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="permission_description_summary_contacts" msgid="2757597696923097587">"Apper med denne tillatelsen har tilgang til kontaktene dine og kan se listen over kontoer som kan lagre kontakter på denne enheten"</string>
     <string name="permgrouprequest_contacts" msgid="4011412821869715229">"Vil du gi &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; tilgang til kontakter og kontoer på denne enheten?"</string>
-    <string name="permgrouprequestdetail_contacts" msgid="3314989542973932720">"Denne appen kommer ikke til å ha tilgang til kontaktene dine og kan ikke se listen over kontoene dine som kan lagre kontakter"</string>
+    <string name="permgrouprequestdetail_contacts" msgid="3314989542973932720">"Denne appen får tilgang til kontaktene dine og kan se listen over kontoene dine som kan lagre kontakter"</string>
     <string name="permgrouprequest_device_aware_contacts" msgid="2668046201497840127">"Vil du gi &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; tilgang til kontakter og kontoer på &lt;b&gt;<xliff:g id="DEVICE_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
 </resources>
