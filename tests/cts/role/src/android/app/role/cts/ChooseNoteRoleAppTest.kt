@@ -21,7 +21,7 @@ import android.platform.test.rule.NotesRoleManagerRule
 import android.platform.uiautomatorhelpers.WaitUtils.ensureThat
 import android.provider.Settings
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By.text
+import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.UiAutomatorUtils2.getUiDevice
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
 import org.junit.After
@@ -56,15 +56,27 @@ class ChooseNoteRoleAppTest {
     fun chooseNoteRoleHolderApp() {
         ensureThat { rule.utils.getRoleHolderPackageName().isEmpty() }
 
-        // Scroll to "Notes app" item in Default apps screen and click on it
-        waitFindObject(text("Notes app")).click()
+        // Scroll to "Notes role label" item in Default apps screen and click on it
+        waitFindObject(By.text(NOTES_ROLE_LABEL)).click()
         // Scroll to "CtsDefaultNotesApp" item and click on it
-        waitFindObject(text("CtsDefaultNotesApp")).click()
+        waitFindObject(
+            By.clickable(true)
+                .hasDescendant(By.checkable(true))
+                .hasDescendant(By.text(NOTES_APP_LABEL))
+        ).click()
+        // Wait unitl "CtsDefaultNotesApp" is checked
+        waitFindObject(
+            By.clickable(true)
+                .hasDescendant(By.checkable(true).checked(true))
+                .hasDescendant(By.text(NOTES_APP_LABEL))
+        )
 
         assertEquals(rule.utils.getRoleHolderPackageName(), NOTES_APP_PACKAGE_NAME)
     }
 
     private companion object {
         const val NOTES_APP_PACKAGE_NAME = "com.android.cts.notesapp"
+        const val NOTES_APP_LABEL = "CtsDefaultNotesApp"
+        const val NOTES_ROLE_LABEL = "Notes app"
     }
 }
