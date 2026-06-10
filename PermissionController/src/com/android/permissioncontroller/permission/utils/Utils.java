@@ -103,6 +103,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.text.BidiFormatter;
 import androidx.core.util.Preconditions;
 
@@ -430,6 +431,16 @@ public final class Utils {
                         .createContextAsUser(user, 0));
             }
             return Preconditions.checkNotNull(sUserContexts.get(user));
+        }
+    }
+
+    /**
+     * Clears the cached user contexts for testing purposes to prevent mock leakage.
+     */
+    @VisibleForTesting
+    public static void clearUserContextsForTests() {
+        synchronized (sLock) {
+            sUserContexts.clear();
         }
     }
 

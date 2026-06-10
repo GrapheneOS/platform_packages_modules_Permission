@@ -57,6 +57,7 @@ import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.permission.service.RuntimePermissionsUpgradeController
+import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.tests.mocking.permission.data.dataRepositories
 import java.util.concurrent.CompletableFuture
 import org.junit.After
@@ -214,6 +215,7 @@ class RuntimePermissionsUpgradeControllerTest {
      */
     @Before
     fun initSystem() {
+        Utils.clearUserContextsForTests()
         initMocks(this)
 
         mockitoSession =
@@ -749,6 +751,8 @@ class RuntimePermissionsUpgradeControllerTest {
         dataRepositories.forEach { it.onLowMemory() }
 
         mockitoSession?.finishMocking()
+
+        Utils.clearUserContextsForTests()
     }
 
     private data class Permission(
