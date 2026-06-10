@@ -84,6 +84,9 @@ interface AppOpRepository {
      */
     fun checkOpNoThrow(op: String, uid: Int, packageName: String): Int
 
+    /** Check whether an application can perform an operation, raw mode. */
+    fun checkOpRawNoThrow(op: String, uid: Int, packageName: String): Int
+
     /**
      * Sets given app op in the specified mode for app ops in the UID.
      *
@@ -128,7 +131,7 @@ interface AppOpRepository {
 }
 
 class AppOpRepositoryImpl(
-    application: Application,
+    private val application: Application,
     private val permissionRepository: PermissionRepository,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AppOpRepository {
@@ -273,6 +276,10 @@ class AppOpRepositoryImpl(
 
     override fun checkOpNoThrow(op: String, uid: Int, packageName: String): Int =
         AppOpsManagerCompat.checkOpNoThrow(appOpsManager, op, uid, packageName)
+
+    override fun checkOpRawNoThrow(op: String, uid: Int, packageName: String): Int {
+        return AppOpsManagerCompat.checkOpRawNoThrow(appOpsManager, op, uid, packageName)
+    }
 
     @Suppress("MissingPermission")
     override fun setUidMode(op: String, uid: Int, mode: Int) =

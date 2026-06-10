@@ -19,7 +19,6 @@ package com.android.permissioncontroller.permission.data.repository
 import android.app.Application
 import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
-import android.content.Context
 import android.os.UserHandle
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.CoroutineDispatcher
@@ -52,7 +51,7 @@ interface UsageStatsRepository {
 }
 
 class UsageStatsRepositoryImpl(
-    private val context: Context,
+    private val application: Application,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : UsageStatsRepository {
 
@@ -65,13 +64,10 @@ class UsageStatsRepositoryImpl(
             if (Utils.isUserDisabledOrWorkProfile(user)) {
                 return@withContext null
             }
-            // In HSUM, ignore system user for usage stats because it's for unused apps.
-            if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
-                return@withContext null
-            }
             val now = System.currentTimeMillis()
             val statsManager =
-                Utils.getUserContext(context, user).getSystemService(UsageStatsManager::class.java)
+                Utils.getUserContext(application, user)
+                    .getSystemService(UsageStatsManager::class.java)
             statsManager?.queryUsageStats(interval, now - searchTimeMs, now)
         }
 }

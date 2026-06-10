@@ -278,7 +278,7 @@
     <string name="allowed_storage_scoped" msgid="5383645873719086975">"మీడియాకు మాత్రమే యాక్సెస్ అనుమతించబడినవి"</string>
     <string name="allowed_storage_full" msgid="5356699280625693530">"ఫైల్స్ అన్నింటినీ మేనేజ్ చేసేందుకు అనుమతించబడినవి"</string>
     <string name="ask_header" msgid="2633816846459944376">"ప్రతిసారి అడగాలి"</string>
-    <string name="denied_header" msgid="903209608358177654">"అనుమతించబడలేదు"</string>
+    <string name="denied_header" msgid="903209608358177654">"అనుమతి లేదు"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g>‌లో <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"అన్ని ఫైళ్లను యాక్సెస్ చేయగల మరిన్ని యాప్‌లను చూడండి"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;యాప్ పని చేస్తూనే ఉండటానికి అనుమతించండి&lt;/b&gt;&lt;br&gt;&lt;br&gt;యాప్ పని చేస్తూ ఉండటానికి, మీ లోకల్ నెట్‌వర్క్‌ను యాక్సెస్ చేయడానికి, ఈ నెట్‌వర్క్‌లోని డివైజ్‌లతో మాత్రమే కనెక్ట్ అవ్వడానికి దాన్ని అనుమతించవచ్చు.&lt;br&gt;&lt;br&gt;మీరు సమీపంలోని అన్ని డివైజ్‌లను కనుగొనడానికి, వాటికి కనెక్ట్ అవ్వడానికి మీరు అనుమతిస్తే తప్ప, ఈ యాప్ బ్లూటూత్, ఇంకా ఇతర టెక్నాలజీల ద్వారా డివైజ్‌లకు కనెక్ట్ అవ్వలేదు."</string>
@@ -744,7 +744,7 @@
     <string name="app_function_target_access_title" msgid="7415628605578155761">"ఏజెంట్ యాక్సెస్"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"ఈ యాప్‌లో సమాచారాన్ని యాక్సెస్ చేయగల, అలాగే మీ కోసం చర్యలు తీసుకోగల ఏజెంట్లు"</string>
     <string name="app_function_access_allowed_header" msgid="139473645426829908">"అనుమతించబడింది"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"అనుమతించబడలేదు"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"అనుమతి లేదు"</string>
     <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"ఎలాంటి ఏజెంట్ యాక్సెస్ అనుమతించబడలేదు"</string>
     <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"ఎలాంటి ఏజెంట్ యాక్సెస్ తిరస్కరించబడలేదు"</string>
     <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"ఎలాంటి యాప్ యాక్సెస్ అనుమతించబడలేదు"</string>
