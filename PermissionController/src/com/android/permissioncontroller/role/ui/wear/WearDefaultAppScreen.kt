@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.wear.compose.material.Text
-import com.android.permission.flags.Flags
 import com.android.permissioncontroller.role.ui.wear.model.ConfirmDialogArgs
 import com.android.permissioncontroller.wear.permission.components.ScrollableScreen
 import com.android.permissioncontroller.wear.permission.components.material3.DialogButtonContent
@@ -65,7 +64,7 @@ private fun WearDefaultAppContent(
     helper: WearDefaultAppHelper,
 ) {
     ScrollableScreen(title = helper.getTitle(), isLoading = isLoading) {
-        if (Flags.defaultAppsRecommendationEnabled() && recommendedItems.isNotEmpty()) {
+        if (recommendedItems.isNotEmpty()) {
             helper.recommendedItemTitle()?.let {
                 item { WearPermissionListSubHeader(isFirstItemInAList = true) { Text(text = it) } }
             }

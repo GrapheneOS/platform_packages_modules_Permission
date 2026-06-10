@@ -29,7 +29,6 @@ import android.text.Html;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.permissioncontroller.role.ui.RoleApplicationItem;
@@ -67,11 +66,9 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Nullable
     @Override
     public String getRecommendedApplicationsTitle(@NonNull Role role, @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()) {
-            String by = context.getString(R.string.config_recommendedAssistantsBy);
-            if (!by.isEmpty()) {
-                return context.getString(R.string.role_assistant_recommended_title, by);
-            }
+        String by = context.getString(R.string.config_recommendedAssistantsBy);
+        if (!by.isEmpty()) {
+            return context.getString(R.string.role_assistant_recommended_title, by);
         }
         return RoleUiBehavior.super.getRecommendedApplicationsTitle(role, context);
     }
@@ -80,12 +77,9 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public String getRecommendedApplicationsDescription(@NonNull Role role,
             @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()) {
-            String description =
-                    context.getString(R.string.config_recommendedAssistantsDescription);
-            if (!description.isEmpty()) {
-                return description;
-            }
+        String description = context.getString(R.string.config_recommendedAssistantsDescription);
+        if (!description.isEmpty()) {
+            return description;
         }
         return RoleUiBehavior.super.getRecommendedApplicationsDescription(role, context);
     }
@@ -94,8 +88,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public Predicate<RoleApplicationItem> getRecommendedApplicationFilter(
             @NonNull Role role, @NonNull Context context) {
-        if (Flags.defaultAppsRecommendationEnabled()
-                && getRecommendedApplicationsTitle(role, context) != null
+        if (getRecommendedApplicationsTitle(role, context) != null
                 && getRecommendedApplicationsDescription(role, context) != null) {
             List<SignedPackage> signedPackages = SignedPackage.parseList(
                     context.getResources().getString(R.string.config_recommendedAssistants));
