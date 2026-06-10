@@ -28,12 +28,10 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.role.utils.UserUtils;
 import com.android.role.controller.model.Role;
-import com.android.role.controller.util.RoleFlags;
 
 import java.util.List;
 import java.util.Objects;
@@ -85,7 +83,7 @@ public class DefaultAppListViewModel extends AndroidViewModel {
                         Transformations.map(workLiveData,
                                 new ListLiveDataFilterFunction<>(exclusivityPredicate.negate())),
                         sortFunction);
-            } else if (Flags.crossUserRoleUxBugfixEnabled() && isWorkProfile) {
+            } else if (isWorkProfile) {
                 // Show profile group exclusive roles from the profile parent (full user) in primary
                 // group when the current user (primary group) is a work profile
                 RoleListLiveData profileParentLiveData =
