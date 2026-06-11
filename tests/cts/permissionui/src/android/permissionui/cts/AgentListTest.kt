@@ -67,10 +67,10 @@ class AgentListTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showTitle() {
-        startAppFunctionAgentListActivity()
+        startAppInteractionAgentListActivity()
 
         try {
-            findView(By.descContains(APP_FUNCTION_AGENT_LIST_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_AGENT_LIST_TITLE), true)
         } finally {
             pressBack()
         }
@@ -78,10 +78,10 @@ class AgentListTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showSummary() {
-        startAppFunctionAgentListActivity()
+        startAppInteractionAgentListActivity()
 
         try {
-            findView(By.textContains(APP_FUNCTION_AGENT_LIST_SUMMARY), true)
+            findView(By.textContains(APP_INTERACTION_AGENT_LIST_SUMMARY), true)
         } finally {
             pressBack()
         }
@@ -89,7 +89,7 @@ class AgentListTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_dontShowInvalidAgent() {
-        startAppFunctionAgentListActivity()
+        startAppInteractionAgentListActivity()
 
         try {
             findView(By.textContains(AGENT_APP_LABEL), false)
@@ -101,7 +101,7 @@ class AgentListTest : BaseUsePermissionTest() {
     @Test
     fun startActivityWithIntent_showAgent() {
         installPackage(AGENT_APP_APK_PATH)
-        startAppFunctionAgentListActivity()
+        startAppInteractionAgentListActivity()
 
         try {
             findView(By.textContains(AGENT_APP_LABEL), true)
@@ -112,7 +112,7 @@ class AgentListTest : BaseUsePermissionTest() {
 
     @Test
     fun agentAppAddedAndRemoved_uiStateUpdated() {
-        startAppFunctionAgentListActivity()
+        startAppInteractionAgentListActivity()
 
         try {
             // Verify agent is not shown initially
@@ -131,7 +131,7 @@ class AgentListTest : BaseUsePermissionTest() {
     }
 
     /** Starts activity with intent [ACTION_MANAGE_APP_FUNCTION_ACCESS]. */
-    private fun startAppFunctionAgentListActivity() {
+    private fun startAppInteractionAgentListActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
@@ -145,11 +145,11 @@ class AgentListTest : BaseUsePermissionTest() {
 
     companion object {
         const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
-        const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
+        const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.agent"
         const val AGENT_APP_LABEL = "CtsAgentApp"
 
-        private const val APP_FUNCTION_AGENT_LIST_TITLE = "Agents"
-        private const val APP_FUNCTION_AGENT_LIST_SUMMARY =
+        private const val APP_INTERACTION_AGENT_LIST_TITLE = "Agents"
+        private const val APP_INTERACTION_AGENT_LIST_SUMMARY =
             "Manage access for agents on this device"
     }
 }

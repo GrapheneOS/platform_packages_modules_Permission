@@ -24,11 +24,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.domain.usecase.GetAccessRequestStateUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.UpdateAccessUseCase
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentAccessUiState
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentAccessViewModel
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentAccessUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentAccessViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository

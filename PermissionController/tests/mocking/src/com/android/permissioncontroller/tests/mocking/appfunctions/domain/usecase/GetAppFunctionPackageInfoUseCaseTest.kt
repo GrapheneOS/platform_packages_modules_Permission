@@ -24,8 +24,8 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appfunctions.domain.model.v31.AppFunctionPackageInfo
-import com.android.permissioncontroller.appfunctions.domain.usecase.GetAppFunctionPackageInfoUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
@@ -40,7 +40,7 @@ import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 // TODO(b/424004217): Update this to the correct version code
-/** Unit tests for [GetAppFunctionPackageInfoUseCaseImpl]. */
+/** Unit tests for [GetAppInteractionPackageInfoUseCaseImpl]. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
 class GetAppFunctionPackageInfoUseCaseTest {
@@ -62,9 +62,9 @@ class GetAppFunctionPackageInfoUseCaseTest {
                 .strictness(Strictness.LENIENT)
                 .startMocking()
         ExtendedMockito.doReturn(application).`when` { PermissionControllerApplication.get() }
-        whenever(application.getString(R.string.app_function_device_settings_target_title))
+        whenever(application.getString(R.string.app_interaction_device_settings_target_title))
             .thenReturn(DEVICE_SETTINGS_LABEL)
-        whenever(application.getDrawable(R.drawable.ic_appfunction_target_device_settings))
+        whenever(application.getDrawable(R.drawable.ic_app_interaction_target_device_settings))
             .thenReturn(fallbackDeviceSettingsIcon)
 
         packagesAndIcons =
@@ -81,9 +81,10 @@ class GetAppFunctionPackageInfoUseCaseTest {
 
     @Test
     fun getAppFunctionPackageInfo_returnsAppFunctionPackageInfo() = runTest {
-        val expectedPackageInfo = AppFunctionPackageInfo(TEST_PACKAGE_NAME, TEST_LABEL, packageIcon)
+        val expectedPackageInfo =
+            AppInteractionPackageInfo(TEST_PACKAGE_NAME, TEST_LABEL, packageIcon)
         val useCase =
-            GetAppFunctionPackageInfoUseCaseImpl(
+            GetAppInteractionPackageInfoUseCaseImpl(
                 FakePackageRepository(
                     packagesAndLabels = packagesAndLabels,
                     packageIcons = packagesAndIcons,
@@ -96,13 +97,13 @@ class GetAppFunctionPackageInfoUseCaseTest {
     @Test
     fun getAppFunctionPackageInfo_returnsDeviceSettingsPackageInfo() = runTest {
         val expectedPackageInfo =
-            AppFunctionPackageInfo(
+            AppInteractionPackageInfo(
                 DEVICE_SETTINGS_PACKAGE_NAME,
                 DEVICE_SETTINGS_LABEL,
                 deviceSettingsIcon,
             )
         val useCase =
-            GetAppFunctionPackageInfoUseCaseImpl(
+            GetAppInteractionPackageInfoUseCaseImpl(
                 FakePackageRepository(
                     packagesAndLabels = packagesAndLabels,
                     packageIcons = packagesAndIcons,
@@ -118,13 +119,13 @@ class GetAppFunctionPackageInfoUseCaseTest {
     fun getAppFunctionPackageInfo_getSettingsPackageNameNull_returnsDeviceSettingsPackageInfo() =
         runTest {
             val expectedPackageInfo =
-                AppFunctionPackageInfo(
+                AppInteractionPackageInfo(
                     DEVICE_SETTINGS_PACKAGE_NAME,
                     DEVICE_SETTINGS_LABEL,
                     fallbackDeviceSettingsIcon,
                 )
             val useCase =
-                GetAppFunctionPackageInfoUseCaseImpl(
+                GetAppInteractionPackageInfoUseCaseImpl(
                     FakePackageRepository(
                         packagesAndLabels = packagesAndLabels,
                         packageIcons = packagesAndIcons,
@@ -139,13 +140,13 @@ class GetAppFunctionPackageInfoUseCaseTest {
     fun getAppFunctionPackageInfo_getSettingsPackageIconNull_returnsDeviceSettingsPackageInfo() =
         runTest {
             val expectedPackageInfo =
-                AppFunctionPackageInfo(
+                AppInteractionPackageInfo(
                     DEVICE_SETTINGS_PACKAGE_NAME,
                     DEVICE_SETTINGS_LABEL,
                     fallbackDeviceSettingsIcon,
                 )
             val useCase =
-                GetAppFunctionPackageInfoUseCaseImpl(
+                GetAppInteractionPackageInfoUseCaseImpl(
                     FakePackageRepository(
                         packagesAndLabels = packagesAndLabels,
                         settingsPackageName = DEVICE_SETTINGS_PACKAGE_NAME,

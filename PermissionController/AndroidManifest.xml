@@ -334,7 +334,7 @@
                   android:canDisplayOnRemoteDevices="@bool/is_at_least_v">
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.RequestAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.RequestAccessActivity"
                   android:theme="@style/Theme.RequestAppFunctionAccessActivity.FilterTouches"
                   android:excludeFromRecents="true"
                   android:exported="true"
@@ -397,7 +397,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.v37.AgentUsageDetailsActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches"
             android:exported="false"
             android:enabled="@bool/is_at_least_v37" />
@@ -576,10 +576,10 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.AgentListActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentListActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_agent_list_title"
+            android:label="@string/app_interaction_agent_list_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
                 <action android:name="android.app.appfunctions.action.MANAGE_APP_FUNCTION_ACCESS" />
@@ -587,10 +587,10 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.AgentAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_agent_access_title"
+            android:label="@string/app_interaction_agent_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
                 <action android:name="android.app.appfunctions.action.MANAGE_AGENT_APP_FUNCTION_ACCESS" />
@@ -598,10 +598,10 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.TargetAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.TargetAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_function_target_access_title"
+            android:label="@string/app_interaction_target_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
                 <action android:name="android.app.appfunctions.action.MANAGE_TARGET_APP_FUNCTION_ACCESS" />
@@ -609,10 +609,10 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appfunctions.ui.ManageAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.ManageAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="false"
-            android:label="@string/app_function_manage_access_default_title"
+            android:label="@string/app_interaction_manage_access_default_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
         </activity>
 

@@ -2170,82 +2170,82 @@
     <!-- Text asking the user if they want to retry connecting to the paired phone -->
     <string name="wear_phone_connection_should_retry">Retry?</string>
 
-    <!-- START APP FUNCTION SETTINGS-->
+    <!-- START APP Interaction SETTINGS-->
 
-    <!-- Title for App Function Access Settings page entry point from Safety Center. Clicking on the
-     entry will navigate to App Function Access Settings page, which displays apps which implement
-     App Function agents. [CHAR LIMIT=70] -->
-    <string name="app_function_access_settings_title" description="The title of the entry for App Function Access Settings">Agents</string>
-    <!-- Summary for App Function Access Settings page entry point in Safety Center. Clicking on the
-     entry will navigate to App Function Access Settings page, which displays apps which implement
-     App Function agents. [CHAR LIMIT=130] -->
-    <string name="app_function_access_settings_summary" description="The summary of the entry for App Function Access Settings, which describes the page contents">Agents that can access info or take actions in apps</string>
+    <!-- Title for App Interaction Access Settings page entry point from Safety Center. Clicking on the
+     entry will navigate to App Interaction Access Settings page, which displays apps which implement
+     App Interaction agents. [CHAR LIMIT=70] -->
+    <string name="app_interaction_access_settings_title" description="The title of the entry for App Interaction Access Settings">Agents</string>
+    <!-- Summary for App Interaction Access Settings page entry point in Safety Center. Clicking on the
+     entry will navigate to App Interaction Access Settings page, which displays apps which implement
+     App Interaction agents. [CHAR LIMIT=130] -->
+    <string name="app_interaction_access_settings_summary" description="The summary of the entry for App Interaction Access Settings, which describes the page contents">Agents that can access info or take actions in apps</string>
 
-    <!-- Title for App Function Agent List Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_agent_list_title" description="Title for App Function Agent List Settings page">Agents</string>
-    <!-- Summary for App Function Agent List Settings page. [CHAR LIMIT=130] -->
-    <string name="app_function_agent_list_summary" description="The summary of the App Function Agent list Settings, which describes the page contents">Manage access for agents on this device</string>
-    <!-- Title when there are no agent apps available for app function agent list [CHAR LIMIT=50] -->
-    <string name="app_function_agent_list_empty_title" description="Title when there are no agent apps available for app function agent list">No agent apps available</string>
-    <!-- Summary when there are no agent apps available for app function agent list [CHAR LIMIT=130] -->
-    <string name="app_function_agent_list_empty_summary" description="Title when there are no agent apps available for app function agent list">Install an agent app on your device to enable this feature</string>
+    <!-- Title for App Interaction Agent List Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_agent_list_title" description="Title for App Interaction Agent List Settings page">Agents</string>
+    <!-- Summary for App Interaction Agent List Settings page. [CHAR LIMIT=130] -->
+    <string name="app_interaction_agent_list_summary" description="The summary of the App Interaction Agent list Settings, which describes the page contents">Manage access for agents on this device</string>
+    <!-- Title when there are no agent apps available for app interaction agent list [CHAR LIMIT=50] -->
+    <string name="app_interaction_agent_list_empty_title" description="Title when there are no agent apps available for app interaction agent list">No agent apps available</string>
+    <!-- Summary when there are no agent apps available for app interaction agent list [CHAR LIMIT=130] -->
+    <string name="app_interaction_agent_list_empty_summary" description="Title when there are no agent apps available for app interaction agent list">Install an agent app on your device to enable this feature</string>
 
-    <!-- Title for App Function Agent Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_agent_access_title" description="Title for App Function Agent List Settings page">App access</string>
-    <!-- Summary for App Function Agent Access Settings page. [CHAR LIMIT=130] -->
-    <string name="app_function_agent_access_summary" description="The summary of the App Function Agent Access Settings, which describes the page contents">Apps and settings this agent can access to get info and take actions for you</string>
-    <!-- Label when there are no apps available for app function target list [CHAR LIMIT=30] -->
-    <string name="app_function_agent_access_app_targets_empty_title" description="Label when there are no target apps available for app function agent access">No apps are available for <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> access</string>
+    <!-- Title for App Interaction Agent Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_agent_access_title" description="Title for App Interaction Agent List Settings page">App access</string>
+    <!-- Summary for App Interaction Agent Access Settings page. [CHAR LIMIT=130] -->
+    <string name="app_interaction_agent_access_summary" description="The summary of the App Interaction Agent Access Settings, which describes the page contents">Apps and settings this agent can access to get info and take actions for you</string>
+    <!-- Label when there are no apps available for app interaction target list [CHAR LIMIT=30] -->
+    <string name="app_interaction_agent_access_app_targets_empty_title" description="Label when there are no target apps available for app interaction agent access">No apps are available for <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> access</string>
     <!-- Category title for system apps list section of Agent Access Settings page [CHAR LIMIT=30] -->
-    <string name="app_function_agent_access_system_targets_category_title" description="Category title for system apps list section of Agent Access Settings page">System</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" description="Category title for system apps list section of Agent Access Settings page">System</string>
     <!-- Category title for target apps list section of Agent Access Settings page [CHAR LIMIT=30] -->
-    <string name="app_function_agent_access_app_targets_category_title" description="Category title for target apps list section of Agent Access Settings page">Apps</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" description="Category title for target apps list section of Agent Access Settings page">Apps</string>
 
-    <!-- Title for App Function Target Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_target_access_title">Agent access</string>
-    <!-- Summary for App Function Target Access Settings page. [CHAR LIMIT=130] -->
-    <string name="app_function_target_access_summary" description="The summary of the App Function Target Access Settings, which describes the page contents">Agents that can access info and take actions for you in this app</string>
+    <!-- Title for App Interaction Target Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_target_access_title">Agent access</string>
+    <!-- Summary for App Interaction Target Access Settings page. [CHAR LIMIT=130] -->
+    <string name="app_interaction_target_access_summary" description="The summary of the App Interaction Target Access Settings, which describes the page contents">Agents that can access info and take actions for you in this app</string>
 
-    <!-- Header for allowed app function agent access of target [CHAR LIMIT=40] -->
-    <string name="app_function_access_allowed_header">Allowed</string>
-    <!-- Header for denied app function agent access of target [CHAR LIMIT=40] -->
-    <string name="app_function_access_denied_header">Not allowed</string>
+    <!-- Header for allowed app interaction agent access of target [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_allowed_header">Allowed</string>
+    <!-- Header for denied app interaction agent access of target [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_denied_header">Not allowed</string>
     <!-- Label when there are no allowed agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_function_agent_access_none_allowed_title">No agent accesses allowed</string>
+    <string name="app_interaction_agent_access_none_allowed_title">No agent accesses allowed</string>
     <!-- Label when there are no denied agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_function_agent_access_none_denied_title">No agent accesses denied</string>
+    <string name="app_interaction_agent_access_none_denied_title">No agent accesses denied</string>
     <!-- Label when there are no allowed agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_function_target_access_none_allowed_title">No app accesses allowed</string>
+    <string name="app_interaction_target_access_none_allowed_title">No app accesses allowed</string>
     <!-- Label when there are no denied agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_function_target_access_none_denied_title">No app accesses denied</string>
+    <string name="app_interaction_target_access_none_denied_title">No app accesses denied</string>
 
-    <!-- Default Title for App Function Manage Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_manage_access_default_title">Access to app</string>
-    <!-- Title for App Function Manage Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_manage_access_title">Access to <xliff:g id="target_app_name" example="Example Target App">%1$s</xliff:g></string>
-    <!-- Allow/Deny group title for App Function Manage Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_function_manage_access_radiobutton_group_title"><xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> access to <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g></string>
-    <!-- Label for the allow button for App Function Manage Access Settings page. [CHAR LIMIT=15]  -->
-    <string name="manage_app_function_access_allow">Allow</string>
-    <!-- Label for the deny button for rApp Function Manage Access Settings page. [CHAR LIMIT=15]  -->
-    <string name="manage_app_function_access_dont_allow">Don\u2019t allow</string>
+    <!-- Default Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_manage_access_default_title">Access to app</string>
+    <!-- Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_manage_access_title">Access to <xliff:g id="target_app_name" example="Example Target App">%1$s</xliff:g></string>
+    <!-- Allow/Deny group title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_manage_access_radiobutton_group_title"><xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> access to <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g></string>
+    <!-- Label for the allow button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="manage_app_interaction_access_allow">Allow</string>
+    <!-- Label for the deny button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="manage_app_interaction_access_dont_allow">Don\u2019t allow</string>
 
     <!-- Device settings target title [CHAR LIMIT=30] -->
-    <string name="app_function_device_settings_target_title" description="Target app title used for Device Settings">Device Settings</string>
-    <!-- END APP FUNCTION SETTINGS -->
+    <string name="app_interaction_device_settings_target_title" description="Target app title used for Device Settings">Device Settings</string>
+    <!-- END APP INTERACTION SETTINGS -->
 
-    <!-- START REQUEST APP FUNCTION DIALOG -->
+    <!-- START REQUEST APP INTERACTION DIALOG -->
 
-    <!-- Label for the title of request app function access dialog [CHAR LIMIT=20]-->
-    <string name="request_app_function_access_dialog_title">Allow <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> to be an agent for <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g>?</string>
-    <!-- Label for the description of request app function access dialog [CHAR LIMIT=20]-->
-    <string name="request_app_function_access_dialog_description">This agent will be able to access <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> to get info and take actions for you</string>
-    <!-- Label for the allow button for request app function dialog. [CHAR LIMIT=15]  -->
-    <string name="request_app_function_dialog_button_allow">Allow</string>
-    <!-- Label for the deny button for request app function dialog. [CHAR LIMIT=15]  -->
-    <string name="request_app_function_dialog_button_dont_allow">Don\u2019t allow</string>
+    <!-- Label for the title of request app interaction access dialog [CHAR LIMIT=20]-->
+    <string name="request_app_interaction_access_dialog_title">Allow <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> to be an agent for <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g>?</string>
+    <!-- Label for the description of request app interaction access dialog [CHAR LIMIT=20]-->
+    <string name="request_app_interaction_access_dialog_description">This agent will be able to access <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> to get info and take actions for you</string>
+    <!-- Label for the allow button for request app interaction dialog. [CHAR LIMIT=15]  -->
+    <string name="request_app_interaction_dialog_button_allow">Allow</string>
+    <!-- Label for the deny button for request app interaction dialog. [CHAR LIMIT=15]  -->
+    <string name="request_app_interaction_dialog_button_dont_allow">Don\u2019t allow</string>
 
-    <!-- END REQUEST APP FUNCTION DIALOG -->
+    <!-- END REQUEST APP INTERACTION DIALOG -->
 
     <!-- START REQUEST READ SCREEN CONTEXT DIALOG -->
 

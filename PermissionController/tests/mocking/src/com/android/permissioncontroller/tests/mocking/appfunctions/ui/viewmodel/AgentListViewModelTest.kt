@@ -22,9 +22,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentListUiState
-import com.android.permissioncontroller.appfunctions.ui.viewmodel.AgentListViewModel
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue

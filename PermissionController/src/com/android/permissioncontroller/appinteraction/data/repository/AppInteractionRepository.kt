@@ -27,7 +27,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.UserHandle
 import android.permission.flags.Flags
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AccessHistory
+import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
 import java.util.concurrent.Executor
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.CoroutineDispatcher

@@ -35,11 +35,11 @@ import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.PermissionControllerApplication
-import com.android.permissioncontroller.appfunctions.domain.usecase.GetAppFunctionPackageInfoUseCaseImpl
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAgentUsageUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v31.GetAppFunctionPackageInfoUseCase
-import com.android.permissioncontroller.appfunctions.domain.usecase.v37.GetAgentUsageUseCaseImpl
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AccessHistory
+import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
 import com.android.permissioncontroller.appops.data.model.v31.PackageAppOpUsageModel
 import com.android.permissioncontroller.appops.data.model.v31.PackageAppOpUsageModel.AppOpUsageModel
 import com.android.permissioncontroller.flags.Flags
@@ -406,7 +406,7 @@ class PermissionUsageViewModelTest {
     private fun TestScope.getViewModel(
         permissionUsageUseCase: GetPermissionGroupUsageUseCase = getPermissionGroupUsageUseCase(),
         appFunctionAgentUsageUseCase: GetAgentUsageUseCase = getAppFunctionAgentUsageUseCase(),
-        appFunctionPackageInfoUseCase: GetAppFunctionPackageInfoUseCase =
+        appFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase =
             getAppFunctionPackageInfoUseCase(),
         savedStateHandle: SavedStateHandle = SavedStateHandle(emptyMap()),
     ): PermissionUsageViewModel {
@@ -460,9 +460,9 @@ class PermissionUsageViewModelTest {
         return GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
     }
 
-    private fun getAppFunctionPackageInfoUseCase(): GetAppFunctionPackageInfoUseCase {
+    private fun getAppFunctionPackageInfoUseCase(): GetAppInteractionPackageInfoUseCase {
         val packageRepository = FakePackageRepository(packageInfos)
-        return GetAppFunctionPackageInfoUseCaseImpl(packageRepository)
+        return GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
     }
 
     private fun getPackageInfoModel(
