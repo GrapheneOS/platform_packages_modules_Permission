@@ -310,6 +310,14 @@ public final class RoleManager {
     @SystemApi
     public static final String ROLE_WATCH_FACE = "android.app.role.WATCH_FACE";
 
+    /**
+     * The name of the registered app store role.
+     * This role is managed from {@link android.content.pm.PackageManager} when a registered app
+     * store is installed or updated.
+     */
+    @FlaggedApi(android.permission.flags.Flags.FLAG_REGISTERED_APP_STORE)
+    public static final String ROLE_REGISTERED_APP_STORE = "android.app.role.REGISTERED_APP_STORE";
+
     @NonNull
     private final Context mContext;
 
