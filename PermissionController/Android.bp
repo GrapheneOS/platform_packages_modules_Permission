@@ -34,24 +34,15 @@ license {
     ],
 }
 
-genrule {
-    name: "statslog-permissioncontroller-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module permissioncontroller" +
-        " --javaPackage com.android.permissioncontroller" +
-        " --javaClass PermissionControllerStatsLog --minApiLevel 30",
-    out: ["com/android/permissioncontroller/PermissionControllerStatsLog.java"],
-}
-
-java_library {
+java_stats_log_library {
     name: "permissioncontroller-statsd",
+    module_name: "permissioncontroller",
+    package_name: "com.android.permissioncontroller",
+    class_name: "PermissionControllerStatsLog",
     sdk_version: "system_current",
     min_sdk_version: "30",
     apex_available: [
         "com.android.permission",
-    ],
-    srcs: [
-        ":statslog-permissioncontroller-java-gen",
     ],
 }
 
