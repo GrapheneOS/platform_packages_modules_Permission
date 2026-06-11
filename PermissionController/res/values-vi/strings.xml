@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Quyền truy cập khi ở nền sau đã bật theo chính sách"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Quyền truy cập khi ở nền trước đã bật theo chính sách"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Do quản trị viên kiểm soát"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Quản trị viên đã tắt quyền truy cập khi ở nền sau"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Quản trị viên đã bật quyền truy cập khi ở nền sau"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Quản trị viên đã bật quyền truy cập khi ở nền trước"</string>

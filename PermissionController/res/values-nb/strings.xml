@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Tilgang i bakgrunnen er slått på pga. retningslinjene"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Tilgang i forgrunnen er slått på pga. retningslinjene"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kontrollert av administratoren"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Administratoren har slått av tilgang i bakgrunnen"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Administratoren har slått på tilgang i bakgrunnen"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Administratoren har slått på tilgang i forgrunnen"</string>
