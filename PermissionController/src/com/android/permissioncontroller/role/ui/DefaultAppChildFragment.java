@@ -48,7 +48,6 @@ import androidx.preference.SwitchPreferenceCompat;
 import androidx.preference.TwoStatePreference;
 
 import com.android.modules.utils.build.SdkLevel;
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
@@ -204,14 +203,12 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preferenceScreen = preferenceManager.createPreferenceScreen(context);
             preferenceFragment.setPreferenceScreen(preferenceScreen);
         } else {
-            if (Flags.defaultAppsRecommendationEnabled()) {
-                oldRecommendedPreferenceCategory =
-                        preferenceScreen.findPreference(PREFERENCE_KEY_RECOMMENDED_CATEGORY);
-                clearPreferenceCategory(oldRecommendedPreferenceCategory, oldPreferences);
-                oldOthersPreferenceCategory =
-                        preferenceScreen.findPreference(PREFERENCE_KEY_OTHERS_CATEGORY);
-                clearPreferenceCategory(oldOthersPreferenceCategory, oldPreferences);
-            }
+            oldRecommendedPreferenceCategory =
+                    preferenceScreen.findPreference(PREFERENCE_KEY_RECOMMENDED_CATEGORY);
+            clearPreferenceCategory(oldRecommendedPreferenceCategory, oldPreferences);
+            oldOthersPreferenceCategory =
+                    preferenceScreen.findPreference(PREFERENCE_KEY_OTHERS_CATEGORY);
+            clearPreferenceCategory(oldOthersPreferenceCategory, oldPreferences);
             if (isAssistSettingsPrivacyImprovementsEnabled()) {
                 oldSettingsPreferenceCategory =
                         preferenceScreen.findPreference(PREFERENCE_KEY_SETTINGS_CATEGORY);
@@ -220,7 +217,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             clearPreferences(preferenceScreen, oldPreferences);
         }
 
-        if (Flags.defaultAppsRecommendationEnabled() && !recommendedApplicationItems.isEmpty()) {
+        if (!recommendedApplicationItems.isEmpty()) {
             addApplicationPreferenceCategory(oldRecommendedPreferenceCategory, true,
                     preferenceScreen, false, recommendedApplicationItems, oldPreferences, context);
             if (mRole.shouldShowNone() || !otherApplicationItems.isEmpty()) {
