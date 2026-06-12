@@ -48,7 +48,6 @@ internal class SafetyBrandChipPreference(context: Context, attrs: AttributeSet) 
         SafetyCenterTouchTarget.configureSize(
             brandChipButton,
             R.dimen.sc_icon_button_touch_target_size,
-            useWidthHeightFix = true,
         )
     }
 

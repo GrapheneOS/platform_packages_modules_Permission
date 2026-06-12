@@ -22,7 +22,6 @@ import android.view.TouchDelegate
 import android.view.View
 import androidx.annotation.DimenRes
 import androidx.annotation.RequiresApi
-import com.android.permission.flags.Flags
 
 /** Class to configure touch targets for Safety Center. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -35,41 +34,7 @@ object SafetyCenterTouchTarget {
      */
     @JvmStatic
     fun configureSize(view: View, @DimenRes minTouchTargetSizeResource: Int) {
-        configureSize(view, minTouchTargetSizeResource, useWidthHeightFix = false)
-    }
-
-    @JvmStatic
-    fun configureSize(
-        view: View,
-        @DimenRes minTouchTargetSizeResource: Int,
-        useWidthHeightFix: Boolean,
-    ) {
-        if (useWidthHeightFix || Flags.fixSafetyCenterTouchTarget()) {
-            configureSizeUsingBothWidthAndHeight(view, minTouchTargetSizeResource)
-        } else {
-            configureSizeUsingWidthOnly(view, minTouchTargetSizeResource)
-        }
-    }
-
-    private fun configureSizeUsingWidthOnly(view: View, @DimenRes minTouchTargetSizeResource: Int) {
-        val parent = view.parent as View
-        val res = view.context.resources
-        val minTouchTargetSize = res.getDimensionPixelSize(minTouchTargetSizeResource)
-
-        // Defer getHitRect so that it's called after the parent's children are laid out.
-        parent.post {
-            val hitRect = Rect()
-            view.getHitRect(hitRect)
-            val currentTouchTargetWidth = hitRect.width()
-            if (currentTouchTargetWidth < minTouchTargetSize) {
-                // Divide width difference by two to get adjustment
-                val adjustInsetBy = (minTouchTargetSize - currentTouchTargetWidth) / 2
-
-                // Inset adjustment is applied to top, bottom, left, right
-                hitRect.inset(-adjustInsetBy, -adjustInsetBy)
-                parent.touchDelegate = TouchDelegate(hitRect, view)
-            }
-        }
+        configureSizeUsingBothWidthAndHeight(view, minTouchTargetSizeResource)
     }
 
     private fun configureSizeUsingBothWidthAndHeight(
