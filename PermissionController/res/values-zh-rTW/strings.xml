@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"已根據政策啟用背景存取權"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"已根據政策啟用前景存取權"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"由管理員控管"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"管理員已停用背景存取權"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"管理員已啟用背景存取權"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"管理員已啟用前景存取權"</string>
