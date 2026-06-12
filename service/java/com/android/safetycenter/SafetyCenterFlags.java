@@ -267,14 +267,7 @@ public final class SafetyCenterFlags {
      */
     public static ArraySet<String> getNotificationsAllowedSourceIds() {
         ArraySet<String> sources = getNotificationsAllowedSourceIdsFlag();
-        // This is a hack to update the flag value via mainline update. Reasons why we can't do this
-        // via:
-        // remote flag update - these are generally avoided and considered risky
-        // XML config - it would break GTS tests for OEMs that have a separate config copy
-        // default flag value - it would also require a remote flag update
-        if (Flags.odadNotificationsSupported()) {
-            sources.addAll(sAllowedNotificationSources);
-        }
+        sources.addAll(sAllowedNotificationSources);
         if (SdkLevel.isAtLeastU()) {
             sources.addAll(sAllowedNotificationSourcesUPlus);
         }
