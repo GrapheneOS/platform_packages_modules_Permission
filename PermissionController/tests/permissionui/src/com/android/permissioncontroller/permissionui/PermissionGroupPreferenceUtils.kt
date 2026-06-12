@@ -17,6 +17,8 @@
 package com.android.permissioncontroller.permissionui
 
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiScrollable
+import androidx.test.uiautomator.UiSelector
 import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
 
@@ -29,6 +31,14 @@ private const val SUMMARY_TEXT = "apps allowed"
  * @return usage counts for the group of the permission
  */
 fun getUsageCountsFromUi(groupLabel: CharSequence): UsageCount {
+    try {
+        // Scroll into view to ensure the item is fully visible on the screen.
+        UiScrollable(UiSelector().scrollable(true))
+            .scrollIntoView(UiSelector().text(groupLabel.toString()))
+    } catch (e: Exception) {
+        // Ignore
+    }
+
     // Wear times out before checking the entire list of groups with default timeout
     waitFindObject(By.text(groupLabel.toString()), 60000)
 

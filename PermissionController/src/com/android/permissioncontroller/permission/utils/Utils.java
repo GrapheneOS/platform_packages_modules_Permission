@@ -103,6 +103,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.text.BidiFormatter;
 import androidx.core.util.Preconditions;
 
@@ -430,6 +431,16 @@ public final class Utils {
                         .createContextAsUser(user, 0));
             }
             return Preconditions.checkNotNull(sUserContexts.get(user));
+        }
+    }
+
+    /**
+     * Clears the cached user contexts for testing purposes to prevent mock leakage.
+     */
+    @VisibleForTesting
+    public static void clearUserContextsForTests() {
+        synchronized (sLock) {
+            sUserContexts.clear();
         }
     }
 
@@ -1817,5 +1828,21 @@ public final class Utils {
                 && Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
                 && com.android.permissioncontroller.flags.Flags
                         .permissionSettingsHsuAppManagement();
+    }
+
+    /**
+     * Check whether the given user is HSU and the current user is non-admin under
+     * HSU App Management.
+     *
+     * @param context the context
+     * @param user the user handle of the app
+     * @return whether the user is HSU and the current user is non-admin
+     */
+    public static boolean isHsuAndNonAdminUser(@NonNull Context context, @NonNull UserHandle user) {
+        if (!isHsuAppManagementEnabled() || !isHeadlessSystemUser(user)) {
+            return false;
+        }
+        UserManager userManager = context.getSystemService(UserManager.class);
+        return userManager != null && !userManager.isAdminUser();
     }
 }

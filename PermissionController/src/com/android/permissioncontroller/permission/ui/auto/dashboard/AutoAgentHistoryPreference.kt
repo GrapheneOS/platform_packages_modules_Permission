@@ -22,7 +22,7 @@ import android.os.Build
 import android.text.format.DateFormat
 import androidx.annotation.RequiresApi
 import com.android.car.ui.preference.CarUiPreference
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AgentTimelineItem
+import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
 import com.android.permissioncontroller.permission.utils.KotlinUtils
 
 /** Preference that displays an agent usage for an app. */

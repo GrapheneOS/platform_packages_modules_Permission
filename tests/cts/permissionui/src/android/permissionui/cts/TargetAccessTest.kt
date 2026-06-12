@@ -36,7 +36,7 @@ import org.junit.Rule
 import org.junit.Test
 
 // TODO(b/424004217): Update this to the correct version code
-/** Tests the UI that displays the app function agents list. */
+/** Tests the UI that displays the app interaction agents list. */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
 @RequiresFlagsEnabled(
     Flags.FLAG_APP_FUNCTION_ACCESS_API_ENABLED,
@@ -67,12 +67,12 @@ class TargetAccessTest : BaseUsePermissionTest() {
         installPackage(AGENT_APP_APK_PATH)
         installPackage(TARGET_APP_APK_PATH)
 
-        setAppFunctionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
     }
 
     @After
     fun cleanup() {
-        setAppFunctionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
 
         uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
         uninstallPackage(TARGET_APP_PACKAGE_NAME, requireSuccess = false)
@@ -80,10 +80,10 @@ class TargetAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showTitle() {
-        startAppFunctionTargetAccessActivity()
+        startAppInteractionTargetAccessActivity()
 
         try {
-            findView(By.descContains(APP_FUNCTION_TARGET_ACCESS_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_TARGET_ACCESS_TITLE), true)
         } finally {
             pressBack()
         }
@@ -91,7 +91,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showTargetAppLabel() {
-        startAppFunctionTargetAccessActivity()
+        startAppInteractionTargetAccessActivity()
 
         try {
             findView(By.textContains(TARGET_APP_LABEL), true)
@@ -102,10 +102,10 @@ class TargetAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_showSummary() {
-        startAppFunctionTargetAccessActivity()
+        startAppInteractionTargetAccessActivity()
 
         try {
-            findView(By.textContains(APP_FUNCTION_TARGET_ACCESS_SUMMARY), true)
+            findView(By.textContains(APP_INTERACTION_TARGET_ACCESS_SUMMARY), true)
         } finally {
             pressBack()
         }
@@ -113,14 +113,14 @@ class TargetAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun clickAgentApp_startsManageAccess() {
-        startAppFunctionTargetAccessActivity()
+        startAppInteractionTargetAccessActivity()
 
         // Trigger grant/revoke access from setting entry
         try {
             doAndWaitForWindowTransition { click(By.textContains(AGENT_APP_LABEL)) }
 
             // Manage Access title in collapsing toolbar requires descContains
-            findView(By.descContains(APP_FUNCTION_MANAGE_ACCESS_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_MANAGE_ACCESS_TITLE), true)
         } finally {
             pressBack()
             pressBack()
@@ -129,7 +129,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
 
     @Test
     fun agentAppAddedAndRemoved_uiStateUpdated() {
-        startAppFunctionTargetAccessActivity()
+        startAppInteractionTargetAccessActivity()
 
         try {
             // Verify agent is shown initially
@@ -148,7 +148,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
     }
 
     /** Starts activity with intent [ACTION_MANAGE_TARGET_APP_FUNCTION_ACCESS]. */
-    private fun startAppFunctionTargetAccessActivity() {
+    private fun startAppInteractionTargetAccessActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
@@ -161,7 +161,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
         }
     }
 
-    private fun setAppFunctionFlags(
+    private fun setAppInteractionFlags(
         flags: Int,
         agentPackageName: String,
         targetPackageName: String,
@@ -177,15 +177,15 @@ class TargetAccessTest : BaseUsePermissionTest() {
     companion object {
         private const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
         private const val TARGET_APP_APK_PATH = "$APK_DIRECTORY/CtsTargetApp.apk"
-        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
-        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.target"
+        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.agent"
+        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.target"
         private const val AGENT_APP_LABEL = "CtsAgentApp"
         private const val TARGET_APP_LABEL = "CtsTargetApp"
 
-        private const val APP_FUNCTION_TARGET_ACCESS_TITLE = "Agent access"
-        private const val APP_FUNCTION_TARGET_ACCESS_SUMMARY =
+        private const val APP_INTERACTION_TARGET_ACCESS_TITLE = "Agent access"
+        private const val APP_INTERACTION_TARGET_ACCESS_SUMMARY =
             "Agents that can access info and take actions for you in this app"
 
-        private const val APP_FUNCTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
+        private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
     }
 }

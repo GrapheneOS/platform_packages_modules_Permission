@@ -26,7 +26,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.UserHandle
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.model.v37.AccessHistory
+import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
 import java.util.concurrent.Executor
 
 class FakeAppInteractionRepository(

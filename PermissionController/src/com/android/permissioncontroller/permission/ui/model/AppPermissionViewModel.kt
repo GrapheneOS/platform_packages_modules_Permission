@@ -489,6 +489,7 @@ class AppPermissionViewModel(
                 }
 
                 val admin = RestrictedLockUtils.getProfileOrDeviceOwner(app, user)
+                val isHsuAndNonAdminUser = Utils.isHsuAndNonAdminUser(app, user)
 
                 val allowedState = ButtonState()
                 val allowedAlwaysState = ButtonState()
@@ -525,7 +526,16 @@ class AppPermissionViewModel(
                     askOneTimeState.isChecked = group.foreground.isGranted && group.isOneTime
                     askOneTimeState.isShown = askOneTimeState.isChecked
                     deniedState.isChecked = !group.foreground.isGranted && !group.isOneTime
-                    if (
+                    if (isHsuAndNonAdminUser) {
+                        allowedAlwaysState.isEnabled = false
+                        allowedForegroundState.isEnabled = false
+                        askState.isEnabled = false
+                        askOneTimeState.isEnabled = false
+                        deniedState.isEnabled = false
+                        deniedForegroundState.isEnabled = false
+                        detailResIdLiveData.value =
+                            R.string.permission_summary_disabled_hsu_non_admin_user to null
+                    } else if (
                         applyFixToForegroundBackground(
                             group,
                             group.foreground.isSystemFixed,
@@ -571,7 +581,13 @@ class AppPermissionViewModel(
                     deniedState.isChecked = !group.isGranted
                     selectState.isChecked = isPartialStorageGrant(group)
                     allowedState.isChecked = group.isGranted && !isPartialStorageGrant(group)
-                    if (group.foreground.isPolicyFixed || group.foreground.isSystemFixed) {
+                    if (isHsuAndNonAdminUser) {
+                        allowedState.isEnabled = false
+                        selectState.isEnabled = false
+                        deniedState.isEnabled = false
+                        detailResIdLiveData.value =
+                            R.string.permission_summary_disabled_hsu_non_admin_user to null
+                    } else if (group.foreground.isPolicyFixed || group.foreground.isSystemFixed) {
                         allowedState.isEnabled = false
                         selectState.isEnabled = false
                         deniedState.isEnabled = false
@@ -610,8 +626,17 @@ class AppPermissionViewModel(
                         allowedState.isEnabled = false
                         allowedForCompatibilityState.isEnabled = false
                     }
-                    if (group.foreground.isPolicyFixed || group.foreground.isSystemFixed) {
+                    if (isHsuAndNonAdminUser) {
                         allowedState.isEnabled = false
+                        allowedForCompatibilityState.isEnabled = false
+                        askState.isEnabled = false
+                        askOneTimeState.isEnabled = false
+                        deniedState.isEnabled = false
+                        detailResIdLiveData.value =
+                            R.string.permission_summary_disabled_hsu_non_admin_user to null
+                    } else if (group.foreground.isPolicyFixed || group.foreground.isSystemFixed) {
+                        allowedState.isEnabled = false
+                        allowedForCompatibilityState.isEnabled = false
                         askState.isEnabled = false
                         deniedState.isEnabled = false
                         showAdminSupportLiveData.value = admin
@@ -670,7 +695,11 @@ class AppPermissionViewModel(
                 if (shouldShowLocationAccuracy == true && !deniedState.isChecked) {
                     locationAccuracyState.isShown = true
                 }
-                if (group.foreground.isSystemFixed || group.foreground.isPolicyFixed) {
+                if (
+                    group.foreground.isSystemFixed ||
+                        group.foreground.isPolicyFixed ||
+                        isHsuAndNonAdminUser
+                ) {
                     locationAccuracyState.isEnabled = false
                 }
 

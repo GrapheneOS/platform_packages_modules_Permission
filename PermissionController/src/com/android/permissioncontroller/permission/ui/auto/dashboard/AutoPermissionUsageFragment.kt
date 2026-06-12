@@ -32,7 +32,7 @@ import com.android.permissioncontroller.PermissionControllerStatsLog
 import com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_USAGE_FRAGMENT_INTERACTION
 import com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_USAGE_FRAGMENT_INTERACTION__ACTION__SHOW_SYSTEM_CLICKED
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appfunctions.ui.v37.AgentUsageDetailsActivity
+import com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment
 import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permission.ui.model.v31.PermissionUsageControlPreferenceUtils
