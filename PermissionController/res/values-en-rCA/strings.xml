@@ -103,6 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Background access enabled by policy"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Foreground access enabled by policy"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Controlled by admin"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Permissions managed by an admin user"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Background access disabled by admin"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Background access enabled by admin"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Foreground access enabled by admin"</string>

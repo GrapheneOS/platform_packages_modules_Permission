@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"L\'accès en arrière-plan est activé par la politique"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"L\'accès en avant-plan est activé par la politique"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Contrôlée par l\'administrateur"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"L\'accès en arrière-plan est désactivé par l\'administrateur"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"L\'accès en arrière-plan est activé par l\'administrateur"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"L\'accès en avant-plan est activé par l\'administrateur"</string>
@@ -744,7 +746,7 @@
     <string name="app_function_target_access_title" msgid="7415628605578155761">"Accès de l\'agent"</string>
     <string name="app_function_target_access_summary" msgid="6099120829640806490">"Les agents qui peuvent accéder à des informations et effectuer des actions pour vous dans cette appli"</string>
     <string name="app_function_access_allowed_header" msgid="139473645426829908">"Autorisé"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Non autorisé"</string>
+    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Non autorisée"</string>
     <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Aucun accès d\'agent autorisé"</string>
     <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Aucun accès d\'agent refusé"</string>
     <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Aucun accès aux applis autorisé"</string>

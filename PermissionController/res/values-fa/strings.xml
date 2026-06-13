@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"دسترسی به پس‌زمینه به‌موجب خط‌مشی فعال شد"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"دسترسی به پیش‌زمینه به‌موجب خط‌مشی فعال شد"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"توسط سرپرست سیستم کنترل می‌شود"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"دسترسی به پس‌زمینه توسط سرپرست غیرفعال شد"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"دسترسی به پس‌زمینه توسط سرپرست فعال شد"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"دسترسی به پیش‌زمینه توسط سرپرست فعال شد"</string>
@@ -375,8 +377,8 @@
     <string name="settings" msgid="5409109923158713323">"تنظیمات"</string>
     <string name="accessibility_service_dialog_title_single" msgid="7956432823014102366">"<xliff:g id="SERVICE_NAME">%s</xliff:g> سرویس به دستگاه شما دسترسی کامل دارند"</string>
     <string name="accessibility_service_dialog_title_multiple" msgid="5527879210683548175">"<xliff:g id="NUM_SERVICES">%s</xliff:g> برنامه دسترس‌پذیری به دستگاه شما دسترسی کامل دارند"</string>
-    <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"<xliff:g id="SERVICE_NAME">%s</xliff:g> می‌تواند صفحه، کنش‌ها و ورودی‌های شما را ببیند، کنش‌هایی را انجام دهد و نمایشگر را کنترل کند."</string>
-    <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"این برنامه‌ها می‌توانند صفحه، کنش‌ها و ورودی‌های شما را ببینند، کنش‌هایی انجام دهند، و نمایشگر را کنترل کنند."</string>
+    <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"‫<xliff:g id="SERVICE_NAME">%s</xliff:g> می‌تواند صفحه، کنش‌ها، و ورودی‌های شما را ببیند، کنش‌هایی را انجام دهد، و نمایشگر را کنترل کند."</string>
+    <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"این برنامه‌ها می‌توانند صفحه، کنش‌ها، و ورودی‌های شما را ببینند، کنش‌هایی را انجام دهند، و نمایشگر را کنترل کنند."</string>
     <string name="role_assistant_label" msgid="4727586018198208128">"برنامه دستیار دیجیتال پیش‌فرض"</string>
     <string name="role_assistant_short_label" msgid="3369003713187703399">"برنامه دستیار دیجیتال"</string>
     <string name="role_assistant_description" msgid="6622458130459922952">"برنامه‌های همیار می‌توانند براساس اطلاعات موجود در صفحه‌ای که در آن هستید، کمکتان کنند. برخی برنامه‌ها از هر دو سرویس راه‌انداز و ورودی صوتی پشتیبانی می‌کنند تا کمک یکپارچه‌ای ارائه دهند."</string>

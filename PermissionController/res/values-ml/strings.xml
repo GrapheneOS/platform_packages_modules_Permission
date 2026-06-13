@@ -103,6 +103,8 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"നയം അനുസരിച്ച് പശ്ചാത്തല ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കി"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"നയം അനുസരിച്ച് പൂർവ്വതല ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കി"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"അഡ്‌മിൻ നിയന്ത്രിക്കുന്നത്"</string>
+    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
+    <skip />
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"പശ്ചാത്തല ആക്‌സസ് അഡ്‌മിൻ പ്രവർത്തനരഹിതമാക്കി"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"പശ്ചാത്തല ആക്‌സസ് അഡ്‌മിൻ പ്രവർത്തനക്ഷമമാക്കി"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"പൂർവ്വതല ആക്‌സസ് അഡ്‌മിൻ പ്രവർത്തനക്ഷമമാക്കി"</string>
