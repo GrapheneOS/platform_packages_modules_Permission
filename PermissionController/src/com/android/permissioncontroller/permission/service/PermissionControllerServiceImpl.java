@@ -75,6 +75,9 @@ import com.android.role.controller.model.Roles;
 
 import kotlin.Pair;
 
+import kotlinx.coroutines.BuildersKt;
+import kotlinx.coroutines.GlobalScope;
+
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlSerializer;
 
@@ -95,9 +98,6 @@ import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.stream.Collectors;
-
-import kotlinx.coroutines.BuildersKt;
-import kotlinx.coroutines.GlobalScope;
 
 /**
  * Calls from the system into the permission controller.
@@ -412,7 +412,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
 
             new BackupHelper(this, user).restoreState(parser);
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Exception restoring permissions: " + e.getMessage());
+            Log.e(LOG_TAG, "Exception restoring permissions", e);
         }
     }
 
@@ -428,7 +428,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
         try {
             return new BackupHelper(this, user).restoreDelayedState(packageName);
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Exception restoring delayed permissions: " + e.getMessage());
+            Log.e(LOG_TAG, "Exception restoring delayed permissions for " + packageName, e);
             return false;
         }
     }
