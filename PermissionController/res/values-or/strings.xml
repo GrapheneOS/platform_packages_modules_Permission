@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"ନିତୀ ଅନୁସାରେ ପୃଷ୍ଠପଟ ଆକ୍ସେସ୍‌ ସକ୍ଷମ କରାଯାଇଛି"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"ନିତୀ ଅନୁସାରେ ସମ୍ମୁଖଭାଗ ଆକ୍ସେସ୍‌ ସକ୍ଷମ କରାଯାଇଛି"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"ବ୍ୟବସ୍ଥାପକଙ୍କ ଦ୍ୱାରା ନିୟନ୍ତ୍ରିତ"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"ଜଣେ ଆଡମିନ ୟୁଜରଙ୍କ ଦ୍ୱାରା ପରିଚାଳିତ ଅନୁମତି"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"ଆଡମିନଙ୍କ ଦ୍ୱାରା ପୃଷ୍ଠପଟ ଆକ୍ସେସ୍‌ ଅକ୍ଷମ କରାଯାଇଛି"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"ବ୍ୟବସ୍ଥାପକଙ୍କ ଦ୍ୱାରା ପୃଷ୍ଠଭୂମି ଆକ୍ସେସ୍‌ ସକ୍ଷମ କରାଯାଇଛି"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"ବ୍ୟବସ୍ଥାପକଙ୍କ ଦ୍ୱାରା ସମ୍ମୁଖଭାଗ ଆକ୍ସେସ୍‌ ସକ୍ଷମ କରାଯାଇଛି"</string>
@@ -732,35 +731,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ଆପଣଙ୍କ ଫୋନ ଯାଞ୍ଚ କରନ୍ତୁ"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"ଆପଣଙ୍କ ଫୋନ ସହ କନେକ୍ଟ କରାଯାଇପାରିଲା ନାହିଁ"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ପୁଣି ଚେଷ୍ଟା କରିବେ?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"ଏଜେଣ୍ଟ"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"ଆପ୍ସରେ ସୂଚନାକୁ ଆକ୍ସେସ କରିପାରୁଥିବା କିମ୍ବା ପଦକ୍ଷେପ ନେଇପାରୁଥିବା ଏଜେଣ୍ଟ"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"ଏଜେଣ୍ଟ"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"ଏହି ଡିଭାଇସରେ ଏଜେଣ୍ଟଗୁଡ଼ିକ ପାଇଁ ଆକ୍ସେସ ପରିଚାଳନା କରନ୍ତୁ"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"କୌଣସି ଏଜେଣ୍ଟ ଆପ୍ସ ଉପଲବ୍ଧ ନାହିଁ"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"ଏହି ଫିଚରକୁ ସକ୍ଷମ କରିବା ପାଇଁ ଆପଣଙ୍କ ଡିଭାଇସରେ ଏକ ଏଜେଣ୍ଟ ଆପ ଇନଷ୍ଟଲ କରନ୍ତୁ"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"ଆପ ଆକ୍ସେସ"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"ଆପଣଙ୍କ ପାଇଁ ସୂଚନା ପାଇବା ଏବଂ ପଦକ୍ଷେପ ନେବାକୁ ଏହି ଏଜେଣ୍ଟ ଆକ୍ସେସ କରିପାରୁଥିବା ଆପ୍ସ ଏବଂ ସେଟିଂସ"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> ଆକ୍ସେସ ପାଇଁ କୌଣସି ଆପ୍ସ ଉପଲବ୍ଧ ନାହିଁ"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"ସିଷ୍ଟମ"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"ଆପ୍ସ"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"ଏଜେଣ୍ଟ ଆକ୍ସେସ"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"ଏହି ଆପରେ ସୂଚନା ଆକ୍ସେସ କରିପାରୁଥିବା ଏବଂ ଆପଣଙ୍କ ପାଇଁ ପଦକ୍ଷେପ ନେଇପାରୁଥିବା ଏଜେଣ୍ଟ"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"ଅନୁମତି ଦିଆଯାଇଛି"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ଅନୁମତି ଦିଆଯାଇନାହିଁ"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"କୌଣସି ଏଜେଣ୍ଟ ଆକ୍ସେସକୁ ଅନୁମତି ଦିଆଯାଇନାହିଁ"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"କୌଣସି ଏଜେଣ୍ଟ ଆକ୍ସେସକୁ ଅଗ୍ରାହ୍ୟ କରାଯାଇନାହିଁ"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"କୌଣସି ଆପ ଆକ୍ସେସକୁ ଅନୁମତି ଦିଆଯାଇନାହିଁ"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"କୌଣସି ଆପ ଆକ୍ସେସକୁ ଅଗ୍ରାହ୍ୟ କରାଯାଇନାହିଁ"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"ଆପକୁ ଆକ୍ସେସ"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>କୁ ଆକ୍ସେସ"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>କୁ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ଆକ୍ସେସ"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"ଅନୁମତି ଦିଅନ୍ତୁ"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ଅନୁମତି ଦିଅନାହିଁ"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"ଡିଭାଇସ ସେଟିଂସ"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>କୁ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ପାଇଁ ଏଜେଣ୍ଟ ହେବାକୁ ଅନୁମତି ଦେବେ?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"ଏହି ଏଜେଣ୍ଟ ଆପଣଙ୍କ ପାଇଁ ସୂଚନା ପାଇବା ଓ ପଦକ୍ଷେପ ନେବାକୁ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>କୁ ଆକ୍ସେସ କରିପାରିବେ"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"ଅନୁମତି ଦିଅନ୍ତୁ"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ଅନୁମତି ଦିଅନାହିଁ"</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"ସ୍କ୍ରିନ ଏବଂ ଆପ ଡାଟାକୁ ବ୍ୟବହାର କରିବା ପାଇଁ &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;କୁ ଅନୁମତି ଦେବେ?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ଏହି ଆସିଷ୍ଟାଣ୍ଟ ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବାକୁ ସକ୍ଷମ ହେବ"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ଅନୁମତି ଦିଅନ୍ତୁ"</string>

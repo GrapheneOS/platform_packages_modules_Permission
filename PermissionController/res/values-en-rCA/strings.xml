@@ -731,35 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Check your phone"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Couldn\'t reach your phone"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Retry?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agents"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agents that can access info or take actions in apps"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agents"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Manage access for agents on this device"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"No agent apps available"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Install an agent app on your device to enable this feature"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"App access"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Apps and settings this agent can access to get info and take actions for you"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"No apps are available for <xliff:g id="APP_NAME">%1$s</xliff:g> access"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"System"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Apps"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Agent access"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agents that can access info and take actions for you in this app"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Allowed"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Not allowed"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"No agent accesses allowed"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"No agent accesses denied"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"No app accesses allowed"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"No app accesses denied"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Access to app"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Access to <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> access to <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Allow"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Don’t allow"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Device Settings"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Allow <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to be an agent for <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"This agent will be able to access <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> to get info and take actions for you"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Allow"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Don’t allow"</string>
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agents"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agents that can access info or take actions in apps"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agents"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Manage access for agents on this device"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"No agent apps available"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Install an agent app on your device to enable this feature"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"App access"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Apps and settings this agent can access to get info and take actions for you"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"No apps are available for <xliff:g id="APP_NAME">%1$s</xliff:g> access"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Agent access"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agents that can access info and take actions for you in this app"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Allowed"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Not allowed"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"No agent accesses allowed"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"No agent accesses denied"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"No app accesses allowed"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"No app accesses denied"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Access to app"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Access to <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> access to <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Allow"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Don’t allow"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Device Settings"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Allow <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to be an agent for <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"This agent will be able to access <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> to get info and take actions for you"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Allow"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Don’t allow"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Allow &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; to use screen and app data?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"This assistant will be able to access info and content from the app open on your screen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Allow"</string>

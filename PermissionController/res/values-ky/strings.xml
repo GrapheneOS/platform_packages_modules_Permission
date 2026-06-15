@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Фондук режимде дайындарга мүмкүнчүлүк алуу саясат тарабынан иштетилген"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Активдүү режимде мүмкүнчүлүк алуу саясат аркылуу иштетилген"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Администратор тарабынан көзөмөлдөнөт"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Уруксаттарды администратор тескейт"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Фондук режимде дайындарга мүмкүнчүлүк алуу админ тарабынан өчүрүлгөн"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Фондук режимде дайындарга мүмкүнчүлүк алуу админ тарабынан иштетилген"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Активдүү режимде мүмкүнчүлүк алуу админ тарабынан иштетилген"</string>
@@ -732,35 +731,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Телефонуңузду текшериңиз"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Телефонго туташкан жок"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Дагы аракет кыласызбы?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Агенттер"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Маалыматтарга кирип же колдонмолордо чара көрө алган агенттер"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Агенттер"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Бул түзмөктө агенттердин кирүү мүмкүнчүлүгүн тескөө"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Агент колдонмолор жеткиликтүү эмес"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Бул функцияны күйгүзүү үчүн түзмөгүңүздө агент колдонмосун орнотуңуз"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Колдонмого кирүү"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Бул агент сиз үчүн маалымат алуу жана чара көрүү үчүн кире алган колдонмолор жана параметрлер"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> колдонмосуна кире алган колдонмолор жок"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Тутум"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Колдонмолор"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Агенттин кирүү мүмкүнчүлүгү"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Бул колдонмодо маалымат көрүп жана аракет аткара алган агенттер"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Уруксат берилген"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Тыюу салынган"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Бир да агентке кирүүгө уруксат берилген жок"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Бир да агентке кирүүгө тыюу салынган жок"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Бир да колдонмого кирүүгө уруксат берилген жок"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Бир да колдонмого кирүүгө тыюу салынган жок"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Колдонмону пайдалануу"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> колдонмосуна кирүү мүмкүнчүлүгү"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> колдонмосунун <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> колдонмосуна кирүү мүмкүнчүлүгү"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Уруксат берүү"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Тыюу салуу"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Түзмөктүн параметрлери"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> үчүн агент болуп дайындалсынбы?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Маалыматты алып жана сиздин атыңыздан аракеттерди аткаруу үчүн бул агент <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> иштете алат"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Ооба"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Тыюу салуу"</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; колдонмосуна экрандагы жана колдонмодогу нерселерди колдонууга уруксат бересизби?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Жардамчы экраныңызда ачылып турган колдонмодогу маалыматты жана контентти көрө алат"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Уруксат берүү"</string>

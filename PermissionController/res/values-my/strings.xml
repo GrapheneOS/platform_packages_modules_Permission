@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"နောက်ခံတွင်ဝင်သုံးခွင့်ကို မူဝါဒက ဖွင့်ထားသည်"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"မျက်နှာစာတွင်ဝင်သုံးခွင့်ကို မူဝါဒက ဖွင့်ထားသည်"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"စီမံခန့်ခွဲသူက ထိန်းချုပ်ထားသည်"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"စီမံခန့်ခွဲသူက စီမံထားသော ခွင့်ပြုချက်များ"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"နောက်ကွယ်၌ အသုံးပြုခွင့်ကို စီမံခန့်ခွဲသူက ပိတ်ထားသည်"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"နောက်ကွယ်၌ အသုံးပြုခွင့်ကို စီမံခန့်ခွဲသူက ဖွင့်ထားသည်"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"မျက်နှာပေါ်၌ အသုံးပြုခွင့်ကို စီမံခန့်ခွဲသူက ဖွင့်ထားသည်"</string>
@@ -732,35 +731,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"သင့်ဖုန်းကို စစ်ဆေးပါ"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"သင့်ဖုန်းကို ချိတ်ဆက်၍မရပါ"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ထပ်စမ်းကြည့်မလား။"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"ကိုယ်စားလှယ်များ"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"အက်ပ်များတွင် အချက်အလက်သုံးနိုင်ပြီး လုပ်ဆောင်နိုင်သော ကိုယ်စားလှယ်များ"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"ကိုယ်စားလှယ်များ"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"ဤစက်ပစ္စည်းတွင် ကိုယ်စားလှယ်များအတွက် သုံးခွင့်စီမံနိုင်သည်"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"အေးဂျင့်အက်ပ်များကို မရနိုင်ပါ"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"ဤတူးလ်ကိုဖွင့်ရန် သင့်စက်တွင် အေးဂျင့်အက်ပ်ကို ထည့်သွင်းပါ"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"အက်ပ်သုံးခွင့်"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"အချက်အလက်ရယူရန်နှင့် သင့်အတွက် လုပ်ဆောင်ရန် ဤကိုယ်စားလှယ်က ဝင်ကြည့်နိုင်သော အက်ပ်နှင့် ဆက်တင်များ"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"<xliff:g id="APP_NAME">%1$s</xliff:g> သုံးခွင့်အတွက် အက်ပ်များကို မရနိုင်ပါ"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"စနစ်"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"အက်ပ်များ"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"ကိုယ်စားလှယ်သုံးခွင့်"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"ဤအက်ပ်တွင် အချက်အလက်သုံးနိုင်ပြီး သင့်အတွက် လုပ်ဆောင်နိုင်သော ကိုယ်စားလှယ်များ"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"ခွင့်ပြုထားသည်"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"ခွင့်ပြုမထားပါ"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"အေးဂျင့်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"အေးဂျင့်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"အက်ပ်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"အက်ပ်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"အက်ပ်သုံးခွင့်"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> သုံးခွင့်"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ၏ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> သုံးခွင့်"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"ခွင့်ပြုရန်"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"ခွင့်မပြုပါ"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"စက်ဆက်တင်များ"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> အတွက် အေးဂျင့်ဖြစ်ခွင့်ပြုမလား"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"ဤအေးဂျင့်သည် အချက်အလက်ရယူရန်နှင့် သင့်အတွက် လုပ်ဆောင်ရန် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ကို သုံးနိုင်မည်"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"ခွင့်ပြုရန်"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"ခွင့်မပြုပါနှင့်"</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို စခရင်နှင့် အက်ပ်ဒေတာ သုံးခွင့်ပြုမလား"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ဤအထောက်အကူသည် သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုနိုင်မည်"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ခွင့်ပြုရန်"</string>
