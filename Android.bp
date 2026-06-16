@@ -102,6 +102,7 @@ bootclasspath_fragment {
         // modules. That can include private classes that are not part of the
         // API.
         split_packages: [
+            "android.content.pm",
             "android.permission",
         ],
 
