@@ -61,6 +61,7 @@ import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlSerializer;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.security.MessageDigest;
@@ -158,13 +159,14 @@ public class BackupHelper {
 
             switch (type) {
                 case START_TAG:
-                    if (!parser.getName().equals(tag)) {
-                        skipToEndOfTag(parser);
+                    if (tag.equals(parser.getName())) {
+                        return;
                     }
-
-                    return;
+                    skipToEndOfTag(parser);
+                    break;
             }
         } while (type != END_DOCUMENT);
+        throw new XmlPullParserException("Could not find tag " + tag);
     }
 
     /**
@@ -188,13 +190,10 @@ public class BackupHelper {
             // Platforms P and before did not store the platform version
             backupPlatformVersion = Build.VERSION_CODES.P;
         }
+        Log.i(LOG_TAG, "Restoring permissions backup. Source platform version: "
+                + backupPlatformVersion);
 
         skipToTag(parser, TAG_ALL_GRANTS);
-
-        if (parser.getEventType() != START_TAG && !parser.getName().equals(TAG_ALL_GRANTS)) {
-            throw new XmlPullParserException("Could not find " + TAG_PERMISSION_BACKUP + " > "
-                    + TAG_ALL_GRANTS);
-        }
 
         // Read packages to restore from xml
         int type;
@@ -238,6 +237,7 @@ public class BackupHelper {
 
         ArrayList<BackupPackageState> packagesToRestoreLater = new ArrayList<>();
         int numPkgStates = pkgStates.size();
+        int restoredCount = 0;
         if (numPkgStates > 0) {
             // Try to restore packages
             for (int i = 0; i < numPkgStates; i++) {
@@ -253,12 +253,18 @@ public class BackupHelper {
                 }
 
                 if (!checkCertificateDigestsMatch(pkgInfo, pkgState)) {
+                    Log.w(LOG_TAG, "Signature mismatch for package " + pkgState.mPackageName
+                            + "; skipping restore.");
                     continue;
                 }
 
                 pkgState.restore(mContext, pkgInfo);
+                restoredCount++;
             }
         }
+        Log.i(LOG_TAG, "Restore complete. Restored: " + restoredCount
+                + ", Delayed: " + packagesToRestoreLater.size()
+                + ", Total: " + numPkgStates);
 
         synchronized (sLock) {
             writeDelayedStorePkgsLocked(packagesToRestoreLater);
@@ -410,6 +416,9 @@ public class BackupHelper {
                 parser.setInput(delayedRestoreData, UTF_8.name());
 
                 packagesToRestoreLater = parseFromXml(parser);
+            } catch (FileNotFoundException e) {
+                Log.d(LOG_TAG, "No delayed permissions file found; nothing to restore.");
+                return false;
             } catch (IOException | XmlPullParserException e) {
                 Log.e(LOG_TAG, "Could not parse delayed permissions", e);
                 return false;
@@ -431,6 +440,8 @@ public class BackupHelper {
                     if (pkgState.mPackageName.equals(packageName) && checkCertificateDigestsMatch(
                             pkgInfo, pkgState)) {
                         pkgState.restore(mContext, pkgInfo);
+                        Log.i(LOG_TAG, "Successfully restored delayed permissions for "
+                                + packageName);
                         packagesToRestoreLater.remove(i);
 
                         writeDelayedStorePkgsLocked(packagesToRestoreLater);
@@ -662,6 +673,12 @@ public class BackupHelper {
             }
 
             Permission perm = group.getPermission(mPermissionName);
+            if (perm == null) {
+                Log.w(LOG_TAG, "Permission " + mPermissionName + " not found in group "
+                        + group.getName() + " for "
+                        + appPerms.getPackageInfo().packageName);
+                return;
+            }
             if (mWasReviewed) {
                 perm.unsetReviewRequired();
             }
@@ -782,6 +799,9 @@ public class BackupHelper {
                         return new BackupSigningInfoState(
                                 currentCertDigests,
                                 pastCertDigests);
+                    case END_DOCUMENT:
+                        throw new XmlPullParserException(
+                                "Premature end of document in signing info");
                 }
             }
         }
