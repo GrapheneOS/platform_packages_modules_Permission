@@ -47,6 +47,7 @@ import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.UiSelector
+import androidx.test.uiautomator.Until
 import com.android.compatibility.common.util.CddTest
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FeatureUtil
@@ -125,8 +126,8 @@ class CameraMicIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
             .toString()
     private val cameraLabel = originalCameraLabel.lowercase()
     private val micLabel = originalMicLabel.lowercase()
-    private var isScreenOn = false
     private var screenTimeoutBeforeTest: Long = 0L
+    private val windowManagerStateHelper = WindowManagerStateHelper()
     private lateinit var carMicPrivacyChipId: String
     private lateinit var carCameraPrivacyChipId: String
 
@@ -183,13 +184,10 @@ class CameraMicIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
             )
         }
 
-        if (!isScreenOn) {
-            uiDevice.wakeUp()
-            runShellCommand(instrumentation, "wm dismiss-keyguard")
-            Thread.sleep(DELAY_MILLIS)
-            isScreenOn = true
-        }
-        uiDevice.findObject(By.text("Close"))?.click()
+        uiDevice.wakeUp()
+        runShellCommand(instrumentation, "wm dismiss-keyguard")
+        windowManagerStateHelper.waitAndAssertKeyguardGone()
+        uiDevice.wait(Until.findObject(By.text("Close")), 500)?.click()
         // If the change Id is not present, then isChangeEnabled will return true. To bypass this,
         // the change is set to "false" if present.
         assumeFalse(
