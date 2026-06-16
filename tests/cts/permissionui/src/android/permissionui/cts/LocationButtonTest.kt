@@ -55,13 +55,13 @@ class LocationButtonTest : BaseUsePermissionTest() {
         assumeFalse(isAutomotive)
         assumeFalse(isTv)
         assumeFalse(isWatch)
+        uninstallPackage(TEST_APP_PACKAGE_NAME, requireSuccess = false)
         installPackage(TEST_APP_APK_PATH, expectSuccess = true)
     }
 
     @After
     fun cleanup() {
-        val skipUninstall = isAutomotive || isTv || isWatch
-        uninstallPackage(TEST_APP_PACKAGE_NAME, requireSuccess = !skipUninstall)
+        uninstallPackage(TEST_APP_PACKAGE_NAME, requireSuccess = false)
     }
 
     @Test
