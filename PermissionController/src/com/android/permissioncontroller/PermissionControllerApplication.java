@@ -46,6 +46,8 @@ public final class PermissionControllerApplication extends Application {
 
         sInstance = this;
 
+        DumpableLog.INSTANCE.initialize(this);
+
         PackageItemInfo.forceSafeLabels();
         RoleParserInitializer.initialize();
         updateSpecialAppAccessListActivityEnabledState();

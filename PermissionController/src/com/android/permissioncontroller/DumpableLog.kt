@@ -16,6 +16,7 @@
 
 package com.android.permissioncontroller
 
+import android.content.Context
 import android.util.Log
 import com.android.permissioncontroller.Constants.LOGS_TO_DUMP_FILE
 import java.io.File
@@ -28,10 +29,37 @@ object DumpableLog {
     private const val MAX_FILE_SIZE = 64 * 1024
 
     private val lock = Any()
-    private val file = File(PermissionControllerApplication.get().filesDir, LOGS_TO_DUMP_FILE)
 
-    init {
-        file.createNewFile()
+    @Volatile private var appContext: Context? = null
+
+    /**
+     * Initializes the DumpableLog with a Context. Stashing the context is extremely fast and does
+     * ZERO disk I/O. In production, this should be called in Application.onCreate. In tests, this
+     * can be left uninitialized.
+     */
+    fun initialize(context: Context) {
+        synchronized(lock) {
+            if (appContext == null) {
+                appContext = context.applicationContext
+            }
+        }
+    }
+
+    private val file: File? by lazy {
+        val ctx = appContext
+        if (ctx == null) {
+            Log.w(LOG_TAG, "Context not initialized. DumpableLog will not persist logs to file.")
+            null
+        } else {
+            val f = File(ctx.filesDir, LOGS_TO_DUMP_FILE)
+            try {
+                f.createNewFile()
+                f
+            } catch (e: IOException) {
+                Log.e(LOG_TAG, "IOException in DumpableLog lazy init", e)
+                null
+            }
+        }
     }
 
     /** Equivalent to {@link Log.v} */
@@ -65,17 +93,20 @@ object DumpableLog {
     }
 
     private fun addLogToDump(level: String, tag: String, message: String, exception: Throwable?) {
+        val targetFile = file ?: return
         synchronized(lock) {
             try {
                 // TODO: Needs to be replaced by proper log rotation
-                if (file.length() > MAX_FILE_SIZE) {
-                    val dump = file.readLines()
+                if (targetFile.length() > MAX_FILE_SIZE) {
+                    val dump = targetFile.readLines()
 
-                    file.writeText("truncated at ${System.currentTimeMillis()}\n")
-                    dump.subList(dump.size / 2, dump.size).forEach { file.appendText(it + "\n") }
+                    targetFile.writeText("truncated at ${System.currentTimeMillis()}\n")
+                    dump.subList(dump.size / 2, dump.size).forEach {
+                        targetFile.appendText(it + "\n")
+                    }
                 }
 
-                file.appendText(
+                targetFile.appendText(
                     "${System.currentTimeMillis()} $tag:$level $message " +
                         "${exception?.let { it.message + Log.getStackTraceString(it) } ?: ""}\n"
                 )
@@ -87,8 +118,9 @@ object DumpableLog {
 
     /** @return the previously logged entries */
     suspend fun get(): List<String> {
+        val targetFile = file ?: return emptyList()
         synchronized(lock) {
-            return file.readLines()
+            return targetFile.readLines()
         }
     }
 }
