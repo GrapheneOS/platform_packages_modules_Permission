@@ -32,7 +32,7 @@ class TargetAccessActivity : SettingsActivity() {
             Log.w(
                 LOG_TAG,
                 "App Function isn't enabled: Either the platform is not supported " +
-                    "or the UI flag FLAG_APP_FUNCTION_ACCESS_UI_ENABLED isn't enabled.",
+                    "or the UI flag FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED isn't enabled.",
             )
             finish()
             return

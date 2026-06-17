@@ -69,7 +69,7 @@
     <uses-permission android:name="android.permission.READ_SYSTEM_GRAMMATICAL_GENDER" />
     <uses-permission android:name="android.permission.MANAGE_CLIPBOARD_ACCESS_NOTIFICATION" />
     <uses-permission android:name="android.permission.WATCH_APPOPS" />
-    <uses-permission android:name="android.permission.MANAGE_APP_FUNCTION_ACCESS" />
+    <uses-permission android:name="android.permission.MANAGE_APP_INTERACTION_ACCESS" />
     <uses-permission android:name="android.permission.READ_APP_INTERACTION" />
     <uses-permission android:name="android.permission.READ_LOCATION_BYPASS_ALLOWLIST" />
     <uses-permission android:name="android.permission.MANAGE_READ_SCREEN_CONTEXT_REQUEST" />
@@ -341,7 +341,7 @@
                   android:launchMode="singleTop"
                   android:enabled="@bool/is_at_least_v37">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.REQUEST_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.REQUEST_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -582,7 +582,7 @@
             android:label="@string/app_interaction_agent_list_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -593,7 +593,7 @@
             android:label="@string/app_interaction_agent_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_AGENT_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_AGENT_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -604,7 +604,7 @@
             android:label="@string/app_interaction_target_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.appfunctions.action.MANAGE_TARGET_APP_FUNCTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_TARGET_APP_INTERACTION_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
