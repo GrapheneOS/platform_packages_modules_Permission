@@ -949,6 +949,15 @@
         android:protectionLevel="signature|privileged"
         android:featureFlag="android.app.privatecompute.flags.enable_pcc_framework_support" />
 
+    <!-- Allows a system application to bind to the Private Compute Core egress proxy service.
+         <p>Protection level: internal
+         @FlaggedApi(android.app.privatecompute.flags.Flags.FLAG_ENABLE_PCC_ASSISTANT_EGRESS)
+    -->
+    <permission
+        android:name="android.permission.BIND_PCC_EGRESS_PROXY"
+        android:protectionLevel="internal"
+        android:featureFlag="android.app.privatecompute.flags.enable_pcc_assistant_egress" />
+
     <!-- Allows an app to update the verification status of E2EE contact keys owned by other apps.
         <p>This permission is only granted to system apps.
         <p>Protection level: signature|privileged
@@ -4566,7 +4575,6 @@
                 android:protectionLevel="internal|role" />
 
     <!-- Allows an application to query the device stolen state.
-        @FlaggedApi("android.app.admin.flags.device_theft_api_enabled")
         @hide
         @SystemApi
     -->

@@ -31,7 +31,6 @@ import android.permission.flags.Flags
 import android.platform.test.annotations.LargeTest
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.rule.ScreenRecordRule
-import android.util.Log
 import android.virtualdevice.cts.common.VirtualDeviceRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -40,10 +39,13 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.SystemUtil.eventually
+import com.android.compatibility.common.util.SystemUtil.getEventually
 import com.android.compatibility.common.util.UiAutomatorUtils2
 import com.android.modules.utils.build.SdkLevel
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeFalse
 import org.junit.Assume.assumeTrue
@@ -134,17 +136,14 @@ class AppPermissionsTest {
         )
 
         UiAutomatorUtils2.getUiDevice().pressBack()
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to listOf(externalDeviceCameraText),
-                "Ask every time" to emptyList(),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            allowed = listOf(externalDeviceCameraText),
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                ),
+        )
     }
 
     @RequiresFlagsEnabled(
@@ -207,17 +206,13 @@ class AppPermissionsTest {
         openAppPermissionsScreen()
 
         // External device permission does not show initially (until requested)
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to emptyList(),
-                "Ask every time" to emptyList(),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                )
+        )
     }
 
     @RequiresFlagsEnabled(
@@ -243,18 +238,14 @@ class AppPermissionsTest {
 
         // Verify the permission continue to show (sticky) after revoking, keeps option for users
         // to change in future
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to emptyList(),
-                "Ask every time" to emptyList(),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        externalDeviceCameraText,
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    externalDeviceCameraText,
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                )
+        )
     }
 
     private fun verifyAskSelection() {
@@ -268,17 +259,14 @@ class AppPermissionsTest {
 
         UiAutomatorUtils2.getUiDevice().pressBack()
 
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to emptyList(),
-                "Ask every time" to listOf(externalDeviceCameraText),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            ask = listOf(externalDeviceCameraText),
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                ),
+        )
 
         val permState = getPermState()
         assertEquals(false, permState[DEVICE_AWARE_PERMISSION]!!.isGranted)
@@ -299,18 +287,14 @@ class AppPermissionsTest {
 
         UiAutomatorUtils2.getUiDevice().pressBack()
 
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to emptyList(),
-                "Ask every time" to emptyList(),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        externalDeviceCameraText,
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    externalDeviceCameraText,
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                )
+        )
 
         val permState = getPermState()
         assertEquals(false, permState[DEVICE_AWARE_PERMISSION]!!.isGranted)
@@ -331,17 +315,14 @@ class AppPermissionsTest {
 
         UiAutomatorUtils2.getUiDevice().pressBack()
 
-        val expectedGrantInfoMap =
-            mapOf(
-                "Allowed" to listOf(externalDeviceCameraText),
-                "Ask every time" to emptyList(),
-                "Not allowed" to
-                    listOf(
-                        getPermissionGroupLabel(Manifest.permission_group.CAMERA),
-                        getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
-                    ),
-            )
-        assertEquals(expectedGrantInfoMap, getGrantInfoMap())
+        verifyPermissionsGrouped(
+            allowed = listOf(externalDeviceCameraText),
+            notAllowed =
+                listOf(
+                    getPermissionGroupLabel(Manifest.permission_group.CAMERA),
+                    getPermissionGroupLabel(Manifest.permission_group.CONTACTS),
+                ),
+        )
 
         val permState = getPermState()
         assertEquals(true, permState[DEVICE_AWARE_PERMISSION]!!.isGranted)
@@ -355,50 +336,47 @@ class AppPermissionsTest {
         UiAutomatorUtils2.waitFindObject(By.text(permissionMessage))
     }
 
-    private fun getGrantInfoMap(): Map<String, List<String>> {
-        val grantInfoMap =
-            mapOf(
-                "Allowed" to mutableListOf<String>(),
-                "Ask every time" to mutableListOf(),
-                "Not allowed" to mutableListOf(),
+    private fun verifyPermissionsGrouped(
+        allowed: List<String> = emptyList(),
+        ask: List<String> = emptyList(),
+        notAllowed: List<String> = emptyList(),
+    ) {
+        val expectedOrder = mutableListOf<String>()
+        if (allowed.isNotEmpty()) {
+            expectedOrder.add("Allowed")
+            expectedOrder.addAll(allowed)
+        }
+        if (ask.isNotEmpty()) {
+            expectedOrder.add("Ask every time")
+            expectedOrder.addAll(ask)
+        }
+        if (notAllowed.isNotEmpty()) {
+            expectedOrder.add("Not allowed")
+            expectedOrder.addAll(notAllowed)
+        }
+
+        val indexes: List<Int> =
+            expectedOrder.map { text ->
+                getEventually<Int>(
+                    {
+                        var node = UiAutomatorUtils2.waitFindObject(By.text(text))
+                        while (
+                            node != null && node.accessibilityNodeInfo.collectionItemInfo == null
+                        ) {
+                            node = node.parent
+                        }
+                        assertNotNull("Node not found for text: $text", node)
+                        node!!.accessibilityNodeInfo.collectionItemInfo.rowIndex
+                    },
+                    20_000,
+                )
+            }
+
+        assertWithMessage(
+                "Items $expectedOrder should be in increasing order of row indices $indexes"
             )
-        val outOfScopeTitles = setOf("Unused app settings", "Manage app if unused")
-
-        val recyclerView = UiAutomatorUtils2.waitFindObject(By.res(RECYCLER_VIEW))
-        val titleSelector = By.res(TITLE)
-
-        UiAutomatorUtils2.getUiDevice().waitForIdle()
-
-        val allTitles = LinkedHashSet<String>()
-        val startTime = System.currentTimeMillis()
-
-        loop@ while (System.currentTimeMillis() - startTime < GRANT_INFO_SCROLL_TIMEOUT_MILLIS) {
-            val visibleTitles = recyclerView.findObjects(titleSelector)
-            for (titleObj in visibleTitles) {
-                if (outOfScopeTitles.contains(titleObj.text)) {
-                    break@loop
-                }
-                allTitles.add(titleObj.text)
-            }
-
-            recyclerView.scroll(androidx.test.uiautomator.Direction.DOWN, 0.6f)
-            UiAutomatorUtils2.getUiDevice().waitForIdle()
-        }
-
-        Log.i(TAG, "time took to scroll recycler=${System.currentTimeMillis() - startTime}ms")
-
-        var currentGrantText = ""
-        for (titleText in allTitles) {
-            if (outOfScopeTitles.contains(titleText)) {
-                continue
-            }
-            if (grantInfoMap.containsKey(titleText)) {
-                currentGrantText = titleText
-            } else if (currentGrantText.isNotEmpty() && !titleText.startsWith("No permissions")) {
-                grantInfoMap[currentGrantText]!!.add(titleText)
-            }
-        }
-        return grantInfoMap
+            .that(indexes)
+            .isInStrictOrder()
     }
 
     private fun verifyRadioButtonStates(

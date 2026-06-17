@@ -66,6 +66,22 @@ interface PermissionRepository {
     /** Gets a list of permission group to be shown in the privacy dashboard. */
     fun getPermissionGroupsForPrivacyDashboard(): List<String>
 
+    /**
+     * Checks if a given UID has been granted a permission.
+     *
+     * @param permissionName The name of the permission to check.
+     * @param uid The UID of the package to check.
+     * @return [PackageManager.PERMISSION_GRANTED] if the package has the permission,
+     *   [PackageManager.PERMISSION_DENIED] otherwise.
+     * @see android.content.Context.checkPermission
+     *
+     * **Recommendation:** Prefer using this method over [android.content.Context.checkPermission]
+     * when performing permission checks within the PermissionController module. Routing checks
+     * through this repository improves testability by allowing the use of fakes in unit tests,
+     * eliminating the need to mock the system [android.content.Context].
+     */
+    suspend fun checkPermission(permissionName: String, uid: Int): Int
+
     companion object {
         @Volatile private var instance: PermissionRepository? = null
 
@@ -78,7 +94,7 @@ interface PermissionRepository {
 }
 
 class PermissionRepositoryImpl(
-    application: Application,
+    private val application: Application,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : PermissionRepository {
     private val packageManager = application.packageManager
@@ -91,6 +107,9 @@ class PermissionRepositoryImpl(
         withContext(dispatcher) {
             packageManager.getPermissionFlags(permissionName, packageName, user)
         }
+
+    override suspend fun checkPermission(permissionName: String, uid: Int): Int =
+        withContext(dispatcher) { application.checkPermission(permissionName, -1, uid) }
 
     override suspend fun getPermissionGroupLabel(groupName: String): CharSequence =
         withContext(dispatcher) {
