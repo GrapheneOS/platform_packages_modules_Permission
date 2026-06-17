@@ -238,6 +238,13 @@ object UiTestHelper {
         }
     }
 
+    /** Wakes up the device and dismisses the keyguard. */
+    fun wakeUpAndDismissKeyguard() {
+        val uiDevice = getUiDevice()
+        uiDevice.wakeUp()
+        runShellCommand("wm dismiss-keyguard")
+    }
+
     private fun buttonSelector(label: CharSequence): BySelector {
         return By.clickable(true).text(anyOf(label, label.toString().uppercase()))
     }

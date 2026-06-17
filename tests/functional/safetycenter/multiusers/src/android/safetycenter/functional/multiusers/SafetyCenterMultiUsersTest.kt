@@ -66,6 +66,7 @@ import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafet
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.getSafetyCenterDataWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.getSafetySourceDataWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.setSafetySourceDataWithPermission
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterFlags
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestConfigs.Companion.DYNAMIC_BAREBONE_ID
@@ -431,6 +432,7 @@ class SafetyCenterMultiUsersTest {
         SafetyCenterTestRule(safetyCenterTestHelper, withNotifications = true)
     @get:Rule(order = 3) val disableAnimationRule = DisableAnimationRule()
     @get:Rule(order = 4) val freezeRotationRule = FreezeRotationRule()
+    @get:Rule(order = 5) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun setRefreshTimeoutsBeforeTest() {
