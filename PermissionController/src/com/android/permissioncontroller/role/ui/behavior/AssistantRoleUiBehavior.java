@@ -29,6 +29,7 @@ import android.text.Html;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
 import com.android.permissioncontroller.role.ui.RoleApplicationItem;
@@ -118,9 +119,15 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
             } else {
                 message = context.getString(R.string.assistant_confirmation_message_v37);
             }
+            CharSequence title;
+            if (DeviceUtils.isWear(context)) {
+                title = appLabel;
+            } else {
+                title = Html.fromHtml(context.getString(R.string.assistant_confirmation_title_v37,
+                        escapedAppLabel));
+            }
             return new ConfirmationDialogInfo(true,
-                    Html.fromHtml(context.getString(R.string.assistant_confirmation_title_v37,
-                            escapedAppLabel)),
+                    title,
                     message,
                     context.getString(R.string.default_app_confirmation_positive_button),
                     context.getString(R.string.default_app_confirmation_negative_button), true);
