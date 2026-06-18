@@ -21,7 +21,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Process
-import android.permission.flags.Flags
+import com.android.modules.utils.build.SdkLevel
 import android.util.Log
 import androidx.fragment.app.FragmentActivity
 import com.android.permissioncontroller.PermissionControllerStatsLog.REQUEST_READ_SCREEN_CONTEXT_DIALOG_ACTION_REPORTED__RESULT__RESULT_IGNORED
@@ -38,8 +38,7 @@ class RequestReadScreenContextActivity : FragmentActivity() {
             Log.w(
                 LOG_TAG,
                 "Assistant settings privacy improvements aren't enabled: Either the platform is" +
-                    " not supported or the UI flag " +
-                    "FLAG_ASSIST_SETTINGS_PRIVACY_IMPROVEMENTS_ENABLED isn't enabled.",
+                    " not supported or the SDK version is below Cinnamon Bun.",
             )
             setResultAndFinish(RESULT_CANCELED)
             return
@@ -97,7 +96,7 @@ class RequestReadScreenContextActivity : FragmentActivity() {
 
     private fun isReadScreenContextUiEnabled(context: Context): Boolean {
         val packageManager = context.packageManager
-        return Flags.assistSettingsPrivacyImprovementsEnabled() &&
+        return SdkLevel.isAtLeastC() &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
