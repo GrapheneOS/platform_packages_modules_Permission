@@ -161,16 +161,15 @@ public final class GrantPermissionsViewHandlerImpl implements GrantPermissionsVi
             mIconView.setImageIcon(icon);
         }
 
-        mAllowButton.setVisibility(
-                buttonVisibilities[ALLOW_BUTTON] ? View.VISIBLE : View.GONE);
+        mAllowButton.setVisibility(getButtonVisibility(buttonVisibilities, ALLOW_BUTTON));
         mAllowAlwaysButton.setVisibility(
-                buttonVisibilities[ALLOW_ALWAYS_BUTTON] ? View.VISIBLE : View.GONE);
+                getButtonVisibility(buttonVisibilities, ALLOW_ALWAYS_BUTTON));
         mAllowForegroundOnlyButton.setVisibility(
-                buttonVisibilities[ALLOW_FOREGROUND_BUTTON] ? View.VISIBLE : View.GONE);
+                getButtonVisibility(buttonVisibilities, ALLOW_FOREGROUND_BUTTON));
         mAllowOneTimeButton.setVisibility(
-                buttonVisibilities[ALLOW_ONE_TIME_BUTTON] ? View.VISIBLE : View.GONE);
+                getButtonVisibility(buttonVisibilities, ALLOW_ONE_TIME_BUTTON));
         mHardDenyButton.setVisibility(
-                buttonVisibilities[DENY_AND_DONT_ASK_AGAIN_BUTTON] ? View.VISIBLE : View.GONE);
+                getButtonVisibility(buttonVisibilities, DENY_AND_DONT_ASK_AGAIN_BUTTON));
         mRootView.requestFocus();
 
         if (groupCount > 1) {
@@ -215,5 +214,14 @@ public final class GrantPermissionsViewHandlerImpl implements GrantPermissionsVi
         if (mResultListener != null) {
             mResultListener.onPermissionGrantResult(mGroupName, DENIED);
         }
+    }
+
+    private static int getButtonVisibility(boolean[] buttonVisibilities, int buttonId) {
+        return (buttonVisibilities != null
+                        && buttonId >= 0
+                        && buttonId < buttonVisibilities.length
+                        && buttonVisibilities[buttonId])
+                ? View.VISIBLE
+                : View.GONE;
     }
 }
