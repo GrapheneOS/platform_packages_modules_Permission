@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"আপোনাৰ ফ’নটো চাওক"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"আপোনাৰ ফ’নটোৰ সৈতে সংযোগ কৰিব পৰা নগ’ল"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"পুনৰ চেষ্টা কৰিবনে?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"এজেণ্ট"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"এপ্‌সমূহত তথ্য এক্সেছ কৰিব আৰু কাৰ্যব্যৱস্থা গ্ৰহণ কৰিব পৰা এজেণ্টসমূহ"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"এজেণ্ট"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"এই ডিভাইচটোত এজেণ্টসমূহৰ এক্সেছ পৰিচালনা কৰক"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"কোনো এজেণ্ট এপ্‌ উপলব্ধ নহয়"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"এই সুবিধাটো সক্ষম কৰিবলৈ আপোনাৰ ডিভাইচত এটা এজেণ্ট এপ্‌ ইনষ্টল কৰক"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"এপৰ এক্সেছ"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"এই এজেণ্টে তথ্য লাভ কৰিবলৈ আৰু আপোনাৰ হৈ কাৰ্যব্যৱস্থা গ্ৰহণ কৰিবলৈ এক্সেছ কৰিব পৰা এপ্‌ আৰু ছেটিংসমূহ"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g>ৰ এক্সেছৰ বাবে কোনো এপ্‌ উপলব্ধ নহয়"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ছিষ্টেম"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"এপ্‌"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"এজেণ্টৰ এক্সেছ"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"এই এপ্‌টোত তথ্য এক্সেছ কৰিব পৰা আৰু আপোনাৰ বাবে কাৰ্যব্যৱস্থা গ্ৰহণ কৰিব পৰা এজেণ্টসমূহ"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"অনুমতি দিয়া হৈছে"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"কোনো এজেণ্টৰ এক্সেছৰ অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"কোনো এজেণ্টৰ এক্সেছ অস্বীকাৰ কৰা হোৱা নাই"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"কোনো এপ্‌ এক্সেছ কৰাৰ অনুমতি দিয়া হোৱা নাই"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"কোনো এপ্‌ এক্সেছ কৰাৰ অনুমতি অস্বীকাৰ কৰা হোৱা নাই"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"এপৰ এক্সেছ"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>লৈ এক্সেছ"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>লৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ৰ এক্সেছ"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"অনুমতি দিয়ক"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"অনুমতি নিদিব"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ডিভাইচৰ ছেটিং"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ বাবে এজেণ্ট হ’বলৈ অনুমতি দিবনে?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"এই এজেণ্টটোৱে তথ্য পাবলৈ আৰু আপোনাৰ হৈ কাৰ্য কৰিবলৈ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> এক্সেছ কৰিব পাৰিব"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"অনুমতি দিয়ক"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"অনুমতি নিদিব"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক স্ক্ৰীন আৰু এপৰ ডেটা ব্যৱহাৰ কৰিবলৈ অনুমতি দিব নেকি?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"এই সহায়কটোৱে আপোনাৰ স্ক্ৰীনত খোলা এপ্‌টোৰ পৰা তথ্য আৰু সমল এক্সেছ কৰিব পাৰিব"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"অনুমতি দিয়ক"</string>

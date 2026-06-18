@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Comprova el telèfon"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"No s\'ha pogut contactar amb el telèfon"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vols tornar-ho a provar?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agents"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agents que poden accedir a informació o actuar en aplicacions"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agents"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Gestiona l\'accés dels agents en aquest dispositiu"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"No hi ha cap aplicació d\'agent disponible"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Instal·la una aplicació d\'agent al dispositiu per activar aquesta funció"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Accés a les aplicacions"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Aplicacions i opcions de configuració a què aquest agent pot accedir per obtenir informació i actuar per tu"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"No hi ha cap aplicació disponible perquè <xliff:g id="APP_NAME">%1$s</xliff:g> hi accedeixi"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplicacions"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Accés d\'agent"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agents que poden accedir a informació i actuar per tu en aquesta aplicació"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Es permeten"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"No es permeten"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"No es permet cap accés d\'agent"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"No s\'ha denegat cap accés d\'agent"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"No es permet cap accés a aplicacions"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"No s\'ha denegat cap accés a aplicacions"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Accés a l\'aplicació"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Accés a <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Accés de <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Permet"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"No permetis"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Configuració del dispositiu"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Permets a <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ser agent de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Aquest agent podrà accedir a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> per obtenir informació i actuar per tu"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Permet"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"No permetis"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Vols permetre que &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; utilitzi les dades de la pantalla i de l\'aplicació?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Aquest assistent podrà accedir a informació i a contingut de l\'aplicació oberta en pantalla"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Permet"</string>

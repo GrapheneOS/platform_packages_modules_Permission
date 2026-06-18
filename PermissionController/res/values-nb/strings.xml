@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Sjekk telefonen"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Fikk ikke kontakt med telefonen din"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vil du prøve på nytt?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agenter"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agenter som kan lese informasjon eller utføre handlinger i apper"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agenter"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Administrer tilgang for agenter på denne enheten"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Ingen agentapper er tilgjengelige"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Installer en agentapp på enheten for å slå på denne funksjonen"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Apptilgang"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Apper og innstillinger denne agenten kan bruke for å lese informasjon og utføre handlinger for deg"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Ingen apper er tilgjengelige for <xliff:g id="APP_NAME">%1$s</xliff:g>-tilgang"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apper"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Agenttilgang"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agenter som kan lese informasjon og utføre handlinger for deg i denne appen"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Tillatt"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Ikke tillatt"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Ingen agenttilganger er tillatt"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Ingen agenttilganger er avvist"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Ingen apptilganger er tillatt"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Ingen apptilganger er avvist"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Tilgang til appen"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Tilgang til <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Tilgang til <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> for <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Tillat"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Ikke tillat"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Enhetsinnstillinger"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Vil du la <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bli agent for <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Denne agenten kan bruke <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> for å lese info og gjøre ting for deg"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Tillat"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Ikke tillat"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Vil du la &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; bruke skjerm- og appdata?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Denne assistenten kan lese informasjon og innhold fra appen som er åpen på skjermen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Tillat"</string>

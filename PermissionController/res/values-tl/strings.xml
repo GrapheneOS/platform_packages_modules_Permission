@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Tingnan ang iyong telepono"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Hindi makakonekta sa iyong telepono"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Subukan ulit?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Mga Agent"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Mga agent na makaka-access ng impormasyon o makakagawa ng aksyon sa mga app"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Mga Agent"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Pamahalaan ang access para sa mga agent sa device na ito"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Walang available na app ng agent"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Mag-install ng app ng agent sa iyong device para ma-enable ang feature na ito"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Access ng app"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Mga app at setting na maa-access ng agent na ito para makakuha ng impormasyon at kumilos para sa iyo"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Walang available na app para sa access ng <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Mga App"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Access ng agent"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Mga agent na makaka-access ng impormasyon at makakagawa ng aksyon para sa iyo sa app na ito"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Pinapayagan"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Hindi pinapayagan"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Walang pinayagang access ng agent"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Walang tinanggihang access ng agent"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Walang pinayagang access ng app"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Walang tinanggihang access ng app"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Access sa app"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Access sa <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Access ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Payagan"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Huwag payagan"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Mga Setting ng Device"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Payagan ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> na maging agent para sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Maa-access ng agent na ito ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> para kumuha ng impormasyon at kumilos para sa iyo"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Payagan"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Huwag payagan"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Payagan ang &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na gamitin ang data ng screen at app?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Maa-access ng assistant na ito ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Payagan"</string>
