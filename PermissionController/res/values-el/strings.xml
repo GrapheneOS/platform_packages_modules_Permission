@@ -732,35 +732,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Ελέγξτε το τηλέφωνό σας"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Δεν ήταν δυνατή η επικοινωνία με το τηλέφωνό σας"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Επανάληψη;"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Εκπρόσωποι"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Εκπρόσωποι που μπορούν να έχουν πρόσβαση σε πληροφορίες ή να εκτελούν ενέργειες σε εφαρμογές"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Εκπρόσωποι"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Διαχείριση πρόσβασης για εκπροσώπους σε αυτή τη συσκευή"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Δεν υπάρχουν διαθέσιμες εφαρμογές agent"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Εγκαταστήστε μια εφαρμογή agent στη συσκευή σας, για να ενεργοποιήσετε αυτή τη λειτουργία"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Πρόσβαση εφαρμογής"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Εφαρμογές και ρυθμίσεις στις οποίες μπορεί να έχει πρόσβαση αυτός ο εκπρόσωπος για να λαμβάνει πληροφορίες και να εκτελεί ενέργειες για εσάς"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Δεν υπάρχουν διαθέσιμες εφαρμογές για πρόσβαση στην εφαρμογή <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"Σύστημα"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Εφαρμογές"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Πρόσβαση εκπροσώπου"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Εκπρόσωποι που μπορούν να έχουν πρόσβαση σε πληροφορίες και να εκτελούν ενέργειες για εσάς σε αυτή την εφαρμογή"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Επιτρέπεται"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Δεν επιτρέπεται"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Δεν επιτρέπονται άδειες πρόσβασης σε agent"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Δεν απορρίφθηκαν άδειες πρόσβασης σε agent"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Δεν επιτρέπονται άδειες πρόσβασης σε εφαρμογές"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Δεν απορρίφθηκαν άδειες πρόσβασης σε εφαρμογές"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Πρόσβαση στην εφαρμογή"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Πρόσβαση σε <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Πρόσβαση <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> σε <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Να επιτρέπεται"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Να μην επιτρέπ."</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Ρυθμίσεις συσκευής"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"Να επιτρέπεται στο <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> να ενεργεί ως agent για το <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>;"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Αυτό το agent θα μπορεί να έχει πρόσβαση στο <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> για να λαμβάνει πληροφορίες και να εκτελεί ενέργειες για εσάς"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Να επιτρέπεται"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Να μην επιτρέπ."</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Να επιτρέπεται στην εφαρμογή &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; η χρήση δεδομένων οθόνης και εφαρμογών;"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Αυτός ο βοηθός θα μπορεί να έχει πρόσβαση σε πληροφορίες και περιεχόμενο από την εφαρμογή που είναι ανοιχτή στην οθόνη σας"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Να επιτρέπεται"</string>

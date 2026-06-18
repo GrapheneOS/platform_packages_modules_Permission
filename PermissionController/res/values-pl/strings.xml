@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Dostęp w tle włączony przez zasady"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Dostęp na pierwszym planie włączony przez zasady"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Kontrolowane przez administratora"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Uprawnienia zarządzane przez administratora"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Dostęp w tle wyłączony przez administratora"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Dostęp w tle włączony przez administratora"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Dostęp na pierwszym planie włączony przez administratora"</string>
@@ -140,7 +139,7 @@
     <string name="agent_activity_timeline_category_title_yesterday" msgid="8330670564653939302">"Wczoraj"</string>
     <string name="agent_activity_timeline_activity_summary" msgid="8865161887228114724">"Ostatni dostęp: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="agent_activity_timeline_preference_widget" msgid="8771365108648764365">"Wyświetl"</string>
-    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Brak wejść"</string>
+    <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Brak prób dostępu"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Asystent AI uzyskał dostęp do tych aplikacji, aby zdobyć informacje lub wykonać za Ciebie działania. Zawsze możesz to zmienić w ustawieniach aplikacji <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Panel prywatności jest wyświetlany tylko wtedy, gdy dostęp do aplikacji odbywa się przy użyciu funkcji Androida dla asystentów AI."</string>
     <string name="device_assistance_title" msgid="1445976710214822208">"Pomoc na urządzeniu"</string>
@@ -732,35 +731,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Sprawdź telefon"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Nie można połączyć się z telefonem"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Spróbować ponownie?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"Agenty"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"Agenty, które mogą uzyskiwać dostęp do danych lub wykonywać działania w aplikacjach"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"Agenty"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"Zarządzaj dostępem agentów na tym urządzeniu"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"Brak dostępnych aplikacji agenta"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"Aby włączyć tę funkcję, zainstaluj na urządzeniu aplikację agenta"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"Dostęp do aplikacji"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"Aplikacje i ustawienia, do których ten agent ma dostęp w celu uzyskiwania danych i wykonywania za Ciebie działań"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"Żadne aplikacje nie mają dostępu do aplikacji <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"System"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"Aplikacje"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"Dostęp agenta"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"Agenty, które mogą uzyskiwać dostęp do danych i wykonywać za Ciebie działania w tej aplikacji"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"Dostęp dozwolony"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"Dostęp niedozwolony"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"Nie przyznano dostępu żadnym agentom"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"Nie odmówiono dostępu żadnym agentom"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"Nie przyznano dostępu do żadnych aplikacji"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"Nie odmówiono dostępu do żadnych aplikacji"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"Dostęp do aplikacji"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"Dostęp do: <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"Dostęp aplikacji <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> do: <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"Zezwalaj"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"Nie zezwalaj"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"Ustawienia urządzenia"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ma być agentem obsługującym <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"Umożliwi to agentowi dostęp do informacji i wykonywanie działań w aplikacji <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"Zezwalaj"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"Nie zezwalaj"</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Zezwolić aplikacji &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na używanie danych z ekranu i aplikacji?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Ten asystent będzie mieć dostęp do informacji i treści z aplikacji otwartej na ekranie"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Zezwól"</string>
