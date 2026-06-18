@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_OTHER_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**

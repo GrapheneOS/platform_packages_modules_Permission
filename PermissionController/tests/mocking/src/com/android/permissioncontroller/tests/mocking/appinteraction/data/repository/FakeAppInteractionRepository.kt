@@ -16,12 +16,12 @@
 
 package com.android.permissioncontroller.tests.mocking.appinteraction.data.repository
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
-import android.app.appfunctions.AppFunctionManager.OnAppFunctionAccessChangedListener
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_DENIED
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
+import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
 import android.os.UserHandle
@@ -37,7 +37,7 @@ class FakeAppInteractionRepository(
     accessFlags: Map<Pair<String, String>, Int> = mutableMapOf(),
 ) : AppInteractionRepository {
     private val _accessFlags: MutableMap<Pair<String, String>, Int> = accessFlags.toMutableMap()
-    private val listeners: MutableSet<OnAppFunctionAccessChangedListener> = mutableSetOf()
+    private val listeners: MutableSet<OnAppInteractionAccessChangedListener> = mutableSetOf()
 
     override fun getInteractionHistoryUriAsUser(userHandle: UserHandle): Uri = Uri.EMPTY
 
@@ -80,17 +80,17 @@ class FakeAppInteractionRepository(
 
     override fun addAccessChangedListener(
         executor: Executor,
-        listener: OnAppFunctionAccessChangedListener,
+        listener: OnAppInteractionAccessChangedListener,
     ) {
         listeners.add(listener)
     }
 
-    override fun removeAccessChangedListener(listener: OnAppFunctionAccessChangedListener) {
+    override fun removeAccessChangedListener(listener: OnAppInteractionAccessChangedListener) {
         listeners.remove(listener)
     }
 
     private fun notifyListeners() {
-        listeners.forEach { listener -> listener.onAppFunctionAccessChanged(0) }
+        listeners.forEach { listener -> listener.onAppInteractionAccessChanged(0) }
     }
 
     companion object {

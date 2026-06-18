@@ -173,7 +173,8 @@ public class EnhancedConfirmationService extends SystemService {
     private Map<String, List<byte[]>> toTrustedPackageMap(Set<SignedPackage> signedPackages) {
         ArrayMap<String, List<byte[]>> trustedPackageMap = new ArrayMap<>();
         for (SignedPackage signedPackage : signedPackages) {
-            if (Flags.appFunctionAccessApiEnabled() && !signedPackage.hasCertificateDigest()) {
+            if (Flags.appInteractionAccessControlEnabled()
+                    && !signedPackage.hasCertificateDigest()) {
                 // certs are mandatory for ECM
                 continue;
             }

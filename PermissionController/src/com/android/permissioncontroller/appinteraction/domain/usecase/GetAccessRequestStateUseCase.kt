@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**

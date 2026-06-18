@@ -62,7 +62,7 @@ private fun createMapOfSourceIdsToSources(context: Context): Map<String, Privacy
         sourceMap[APP_DATA_SHARING_UPDATES_SOURCE_ID] = AppDataSharingUpdatesPrivacySource()
     }
 
-    if (SdkLevel.isAtLeastB() && Flags.appFunctionAccessUiEnabled()) {
+    if (SdkLevel.isAtLeastB() && Flags.appInteractionAccessControlEnabled()) {
         sourceMap[APP_INTERACTION_ACCESS_SOURCE_ID] = AppInteractionAccessPrivacySource()
     }
 

@@ -15,9 +15,9 @@
  */
 package android.permissionui.cts
 
-import android.app.appfunctions.AppFunctionManager
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_MASK_ALL
-import android.app.appfunctions.AppFunctionManager.ACTION_MANAGE_AGENT_APP_FUNCTION_ACCESS
+import android.app.AppInteractionManager
+import android.app.AppInteractionManager.ACCESS_FLAG_MASK_ALL
+import android.app.AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
@@ -35,13 +35,9 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-// TODO(b/424004217): Update this to the correct version code
 /** Tests the UI that displays the app function agents list. */
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-@RequiresFlagsEnabled(
-    Flags.FLAG_APP_FUNCTION_ACCESS_API_ENABLED,
-    Flags.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
-)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+@RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 class AgentAccessTest : BaseUsePermissionTest() {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
@@ -56,13 +52,15 @@ class AgentAccessTest : BaseUsePermissionTest() {
             "android.permissionui.cts.appfunctions.agent",
         ) */
 
-    private val appFunctionManager = context.getSystemService(AppFunctionManager::class.java)!!
+    private lateinit var appInteractionManager: AppInteractionManager
 
     @Before
     fun setup() {
         assumeFalse(isAutomotive)
         assumeFalse(isTv)
         assumeFalse(isWatch)
+
+        appInteractionManager = context.getSystemService(AppInteractionManager::class.java)!!
 
         installPackage(AGENT_APP_APK_PATH)
         installPackage(TARGET_APP_APK_PATH)
@@ -72,7 +70,9 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     @After
     fun cleanup() {
-        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        if (::appInteractionManager.isInitialized) {
+            setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        }
 
         uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
         uninstallPackage(TARGET_APP_PACKAGE_NAME, requireSuccess = false)
@@ -147,12 +147,12 @@ class AgentAccessTest : BaseUsePermissionTest() {
         }
     }
 
-    /** Starts activity with intent [ACTION_MANAGE_AGENT_APP_FUNCTION_ACCESS]. */
+    /** Starts activity with intent [ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS]. */
     private fun startAppInteractionAgentAccessActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
-                    Intent(ACTION_MANAGE_AGENT_APP_FUNCTION_ACCESS).apply {
+                    Intent(ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
                         putExtra(Intent.EXTRA_PACKAGE_NAME, AGENT_APP_PACKAGE_NAME)
                     }
@@ -166,7 +166,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
         agentPackageName: String,
         targetPackageName: String,
     ) = callWithShellPermissionIdentity {
-        appFunctionManager.updateAccessFlags(
+        appInteractionManager.updateAccessFlags(
             agentPackageName,
             targetPackageName,
             ACCESS_FLAG_MASK_ALL,
@@ -177,8 +177,8 @@ class AgentAccessTest : BaseUsePermissionTest() {
     companion object {
         private const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
         private const val TARGET_APP_APK_PATH = "$APK_DIRECTORY/CtsTargetApp.apk"
-        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.agent"
-        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appinteraction.target"
+        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
+        private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.target"
         private const val AGENT_APP_LABEL = "CtsAgentApp"
         private const val TARGET_APP_LABEL = "CtsTargetApp"
 

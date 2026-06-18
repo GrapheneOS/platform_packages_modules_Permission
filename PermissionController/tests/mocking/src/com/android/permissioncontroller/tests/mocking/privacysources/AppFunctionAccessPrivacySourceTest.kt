@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.tests.mocking.privacysources
 
+import android.app.AppInteractionManager
 import android.app.PendingIntent
 import android.app.PendingIntent.FLAG_IMMUTABLE
 import android.app.PendingIntent.FLAG_UPDATE_CURRENT
-import android.app.appfunctions.AppFunctionManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -113,7 +113,7 @@ class AppFunctionAccessPrivacySourceTest {
         verifyNoMoreInteractions(mockSafetyCenterManager)
     }
 
-    @RequiresFlagsEnabled(FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @RequiresFlagsEnabled(FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     @Test
     fun rescanAndPushSafetyCenterData_refreshRequested_appFunctionsEnabled_setsDataWithStatus() {
         val refreshIntent =
@@ -138,7 +138,7 @@ class AppFunctionAccessPrivacySourceTest {
                             PendingIntent.getActivity(
                                 context,
                                 /* requestCode= */ 0,
-                                Intent(AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS),
+                                Intent(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS),
                                 FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE,
                             )
                         )
@@ -157,7 +157,7 @@ class AppFunctionAccessPrivacySourceTest {
             )
     }
 
-    @RequiresFlagsEnabled(FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @RequiresFlagsEnabled(FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     @Test
     fun rescanAndPushSafetyCenterData_deviceRebooted_appFunctionsEnabled_setsDataWithStatus() {
         val bootCompleteIntent = Intent(ACTION_BOOT_COMPLETED)
@@ -180,7 +180,7 @@ class AppFunctionAccessPrivacySourceTest {
                             PendingIntent.getActivity(
                                 context,
                                 /* requestCode= */ 0,
-                                Intent(AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS),
+                                Intent(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS),
                                 FLAG_UPDATE_CURRENT or FLAG_IMMUTABLE,
                             )
                         )
@@ -196,7 +196,7 @@ class AppFunctionAccessPrivacySourceTest {
             )
     }
 
-    @RequiresFlagsDisabled(FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @RequiresFlagsDisabled(FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     @Test
     fun rescanAndPushSafetyCenterData_refreshRequested_appFunctionsDisabled_setsNullData() {
         val refreshIntent =
@@ -217,7 +217,7 @@ class AppFunctionAccessPrivacySourceTest {
             .setSafetySourceData(APP_INTERACTION_ACCESS_SOURCE_ID, null, expectedSafetyEvent)
     }
 
-    @RequiresFlagsDisabled(FLAG_APP_FUNCTION_ACCESS_UI_ENABLED)
+    @RequiresFlagsDisabled(FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
     @Test
     fun rescanAndPushSafetyCenterData_deviceRebooted_appFunctionsDisabled_setsNullData() {
         val bootCompleteIntent = Intent(ACTION_BOOT_COMPLETED)
@@ -261,8 +261,8 @@ class AppFunctionAccessPrivacySourceTest {
     companion object {
         // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
         // package prepended to the flag string
-        const val FLAG_APP_FUNCTION_ACCESS_UI_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags.app_function_access_ui_enabled"
+        const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
         // Real context, used in order to avoid mocking resources.
         var context: Context = ApplicationProvider.getApplicationContext()

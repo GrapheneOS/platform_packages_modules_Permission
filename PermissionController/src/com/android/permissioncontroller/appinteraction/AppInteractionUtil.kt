@@ -16,7 +16,7 @@
 
 package com.android.permissioncontroller.appinteraction
 
-import android.app.appfunctions.AppFunctionManager
+import android.app.AppInteractionManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -32,19 +32,19 @@ object AppInteractionUtil {
     @JvmStatic
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     fun isValidAgent(packageName: String, context: Context): Boolean =
-        Flags.appFunctionAccessApiEnabled() &&
-            packageName in context.getSystemService(AppFunctionManager::class.java).validAgents
+        Flags.appInteractionAccessControlEnabled() &&
+            packageName in context.getSystemService(AppInteractionManager::class.java).validAgents
 
     @JvmStatic
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     fun isValidTarget(packageName: String, context: Context): Boolean =
-        Flags.appFunctionAccessApiEnabled() &&
-            packageName in context.getSystemService(AppFunctionManager::class.java).validTargets
+        Flags.appInteractionAccessControlEnabled() &&
+            packageName in context.getSystemService(AppInteractionManager::class.java).validTargets
 
     @JvmStatic
     fun isAppInteractionUiEnabled(context: Context): Boolean {
         val packageManager = context.packageManager
-        return Flags.appFunctionAccessUiEnabled() &&
+        return Flags.appInteractionAccessControlEnabled() &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)

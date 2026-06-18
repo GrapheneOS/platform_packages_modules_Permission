@@ -16,9 +16,9 @@
 
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
+import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import android.app.Application
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.appfunctions.AppFunctionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting

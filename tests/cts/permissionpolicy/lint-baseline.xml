@@ -10387,28 +10387,6 @@
 
     <issue
         id="PlatformPermissionWithoutFlag"
-        message="android.permission.SYNC_FLAGS isn&apos;t guarded by a feature flag. New &lt;permission> elements must have the `android:featureFlag` attribute."
-        errorLine1="    &lt;permission android:name=&quot;android.permission.SYNC_FLAGS&quot;"
-        errorLine2="    ^">
-        <location
-            file="packages/modules/Permission/tests/cts/permissionpolicy/res/raw/android_manifest.xml"
-            line="8074"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="PlatformPermissionWithoutFlag"
-        message="android.permission.WRITE_FLAGS isn&apos;t guarded by a feature flag. New &lt;permission> elements must have the `android:featureFlag` attribute."
-        errorLine1="    &lt;permission android:name=&quot;android.permission.WRITE_FLAGS&quot;"
-        errorLine2="    ^">
-        <location
-            file="packages/modules/Permission/tests/cts/permissionpolicy/res/raw/android_manifest.xml"
-            line="8081"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="PlatformPermissionWithoutFlag"
         message="android.permission.GET_BINDING_UID_IMPORTANCE isn&apos;t guarded by a feature flag. New &lt;permission> elements must have the `android:featureFlag` attribute."
         errorLine1="    &lt;permission android:name=&quot;android.permission.GET_BINDING_UID_IMPORTANCE&quot;"
         errorLine2="    ^">

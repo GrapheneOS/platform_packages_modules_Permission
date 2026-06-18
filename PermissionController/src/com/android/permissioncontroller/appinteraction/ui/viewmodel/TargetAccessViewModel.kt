@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
+import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.app.Application
-import android.app.appfunctions.AppFunctionManager.OnAppFunctionAccessChangedListener
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
@@ -44,7 +44,7 @@ class TargetAccessViewModel(
 ) : AndroidViewModel(application) {
     private val coroutineScope = scope ?: viewModelScope
 
-    private val accessChangedListener = OnAppFunctionAccessChangedListener { refresh() }
+    private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes

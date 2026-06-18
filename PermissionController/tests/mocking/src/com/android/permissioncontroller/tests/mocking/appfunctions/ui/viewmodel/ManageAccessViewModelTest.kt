@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
 
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_DENIED
-import android.app.appfunctions.AppFunctionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.os.Build
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -57,10 +57,7 @@ import org.mockito.quality.Strictness
  * [ManageAccessViewModel]
  */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-@RequiresFlagsEnabled(
-    ManageAccessViewModelTest.FLAG_APP_FUNCTION_ACCESS_API_ENABLED,
-    ManageAccessViewModelTest.FLAG_APP_FUNCTION_ACCESS_UI_ENABLED,
-)
+@RequiresFlagsEnabled(ManageAccessViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 @RunWith(AndroidJUnit4::class)
 class ManageAccessViewModelTest {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
@@ -166,10 +163,8 @@ class ManageAccessViewModelTest {
     companion object {
         // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
         // package prepended to the flag string
-        const val FLAG_APP_FUNCTION_ACCESS_API_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags.app_function_access_api_enabled"
-        const val FLAG_APP_FUNCTION_ACCESS_UI_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags.app_function_access_ui_enabled"
+        const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
         private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"

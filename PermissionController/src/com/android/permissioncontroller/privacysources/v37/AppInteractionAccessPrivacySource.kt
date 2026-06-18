@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.privacysources.v37
 
+import android.app.AppInteractionManager
 import android.app.PendingIntent
 import android.app.PendingIntent.FLAG_IMMUTABLE
 import android.app.PendingIntent.FLAG_UPDATE_CURRENT
-import android.app.appfunctions.AppFunctionManager
 import android.content.Context
 import android.content.Intent
 import android.permission.flags.Flags
@@ -54,7 +54,7 @@ class AppInteractionAccessPrivacySource : PrivacySource {
             Utils.getSystemServiceSafe(context, SafetyCenterManager::class.java)
 
         val safetySourceData =
-            if (Flags.appFunctionAccessUiEnabled()) {
+            if (Flags.appInteractionAccessControlEnabled()) {
                 val pendingIntent = getPendingIntentForAppInteractionAgentList(context)
                 val status =
                     SafetySourceStatus.Builder(
@@ -82,7 +82,7 @@ class AppInteractionAccessPrivacySource : PrivacySource {
         const val APP_INTERACTION_ACCESS_SOURCE_ID = "AndroidAppInteractionAccess"
 
         private fun getPendingIntentForAppInteractionAgentList(context: Context): PendingIntent {
-            val intent = Intent(AppFunctionManager.ACTION_MANAGE_APP_FUNCTION_ACCESS)
+            val intent = Intent(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS)
             return PendingIntent.getActivity(
                 context,
                 /* requestCode= */ 0,
