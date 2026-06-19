@@ -238,9 +238,10 @@ class DefaultAssistantActivityTest {
 
         launchDefaultAssistantActivity()
 
-        // Click to toggle
+        // Click to allow
         findReadScreenContextToggle().click()
         uiDevice.waitForIdle()
+        assertReadScreenContextToggleState(isEnabled = true, isChecked = true)
 
         assertThat(getReadScreenContextRequestDeniedCount()).isEqualTo(0)
     }

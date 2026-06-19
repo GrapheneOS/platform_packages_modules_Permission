@@ -179,11 +179,9 @@ class SafetyLabelChangesJobServiceTest : BaseUsePermissionTest() {
     @Test
     fun runNotificationJob_whenLocationSharingUpdatesForLocationGrantedApps_showsNotification() {
         installPackageViaSession(APP_APK_NAME_31, createAppMetadataWithNoSharing())
-        waitForBroadcasts()
-        // TODO(b/279455955): Investigate why this is necessary and remove if possible.
-        Thread.sleep(500)
+        waitForBroadcastReceiverFinished()
         installPackageViaSession(APP_APK_NAME_31, createAppMetadataWithLocationSharingNoAds())
-        waitForBroadcasts()
+        waitForBroadcastReceiverFinished()
         grantLocationPermission(APP_PACKAGE_NAME)
 
         runNotificationJob()

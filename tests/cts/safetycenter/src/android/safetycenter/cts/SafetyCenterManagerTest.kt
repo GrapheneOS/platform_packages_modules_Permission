@@ -16,7 +16,6 @@
 
 package android.safetycenter.cts
 
-import android.app.privatecompute.flags.Flags as PccFlags
 import android.content.Context
 import android.content.Intent
 import android.os.Build.VERSION_CODES.BAKLAVA
@@ -2587,9 +2586,8 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
     @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
-    fun setSafetySourceData_withPccFlagEnabled_exercisesEnforcePackage() {
+    fun setSafetySourceData_exercisesEnforcePackage() {
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
 
         val dataToSet = safetySourceTestData.unspecified
@@ -2602,9 +2600,8 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(PccFlags.FLAG_ENABLE_PCC_FRAMEWORK_SUPPORT)
     @SdkSuppress(minSdkVersion = CINNAMON_BUN, codeName = "CinnamonBun")
-    fun getSafetyCenterData_withPccFlagEnabled_exercisesEnforcePackage() {
+    fun getSafetyCenterData_exercisesEnforcePackage() {
         val safetyCenterData = safetyCenterManager.getSafetyCenterDataWithPermission()
 
         assertThat(safetyCenterData).isNotNull()

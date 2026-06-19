@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"ការចូលប្រើផ្ទៃខាងក្រោយ​ត្រូវបានបើកដោយគោលការណ៍"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"ការចូលប្រើផ្ទៃខាងមុខ​ត្រូវបានបើកដោយគោលការណ៍"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"គ្រប់គ្រងដោយអ្នកគ្រប់គ្រង"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"ការអនុញ្ញាតដែលគ្រប់គ្រងដោយអ្នកប្រើប្រាស់​ដែលជាអ្នកគ្រប់គ្រង"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"ការចូល​ប្រើ​ផ្ទៃខាងក្រោយ​ត្រូវបានបិទដោយ​អ្នកគ្រប់គ្រង"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"ការចូល​ប្រើ​ផ្ទៃខាងក្រោយ​ត្រូវបានបើកដោយ​អ្នកគ្រប់គ្រង"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"ការចូល​ប្រើ​ផ្ទៃខាងមុខ​ត្រូវបានបើកដោយ​អ្នកគ្រប់គ្រង"</string>
@@ -732,35 +731,64 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ពិនិត្យមើល​ទូរសព្ទ​របស់អ្នក"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"មិនអាច​ភ្ជាប់ជាមួយ​ទូរសព្ទ​របស់អ្នក​បានទេ"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ព្យាយាម​ម្ដង​ទៀតឬ?"</string>
-    <string name="app_function_access_settings_title" msgid="8891907044622237648">"ភ្នាក់ងារ"</string>
-    <string name="app_function_access_settings_summary" msgid="8574075661031712914">"ភ្នាក់ងារដែលអាចចូលប្រើព័ត៌មាន ឬធ្វើសកម្មភាពនៅក្នុងកម្មវិធីបាន"</string>
-    <string name="app_function_agent_list_title" msgid="5292351554854465261">"ភ្នាក់ងារ"</string>
-    <string name="app_function_agent_list_summary" msgid="5591295514604863634">"គ្រប់គ្រងសិទ្ធិចូលប្រើសម្រាប់ភ្នាក់ងារនៅលើឧបករណ៍នេះ"</string>
-    <string name="app_function_agent_list_empty_title" msgid="397515613920663055">"មិនមានកម្មវិធីភ្នាក់ងារទេ"</string>
-    <string name="app_function_agent_list_empty_summary" msgid="610653760323174019">"ដំឡើងកម្មវិធីភ្នាក់ងារនៅលើឧបករណ៍របស់អ្នក ដើម្បីបើកមុខងារនេះ"</string>
-    <string name="app_function_agent_access_title" msgid="2066670300909436012">"សិទ្ធិចូលប្រើកម្មវិធី"</string>
-    <string name="app_function_agent_access_summary" msgid="6732843077882189740">"កម្មវិធី និងការកំណត់ដែលភ្នាក់ងារនេះអាចចូលប្រើ ដើម្បីទទួលបានព័ត៌មាន និងធ្វើសកម្មភាពសម្រាប់អ្នក"</string>
-    <string name="app_function_agent_access_app_targets_empty_title" msgid="774337187158063143">"មិនមានកម្មវិធីណាអាចចូលប្រើ <xliff:g id="APP_NAME">%1$s</xliff:g> បានទេ"</string>
-    <string name="app_function_agent_access_system_targets_category_title" msgid="7563475048220758703">"ប្រព័ន្ធ"</string>
-    <string name="app_function_agent_access_app_targets_category_title" msgid="620431387701237004">"កម្មវិធី"</string>
-    <string name="app_function_target_access_title" msgid="7415628605578155761">"សិទ្ធិចូលប្រើរបស់ភ្នាក់ងារ"</string>
-    <string name="app_function_target_access_summary" msgid="6099120829640806490">"ភ្នាក់ងារដែលអាចចូលប្រើព័ត៌មាន និងធ្វើសកម្មភាពសម្រាប់អ្នកនៅក្នុងកម្មវិធីនេះ"</string>
-    <string name="app_function_access_allowed_header" msgid="139473645426829908">"បាន​អនុញ្ញាត"</string>
-    <string name="app_function_access_denied_header" msgid="6934818996725728911">"មិនបានអនុញ្ញាត"</string>
-    <string name="app_function_agent_access_none_allowed_title" msgid="4922794509336759858">"មិនអនុញ្ញាតការចូលប្រើភ្នាក់ងារណាមួយទេ"</string>
-    <string name="app_function_agent_access_none_denied_title" msgid="5745249773152088458">"មិនបដិសេធការចូលប្រើភ្នាក់ងារណាមួយទេ"</string>
-    <string name="app_function_target_access_none_allowed_title" msgid="5994321178244800275">"មិនអនុញ្ញាតការចូលប្រើកម្មវិធីណាមួយទេ"</string>
-    <string name="app_function_target_access_none_denied_title" msgid="3717686680310691344">"មិនបដិសេធការចូលប្រើកម្មវិធីណាមួយទេ"</string>
-    <string name="app_function_manage_access_default_title" msgid="2992299728169265212">"សិទ្ធិចូលប្រើប្រាស់កម្មវិធី"</string>
-    <string name="app_function_manage_access_title" msgid="5805361194157907463">"សិទ្ធិចូលប្រើប្រាស់ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_function_manage_access_radiobutton_group_title" msgid="995463553024931659">"សិទ្ធិចូលប្រើប្រាស់របស់ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ទៅកាន់ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_function_access_allow" msgid="957884395966109578">"អនុញ្ញាត"</string>
-    <string name="manage_app_function_access_dont_allow" msgid="4282220224010484177">"មិនអនុញ្ញាត"</string>
-    <string name="app_function_device_settings_target_title" msgid="7310525289514611525">"ការកំណត់​ឧបករណ៍"</string>
-    <string name="request_app_function_access_dialog_title" msgid="877934835928912474">"អនុញ្ញាតឱ្យ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ធ្វើជាភ្នាក់ងារសម្រាប់ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ឬ?"</string>
-    <string name="request_app_function_access_dialog_description" msgid="155777384496379754">"ភ្នាក់ងារនេះនឹងអាចចូលប្រើ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ដើម្បីទទួលបានព័ត៌មាន និងធ្វើសកម្មភាពជំនួសអ្នក"</string>
-    <string name="request_app_function_dialog_button_allow" msgid="7758794243635329183">"អនុញ្ញាត"</string>
-    <string name="request_app_function_dialog_button_dont_allow" msgid="7657036841986717007">"មិនអនុញ្ញាត"</string>
+    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
+    <skip />
+    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
+    <skip />
+    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
+    <skip />
+    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
+    <skip />
+    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
+    <skip />
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"អនុញ្ញាតឱ្យ &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ប្រើទិន្នន័យកម្មវិធី និងអេក្រង់ឬ?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ជំនួយ​ការនេះនឹងអាចចូលប្រើព័ត៌មាន និងខ្លឹមសារពីកម្មវិធីដែលបើកនៅលើអេក្រង់របស់អ្នក"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"អនុញ្ញាត"</string>

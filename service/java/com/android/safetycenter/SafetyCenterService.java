@@ -790,9 +790,7 @@ public final class SafetyCenterService extends SystemService {
         }
 
         private int getAppUid(Context context, int uid) {
-            if (SdkLevel.isAtLeastC()
-                    && android.app.privatecompute.flags.Flags.enablePccFrameworkSupport()
-                    && Process.isPrivateComputeCoreUid(uid)) {
+            if (SdkLevel.isAtLeastC() && Process.isPrivateComputeCoreUid(uid)) {
                 return context.getPackageManager().getAppUidForPrivateComputeCoreUid(uid);
             }
             return uid;
