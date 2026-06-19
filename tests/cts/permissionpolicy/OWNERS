@@ -7,3 +7,4 @@ per-file RestrictedStoragePermissionSharedUidTest.java = nandana@google.com
 per-file RestrictedStoragePermissionTest.java = nandana@google.com
 per-file NoReceiveSmsPermissionTest.java = sasindran@google.com
 per-file AnomalyDetectorPermissionTest.java = amosbianchi@google.com
+per-file OnDeviceIntelligencePolicyTest.java = sandeepbandaru@google.com
