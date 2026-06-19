@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"スマートフォンを確認してください"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"スマートフォンに接続できません"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"再試行しますか？"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"エージェント"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"アプリで情報にアクセスし、操作できるエージェント"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"エージェント"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"このデバイスのエージェントのアクセスを管理"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"利用可能なエージェント アプリはありません"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"この機能を有効にするには、デバイスにエージェント アプリをインストールしてください"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"アプリアクセス"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"このエージェントが情報にアクセスし、ユーザーに代わって操作できるアプリや設定"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> へのアクセスに使用できるアプリはありません"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"エージェント アクセス"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"このアプリで情報にアクセスし、ユーザーに代わって操作できるエージェント"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"許可されたアプリ"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"許可されてないアプリ"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"許可されたエージェント アクセスはありません"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"拒否されたエージェント アクセスはありません"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"許可されたアプリアクセスはありません"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"拒否されたアプリアクセスはありません"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"アプリへのアクセス"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> へのアクセス"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> から <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> へのアクセス"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"許可"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"許可しない"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"デバイスの設定"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> を <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> のエージェントにしますか？"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"このエージェントは <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> で情報を取得し、ユーザーに代わって操作できます"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"許可"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"許可しない"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"画面とアプリのデータの使用を &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に許可しますか？"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"このアシスタントは、画面で開いているアプリの情報やコンテンツにアクセスできるようになります"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"許可する"</string>

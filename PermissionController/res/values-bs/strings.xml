@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Provjerite telefon"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Nije se moguće povezati s telefonom"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Pokušati ponovo?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agenti"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agenti koji mogu pristupati informacijama ili poduzimati radnje u aplikacijama"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agenti"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Upravljajte pristupom za agente na uređaju"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Nije dostupna nijedna aplikacija agenta"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Instalirajte aplikaciju agenta na uređaju da omogućite ovu funkciju"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Pristup aplikacijama"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Aplikacije i postavke kojima ovaj agent može pristupati da dobija informacije i poduzima radnje za vas"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nije dostupna nijedna aplikacija za pristup aplikaciji <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacije"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Pristup agenta"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agenti koji mogu pristupati informacijama i poduzimati radnje za vas u ovoj aplikaciji"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Dozvoljeno"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Nije dozvoljeno"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Nijedan pristup agenta nije dozvoljen"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Nijedan pristup agenta nije odbijen"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Nijedan pristup aplikacije nije dozvoljen"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Nijedan pristup aplikacije nije odbijen"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Pristup aplikaciji"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Pristup aplikaciji <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Pristup aplikacije <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikaciji <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Dozvoli"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Nemoj dozvoliti"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Postavke uređaja"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Dozvoliti aplikaciji <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> da bude agent za aplikaciju <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Agent će moći pristupiti aplikaciji <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> da dobije informacije i poduzme radnje za vas"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Dozvoli"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Nemoj dozvoliti"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Dozvoliti aplikaciji &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; da koristi podatke ekrana i aplikacija?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Ovaj asistent će moći pristupati informacijama i sadržaju iz aplikacije koja je otvorena na ekranu"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Dozvoli"</string>
