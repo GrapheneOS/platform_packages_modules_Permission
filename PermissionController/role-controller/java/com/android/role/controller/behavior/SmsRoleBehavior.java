@@ -110,6 +110,13 @@ public class SmsRoleBehavior implements RoleBehavior {
         //  app to suddenly become the default SMS app and get the permissions, if no system default
         //  SMS app is available.
         List<String> qualifyingPackageNames = role.getQualifyingPackagesAsUser(user, context);
+        int qualifyingPackageNamesSize = qualifyingPackageNames.size();
+        for (int i = 0; i < qualifyingPackageNamesSize; i++) {
+            String packageName = qualifyingPackageNames.get(i);
+            if (PackageUtils.isSystemPackageAsUser(packageName, user, context)) {
+                return packageName;
+            }
+        }
         return CollectionUtils.firstOrNull(qualifyingPackageNames);
     }
 
