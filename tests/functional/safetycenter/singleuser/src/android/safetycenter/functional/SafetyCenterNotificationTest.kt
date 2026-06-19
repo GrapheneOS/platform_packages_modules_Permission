@@ -52,6 +52,7 @@ import com.android.safetycenter.testing.SafetyCenterActivityLauncher.handledByPe
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.clearAllSafetySourceDataForTestsWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.dismissSafetyCenterIssueWithPermission
 import com.android.safetycenter.testing.SafetyCenterApisWithShellPermissions.reportSafetySourceErrorWithPermission
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterFlags
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestConfigs.Companion.SOURCE_ID_1
@@ -103,6 +104,7 @@ class SafetyCenterNotificationTest {
     @get:Rule(order = 3) val disableAnimationRule = DisableAnimationRule()
     @get:Rule(order = 4) val freezeRotationRule = FreezeRotationRule()
     @get:Rule(order = 5) val testNameRule = TestName()
+    @get:Rule(order = 6) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun enableNotificationsForTestSourceBeforeTest() {

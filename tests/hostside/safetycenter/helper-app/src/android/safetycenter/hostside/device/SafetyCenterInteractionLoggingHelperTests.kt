@@ -27,6 +27,7 @@ import com.android.compatibility.common.util.UiAutomatorUtils2
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafetyCenterActivity
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafetyCenterQsActivity
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.openPageAndExit
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterFlags
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestConfigs.Companion.SINGLE_SOURCE_ID
@@ -59,6 +60,7 @@ class SafetyCenterInteractionLoggingHelperTests {
     private val safetySourceTestData = SafetySourceTestData(context)
 
     @get:Rule val safetyCenterTestRule = SafetyCenterTestRule(safetyCenterTestHelper)
+    @get:Rule val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun setUp() {
@@ -84,7 +86,9 @@ class SafetyCenterInteractionLoggingHelperTests {
         safetyCenterTestHelper.setData(SINGLE_SOURCE_ID, safetySourceTestData.informationWithIssue)
 
         context.launchSafetyCenterQsActivity {
-            openPageAndExit("Settings") { waitAllTextDisplayed(safetySourceTestData.informationIssue.title) }
+            openPageAndExit("Settings") {
+                waitAllTextDisplayed(safetySourceTestData.informationIssue.title)
+            }
         }
     }
 
@@ -136,7 +140,7 @@ class SafetyCenterInteractionLoggingHelperTests {
         val extras = Bundle()
         extras.putString(
             EXTRA_SETTINGS_FRAGMENT_ARGS_KEY,
-            "${sourcesGroup.safetySources.first().id}_personal"
+            "${sourcesGroup.safetySources.first().id}_personal",
         )
 
         context.launchSafetyCenterActivity(extras) {}
