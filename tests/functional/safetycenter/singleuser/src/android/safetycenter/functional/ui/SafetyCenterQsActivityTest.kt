@@ -31,6 +31,7 @@ import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.compatibility.common.util.SystemUtil
 import com.android.safetycenter.testing.EnableSensorRule
 import com.android.safetycenter.testing.SafetyCenterActivityLauncher.launchSafetyCenterQsActivity
+import com.android.safetycenter.testing.SafetyCenterDismissKeyguardRule
 import com.android.safetycenter.testing.SafetyCenterTestConfigs
 import com.android.safetycenter.testing.SafetyCenterTestHelper
 import com.android.safetycenter.testing.SafetyCenterTestRule
@@ -59,6 +60,7 @@ class SafetyCenterQsActivityTest {
     @get:Rule(order = 3) val enableMicrophoneRule = EnableSensorRule(context, MICROPHONE)
     @get:Rule(order = 4) val safetyCenterTestRule = SafetyCenterTestRule(safetyCenterTestHelper)
     @get:Rule(order = 5) val disableAnimationRule = DisableAnimationRule()
+    @get:Rule(order = 6) val dismissKeyguardRule = SafetyCenterDismissKeyguardRule()
 
     @Before
     fun setTestConfigBeforeTest() {

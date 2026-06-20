@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"Bakgrunnsaðgangur virkur vegna reglu"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"Forgrunnsaðgangur virkur vegna reglu"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"Stjórnað af kerfisstjóra"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"Heimildir sem stjórnandi stýrir"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"Bakgrunnsaðgangur gerður óvirkur af kerfisstjóra"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"Bakgrunnsaðgangur gerður virkur af kerfisstjóra"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"Forgrunnsaðgangur gerður virkur af kerfisstjóra"</string>
@@ -732,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Athugaðu símann"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Ekki náðist samband við símann þinn"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Reyna aftur?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Fulltrúar"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Fulltrúar sem eru með aðgang að upplýsingum og geta gripið til aðgerða í forritum"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Fulltrúar"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Stjórna aðgangi fulltrúa í þessu tæki"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Engin fulltrúaforrit í boði"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Settu upp fulltrúaforrit í tækinu þínu til að kveikja á eiginleikanum"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Aðgangur forrita"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Forrit og stillingar þar sem þessi fulltrúi getur nálgast upplýsingar og gripið til aðgerða fyrir þína hönd"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> hefur ekki aðgang að neinum forritum"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Kerfi"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Forrit"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Aðgangur fulltrúa"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Fulltrúar sem eru með aðgang að upplýsingum og geta gripið til aðgerða fyrir þína hönd í þessu forriti"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Leyft"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Ekki heimilað"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Enginn aðgangur fulltrúa leyfður"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Engum aðgangi fulltrúa hafnað"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Enginn aðgangur forrita leyfður"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Engum aðgangi forrita hafnað"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Aðgangur að forriti"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Aðgangur að <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Aðgangur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> að <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Leyfa"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Ekki leyfa"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Stillingar tækis"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Leyfa <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> að gerast fulltrúi <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Þessi fulltrúi fær aðgang að <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> til að sjá upplýsingar og framkvæma aðgerðir fyrir þína hönd"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Leyfa"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Ekki leyfa"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Leyfa &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að nota skjá- og forritagögn?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Þessi hjálpari mun geta séð upplýsingar og efni forritsins sem er opið á skjánum"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Leyfa"</string>

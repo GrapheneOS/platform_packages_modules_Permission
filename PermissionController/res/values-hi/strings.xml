@@ -731,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"अपना फ़ोन देखें"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"आपके फ़ोन से कनेक्ट नहीं किया जा सका"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"फिर से कोशिश करें?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"एजेंट"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"वे एजेंट जो ऐप्लिकेशन में जानकारी ऐक्सेस कर सकते हैं या कार्रवाइयां कर सकते हैं"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"एजेंट"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"इस डिवाइस पर एजेंट का ऐक्सेस मैनेज करें"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"कोई एजेंट ऐप्लिकेशन उपलब्ध नहीं है"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"इस सुविधा को चालू करने के लिए, अपने डिवाइस पर एक एजेंट ऐप्लिकेशन इंस्टॉल करें"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"ऐप्लिकेशन का ऐक्सेस"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"वे ऐप्लिकेशन और सेटिंग जिन्हें यह एजेंट जानकारी पाने और आपकी ओर से कार्रवाइयां करने के लिए ऐक्सेस कर सकता है"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> को ऐक्सेस करने के लिए, कोई ऐप्लिकेशन उपलब्ध नहीं है"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टम"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ऐप्लिकेशन"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"एजेंट को दिया गया ऐक्सेस"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"वे एजेंट जो इस ऐप्लिकेशन में आपकी जानकारी ऐक्सेस कर सकते हैं और आपकी ओर से कार्रवाइयां कर सकते हैं"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति है"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"अनुमति नहीं है"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"ऐक्सेस करने से जुड़े, एजेंट के किसी भी अनुरोध को स्वीकार नहीं किया गया है"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"ऐक्सेस करने से जुड़े, एजेंट के किसी भी अनुरोध को अस्वीकार नहीं किया गया है"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"ऐप्लिकेशन को ऐक्सेस करने का कोई भी अनुरोध स्वीकार नहीं किया गया"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"ऐप्लिकेशन को ऐक्सेस करने का कोई भी अनुरोध अस्वीकार नहीं किया गया"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ऐप्लिकेशन का ऐक्सेस"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> का ऐक्सेस"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> के लिए <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का ऐक्सेस"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"अनुमति दें"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"अनुमति न दें"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"डिवाइस की सेटिंग"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"क्या <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> के लिए एजेंट के तौर पर काम करने की अनुमति देनी है?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"जानकारी पाने और आपकी ओर से कार्रवाइयां करने के लिए यह एजेंट <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऐक्सेस करेगा"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"अनुमति दें"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"अनुमति न दें"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"क्या &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; को स्क्रीन और ऐप्लिकेशन का डेटा ऐक्सेस करने की अनुमति देनी है?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"यह असिस्टेंट, आपके डिवाइस की स्क्रीन पर खुले ऐप्लिकेशन से जानकारी और कॉन्टेंट ऐक्सेस कर पाएगा"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"अनुमति दें"</string>

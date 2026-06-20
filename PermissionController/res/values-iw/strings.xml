@@ -103,8 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"הגישה ברקע מופעלת על ידי מדיניות"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"הגישה במצב פעיל מופעלת על ידי מדיניות"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"בשליטת אדמין"</string>
-    <!-- no translation found for permission_summary_disabled_hsu_non_admin_user (1274195806458507484) -->
-    <skip />
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"הרשאות שמנוהלות על ידי משתמש עם הרשאת אדמין"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"הגישה ברקע מושבתת על ידי מנהל מערכת"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"הגישה ברקע מופעלת על ידי מנהל מערכת"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"הגישה במצב פעיל מופעלת על ידי מנהל מערכת"</string>
@@ -732,64 +731,35 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"צריך לבדוק בטלפון"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"אי אפשר להתחבר לטלפון"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"לנסות שוב?"</string>
-    <!-- no translation found for app_interaction_access_settings_title (2756325087792272982) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_settings_summary (2268368450149962005) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_title (7453122946525420918) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_summary (7163402705645218206) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_title (1975782736031516629) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_list_empty_summary (3810642586516850093) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_title (4023369240199564067) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_summary (8321777470324169737) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_empty_title (8316263802603280101) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_system_targets_category_title (3447714355869456934) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_app_targets_category_title (6449826627154383186) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_title (2118966228836100321) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (9211859608108007071) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_allowed_header (6156565087346559809) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_denied_header (2857241312163483249) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_allowed_title (6176878906151524834) -->
-    <skip />
-    <!-- no translation found for app_interaction_agent_access_none_denied_title (8147501350151626474) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_allowed_title (2624733069087562823) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_none_denied_title (9101747932565379601) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_default_title (3489802487656646864) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_title (4938965940129851044) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_radiobutton_group_title (7476992570994462953) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_allow (959402745920563137) -->
-    <skip />
-    <!-- no translation found for manage_app_interaction_access_dont_allow (7468597484340251944) -->
-    <skip />
-    <!-- no translation found for app_interaction_device_settings_target_title (2582844613131360086) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_title (5846173822514331733) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_access_dialog_description (2614121356071865296) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_allow (6263332577825306869) -->
-    <skip />
-    <!-- no translation found for request_app_interaction_dialog_button_dont_allow (8980593539624879133) -->
-    <skip />
+    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"סוכנים"</string>
+    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"סוכנים שיכולים לגשת למידע או לבצע פעולות באפליקציות"</string>
+    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"סוכנים"</string>
+    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"ניהול הגישה של סוכנים במכשיר הזה"</string>
+    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"אין אפליקציות זמינות של סוכנים"</string>
+    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"כדי להפעיל את התכונה הזו, צריך להתקין אפליקציה של סוכן במכשיר"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"גישה לאפליקציות"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"אפליקציות והגדרות שהסוכן הזה יכול לגשת אליהן כדי לקבל מידע ולבצע פעולות בשבילך"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"אין אפליקציות שהסוכן <xliff:g id="APP_NAME">%1$s</xliff:g> יכול לגשת אליהן"</string>
+    <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"מערכת"</string>
+    <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"אפליקציות"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"גישת סוכן"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"סוכנים שיכולים לגשת למידע ולבצע פעולות בשמך באפליקציה הזו"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"יש גישה"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"אין גישה"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"אין סוכנים שאושרה להם גישה"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"אין סוכנים שהגישה שלהם נדחתה"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"אין אפליקציות שהגישה אליהן אושרה"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"אין אפליקציות שהגישה אליהן נדחתה"</string>
+    <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"גישה לאפליקציה"</string>
+    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"גישה אל <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"גישה של <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> אל <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
+    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"אישור"</string>
+    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"אין אישור"</string>
+    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"הגדרות המכשיר"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"לאפשר ל-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> לפעול כסוכן ב-<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"הסוכן הזה יוכל לגשת אל <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> כדי לקבל מידע ולבצע פעולות בשבילך"</string>
+    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"אישור"</string>
+    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"אין אישור"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏לתת לאפליקציה &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; הרשאה להשתמש בנתוני המסך והאפליקציה?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"העוזר האישי יוכל לגשת למידע ולתוכן מהאפליקציה שפתוחה במסך"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"אישור"</string>
