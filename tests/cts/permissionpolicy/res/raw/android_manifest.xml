@@ -8376,6 +8376,20 @@
     <permission android:name="android.permission.BIND_CHOOSER_TARGET_SERVICE"
         android:protectionLevel="signature" />
 
+    <!-- @SystemApi Allows an app to provide the on-device intelligence service.
+            <p> The holder of this permission is expected to be bound by the
+            on-device-intelligence system service.
+            <p> The holder of this permission is also expected to not be granted
+            the INTERNET permission.
+
+             <p>Protection level: signature|privileged
+             @hide
+             @FlaggedApi("android.app.ondeviceintelligence.flags.on_device_intelligence_26q4")
+        -->
+    <permission android:name="android.permission.PROVIDE_ON_DEVICE_INTELLIGENCE"
+        android:protectionLevel="signature|privileged"
+        android:featureFlag="android.app.ondeviceintelligence.flags.on_device_intelligence_26q4" />
+
     <!-- @SystemApi Must be held by services that extend
          {@link android.service.resolver.ResolverRankerService}.
          <p>Protection level: signature|privileged
