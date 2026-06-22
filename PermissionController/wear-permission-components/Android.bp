@@ -43,6 +43,7 @@ android_library {
         "androidx.fragment_fragment",
         "androidx.appcompat_appcompat",
         "androidx.compose.foundation_foundation",
+        "androidx.compose.material_material-icons-core",
         "androidx.compose.runtime_runtime",
         "androidx.compose.runtime_runtime-livedata",
         "androidx.compose.ui_ui",
