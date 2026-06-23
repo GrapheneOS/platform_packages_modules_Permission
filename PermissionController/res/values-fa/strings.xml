@@ -763,7 +763,7 @@
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; مجاز است از داده‌های برنامه و صفحه‌نمایش استفاده کند؟"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"این دستیار می‌تواند به اطلاعات و محتوای برنامه باز در صفحه‌نمایش شما دسترسی داشته باشد"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"اجازه داده شود"</string>
-    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"اجازه داده نشود"</string>
+    <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"اجازه ندادن"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"استفاده کردن از داده‌های برنامه و صفحه‌نمایش"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"اجازه دسترسی دستیار به اطلاعات و محتوای برنامه باز در صفحه‌نمایش شما"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"اجازه دسترسی <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> به اطلاعات و محتوای برنامه باز در صفحه‌نمایش شما"</string>
