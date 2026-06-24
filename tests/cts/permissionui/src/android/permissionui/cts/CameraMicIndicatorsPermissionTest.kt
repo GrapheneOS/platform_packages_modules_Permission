@@ -187,7 +187,7 @@ class CameraMicIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
         uiDevice.wakeUp()
         runShellCommand(instrumentation, "wm dismiss-keyguard")
         windowManagerStateHelper.waitAndAssertKeyguardGone()
-        uiDevice.wait(Until.findObject(By.text("Close")), 500)?.click()
+        uiDevice.wait(Until.findObject(By.text("Close")), 1500)?.click()
         // If the change Id is not present, then isChangeEnabled will return true. To bypass this,
         // the change is set to "false" if present.
         assumeFalse(

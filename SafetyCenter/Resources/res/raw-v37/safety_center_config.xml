@@ -122,7 +122,7 @@
                 profile="primary_profile_only"
                 initialDisplayState="hidden"
                 refreshOnPageOpenAllowed="false"
-                title="@com.android.safetycenter.resources:string/app_function_access_settings_title"
+                title="@com.android.safetycenter.resources:string/app_interaction_access_settings_title"
                 maxSeverityLevel="0"/>
             <dynamic-safety-source
                 id="AndroidPrivacyAppDataSharingUpdates"
