@@ -10498,21 +10498,17 @@
 
     <!-- @SystemApi Allows an application to draw motion cues.
          <p>Protection level: signature|privileged
-         @FlaggedApi(android.app.Flags.FLAG_ENABLE_MOTION_CUES)
          @hide -->
     <permission
         android:name="android.permission.DRAW_MOTION_CUES"
-        android:protectionLevel="signature|privileged"
-        android:featureFlag="android.app.enable_motion_cues" />
+        android:protectionLevel="signature|privileged" />
 
     <!-- @SystemApi Allows the holder to bind to the motion cues service
          <p>Protection level: signature|privileged
-         @FlaggedApi(android.app.Flags.FLAG_ENABLE_MOTION_CUES)
          @hide -->
     <permission
         android:name="android.permission.BIND_MOTION_CUES_SERVICE"
-        android:protectionLevel="signature|privileged"
-        android:featureFlag="android.app.enable_motion_cues" />
+        android:protectionLevel="signature|privileged" />
 
     <!-- Permission needed to ensure that only the system process can bind with the
 	 {@link android.service.messaging.AlternativeMessageTransportService}.
