@@ -219,7 +219,6 @@ final class SafetyCenterIssueDismissalRepository {
     }
 
     /** Returns {@code true} if an issue's notification is dismissed now. */
-    // TODO(b/259084807): Consider extracting notification dismissal logic to separate class
     boolean isNotificationDismissedNow(
             SafetyCenterIssueKey issueKey, @SafetySourceData.SeverityLevel int severityLevel) {
         // The current code for dismissing an issue/warning card also dismisses any
