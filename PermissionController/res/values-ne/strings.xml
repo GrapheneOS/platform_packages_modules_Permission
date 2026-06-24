@@ -103,7 +103,7 @@
     <string name="permission_summary_enabled_by_policy_background_only" msgid="8287675974767104279">"नीतिले पृष्ठभूमिको प‍हुँच सक्षम पारेको छ"</string>
     <string name="permission_summary_enabled_by_policy_foreground_only" msgid="3844582916889767831">"नीतिले अग्रभूमिको पहुँच सक्षम पारेको छ"</string>
     <string name="permission_summary_enforced_by_admin" msgid="822702574117248700">"प्रशासकले नियन्त्रण गर्नुभएको"</string>
-    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"एड्मिन प्रयोगकर्ताद्वारा व्यवस्थापन गरिएका अनुमतिहरू"</string>
+    <string name="permission_summary_disabled_hsu_non_admin_user" msgid="1274195806458507484">"एड्मिन प्रयोगकर्ताले व्यवस्थापन गरेका अनुमतिहरू"</string>
     <string name="permission_summary_disabled_by_admin_background_only" msgid="3127091456731845646">"प्रशासकले पृष्ठभूमिको प‍हुँच असक्षम पार्नुभएको छ"</string>
     <string name="permission_summary_enabled_by_admin_background_only" msgid="9132423838440275757">"प्रशासकले पृष्ठभूमिको प‍हुँच सक्षम पार्नुभएको छ"</string>
     <string name="permission_summary_enabled_by_admin_foreground_only" msgid="1298432715610745358">"प्रशासकले अग्रभूमिको पहुँच सक्षम पार्नुभएको छ"</string>
