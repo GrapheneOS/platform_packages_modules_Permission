@@ -941,12 +941,13 @@ public class Role {
     public void grantAsUser(@NonNull String packageName, boolean dontKillApp,
             boolean overrideUser, @NonNull UserHandle user, @NonNull Context context) {
         boolean permissionOrAppOpChanged = Permissions.grantAsUser(packageName,
-                Permissions.filterBySdkVersionAsUser(mPermissions, user, context),
+                Permissions.filterByAvailabilityAsUser(mPermissions, packageName, user, context),
                 SdkLevel.isAtLeastS() ? !mSystemOnly : true, overrideUser, true, false, false,
                 user, context);
 
         List<String> appOpPermissionsToGrant =
-                Permissions.filterBySdkVersionAsUser(mAppOpPermissions, user, context);
+                Permissions.filterByAvailabilityAsUser(mAppOpPermissions, packageName, user,
+                        context);
         int appOpPermissionsSize = appOpPermissionsToGrant.size();
         for (int i = 0; i < appOpPermissionsSize; i++) {
             String appOpPermission = appOpPermissionsToGrant.get(i);
@@ -1008,26 +1009,28 @@ public class Role {
         otherRoleNames.remove(mName);
 
         List<String> permissionsToRevoke =
-                Permissions.filterBySdkVersionAsUser(mPermissions, user, context);
+                Permissions.filterByAvailabilityAsUser(mPermissions, packageName, user, context);
         ArrayMap<String, Role> roles = Roles.get(context);
         int otherRoleNamesSize = otherRoleNames.size();
         for (int i = 0; i < otherRoleNamesSize; i++) {
             String roleName = otherRoleNames.get(i);
             Role role = roles.get(roleName);
             permissionsToRevoke.removeAll(
-                    Permissions.filterBySdkVersionAsUser(role.mPermissions, user, context));
+                    Permissions.filterByAvailabilityAsUser(role.mPermissions, packageName, user,
+                            context));
         }
 
         boolean permissionOrAppOpChanged = Permissions.revokeAsUser(packageName,
                 permissionsToRevoke, true, false, overrideSystemFixedPermissions, user, context);
 
-        List<String> appOpPermissionsToRevoke = Permissions.filterBySdkVersionAsUser(
-                mAppOpPermissions, user, context);
+        List<String> appOpPermissionsToRevoke = Permissions.filterByAvailabilityAsUser(
+                mAppOpPermissions, packageName, user, context);
         for (int i = 0; i < otherRoleNamesSize; i++) {
             String roleName = otherRoleNames.get(i);
             Role role = roles.get(roleName);
             appOpPermissionsToRevoke.removeAll(
-                    Permissions.filterBySdkVersionAsUser(role.mAppOpPermissions, user, context));
+                    Permissions.filterByAvailabilityAsUser(role.mAppOpPermissions, packageName,
+                            user, context));
         }
         int appOpPermissionsSize = appOpPermissionsToRevoke.size();
         for (int i = 0; i < appOpPermissionsSize; i++) {
