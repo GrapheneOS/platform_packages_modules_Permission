@@ -106,6 +106,12 @@ class AccessibilityPrivacySourceTest {
     @Before
     fun setup() {
         assumeTrue(deviceSupportsSafetyCenter(context))
+        assumeTrue(
+            "Safety Center must be enabled at runtime",
+            callWithShellPermissionIdentity {
+                safetyCenterManager?.isSafetyCenterEnabled() ?: false
+            }
+        )
         // Skip tests if NotificationListener not available
         assumeTrue("Test requires using NotificationListener", isNotificationListenerSupported)
         InstrumentedAccessibilityService.disableAllServices()
