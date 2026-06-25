@@ -1211,6 +1211,17 @@
     <!-- Description when an app requests to become the default browser app. [CHAR LIMIT=60] -->
     <string name="role_browser_request_description">No permissions needed</string>
 
+    <!-- Label for the search engine role. [CHAR LIMIT=30] -->
+    <string name="role_search_engine_label">Default search engine app</string>
+    <!-- Short label for the search engine role. [CHAR LIMIT=30] -->
+    <string name="role_search_engine_short_label">Search engine app</string>
+    <!-- Description for the search engine role. [CHAR LIMIT=NONE] -->
+    <string name="role_search_engine_description">The listed apps allow you to search the web from the default search bar on your home screen.\n\nYour other apps may use a different search engine.</string>
+    <!-- Template for the title when an app requests to become the default search engine app. [CHAR LIMIT=100] -->
+    <string name="role_search_engine_request_title">Use <xliff:g id="app_name" example="Super Search Engine">%1$s</xliff:g> on your home screen?</string>
+    <!-- Description when an app requests to become the default search engine app. [CHAR LIMIT=NONE] -->
+    <string name="role_search_engine_request_description">This app will be used on the default search bar on your home screen</string>
+
     <!-- Label for the dialer role. [CHAR LIMIT=30] -->
     <string name="role_dialer_label">Default phone app</string>
     <!-- Short label for the dialer role. [CHAR LIMIT=30] -->

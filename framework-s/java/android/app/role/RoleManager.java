@@ -157,6 +157,12 @@ public final class RoleManager {
     public static final String ROLE_WALLET = "android.app.role.WALLET";
 
     /**
+     * The name of the search engine role.
+     */
+    @FlaggedApi(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+    public static final String ROLE_SEARCH_ENGINE = "android.app.role.SEARCH_ENGINE";
+
+    /**
      * The name of the system wellbeing role.
      */
     @SystemApi
