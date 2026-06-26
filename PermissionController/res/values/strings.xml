@@ -2122,8 +2122,9 @@
 
     <!--Content explaining that the "enable accessibility service" setting is blocked due to the phone state in a dialog displayed to the user [CHAR LIMIT=NONE] -->
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc"><xliff:g id="empty_line">\n\n</xliff:g>Scammers may try to take control of your device by asking you to allow accessibility access for an app.</string>
-    <!--Content explaining that a generic setting is blocked due to the phone state in a dialog displayed to the user. currently empty [CHAR LIMIT=NONE] -->
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" />
+
+    <!--Content explaining that a generic setting is blocked due to the phone state in a dialog displayed to the user. [CHAR LIMIT=NONE] -->
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc"><xliff:g id="empty_line">\n\n</xliff:g>Scammers often request this type of action during phone call conversations. If you are being guided to take this action by someone you don\u2019t trust, it might be a scam.</string>
 
     <!--Title for dialog displayed to tell user that permissions are blocked by setting restrictions [CHAR LIMIT=50] -->
     <string name="enhanced_confirmation_dialog_title_permission">App was denied access to <xliff:g id="permission_name" example="contacts">%1$s</xliff:g></string>

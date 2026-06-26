@@ -17,14 +17,17 @@
 package com.android.role.controller.model;
 
 import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 
 import com.android.role.controller.compat.BuildCompat;
+import com.android.role.controller.util.PackageUtils;
 import com.android.role.controller.util.UserUtils;
 
 import java.util.Objects;
@@ -57,12 +60,20 @@ public class Permission {
      */
     private final int mOptionalMinSdkVersionFull;
 
+    /**
+     * The maximum target SDK version for this permission to be granted, or {@code null} if none.
+     */
+    @Nullable
+    private final Integer mMaxTargetSdkVersion;
+
     public Permission(@NonNull String name, @Nullable Supplier<Boolean> featureFlag,
-            int minSdkVersionFull, int optionalMinSdkVersionFull) {
+            int minSdkVersionFull, int optionalMinSdkVersionFull,
+            @Nullable Integer maxTargetSdkVersion) {
         mName = name;
         mFeatureFlag = featureFlag;
         mMinSdkVersionFull = minSdkVersionFull;
         mOptionalMinSdkVersionFull = optionalMinSdkVersionFull;
+        mMaxTargetSdkVersion = maxTargetSdkVersion;
     }
 
     @NonNull
@@ -83,15 +94,22 @@ public class Permission {
         return mOptionalMinSdkVersionFull;
     }
 
+    @Nullable
+    public Integer getMaxTargetSdkVersion() {
+        return mMaxTargetSdkVersion;
+    }
+
     /**
-     * Check whether this permission is available.
+     * Check whether this permission is available by feature flag and SDK version.
      *
      * @param user the user to check for
      * @param context the {@code Context} to retrieve system services
      *
-     * @return whether this permission is available
+     * @return whether this permission is available by feature flag and SDK version
      */
-    public boolean isAvailableAsUser(@NonNull UserHandle user, @NonNull Context context) {
+    @VisibleForTesting
+    public boolean isAvailableByFeatureFlagAndSdkVersion(@NonNull UserHandle user,
+            @NonNull Context context) {
         if (mFeatureFlag != null && !mFeatureFlag.get()) {
             return false;
         }
@@ -117,6 +135,31 @@ public class Permission {
     }
 
     /**
+     * Check whether this permission is available for an application.
+     *
+     * @param packageName the package name of the application
+     * @param user the user of the application
+     * @param context the {@code Context} to retrieve system services
+     *
+     * @return whether this permission is available for the application
+     */
+    public boolean isAvailableAsUser(@NonNull String packageName, @NonNull UserHandle user,
+            @NonNull Context context) {
+        if (!isAvailableByFeatureFlagAndSdkVersion(user, context)) {
+            return false;
+        }
+        if (mMaxTargetSdkVersion == null) {
+            return true;
+        }
+        ApplicationInfo applicationInfo = PackageUtils.getApplicationInfoAsUser(packageName, user,
+                context);
+        if (applicationInfo == null) {
+            return false;
+        }
+        return applicationInfo.targetSdkVersion <= mMaxTargetSdkVersion;
+    }
+
+    /**
      * Return a new permission with the specified SDK versions, or this permission if it already has
      * the same SDK versions.
      *
@@ -126,12 +169,15 @@ public class Permission {
      */
     @NonNull
     public Permission withFeatureFlagAndSdkVersions(@Nullable Supplier<Boolean> featureFlag,
-            int minSdkVersionFull, int optionalMinSdkVersionFull) {
+            int minSdkVersionFull, int optionalMinSdkVersionFull,
+            @Nullable Integer maxTargetSdkVersion) {
         if (mFeatureFlag == featureFlag && mMinSdkVersionFull == minSdkVersionFull
-                && mOptionalMinSdkVersionFull == optionalMinSdkVersionFull) {
+                && mOptionalMinSdkVersionFull == optionalMinSdkVersionFull
+                && Objects.equals(mMaxTargetSdkVersion, maxTargetSdkVersion)) {
             return this;
         }
-        return new Permission(mName, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull);
+        return new Permission(mName, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull,
+                maxTargetSdkVersion);
     }
 
     @Override
@@ -141,6 +187,7 @@ public class Permission {
                 + ", mFeatureFlag=" + mFeatureFlag
                 + ", mMinSdkVersionFull=" + mMinSdkVersionFull
                 + ", mOptionalMinSdkVersionFull=" + mOptionalMinSdkVersionFull
+                + ", mMaxTargetSdkVersion=" + mMaxTargetSdkVersion
                 + '}';
     }
 
@@ -156,11 +203,13 @@ public class Permission {
         return mMinSdkVersionFull == that.mMinSdkVersionFull
                 && mOptionalMinSdkVersionFull == that.mOptionalMinSdkVersionFull
                 && Objects.equals(mName, that.mName)
-                && Objects.equals(mFeatureFlag, that.mFeatureFlag);
+                && Objects.equals(mFeatureFlag, that.mFeatureFlag)
+                && Objects.equals(mMaxTargetSdkVersion, that.mMaxTargetSdkVersion);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(mName, mFeatureFlag, mMinSdkVersionFull, mOptionalMinSdkVersionFull);
+        return Objects.hash(mName, mFeatureFlag, mMinSdkVersionFull, mOptionalMinSdkVersionFull,
+                mMaxTargetSdkVersion);
     }
 }

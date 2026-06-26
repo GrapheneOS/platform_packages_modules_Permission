@@ -307,6 +307,9 @@ public class RoleParser {
                 Build.VERSION_CODES_FULL.BASE);
         int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
                 ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
+        if (getMaxTargetSdkVersion(parser) != null) {
+            throwOrLogMessage("maxTargetSdkVersion is not supported on <permission-set>");
+        }
 
         List<Permission> permissions = new ArrayList<>();
 
@@ -321,7 +324,7 @@ public class RoleParser {
             }
 
             if (parser.getName().equals(TAG_PERMISSION)) {
-                Permission permission = parsePermission(parser, TAG_PERMISSION);
+                Permission permission = parsePermission(parser, TAG_PERMISSION, true);
                 if (permission == null) {
                     continue;
                 }
@@ -332,7 +335,7 @@ public class RoleParser {
                 int mergedOptionalMinSdkVersionFull = Math.max(
                         permission.getOptionalMinSdkVersionFull(), optionalMinSdkVersionFull);
                 permission = permission.withFeatureFlagAndSdkVersions(mergedFeatureFlag,
-                        mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull);
+                        mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull, null);
                 validateNoDuplicateElement(permission, permissions, "permission");
                 permissions.add(permission);
             } else {
@@ -346,7 +349,8 @@ public class RoleParser {
 
     @Nullable
     private Permission parsePermission(@NonNull XmlResourceParser parser,
-            @NonNull String tagName) throws IOException, XmlPullParserException {
+            @NonNull String tagName, boolean isInPermissionSet)
+            throws IOException, XmlPullParserException {
         String name = requireAttributeValue(parser, ATTRIBUTE_NAME, tagName);
         if (name == null) {
             skipCurrentTag(parser);
@@ -360,8 +364,15 @@ public class RoleParser {
                 Build.VERSION_CODES_FULL.BASE);
         int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
                 ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
+        Integer maxTargetSdkVersion = getMaxTargetSdkVersion(parser);
+        if (isInPermissionSet && maxTargetSdkVersion != null) {
+            throwOrLogMessage("maxTargetSdkVersion is not supported on <permission> inside"
+                    + " <permission-set>");
+            maxTargetSdkVersion = null;
+        }
 
-        return new Permission(name, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull);
+        return new Permission(name, featureFlag, minSdkVersionFull, optionalMinSdkVersionFull,
+                maxTargetSdkVersion);
     }
 
     @Nullable
@@ -890,6 +901,7 @@ public class RoleParser {
                             ATTRIBUTE_MIN_SDK_VERSION, Build.VERSION_CODES_FULL.BASE);
                     int optionalMinSdkVersionFull = getAttributeSdkVersionFullValue(parser,
                             ATTRIBUTE_OPTIONAL_MIN_SDK_VERSION, minSdkVersionFull);
+                    Integer maxTargetSdkVersion = getMaxTargetSdkVersion(parser);
                     List<Permission> permissionsInSet = permissionSet.getPermissions();
                     int permissionsInSetSize = permissionsInSet.size();
                     for (int permissionsInSetIndex = 0;
@@ -903,14 +915,15 @@ public class RoleParser {
                                 permission.getOptionalMinSdkVersionFull(),
                                 optionalMinSdkVersionFull);
                         permission = permission.withFeatureFlagAndSdkVersions(mergedFeatureFlag,
-                                mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull);
+                                mergedMinSdkVersionFull, mergedOptionalMinSdkVersionFull,
+                                maxTargetSdkVersion);
                         // We do allow intersection between permission sets.
                         permissions.add(permission);
                     }
                     break;
                 }
                 case TAG_PERMISSION: {
-                    Permission permission = parsePermission(parser, TAG_PERMISSION);
+                    Permission permission = parsePermission(parser, TAG_PERMISSION, false);
                     if (permission == null) {
                         continue;
                     }
@@ -943,7 +956,7 @@ public class RoleParser {
             }
 
             if (parser.getName().equals(TAG_APP_OP_PERMISSION)) {
-                Permission appOpPermission = parsePermission(parser, TAG_APP_OP_PERMISSION);
+                Permission appOpPermission = parsePermission(parser, TAG_APP_OP_PERMISSION, false);
                 if (appOpPermission == null) {
                     continue;
                 }
@@ -983,15 +996,7 @@ public class RoleParser {
                 appOpNames.add(name);
                 Supplier<Boolean> featureFlag = getAttributeMethodValue(parser,
                         ATTRIBUTE_FEATURE_FLAG, boolean.class, sFeatureFlagFallback, TAG_APP_OP);
-                Integer maxTargetSdkVersion = getAttributeIntValue(parser,
-                        ATTRIBUTE_MAX_TARGET_SDK_VERSION, Integer.MIN_VALUE);
-                if (maxTargetSdkVersion == Integer.MIN_VALUE) {
-                    maxTargetSdkVersion = null;
-                }
-                if (maxTargetSdkVersion != null && maxTargetSdkVersion < Build.VERSION_CODES.BASE) {
-                    throwOrLogMessage("Invalid value for \"maxTargetSdkVersion\": "
-                            + maxTargetSdkVersion);
-                }
+                Integer maxTargetSdkVersion = getMaxTargetSdkVersion(parser);
                 int minSdkVersionFull = getAttributeSdkVersionFullValue(parser,
                         ATTRIBUTE_MIN_SDK_VERSION, Build.VERSION_CODES_FULL.BASE);
                 String modeName = requireAttributeValue(parser, ATTRIBUTE_MODE, TAG_APP_OP);
@@ -1014,6 +1019,20 @@ public class RoleParser {
         }
 
         return appOps;
+    }
+
+    @Nullable
+    private Integer getMaxTargetSdkVersion(@NonNull XmlResourceParser parser) {
+        Integer value = getAttributeIntValue(parser, ATTRIBUTE_MAX_TARGET_SDK_VERSION,
+                Integer.MIN_VALUE);
+        if (value == Integer.MIN_VALUE) {
+            return null;
+        }
+        if (value < Build.VERSION_CODES.BASE) {
+            throwOrLogMessage("Invalid value for \"maxTargetSdkVersion\": " + value);
+            return null;
+        }
+        return value;
     }
 
     @NonNull
