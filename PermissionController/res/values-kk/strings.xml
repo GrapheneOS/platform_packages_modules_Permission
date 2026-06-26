@@ -25,7 +25,7 @@
     <string name="available" msgid="6007778121920339498">"Қолжетімді"</string>
     <string name="blocked" msgid="9195547604866033708">"Блокталған"</string>
     <string name="on" msgid="280241003226755921">"Қосулы"</string>
-    <string name="off" msgid="1438489226422866263">"Өшіру"</string>
+    <string name="off" msgid="1438489226422866263">"Өшірулі"</string>
     <string name="uninstall_or_disable" msgid="4496612999740858933">"Жою немесе өшіру"</string>
     <string name="app_not_found_dlg_title" msgid="6029482906093859756">"Қолданба табылмады"</string>
     <string name="grant_dialog_button_deny" msgid="88262611492697192">"Рұқсат бермеу"</string>
