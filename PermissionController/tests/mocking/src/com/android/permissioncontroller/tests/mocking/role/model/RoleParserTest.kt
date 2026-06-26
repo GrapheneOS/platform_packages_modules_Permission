@@ -122,7 +122,9 @@ class RoleParserTest {
     }
 
     private fun validatePermission(permission: Permission) {
-        if (!permission.isAvailableAsUser(Process.myUserHandle(), targetContext)) {
+        if (
+            !permission.isAvailableByFeatureFlagAndSdkVersion(Process.myUserHandle(), targetContext)
+        ) {
             return
         }
         validatePermissionName(permission.name, true)
@@ -157,7 +159,12 @@ class RoleParserTest {
     }
 
     private fun validateAppOpPermission(appOpPermission: Permission) {
-        if (!appOpPermission.isAvailableAsUser(Process.myUserHandle(), targetContext)) {
+        if (
+            !appOpPermission.isAvailableByFeatureFlagAndSdkVersion(
+                Process.myUserHandle(),
+                targetContext,
+            )
+        ) {
             return
         }
         validateAppOpPermission(appOpPermission.name)

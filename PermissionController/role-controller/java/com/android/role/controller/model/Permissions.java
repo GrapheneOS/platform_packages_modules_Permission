@@ -60,22 +60,23 @@ public class Permissions {
     private static ArrayMap<String, List<String>> sBackgroundToForegroundPermissions;
 
     /**
-     * Filter a list of permissions based on their SDK versions.
+     * Filter a list of permissions based on their availability for an application.
      *
      * @param permissions the list of permissions
+     * @param packageName the package name of the application
      * @param user the user to check for
      * @param context the {@code Context} to retrieve system services
      *
      * @return the filtered list of permission names.
      */
     @NonNull
-    public static List<String> filterBySdkVersionAsUser(@NonNull List<Permission> permissions,
-            @NonNull UserHandle user, @NonNull Context context) {
+    public static List<String> filterByAvailabilityAsUser(@NonNull List<Permission> permissions,
+            @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
         List<String> permissionNames = new ArrayList<>();
         int permissionsSize = permissions.size();
         for (int i = 0; i < permissionsSize; i++) {
             Permission permission = permissions.get(i);
-            if (!permission.isAvailableAsUser(user, context)) {
+            if (!permission.isAvailableAsUser(packageName, user, context)) {
                 continue;
             }
             permissionNames.add(permission.getName());
