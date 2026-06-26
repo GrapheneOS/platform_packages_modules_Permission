@@ -57,6 +57,7 @@ import android.permission.flags.Flags;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.CommonDataKinds.StructuredName;
 import android.provider.ContactsContract.PhoneLookup;
+import android.provider.Settings;
 import android.telecom.Call;
 import android.telecom.PhoneAccount;
 import android.telephony.TelephonyManager;
@@ -212,10 +213,9 @@ public class EnhancedConfirmationService extends SystemService {
 
         if (Flags.unknownCallPackageInstallBlockingEnabled()) {
             // Requesting package installs, limited during phone calls
-            mUntrustedCallRestrictedSettings.add(
-                    AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES);
-            mUntrustedCallRestrictedSettings.add(
-                    AppOpsManager.OPSTR_BIND_ACCESSIBILITY_SERVICE);
+            mUntrustedCallRestrictedSettings.add(AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES);
+            mUntrustedCallRestrictedSettings.add(AppOpsManager.OPSTR_BIND_ACCESSIBILITY_SERVICE);
+            mUntrustedCallRestrictedSettings.add(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED);
         }
         loadPackageExemptSettings(context);
     }
