@@ -39,7 +39,8 @@
                 titleForPrivateProfile="@com.android.safetycenter.resources:string/fingerprint_unlock_title_for_private_profile"
                 searchTerms="@com.android.safetycenter.resources:string/fingerprint_unlock_search_terms"
                 refreshOnPageOpenAllowed="true"
-                initialDisplayState="hidden"/>
+                initialDisplayState="hidden"
+                notificationsAllowed="true"/>
             <!-- Optional -->
             <dynamic-safety-source
                 id="AndroidFaceUnlock"
@@ -50,7 +51,8 @@
                 titleForPrivateProfile="@com.android.safetycenter.resources:string/face_unlock_title_for_private_profile"
                 searchTerms="@com.android.safetycenter.resources:string/face_unlock_search_terms"
                 refreshOnPageOpenAllowed="true"
-                initialDisplayState="hidden"/>
+                initialDisplayState="hidden"
+                notificationsAllowed="true"/>
             <!-- Optional -->
             <dynamic-safety-source
                 id="AndroidWearUnlock"
