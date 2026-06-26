@@ -28,6 +28,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.OutcomeReceiver
+import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
@@ -335,6 +336,9 @@ class DeviceStateAppFunctionServiceTest {
         val signedPackage = "${context.packageName}:$certificate"
 
         SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
+        if (Flags.allowlistV2ChangesEnabled()) {
+            SystemUtil.runShellCommand("cmd app_function set-temporary-caller ${context.packageName}")
+        }
         SystemUtil.runShellCommand(
             buildString {
                 append("cmd allowlist add-package-multimap")
@@ -349,6 +353,9 @@ class DeviceStateAppFunctionServiceTest {
     }
 
     private fun clearAppFunctionAllowlist() {
+        if (Flags.allowlistV2ChangesEnabled()) {
+            SystemUtil.runShellCommand("cmd app_function clear-temporary-caller")
+        }
         SystemUtil.runShellCommand("cmd app_function purge-allowlist-cache")
         SystemUtil.runShellCommand(
             "cmd allowlist clear-shell-allowlist $APP_FUNCTION_ALLOWLIST_TYPE")
