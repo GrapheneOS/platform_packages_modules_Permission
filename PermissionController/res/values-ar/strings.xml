@@ -737,13 +737,13 @@
     <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"إدارة أذونات وصول الوكلاء على هذا الجهاز"</string>
     <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"لا تتوفّر تطبيقات وكيل"</string>
     <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"يجب تثبيت تطبيق وكيل على جهازك لتفعيل هذه الميزة"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"الوصول إلى التطبيق"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"التطبيقات والإعدادات التي يمكن لهذا الوكيل الوصول إليها للحصول على معلومات وتنفيذ إجراءات نيابةً عنك"</string>
+    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"الوصول إلى التطبيقات"</string>
+    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"التطبيقات والإعدادات التي يمكن لهذا الوكيل الوصول إليها للحصول على المعلومات وتنفيذ الإجراءات نيابةً عنك"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ما مِن تطبيقات متاحة للوصول إلى \"<xliff:g id="APP_NAME">%1$s</xliff:g>\""</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"النظام"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"التطبيقات"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"وصول الوكلاء"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"الوكلاء الذين يمكنهم الوصول إلى المعلومات واتخاذ إجراءات نيابةً عنك في هذا التطبيق"</string>
+    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"أذونات وصول الوكلاء"</string>
+    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"الوكلاء الذين يمكنهم الوصول إلى المعلومات واتخاذ الإجراءات نيابةً عنك في هذا التطبيق"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"الوكلاء المسموح لهم"</string>
     <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"الوكلاء غير المسموح لهم"</string>
     <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"لا يُسمح بوصول أي وكيل"</string>
