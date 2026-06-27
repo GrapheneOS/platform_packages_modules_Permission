@@ -757,7 +757,7 @@
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"अनुमति न दें"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"डिवाइस की सेटिंग"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"क्या <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> के लिए एजेंट के तौर पर काम करने की अनुमति देनी है?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"जानकारी पाने और आपकी ओर से कार्रवाइयां करने के लिए यह एजेंट <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऐक्सेस करेगा"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"जानकारी पाने और आपकी ओर से कार्रवाइयां करने के लिए यह एजेंट <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऐक्सेस कर सकेगा"</string>
     <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"अनुमति दें"</string>
     <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"अनुमति न दें"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"क्या &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; को स्क्रीन और ऐप्लिकेशन का डेटा ऐक्सेस करने की अनुमति देनी है?"</string>
