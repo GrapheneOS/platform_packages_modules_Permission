@@ -2247,4 +2247,23 @@
                 featureFlag="android.permission.flags.Flags.registeredAppStore" />
         </permissions>
     </role>
+
+    <!---
+      ~ A role for the default search engine
+      ~
+      ~ The role is available in certain regions. Search providers holding this role can become the
+      ~ default search engine on the device.
+      -->
+    <role
+        name="android.app.role.SEARCH_ENGINE"
+        behavior="SearchEngineRoleBehavior"
+        defaultHolders="config_defaultSearchEngine"
+        description="@string/role_search_engine_description"
+        exclusive="true"
+        exclusivity="user"
+        featureFlag="android.permission.flags.Flags.searchEngineRoleEnabled"
+        label="@string/role_search_engine_label"
+        requestDescription="@string/role_search_engine_request_description"
+        requestTitle="@string/role_search_engine_request_title"
+        shortLabel="@string/role_search_engine_short_label" />
 </roles>
