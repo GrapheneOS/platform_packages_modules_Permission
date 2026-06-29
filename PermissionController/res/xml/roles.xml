@@ -2211,7 +2211,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INSTALL_UNKNOWN_SOURCES" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_LOCK" />
             <permission
-                name="android.permission.MANAGE_DEVICE_POLICY_LOCKSCREEN_MESSAGE"
+                name="android.permission.MANAGE_DEVICE_POLICY_LOCK_SCREEN_MESSAGE"
                 featureFlag="android.app.admin.flags.Flags.lockscreenInfoCoexistence" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
