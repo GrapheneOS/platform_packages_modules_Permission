@@ -201,11 +201,13 @@ class PrivacyControlsViewModel(private val app: Application) : AndroidViewModel(
         )
     }
 
+    @Suppress("DEPRECATION")
     private fun isShowPasswordEnabled(): Boolean {
         return Settings.System.getInt(app.contentResolver, Settings.System.TEXT_SHOW_PASSWORD, 1) !=
             0
     }
 
+    @Suppress("DEPRECATION")
     private fun toggleShowPassword() {
         Settings.System.putInt(
             app.contentResolver,
