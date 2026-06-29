@@ -730,9 +730,6 @@
         <receiver android:name="com.android.permissioncontroller.incident.ApprovalReceiver"
             android:exported="false" />
 
-        <receiver android:name="com.android.permissioncontroller.permission.service.ExemptRestrictedPermission"
-                  android:exported="false" />
-
         <activity
             android:name="com.android.permissioncontroller.safetycenter.ui.SafetyCenterActivity"
             android:enabled="@bool/is_at_least_t"
