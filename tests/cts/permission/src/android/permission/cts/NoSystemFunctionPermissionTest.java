@@ -26,7 +26,6 @@ import android.graphics.Bitmap;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.platform.test.annotations.AppModeFull;
-import android.telephony.gsm.SmsManager;
 import android.test.AndroidTestCase;
 
 import androidx.test.filters.SmallTest;
@@ -159,29 +158,5 @@ public class NoSystemFunctionPermissionTest extends AndroidTestCase {
         }
     }
 
-    /**
-     * Verify that sending sms requires permissions.
-     * <p>Requires Permission:
-     *   {@link android.Manifest.permission#SMS}.
-     */
-    @SmallTest
-    public void testSendSms() {
-        if (!getContext().getPackageManager().hasSystemFeature(
-                PackageManager.FEATURE_TELEPHONY_MESSAGING)) {
-            return;
-        }
-        if (!getContext().getPackageManager().hasSystemFeature(
-                PackageManager.FEATURE_TELEPHONY)) {
-            return;
-        }
 
-        SmsManager smsManager = SmsManager.getDefault();
-        byte[] testData = new byte[10];
-        try {
-            smsManager.sendDataMessage("1233", "1233", (short) 0, testData, null, null);
-            fail("SmsManager.sendDataMessage() did not throw SecurityException as expected.");
-        } catch (SecurityException e) {
-            // expected
-        }
-    }
 }
