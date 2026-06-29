@@ -168,7 +168,7 @@
             <permission name="android.permission.EMBED_ANY_APP_IN_UNTRUSTED_MODE"
                 minSdkVersion="35" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
                 featureFlag="android.media.audio.Flags.manageAssistantAudioPermission" />
         </permissions>
@@ -769,7 +769,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_MTE"
                 minSdkVersion="36" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.ACCESS_BIOMETRIC_SENSOR_STRENGTHS"
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
             <permission name="android.permission.DISCOVER_APP_FUNCTIONS"

@@ -10446,7 +10446,6 @@
     @FlaggedApi(android.app.Flags.FLAG_STATUSBAR_API_SHOW_POWER_MENU) -->
     <permission android:name="android.permission.SHOW_POWER_MENU"
         android:protectionLevel="internal|role"
-        android:featureFlag="android.app.statusbar_api_show_power_menu"
         android:permissionFlags="allowedInPrivateComputeCore" />
 
     <!--
@@ -10455,7 +10454,6 @@
         @FlaggedApi(android.app.Flags.FLAG_STATUSBAR_API_SHOW_POWER_MENU) -->
     <permission android:name="android.permission.SHOW_POWER_MENU_PRIVILEGED"
         android:protectionLevel="internal|privileged"
-        android:featureFlag="android.app.statusbar_api_show_power_menu"
         android:permissionFlags="allowedInPrivateComputeCore" />
 
     <!-- @FlaggedApi(android.service.notification.Flags.FLAG_ENABLE_DND_SYNC)
