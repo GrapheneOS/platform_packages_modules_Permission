@@ -16,18 +16,20 @@
 
 package com.android.permissioncontroller.hibernation.v31
 
-import android.app.usage.UsageStatsManager
-import android.apphibernation.AppHibernationManager
+import android.app.Application
 import android.content.Context
-import android.content.Context.APP_HIBERNATION_SERVICE
-import android.content.Context.USAGE_STATS_SERVICE
 import android.os.Build
 import android.os.UserHandle
 import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.flags.Flags
+import com.android.permissioncontroller.hibernation.data.repository.HibernationRepository
+import com.android.permissioncontroller.hibernation.data.repository.HibernationRepositoryImpl
 import com.android.permissioncontroller.permission.data.HibernatedPackagesLiveData
+import com.android.permissioncontroller.permission.data.repository.UsageStatsRepository
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Hibernation controller that handles modifying hibernation state. */
 @RequiresApi(Build.VERSION_CODES.S)
@@ -35,6 +37,10 @@ class HibernationController(
     private val context: Context,
     private val unusedThreshold: Long,
     private val targetsPreS: Boolean,
+    private val hibernationRepository: HibernationRepository =
+        HibernationRepositoryImpl.getInstance(context.applicationContext as Application),
+    private val usageStatsRepository: UsageStatsRepository =
+        UsageStatsRepository.getInstance(context.applicationContext as Application),
 ) {
 
     companion object {
@@ -48,24 +54,21 @@ class HibernationController(
      * @param apps map of each user to a list of packages that should be hibernated for the user
      * @return list of apps that were successfully hibernated
      */
-    fun hibernateApps(
+    suspend fun hibernateApps(
         apps: Map<UserHandle, List<LightPackageInfo>>
     ): Set<Pair<String, UserHandle>> {
         val hibernatedApps = mutableSetOf<Pair<String, UserHandle>>()
         for ((user, userApps) in apps) {
-            val userContext = context.createContextAsUser(user, 0 /* flags */)
-            val hibernationManager =
-                userContext.getSystemService(APP_HIBERNATION_SERVICE) as AppHibernationManager
             for (pkg in userApps) {
                 try {
-                    if (hibernationManager.isHibernatingForUser(pkg.packageName)) {
+                    if (hibernationRepository.isHibernatingForUser(pkg.packageName, user)) {
                         continue
                     }
                     if (!targetsPreS && pkg.targetSdkVersion < Build.VERSION_CODES.S) {
                         // Only apps targeting S or above can be truly hibernated.
                         continue
                     }
-                    hibernationManager.setHibernatingForUser(pkg.packageName, true)
+                    hibernationRepository.setHibernatingForUser(pkg.packageName, user, true)
                     hibernatedApps.add(pkg.packageName to user)
                 } catch (e: Exception) {
                     DumpableLog.e(LOG_TAG, "Failed to hibernate package: ${pkg.packageName}", e)
@@ -74,31 +77,28 @@ class HibernationController(
         }
 
         // Globally hibernate any of the hibernated apps that are unused by any user
-        val usageStatsManager = context.getSystemService(USAGE_STATS_SERVICE) as UsageStatsManager
-        val hibernationManager =
-            context.getSystemService(APP_HIBERNATION_SERVICE) as AppHibernationManager
         val globallyHibernatedApps = mutableSetOf<String>()
         for ((pkgName, _) in hibernatedApps) {
             if (
                 globallyHibernatedApps.contains(pkgName) ||
-                    hibernationManager.isHibernatingGlobally(pkgName)
+                    hibernationRepository.isHibernatingGlobally(pkgName)
             ) {
                 continue
             }
 
             val now = System.currentTimeMillis()
-            val lastUsedGlobally = usageStatsManager.getLastTimeAnyComponentUsed(pkgName)
+            val lastUsedGlobally = usageStatsRepository.getLastTimeAnyComponentUsed(pkgName)
             if (now - lastUsedGlobally < unusedThreshold) {
                 continue
             }
 
-            hibernationManager.setHibernatingGlobally(pkgName, true)
+            hibernationRepository.setHibernatingGlobally(pkgName, true)
             globallyHibernatedApps.add(pkgName)
         }
 
         if (!Flags.autoRevokeAndHibernationLiveDataRefactor()) {
             if (hibernatedApps.isNotEmpty()) {
-                HibernatedPackagesLiveData.update()
+                withContext(Dispatchers.Main) { HibernatedPackagesLiveData.update() }
             }
         }
         if (DEBUG_HIBERNATION) {

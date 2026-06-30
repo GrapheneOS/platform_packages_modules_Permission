@@ -31,10 +31,22 @@ interface GetHibernationExemptionsUseCase {
      * @param isSystemExemptEnabled Whether system exemption is enabled.
      * @return A set of package names that are exempt.
      */
-    suspend operator fun invoke(
+    suspend fun getExemptedPackages(
         user: UserHandle,
         unusedApps: List<PackageInfoModel>,
         isAutomotive: Boolean,
         isSystemExemptEnabled: Boolean,
     ): Set<String>
+
+    /**
+     * Determines the specific hibernation exemption reason code for a given package.
+     *
+     * @param packageName The name of the package to check.
+     * @param user The user for whom to check exemptions.
+     * @return The HibernationPolicy exemption code (e.g.
+     *   PermissionControllerManager.HIBERNATION_ELIGIBILITY_EXEMPT_BY_SYSTEM,
+     *   PermissionControllerManager.HIBERNATION_ELIGIBILITY_EXEMPT_BY_USER), or
+     *   PermissionControllerManager.HIBERNATION_ELIGIBILITY_ELIGIBLE if not exempt.
+     */
+    suspend fun getExemptionReason(packageName: String, user: UserHandle): Int
 }

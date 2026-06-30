@@ -16,47 +16,31 @@
 
 package com.android.permissioncontroller.tests.mocking.hibernation
 
-import android.app.usage.UsageStatsManager
-import android.apphibernation.AppHibernationManager
 import android.content.Context
-import android.content.Context.APP_HIBERNATION_SERVICE
-import android.content.Context.USAGE_STATS_SERVICE
 import android.os.Build
 import android.os.UserHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
-import androidx.test.platform.app.InstrumentationRegistry
-import com.android.dx.mockito.inline.extended.ExtendedMockito.mockitoSession
-import com.android.permissioncontroller.Constants
-import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.hibernation.v31.HibernationController
+import com.android.permissioncontroller.permission.domain.model.AppUsageStats
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
 import com.android.permissioncontroller.permission.utils.ContextCompat
-import java.io.File
-import org.junit.After
-import org.junit.Assert.assertTrue
+import com.android.permissioncontroller.tests.mocking.permission.data.repository.FakeUsageStatsRepository
+import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers.any
-import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.Mock
-import org.mockito.Mockito.doReturn
-import org.mockito.Mockito.mock
-import org.mockito.Mockito.never
-import org.mockito.Mockito.verify
-import org.mockito.Mockito.`when` as whenever
 import org.mockito.MockitoAnnotations
-import org.mockito.MockitoSession
-import org.mockito.quality.Strictness
 
 /** Unit tests for [HibernationController]. */
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.S, codeName = "S")
 class HibernationControllerTest {
     companion object {
-        val application = mock(PermissionControllerApplication::class.java)
-
         const val USER_ID = 0
         const val PACKAGE_NAME_1 = "package_1"
         const val PACKAGE_NAME_2 = "package_2"
@@ -65,86 +49,95 @@ class HibernationControllerTest {
         const val TEST_MOCK_DELAY = 1000000L
     }
 
-    private var mockitoSession: MockitoSession? = null
-
     @Mock lateinit var context: Context
-    @Mock lateinit var appHibernationManager: AppHibernationManager
-    @Mock lateinit var usageStatsManager: UsageStatsManager
 
-    lateinit var filesDir: File
-
-    lateinit var hibernationController: HibernationController
+    private lateinit var hibernationRepository: FakeHibernationRepository
+    private lateinit var usageStatsRepository: FakeUsageStatsRepository
+    private lateinit var hibernationController: HibernationController
+    private val user = UserHandle.of(USER_ID)
 
     @Before
     fun setUp() {
         MockitoAnnotations.initMocks(this)
-        mockitoSession =
-            mockitoSession()
-                .mockStatic(PermissionControllerApplication::class.java)
-                .strictness(Strictness.LENIENT)
-                .startMocking()
-        whenever(PermissionControllerApplication.get()).thenReturn(application)
-        filesDir = InstrumentationRegistry.getInstrumentation().getTargetContext().getCacheDir()
-        whenever(application.filesDir).thenReturn(filesDir)
 
-        doReturn(context).`when`(context).createContextAsUser(any(), anyInt())
-        doReturn(appHibernationManager).`when`(context).getSystemService(APP_HIBERNATION_SERVICE)
-        doReturn(usageStatsManager).`when`(context).getSystemService(USAGE_STATS_SERVICE)
+        hibernationRepository = FakeHibernationRepository()
+        usageStatsRepository = FakeUsageStatsRepository()
 
         hibernationController =
-            HibernationController(context, TEST_UNUSED_THRESHOLD, true /* targetsPreS */)
-    }
-
-    @After
-    fun finish() {
-        mockitoSession?.finishMocking()
-        val logFile = File(filesDir, Constants.LOGS_TO_DUMP_FILE)
-        logFile.delete()
+            HibernationController(
+                context = context,
+                unusedThreshold = TEST_UNUSED_THRESHOLD,
+                targetsPreS = true, /* targetsPreS */
+                hibernationRepository = hibernationRepository,
+                usageStatsRepository = usageStatsRepository,
+            )
     }
 
     @Test
-    fun testHibernateApps_hibernatesAppsForUser() {
+    fun testHibernateApps_hibernatesAppsForUser() = runTest {
         // GIVEN a list of unused apps
         val userPackages = listOf(makePackageInfo(PACKAGE_NAME_1), makePackageInfo(PACKAGE_NAME_2))
-        val map = mapOf(UserHandle.of(USER_ID) to userPackages)
+        val map = mapOf(user to userPackages)
+
         // WHEN the controller hibernates the apps
         val hibernatedApps = hibernationController.hibernateApps(map)
 
-        // THEN the apps are hibernated for the user
-        for (pkg in userPackages) {
-            assertTrue(hibernatedApps.contains(pkg.packageName to UserHandle.of(USER_ID)))
-            verify(appHibernationManager).setHibernatingForUser(pkg.packageName, true)
-        }
+        // THEN the apps are hibernated for the user in the repository
+        assertThat(hibernatedApps).containsExactly(PACKAGE_NAME_1 to user, PACKAGE_NAME_2 to user)
+        assertThat(hibernationRepository.isHibernatingForUser(PACKAGE_NAME_1, user)).isTrue()
+        assertThat(hibernationRepository.isHibernatingForUser(PACKAGE_NAME_2, user)).isTrue()
     }
 
     @Test
-    fun testHibernateApps_globallyUnusedAppIsGloballyHibernated() {
+    fun testHibernateApps_globallyUnusedAppIsGloballyHibernated() = runTest {
         // GIVEN an app that is globally unused (i.e. unused at a package level)
         val userPackages = listOf(makePackageInfo(PACKAGE_NAME_1), makePackageInfo(PACKAGE_NAME_2))
-        val map = mapOf(UserHandle.of(USER_ID) to userPackages)
-        whenever(usageStatsManager.getLastTimeAnyComponentUsed(PACKAGE_NAME_1))
-            .thenReturn(System.currentTimeMillis() - (TEST_UNUSED_THRESHOLD + TEST_MOCK_DELAY))
+        val map = mapOf(user to userPackages)
+
+        // Set usage stats to be older than threshold
+        val lastUsedTime = System.currentTimeMillis() - (TEST_UNUSED_THRESHOLD + TEST_MOCK_DELAY)
+        usageStatsRepository.setUsageStats(
+            user,
+            listOf(
+                AppUsageStats(
+                    PACKAGE_NAME_1,
+                    lastTimeVisible = 0,
+                    lastTimeAnyComponentUsed = lastUsedTime,
+                )
+            ),
+        )
 
         // WHEN the controller hibernates the apps
         hibernationController.hibernateApps(map)
 
         // THEN the app was hibernated globally
-        verify(appHibernationManager).setHibernatingGlobally(PACKAGE_NAME_1, true)
+        assertThat(hibernationRepository.isHibernatingGlobally(PACKAGE_NAME_1)).isTrue()
     }
 
     @Test
-    fun testHibernateApps_globallyUsedAppIsNotGloballyHibernated() {
+    fun testHibernateApps_globallyUsedAppIsNotGloballyHibernated() = runTest {
         // GIVEN an app that has been used globally (i.e. used at a package level)
         val userPackages = listOf(makePackageInfo(PACKAGE_NAME_1), makePackageInfo(PACKAGE_NAME_2))
-        val map = mapOf(UserHandle.of(USER_ID) to userPackages)
-        whenever(usageStatsManager.getLastTimeAnyComponentUsed(PACKAGE_NAME_1))
-            .thenReturn(System.currentTimeMillis() - (TEST_UNUSED_THRESHOLD - TEST_MOCK_DELAY))
+        val map = mapOf(user to userPackages)
+
+        // Set usage stats to be newer than threshold
+        val lastUsedTime = System.currentTimeMillis() - (TEST_UNUSED_THRESHOLD - TEST_MOCK_DELAY)
+        usageStatsRepository.setUsageStats(
+            user,
+            listOf(
+                AppUsageStats(
+                    PACKAGE_NAME_1,
+                    lastTimeVisible = 0,
+                    lastTimeAnyComponentUsed = lastUsedTime,
+                )
+            ),
+        )
 
         // WHEN the controller hibernates the apps
         hibernationController.hibernateApps(map)
 
         // THEN the app was NOT hibernated globally
-        verify(appHibernationManager, never()).setHibernatingGlobally(PACKAGE_NAME_1, true)
+        assertThat(hibernationRepository.isHibernatingGlobally(PACKAGE_NAME_1)).isFalse()
     }
 
     private fun makePackageInfo(packageName: String): LightPackageInfo {

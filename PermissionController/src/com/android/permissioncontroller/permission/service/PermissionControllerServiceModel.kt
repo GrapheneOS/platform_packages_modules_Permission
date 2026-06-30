@@ -25,9 +25,12 @@ import androidx.core.util.Consumer
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
+import androidx.lifecycle.coroutineScope
 import androidx.lifecycle.map
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerProto.PermissionControllerDumpProto
+import com.android.permissioncontroller.hibernation.GetHibernatedOrAutoRevokedPackagesUseCaseImpl
+import com.android.permissioncontroller.hibernation.GetHibernationExemptionsUseCaseImpl
 import com.android.permissioncontroller.permission.data.AppPermGroupUiInfoLiveData
 import com.android.permissioncontroller.permission.data.HibernationSettingStateLiveData
 import com.android.permissioncontroller.permission.data.PackagePermissionsLiveData
@@ -316,6 +319,33 @@ class PermissionControllerServiceModel(private val service: PermissionController
             callback.accept(
                 hibernationSettingState?.hibernationEligibility ?: HIBERNATION_ELIGIBILITY_UNKNOWN
             )
+        }
+    }
+
+    /**
+     * Counts the number of unused, hibernating apps using the modern, synchronous coroutine-based
+     * use case.
+     */
+    fun onCountUnusedAppsV2(callback: IntConsumer) {
+        service.lifecycle.coroutineScope.launch(IO) {
+            val useCase = GetHibernatedOrAutoRevokedPackagesUseCaseImpl.create(service.application)
+            val unusedApps = useCase()
+            callback.accept(unusedApps.size)
+        }
+    }
+
+    /**
+     * Gets whether the package is eligible for hibernation. The logic is the same logic used by the
+     * app hibernation job when determining which apps to hibernate.
+     *
+     * @param packageName The package to check eligibility for
+     * @param callback The callback the result will be returned to
+     */
+    fun onGetHibernationEligibilityV2(packageName: String, callback: IntConsumer) {
+        service.lifecycle.coroutineScope.launch(IO) {
+            val useCase = GetHibernationExemptionsUseCaseImpl.create(service.application)
+            val eligibility = useCase.getExemptionReason(packageName, Process.myUserHandle())
+            callback.accept(eligibility)
         }
     }
 
