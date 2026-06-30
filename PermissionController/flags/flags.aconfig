@@ -38,3 +38,10 @@ flag {
         purpose: PURPOSE_BUGFIX
     }
 }
+
+flag {
+    name: "restrict_precise_location_settings"
+    namespace: "permissions"
+    description: "Restricts precise location grants in Settings for apps supposed to use location button."
+    bug: "495834796"
+}
