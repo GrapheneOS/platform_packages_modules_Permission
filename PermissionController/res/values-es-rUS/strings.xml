@@ -387,6 +387,16 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Apps que te permiten acceder a Internet y ver los vínculos que presionas"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"¿Quieres establecer <xliff:g id="APP_NAME">%1$s</xliff:g> como tu app de navegador predeterminada?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"No se requieren permisos"</string>
+    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
+    <skip />
+    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
+    <skip />
+    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
+    <skip />
     <string name="role_dialer_label" msgid="1100224146343237968">"App de teléfono predeterminada"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"App de teléfono"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Apps que te permiten realizar y recibir llamadas telefónicas en tu dispositivo"</string>
@@ -714,7 +724,8 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Los estafadores pueden pedirte acceso a la configuración de accesibilidad de una app para tomar el control de tu dispositivo."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
+    <skip />
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"A la app se le negó el acceso a <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"La app solicitó acceso a un permiso sensible, lo que puede poner en riesgo tu información financiera y personal.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Es posible que la app no funcione como corresponde sin este permiso restringido. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Descubre cómo permitir el acceso&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"A la app se le negó el acceso para usarse como <xliff:g id="ROLE_NAME">%1$s</xliff:g> de forma predeterminada"</string>
@@ -756,7 +767,7 @@
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Permitir"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"No permitir"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Configuración del dispositivo"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"¿<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como agente de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"¿Permitir <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como agente de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Este agente podrá acceder a <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> para obtener información y realizar acciones por ti"</string>
     <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Permitir"</string>
     <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"No permitir"</string>

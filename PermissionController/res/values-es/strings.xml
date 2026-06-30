@@ -142,7 +142,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Sin accesos"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"El asistente de IA accedió a estas aplicaciones para obtener datos o actuar por ti. Puedes cambiarlo en los ajustes de <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"El panel de privacidad aparece al acceder a aplicaciones con funciones de Android para asistentes de IA."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"Asistencia para dispositivos"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Asistente del dispositivo"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Consulta qué aplicaciones han usado permisos recientemente"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"Uso de <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Ver otros permisos"</string>
@@ -387,6 +387,16 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Son las aplicaciones que te permiten acceder a Internet y abren los enlaces que tocas"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"¿Configurar <xliff:g id="APP_NAME">%1$s</xliff:g> como tu aplicación de navegador predeterminada?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"No se necesita ningún permiso"</string>
+    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
+    <skip />
+    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
+    <skip />
+    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
+    <skip />
     <string name="role_dialer_label" msgid="1100224146343237968">"Aplicación de teléfono predeterminada"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplicación de teléfono"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Son las aplicaciones que te permiten hacer y recibir llamadas de teléfono en tu dispositivo"</string>
@@ -714,7 +724,8 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Los estafadores pueden solicitarte acceso a los ajustes de accesibilidad de una aplicación para intentar tomar el control de tu dispositivo."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
+    <skip />
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Se ha denegado el acceso a <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> a la aplicación"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"La aplicación ha solicitado acceso a un permiso sensible que puede poner en riesgo tu información personal y financiera.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Es posible que la aplicación no funcione correctamente sin este permiso restringido. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Consulta cómo permitir el acceso&lt;/a&gt;."</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Se ha denegado el acceso para que la aplicación sea <xliff:g id="ROLE_NAME">%1$s</xliff:g> predeterminada"</string>
