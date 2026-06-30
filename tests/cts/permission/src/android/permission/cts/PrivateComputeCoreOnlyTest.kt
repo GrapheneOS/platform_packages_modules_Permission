@@ -1,0 +1,189 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.permission.cts
+
+import android.Manifest
+import android.app.AppOpsManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Process
+import android.platform.test.annotations.AppModeFull
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+@AppModeFull(reason = "Cannot read permission flags of other app.")
+@RequiresFlagsEnabled(android.app.privatecompute.flags.Flags.FLAG_PCC_PERMISSION_CHANGES_V2)
+class PrivateComputeCoreOnlyTest {
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+
+    private val context: Context = InstrumentationRegistry.getInstrumentation().context
+    private val appOpsManager = context.getSystemService(AppOpsManager::class.java)!!
+    private val packageManager = context.packageManager
+
+    @Before
+    @After
+    fun uninstallTestApps() {
+        PermissionUtils.uninstallApp(APP_PKG)
+    }
+
+    @Test
+    fun testPccOnly_requestsAllowedPermissionWithFlag_appOpIgnored() {
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.BLUETOOTH_SCAN)
+
+        assertEquals(
+            PackageManager.PERMISSION_DENIED,
+            packageManager.checkPermission(Manifest.permission.BLUETOOTH_SCAN, APP_PKG),
+        )
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+
+        assertEquals(
+            PackageManager.PERMISSION_DENIED,
+            context.checkPermission(Manifest.permission.BLUETOOTH_SCAN, Process.myPid(), uid),
+        )
+
+        val opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+
+        assertEquals(
+            "AppOp should be MODE_IGNORED when privateComputeCoreOnly is used outside PCC",
+            AppOpsManager.MODE_IGNORED,
+            opMode,
+        )
+    }
+
+    @Test
+    fun testPccOnly_requestsAllowedPermissionWithoutFlag_appOpAllowed() {
+        PermissionUtils.install(APK_WITHOUT_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.BLUETOOTH_SCAN)
+
+        assertTrue(PermissionUtils.isGranted(APP_PKG, Manifest.permission.BLUETOOTH_SCAN))
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+
+        assertEquals(
+            PackageManager.PERMISSION_GRANTED,
+            context.checkPermission(Manifest.permission.BLUETOOTH_SCAN, Process.myPid(), uid),
+        )
+
+        val opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+
+        assertEquals(
+            "AppOp should be MODE_ALLOWED when privateComputeCoreOnly is NOT used",
+            AppOpsManager.MODE_ALLOWED,
+            opMode,
+        )
+    }
+
+    @Test
+    fun testPccOnly_packageUpdate_addsFlag_appOpBecomesIgnored() {
+        // Install without flag first
+        PermissionUtils.install(APK_WITHOUT_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.BLUETOOTH_SCAN)
+        assertTrue(PermissionUtils.isGranted(APP_PKG, Manifest.permission.BLUETOOTH_SCAN))
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+        var opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+        assertEquals(AppOpsManager.MODE_ALLOWED, opMode)
+
+        // Update to app with flag
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+
+        opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+        assertEquals(AppOpsManager.MODE_IGNORED, opMode)
+    }
+
+    @Test
+    fun testPccOnly_packageUpdate_removesFlag_appOpBecomesAllowed() {
+        // Install with flag first
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.BLUETOOTH_SCAN)
+        assertEquals(
+            PackageManager.PERMISSION_DENIED,
+            packageManager.checkPermission(Manifest.permission.BLUETOOTH_SCAN, APP_PKG),
+        )
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+        var opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+        assertEquals(AppOpsManager.MODE_IGNORED, opMode)
+
+        // Update to app without flag
+        PermissionUtils.install(APK_WITHOUT_PCC_FLAG)
+
+        opMode = appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null)
+        assertEquals(AppOpsManager.MODE_ALLOWED, opMode)
+    }
+
+    @Test
+    fun testPccOnly_requestsInvalidPermissionWithFlag_permissionDenied() {
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+
+        // Attempt to grant the permission. The framework will silently ignore this
+        // because the app is misusing the PCC flag for CAMERA.
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.CAMERA)
+
+        // Verify that the permission is indeed still denied.
+        assertFalse(
+            "Permission should be denied if privateComputeCoreOnly is requested for a permission that does not allow it",
+            PermissionUtils.isGranted(APP_PKG, Manifest.permission.CAMERA),
+        )
+    }
+
+    @Test
+    fun testPccOnly_requestsFullerPermissionWithFlag_appOpAllowed() {
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.ACCESS_COARSE_LOCATION)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.ACCESS_FINE_LOCATION)
+
+        assertTrue(PermissionUtils.isGranted(APP_PKG, Manifest.permission.ACCESS_COARSE_LOCATION))
+        assertTrue(PermissionUtils.isGranted(APP_PKG, Manifest.permission.ACCESS_FINE_LOCATION))
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+        val opMode =
+            appOpsManager.checkOpRawNoThrow(AppOpsManager.OPSTR_COARSE_LOCATION, uid, APP_PKG, null)
+
+        assertEquals(
+            "AppOp should be MODE_FOREGROUND when privateComputeCoreOnly is NOT used on fuller permission",
+            AppOpsManager.MODE_FOREGROUND,
+            opMode,
+        )
+    }
+
+    companion object {
+        private const val APP_PKG = "android.permission.cts.appthatrequestpermission"
+        private const val TMP_DIR = "/data/local/tmp/cts-permission/"
+
+        private const val APK_WITH_PCC_FLAG =
+            TMP_DIR + "CtsAppThatRequestsPermissionsWithPccOnlyFlag.apk"
+        private const val APK_WITHOUT_PCC_FLAG =
+            TMP_DIR + "CtsAppThatRequestsPermissionsWithoutPccFlag.apk"
+
+        private val OPSTR_BLUETOOTH_SCAN =
+            AppOpsManager.permissionToOp(Manifest.permission.BLUETOOTH_SCAN)!!
+    }
+}
