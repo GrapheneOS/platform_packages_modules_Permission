@@ -387,6 +387,16 @@
     <string name="role_browser_description" msgid="3465253637499842671">"तपाईंलाई इन्टरनेट चलाउने दिने र तपाईंले ट्याप गर्ने लिंकहरू देखाउने एपहरू"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"आफ्नो डिफल्ट ब्राउजर एपका रूपमा <xliff:g id="APP_NAME">%1$s</xliff:g> सेट गर्ने हो?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"कुनै पनि अनुमति आवश्यक छैन"</string>
+    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
+    <skip />
+    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
+    <skip />
+    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
+    <skip />
     <string name="role_dialer_label" msgid="1100224146343237968">"डिफल्ट फोन एप"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"फोन एप"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"तपाईंलाई आफ्नो डिभाइसमार्फत टेलिफोन कल गर्न र उठाउन दिने एपहरू"</string>
@@ -714,7 +724,8 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>स्क्याम गर्ने व्यक्तिहरू तपाईंलाई कुनै एपलाई एक्सेसिबिलिटी सेवा प्रयोग गर्ने अनुमति दिन लगाएर तपाईंको डिभाइस नियन्त्रण गर्ने प्रयास गर्न सक्छन्।"</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
+    <skip />
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"एपलाई <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> को एक्सेस दिइएन"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"यो एपले तपाईंको व्यक्तिगत तथा वित्तीय जानकारी जोखिममा पार्न सक्ने खालको संवेदनशील अनुमति मागेको छ।<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>तपाईले उक्त प्रतिबन्धित अनुमति नदिएका खण्डमा यो एपले राम्रोसँग काम नगर्न सक्छ। &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;अनुमति दिने तरिका सिक्नुहोस्&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"यो एपलाई डिफल्ट <xliff:g id="ROLE_NAME">%1$s</xliff:g> हुने एक्सेस दिइएन"</string>
@@ -744,8 +755,8 @@
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"एपहरू"</string>
     <string name="app_interaction_target_access_title" msgid="2118966228836100321">"एजेन्ट एक्सेस"</string>
     <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"तपाईंका लागि यो एपमा जानकारी एक्सेस गर्न र कारबाहीहरू गर्न सक्ने एजेन्टहरू"</string>
-    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति दिइएको"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"अनुमति नदिइएको"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति दिइएको छ"</string>
+    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"अनुमति दिइएको छैन"</string>
     <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"कुनै पनि एजेन्टलाई एक्सेस दिइएको छैन"</string>
     <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"सबै एजेन्टलाई एक्सेस दिइएको छ"</string>
     <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"कुनै पनि एपलाई एक्सेस दिइएको छैन"</string>
