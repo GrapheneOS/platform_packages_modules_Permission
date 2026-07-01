@@ -170,10 +170,13 @@
             <permission name="android.permission.SHOW_POWER_MENU"
                 featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
             <permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
-                featureFlag="android.media.audio.Flags.manageAssistantAudioPermission" />
+                minSdkVersion="37"
+                maxTargetSdkVersion="38" />
         </permissions>
         <app-op-permissions>
             <app-op-permission name="android.permission.SYSTEM_ALERT_WINDOW" />
+            <app-op-permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
+                featureFlag="android.media.audio.Flags.manageAssistantAudioPermissionSpecial" />
         </app-op-permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
