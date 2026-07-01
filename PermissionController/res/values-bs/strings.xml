@@ -387,6 +387,16 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikacije koje vam pružaju pristup internetu i prikazuju linkove koje možete dodirnuti"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Postaviti aplikaciju <xliff:g id="APP_NAME">%1$s</xliff:g> kao zadanu aplikaciju preglednika?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nije potrebno odobrenje"</string>
+    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
+    <skip />
+    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
+    <skip />
+    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
+    <skip />
+    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
+    <skip />
     <string name="role_dialer_label" msgid="1100224146343237968">"Zadana aplikacija za telefon"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplikacija za telefon"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikacije koje vam omogućavaju da upućujete i primate telefonske pozive na uređaju"</string>
@@ -714,7 +724,8 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Prevaranti mogu pokušati preuzeti kontrolu nad uređajem traženjem da dozvolite pristup funkcijama pristupačnosti za aplikaciju."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="158278816955957088"></string>
+    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
+    <skip />
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikaciji je odbijen pristup odobrenju <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Aplikacija je zatražila pristup osjetljivom odobrenju, što može ugroziti vaše lične i finansijske informacije.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Moguće je da aplikacija neće ispravno raditi bez ovog ograničenog odobrenja. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Saznajte kako dozvoliti pristup&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikaciji je odbijen pristup da bude zadana <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
@@ -739,17 +750,17 @@
     <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Instalirajte aplikaciju agenta na uređaju da omogućite ovu funkciju"</string>
     <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Pristup aplikacijama"</string>
     <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Aplikacije i postavke kojima ovaj agent može pristupati da dobija informacije i poduzima radnje za vas"</string>
-    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nije dostupna nijedna aplikacija za pristup aplikaciji <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nije dostupna nijedna aplikacija kojoj može pristupiti aplikacija <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacije"</string>
     <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Pristup agenta"</string>
     <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agenti koji mogu pristupati informacijama i poduzimati radnje za vas u ovoj aplikaciji"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Dozvoljeno"</string>
     <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Nije dozvoljeno"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Nijedan pristup agenta nije dozvoljen"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Nijedan pristup agenta nije odbijen"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Nijedan pristup aplikacije nije dozvoljen"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Nijedan pristup aplikacije nije odbijen"</string>
+    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Nije dozvoljen nijedan pristup agenta"</string>
+    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Nije odbijen nijedan pristup agenta"</string>
+    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Nije dozvoljen nijedan pristup aplikacije"</string>
+    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Nije odbijen nijedan pristup aplikacije"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Pristup aplikaciji"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Pristup aplikaciji <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Pristup aplikacije <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> aplikaciji <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
