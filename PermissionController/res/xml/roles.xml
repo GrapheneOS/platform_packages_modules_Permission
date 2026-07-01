@@ -2238,6 +2238,7 @@
 
     <role
         name="android.app.role.REGISTERED_APP_STORE"
+        behavior="v37r2.RegisteredAppStoreRoleBehavior"
         exclusive="false"
         exclusivity="none"
         featureFlag="android.permission.flags.Flags.registeredAppStore"
