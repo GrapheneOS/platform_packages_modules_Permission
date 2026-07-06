@@ -1885,10 +1885,8 @@
             <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" />
             <permission name="android.permission.ACTIVITY_RECOGNITION" />
             <permission name="android.permission.health.READ_HEART_RATE" minSdkVersion="36"/>
-            <permission name="android.permission.health.READ_OXYGEN_SATURATION"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
-            <permission name="android.permission.health.READ_SKIN_TEMPERATURE"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
+            <permission name="android.permission.health.READ_OXYGEN_SATURATION" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_SKIN_TEMPERATURE" minSdkVersion="37" />
             <permission name="android.permission.health.READ_BLOOD_PRESSURE"
                 featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
             <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY"
