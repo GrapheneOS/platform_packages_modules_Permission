@@ -2230,6 +2230,7 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
+            <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         </permissions>
     </role>
 
