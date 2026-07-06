@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikacije, ki vam omogočajo dostop do interneta in prikaz povezav, ki se jih dotaknete."</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Želite aplikacijo <xliff:g id="APP_NAME">%1$s</xliff:g> nastaviti kot privzeto aplikacijo za brskalnik?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nobeno dovoljenje ni potrebno"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Privzeta aplikacija iskalnika"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Aplikacija iskalnika"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Navedene aplikacije vam omogočajo iskanje v spletu prek privzete vrstice za iskanje na začetnem zaslonu.\n\nDruge aplikacije morda uporabljajo drug iskalnik."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Želite uporabljati aplikacijo <xliff:g id="APP_NAME">%1$s</xliff:g> na začetnem zaslonu?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Ta aplikacija bo uporabljena v privzeti vrstici za iskanje na začetnem zaslonu"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Privzeta aplikac. za klicanje"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplikacija za klicanje"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikacije, ki vam omogočajo opravljanje in prejemanje telefonskih klicev v napravi."</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Goljufi lahko poskusijo prevzeti nadzor nad vašo napravo tako, da vas prosijo, da omogočite dostop do funkcij dostopnosti za aplikacijo."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Goljufi med pogovori v telefonskih klicih pogosto zahtevajo to vrsto dejanja. Če vas k temu dejanju napeljuje nekdo, ki mu ne zaupate, gre morda za poskus goljufije."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikaciji je bil zavrnjen dostop do dovoljenja »<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>«"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Aplikacija je zahtevala dostop do občutljivega dovoljenja, ki lahko ogrozi vaše osebne in finančne podatke.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Aplikacija morda ne bo pravilno delovala brez tega omejenega dovoljenja. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Preberite, kako omogočite dostop&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikaciji je bil zavrnjen dostop do privzete vloge »<xliff:g id="ROLE_NAME">%1$s</xliff:g>«"</string>

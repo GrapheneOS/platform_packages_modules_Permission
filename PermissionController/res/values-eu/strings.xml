@@ -350,7 +350,7 @@
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"Azken erabilera: atzo (<xliff:g id="TIME_DATE">%1$s</xliff:g>)"</string>
     <string name="app_perms_7d_access" msgid="4945055548894683751">"Azken sarbidea <xliff:g id="TIME_DATE_0">%1$s</xliff:g> (<xliff:g id="TIME_DATE_1">%2$s</xliff:g>)"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Azken 24 orduetan erabilia"</string>
-    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Azken zazpi egunetan erabilia"</string>
+    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Azken 7 egunetan erabilia"</string>
     <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Azken erabilera: <xliff:g id="TIME_DATE">%1$s</xliff:g> • Beti baimenduta"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"Azken erabilera: atzo (<xliff:g id="TIME_DATE">%1$s</xliff:g>) • Beti baimenduta"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"Azken sarbidea <xliff:g id="TIME_DATE_0">%1$s</xliff:g> (<xliff:g id="TIME_DATE_1">%2$s</xliff:g>) • Beti baimenduta"</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Interneteko sarbidea ematen dizuten eta sakatzen dituzun estekak bistaratzen dituzten aplikazioak"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> ezarri nahi duzu arakatzaile lehenetsi gisa?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Ez du behar baimenik"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Bilatzaile-aplikazio lehenetsia"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Bilatzaile-aplikazioa"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Zerrendatutako aplikazioei esker, orri nagusiko bilaketa-barra lehenetsitik bila dezakezu sarean.\n\nBaliteke beste aplikazio batzuek beste bilatzaile bat erabiltzea."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> orri nagusian erabili nahi duzu?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Aplikazio hau erabiliko da orri nagusiko bilaketa-barra lehenetsian"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Telefono lehenetsia"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefonoaren aplikazioa"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Gailuaren bidez telefono-deiak egitea eta jasotzea ahalbidetzen duten aplikazioak"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Baliteke iruzurgileak zure gailua kontrolatzen saiatzea, aplikazio batean erabilerraztasun-eginbideak erabiltzeko baimena eskatuta."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Iruzurgileek halako ekintzak egiteko eskatu ohi dute telefono bidezko elkarrizketetan. Zure ustez fidagarria ez den norbaitek halako zerbait egiteko esaten badizu, baliteke azpikeria izatea."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikazioari <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> erabiltzeko baimena ukatu zaio"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Kontuzko informazioa erabiltzeko baimen bat eskatu du aplikazioak, eta agian horrek arriskuan jarriko ditu zure informazio pertsonala eta finantzei buruzko informazioa.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Baliteke aplikazioak behar bezala ez funtzionatzea baimen murriztu hori gabe. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Lortu baimena emateko argibideak&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikazioari honetarako aplikazio lehenetsia izateko baimena ukatu zaio: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>

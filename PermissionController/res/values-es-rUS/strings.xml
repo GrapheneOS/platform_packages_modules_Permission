@@ -348,7 +348,7 @@
     <string name="permission_subtitle_background" msgid="8916750995309083180">"Con permiso permanente"</string>
     <string name="app_perms_24h_access" msgid="99069906850627181">"Último acceso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"Último acceso: ayer a la(s) <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
-    <string name="app_perms_7d_access" msgid="4945055548894683751">"Último acceso: <xliff:g id="TIME_DATE_0">%1$s</xliff:g> a la(s) <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
+    <string name="app_perms_7d_access" msgid="4945055548894683751">"Último acceso: <xliff:g id="TIME_DATE_0">%1$s</xliff:g>, <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Accedió en las últimas 24 horas"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Accedió en los últimos 7 días"</string>
     <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Último acceso: <xliff:g id="TIME_DATE">%1$s</xliff:g> • Con permiso permanente"</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Apps que te permiten acceder a Internet y ver los vínculos que presionas"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"¿Quieres establecer <xliff:g id="APP_NAME">%1$s</xliff:g> como tu app de navegador predeterminada?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"No se requieren permisos"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"App de búsqueda predeterminada"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"App de motor de búsqueda"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Las apps que se muestran en la lista te permiten buscar en la Web desde la barra de búsqueda predeterminada de la pantalla principal.\n\nEs posible que otras apps usen un motor de búsqueda diferente."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"¿Quieres usar <xliff:g id="APP_NAME">%1$s</xliff:g> en la pantalla principal?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Esta app se usará en la barra de búsqueda predeterminada de la pantalla principal"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"App de teléfono predeterminada"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"App de teléfono"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Apps que te permiten realizar y recibir llamadas telefónicas en tu dispositivo"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Los estafadores pueden pedirte acceso a la configuración de accesibilidad de una app para tomar el control de tu dispositivo."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>A menudo, los estafadores solicitan este tipo de acciones durante conversaciones telefónicas. Si alguien en quien no confías te indica que realices esta acción, es posible que se trate de una estafa."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"A la app se le negó el acceso a <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"La app solicitó acceso a un permiso sensible, lo que puede poner en riesgo tu información financiera y personal.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Es posible que la app no funcione como corresponde sin este permiso restringido. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Descubre cómo permitir el acceso&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"A la app se le negó el acceso para usarse como <xliff:g id="ROLE_NAME">%1$s</xliff:g> de forma predeterminada"</string>

@@ -351,7 +351,7 @@
     <string name="app_perms_7d_access" msgid="4945055548894683751">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"הייתה גישה ב-7 הימים האחרונים"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"הגישה האחרונה <xliff:g id="TIME_DATE">%1$s</xliff:g> • מורשה תמיד"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"הגישה האחרונה: <xliff:g id="TIME_DATE">%1$s</xliff:g> • מורשה תמיד"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"הגישה האחרונה בוצעה אתמול בשעה <xliff:g id="TIME_DATE">%1$s</xliff:g> • מורשה תמיד"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"הגישה האחרונה בוצעה בתאריך <xliff:g id="TIME_DATE_0">%1$s</xliff:g> בשעה <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • מותרת תמיד"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"האפליקציה ניגשה לנתונים ב-24 השעות האחרונות • מותרת תמיד"</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"אפליקציות שמספקות לך גישה לאינטרנט ומציגות קישורים ללחיצה"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"להגדיר את <xliff:g id="APP_NAME">%1$s</xliff:g> כאפליקציית הדפדפן המשמשת כברירת מחדל?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"אין צורך בהרשאות"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"אפליקציית מנוע החיפוש שמוגדרת כברירת מחדל"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"אפליקציית מנוע חיפוש"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"האפליקציות שמופיעות ברשימה מאפשרות לך לחפש באינטרנט מסרגל החיפוש שמוגדר כברירת מחדל במסך הבית.\n\nבאפליקציות אחרות יכול להיות שנעשה שימוש במנוע חיפוש אחר."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"להשתמש באפליקציה <xliff:g id="APP_NAME">%1$s</xliff:g> במסך הבית?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"האפליקציה הזו תשמש בסרגל החיפוש שמוגדר כברירת מחדל במסך הבית"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"אפליקציית ברירת המחדל לטלפון"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"אפליקציית טלפון"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"אפליקציות שמאפשרות לך להתקשר ולקבל שיחות במכשיר"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>רמאים שירצו להשתלט על המכשיר שלך יבקשו ממך לתת לאפליקציה גישה לשירות הנגישות."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>לרוב, אנשים שמבצעים תרמיות מבקשים לבצע פעולות מהסוג הזה במהלך שיחות טלפון. אם מישהו שלא סומכים עליו מנחה לבצע את הפעולה הזו, יכול להיות שמדובר בתרמית."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"בקשת הגישה של האפליקציה ל<xliff:g id="PERMISSION_NAME">%1$s</xliff:g> נדחתה"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"‏האפליקציה ביקשה הרשאת גישה למידע רגיש שעלולה לסכן את המידע האישי והפיננסי שלך.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>יכול להיות שהאפליקציה לא תעבוד כמו שצריך ללא ההרשאה המוגבלת הזו. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;מידע נוסף על מתן גישה להרשאות&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"האפליקציה לא תוגדר כברירת המחדל של <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>

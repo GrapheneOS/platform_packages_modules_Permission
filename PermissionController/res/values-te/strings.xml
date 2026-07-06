@@ -350,8 +350,8 @@
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"నిన్న <xliff:g id="TIME_DATE">%1$s</xliff:g> సమయంలో చివరగా యాక్సెస్ చేయబడింది"</string>
     <string name="app_perms_7d_access" msgid="4945055548894683751">"చివరిగా <xliff:g id="TIME_DATE_0">%1$s</xliff:g>న <xliff:g id="TIME_DATE_1">%2$s</xliff:g>కి యాక్సెస్ చేయబడింది"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"గత 24 గంటల్లో యాక్సెస్ చేయబడింది"</string>
-    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"గత 7 రోజుల్లో యాక్సెస్ చేయబడింది"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"చివరిగా <xliff:g id="TIME_DATE">%1$s</xliff:g>కి యాక్సెస్ చేయబడింది • అన్ని సమయాలలో అనుమతించబడతాయి"</string>
+    <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"గడిచిన 7 రోజుల్లో యాక్సెస్ చేశారు"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"చివరిసారి యాక్సెస్ చేసింది <xliff:g id="TIME_DATE">%1$s</xliff:g> • ఎల్లప్పుడూ అనుమతి ఉంది"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"చివరిగా రేపు <xliff:g id="TIME_DATE">%1$s</xliff:g>కి యాక్సెస్ చేయబడింది • అన్ని సమయాలలో అనుమతించబడతాయి"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"చివరిగా <xliff:g id="TIME_DATE_0">%1$s</xliff:g>న <xliff:g id="TIME_DATE_1">%2$s</xliff:g>కి యాక్సెస్ చేయబడింది • అన్ని సమయాలలో అనుమతించబడతాయి"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"గత 24 గంటలలో యాక్సెస్ చేయబడింది • అన్ని సమయాలలో అనుమతించబడతాయి"</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"మీకు ఇంటర్నెట్‌కు యాక్సెస్‌ ఇచ్చి, ట్యాప్ చేయడానికి లింక్‌ల‌ను డిస్‌ప్లే చేసే యాప్‌లు"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g>ను మీ ఆటోమేటిక్ బ్రౌజర్ యాప్‌గా సెట్ చేయాలా?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"అనుమతులు ఇవ్వనవసరం లేదు"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"డిఫాల్ట్ సెర్చ్ ఇంజిన్ యాప్"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"సెర్చ్ ఇంజిన్ యాప్"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"లిస్ట్ చేసిన యాప్‌లు మీ మొదటి స్క్రీన్‌లోని డిఫాల్ట్ సెర్చ్ బార్ ద్వారా వెబ్‌లో వెతకడానికి మిమ్మల్ని అనుమతిస్తాయి.\n\nమీ ఇతర యాప్‌లు వేరే సెర్చ్ ఇంజిన్‌ను ఉపయోగించవచ్చు."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"మీ మొదటి స్క్రీన్‌లో <xliff:g id="APP_NAME">%1$s</xliff:g>‌ను ఉపయోగించాలా?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"మీ మొదటి స్క్రీన్‌లోని డిఫాల్ట్ సెర్చ్ బార్‌లో ఈ యాప్ ఉపయోగపడుతుంది"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"ఆటోమేటిక్ ఫోన్ యాప్"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"ఫోన్ యాప్"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"మీ పరికరంలో టెలిఫోన్ కాల్స్‌ చేయడానికి, అందుకోవడానికి మిమ్మల్ని అనుమతించే యాప్‌లు"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>స్కామర్‌లు యాప్ కోసం యాక్సెసిబిలిటీ యాక్సెస్‌ను అనుమతించమని అడగడం ద్వారా మీ డివైజ్‌ను కంట్రోల్ చేసే అవకాశం ఉంది."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>ఫోన్ కాల్ సంభాషణల సమయంలో స్కామర్‌లు తరచుగా ఇటువంటి పనులు చేయమని అడుగుతుంటారు. మీకు నమ్మకం లేని వారు ఎవరైనా ఈ చర్య తీసుకోవాల్సిందిగా మిమ్మల్ని గైడ్ చేస్తున్నట్లయితే, అది స్కామ్ అయ్యే అవకాశం ఉంది."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"యాప్ <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>‌కు యాక్సెస్ తిరస్కరించబడింది"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"మీ వ్యక్తిగత, ఆర్థిక సమాచారాన్ని ప్రమాదంలో పడేసే గోప్యమైన సమాచార యాక్సెస్ అనుమతికి యాప్ యాక్సెస్‌ను రిక్వెస్ట్ చేయడం జరిగింది.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>ఈ అదనపు అవసరాలు గల అనుమతి లేకుండా యాప్ సరిగ్గా పని చేయకపోయే అవకాశం ఉంది. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;యాక్సెస్‌ను అనుమతించడం ఎలాగో తెలుసుకోండి&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"ఆటోమేటిక్ <xliff:g id="ROLE_NAME">%1$s</xliff:g>‌గా ఉండటానికి యాప్‌నకు యాక్సెస్ నిరాకరించబడింది"</string>
