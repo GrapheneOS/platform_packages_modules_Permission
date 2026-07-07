@@ -16,12 +16,13 @@
 
 package com.android.permissioncontroller.role.ui;
 
+import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_APP_SETTINGS_VIEWED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_ASSISTANT_SETTINGS_READ_SCREEN_CONTEXT_TOGGLE_ACTION_REPORTED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.ROLE_SETTINGS_FRAGMENT_ACTION_REPORTED;
-import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_APP_SETTINGS_VIEWED;
 
 import android.app.Activity;
 import android.app.role.RoleManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
@@ -30,9 +31,10 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
+import android.service.personalcontext.Flags;
+import android.annotation.SuppressLint;
 import android.util.ArrayMap;
 
-import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -55,6 +57,7 @@ import com.android.permissioncontroller.role.ui.behavior.ConfirmationDialogInfo;
 import com.android.permissioncontroller.role.utils.PackageUtils;
 import com.android.permissioncontroller.role.utils.RoleUiBehaviorUtils;
 import com.android.permissioncontroller.role.utils.SettingsCompat;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 import com.android.settingslib.utils.applications.AppUtils;
@@ -91,6 +94,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             DefaultAppChildFragment.class.getName() + ".preference.OTHER_NFC_SERVICES";
     private static final String PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING =
             DefaultAppChildFragment.class.getName() + ".preference.READ_SCREEN_CONTEXT_SETTING";
+    private static final String PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING =
+            DefaultAppChildFragment.class.getName() + ".preference.ALLOW_PERSONAL_CONTEXT_SETTING";
     private static final String PREFERENCE_EXTRA_PACKAGE_NAME =
             DefaultAppChildFragment.class.getName() + ".extra.PACKAGE_NAME";
     private static final String PREFERENCE_EXTRA_UID = DefaultAppChildFragment.class.getName()
@@ -511,6 +516,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
 
         addReadScreenContextSettingPreference(preferenceCategory, holderApplicationItem,
                 oldPreferences, context);
+        addAllowPersonalContextSettingPreference(preferenceCategory, holderApplicationItem,
+                oldPreferences, context);
     }
 
     private void addReadScreenContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
@@ -565,6 +572,68 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
 
         preferenceGroup.addPreference(preference);
     }
+
+    @SuppressLint("NewApi")
+    private void addAllowPersonalContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
+            @Nullable RoleApplicationItem holderApplicationItem,
+            @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
+        // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
+        if (!(BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+                && Flags.allowUnderstanderRegistration()
+                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT))) {
+            return;
+        }
+
+        SwitchPreferenceCompat preference =
+                (SwitchPreferenceCompat) oldPreferences
+                        .get(PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING);
+        if (preference == null) {
+            preference = new SwitchPreferenceCompat(context);
+            preference.setKey(PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING);
+            preference.setTitle(context.getString(
+                    R.string.allow_personal_context_setting_title));
+            preference.setPersistent(false);
+        }
+
+        ComponentName understanderComponent = holderApplicationItem != null
+                ? holderApplicationItem.getUnderstanderComponentName() : null;
+        if (holderApplicationItem != null && understanderComponent != null) {
+            String appLabel = Utils.getFullAppLabel(
+                    holderApplicationItem.getApplicationInfo(), context);
+
+            preference.setEnabled(true);
+            preference.setSummary(context.getString(
+                    R.string.allow_personal_context_setting_description, appLabel));
+            preference.setChecked(holderApplicationItem.isUnderstanderComponentEnabled());
+
+            preference.setOnPreferenceChangeListener((pref, newValue) -> {
+                boolean enabled = (Boolean) newValue;
+                if (enabled) {
+                    mViewModel.requestPersonalContextUnderstanderEnabled(understanderComponent);
+                } else {
+                    mViewModel.setPersonalContextUnderstanderEnabled(understanderComponent, false);
+                }
+                return false;
+            });
+        } else {
+            preference.setChecked(false);
+            preference.setEnabled(false);
+            if (holderApplicationItem != null) {
+                String appLabel = Utils.getFullAppLabel(
+                        holderApplicationItem.getApplicationInfo(), context);
+                preference.setSummary(context.getString(
+                        R.string.allow_personal_context_setting_description, appLabel));
+            } else {
+                preference.setSummary(context.getString(
+                        R.string.allow_personal_context_setting_default_description));
+            }
+            preference.setOnPreferenceChangeListener(null);
+        }
+
+        preferenceGroup.addPreference(preference);
+    }
+
+
 
 
     private void addDescriptionPreference(@NonNull PreferenceScreen preferenceScreen,

@@ -47,7 +47,7 @@ public class RoleLiveData extends AsyncTaskLiveData<List<RoleApplicationItem>>
     @NonNull
     private final UserHandle mUser;
     @NonNull
-    private final Context mContext;
+    protected final Context mContext;
 
     public RoleLiveData(@NonNull Role role, @NonNull UserHandle user, @NonNull Context context) {
         mRole = role;
