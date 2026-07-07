@@ -29,6 +29,7 @@ import android.text.Html;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.Utils;
@@ -56,7 +57,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
         if (isAutomotive) {
             return null;
         }
-        if (android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()
+        if (SdkLevel.isAtLeastC()
                 && !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
                 && !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)) {
             return null;
@@ -103,9 +104,8 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public ConfirmationDialogInfo getConfirmationDialogInfo(@NonNull Role role,
             @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
-                && android.permission.flags.Flags.newDefaultAppConfirmationDialogEnabled()
-                && android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()) {
+        if (SdkLevel.isAtLeastC()
+                && android.permission.flags.Flags.newDefaultAppConfirmationDialogEnabled()) {
             ApplicationInfo applicationInfo =
                     PackageUtils.getApplicationInfoAsUser(packageName, user, context);
             String appLabel = applicationInfo != null ? Utils.getFullAppLabel(applicationInfo,

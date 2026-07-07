@@ -47,6 +47,7 @@ import androidx.core.os.BundleCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.PackageRemovalMonitor;
@@ -568,11 +569,11 @@ public class RequestRoleFragment extends DialogFragment {
 
         public void replace(@NonNull List<RoleApplicationItem> applicationItems) {
             mApplicationItems.clear();
-            if (mRole.shouldShowNone() && !isAssistSettingsPrivacyImprovementsEnabled()) {
+            if (mRole.shouldShowNone() && !SdkLevel.isAtLeastC()) {
                 mApplicationItems.add(0, null);
             }
             mApplicationItems.addAll(applicationItems);
-            if (mRole.shouldShowNone() && isAssistSettingsPrivacyImprovementsEnabled()) {
+            if (mRole.shouldShowNone() && SdkLevel.isAtLeastC()) {
                 mApplicationItems.add(null);
             }
 
@@ -708,7 +709,7 @@ public class RequestRoleFragment extends DialogFragment {
                 applicationInfo = null;
                 restricted = false;
                 checked = mCheckedUserPackage == null;
-                icon = isAssistSettingsPrivacyImprovementsEnabled() ? null :
+                icon = SdkLevel.isAtLeastC() ? null :
                         AppCompatResources.getDrawable(context, R.drawable.ic_remove_circle);
                 title = context.getString(R.string.default_app_none);
                 subtitle = mHolderUserPackage == null ? context.getString(
@@ -746,10 +747,6 @@ public class RequestRoleFragment extends DialogFragment {
             }
 
             return view;
-        }
-
-        private static boolean isAssistSettingsPrivacyImprovementsEnabled() {
-            return android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled();
         }
 
         private static class ViewHolder implements RequestRoleItemView {

@@ -209,7 +209,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             oldOthersPreferenceCategory =
                     preferenceScreen.findPreference(PREFERENCE_KEY_OTHERS_CATEGORY);
             clearPreferenceCategory(oldOthersPreferenceCategory, oldPreferences);
-            if (isAssistSettingsPrivacyImprovementsEnabled()) {
+            if (SdkLevel.isAtLeastC()) {
                 oldSettingsPreferenceCategory =
                         preferenceScreen.findPreference(PREFERENCE_KEY_SETTINGS_CATEGORY);
                 clearPreferenceCategory(oldSettingsPreferenceCategory, oldPreferences);
@@ -229,18 +229,18 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             }
         } else {
             boolean noneChecked = !hasHolderApplication(otherApplicationItems);
-            if (!isAssistSettingsPrivacyImprovementsEnabled()) {
+            if (!SdkLevel.isAtLeastC()) {
                 addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
             }
             addApplicationPreferences(preferenceScreen, otherApplicationItems, oldPreferences,
                     context);
-            if (isAssistSettingsPrivacyImprovementsEnabled()) {
+            if (SdkLevel.isAtLeastC()) {
                 addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
             }
         }
 
         addNonPaymentNfcServicesPreference(preferenceScreen, oldPreferences, context);
-        if (isAssistSettingsPrivacyImprovementsEnabled()) {
+        if (SdkLevel.isAtLeastC()) {
             RoleApplicationItem holderApplicationItem =
                     getHolderApplication(recommendedApplicationItems);
             if (holderApplicationItem == null) {
@@ -292,11 +292,11 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceScreen.addPreference(preferenceCategory);
         if (isRecommended) {
             addRecommendedDescriptionPreference(preferenceCategory, oldPreferences, context);
-        } else if (!isAssistSettingsPrivacyImprovementsEnabled()) {
+        } else if (!SdkLevel.isAtLeastC()) {
             addNonePreferenceIfNeeded(preferenceCategory, noneChecked, oldPreferences, context);
         }
         addApplicationPreferences(preferenceCategory, applicationItems, oldPreferences, context);
-        if (!isRecommended && isAssistSettingsPrivacyImprovementsEnabled()) {
+        if (!isRecommended && SdkLevel.isAtLeastC()) {
             addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
         }
     }
@@ -346,7 +346,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             return;
         }
 
-        Drawable icon = isAssistSettingsPrivacyImprovementsEnabled() ? null
+        Drawable icon = SdkLevel.isAtLeastC() ? null
                 : AppCompatResources.getDrawable(context, R.drawable.ic_remove_circle);
         String title = getString(R.string.default_app_none);
         addApplicationPreference(preferenceGroup, PREFERENCE_KEY_NONE, icon, title, checked, null,
@@ -516,7 +516,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
     private void addReadScreenContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
             @Nullable RoleApplicationItem holderApplicationItem,
             @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
-        if (!(isAssistSettingsPrivacyImprovementsEnabled()
+        if (!(SdkLevel.isAtLeastC()
                 && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT))) {
             return;
         }
@@ -545,7 +545,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preference.setSummary(context.getString(
                     R.string.read_screen_context_setting_description, appLabel));
             preference.setOnPreferenceClickListener(preference2 -> {
-                if (!isAssistSettingsPrivacyImprovementsEnabled()) {
+                if (!SdkLevel.isAtLeastC()) {
                     return true;
                 }
                 SwitchPreferenceCompat switchPreference = (SwitchPreferenceCompat) preference2;
@@ -566,11 +566,6 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceGroup.addPreference(preference);
     }
 
-    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.CINNAMON_BUN)
-    private static boolean isAssistSettingsPrivacyImprovementsEnabled() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN
-                && android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled();
-    }
 
     private void addDescriptionPreference(@NonNull PreferenceScreen preferenceScreen,
             @NonNull ArrayMap<String, Preference> oldPreferences) {

@@ -33,6 +33,7 @@ import androidx.lifecycle.Transformations;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.role.utils.RoleUiBehaviorUtils;
 import com.android.permissioncontroller.role.utils.UserUtils;
 import com.android.role.controller.model.Role;
@@ -71,9 +72,8 @@ public class DefaultAppViewModel extends AndroidViewModel {
         super(application);
 
         mAppOpsManager = application.getSystemService(AppOpsManager.class);
-        mVoiceInteractionManager =
-                android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()
-                        ? application.getSystemService(VoiceInteractionManager.class) : null;
+        mVoiceInteractionManager = SdkLevel.isAtLeastC()
+                ? application.getSystemService(VoiceInteractionManager.class) : null;
 
         mRole = role;
         // If EXCLUSIVITY_PROFILE_GROUP this user should be profile parent
@@ -167,8 +167,7 @@ public class DefaultAppViewModel extends AndroidViewModel {
     @NonNull
     private RoleLiveData createRoleLiveData(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Application application) {
-        if (android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()
-                && Objects.equals(role.getName(), RoleManager.ROLE_ASSISTANT)) {
+        if (SdkLevel.isAtLeastC() && Objects.equals(role.getName(), RoleManager.ROLE_ASSISTANT)) {
             return new AssistantRoleLiveData(role, user, application);
         } else {
             return new RoleLiveData(role, user, application);

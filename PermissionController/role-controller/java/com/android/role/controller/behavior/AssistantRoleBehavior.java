@@ -38,6 +38,7 @@ import android.util.Xml;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
 import com.android.role.controller.model.VisibilityMixin;
@@ -75,8 +76,7 @@ public class AssistantRoleBehavior implements RoleBehavior {
     @Override
     public void grantAsUser(@NonNull Role role, @NonNull String packageName, boolean overrideUser,
             @NonNull UserHandle user, @NonNull Context context) {
-        if (android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()
-                && overrideUser) {
+        if (SdkLevel.isAtLeastC() && overrideUser) {
             Context userContext = UserUtils.getUserContext(context, user);
             VoiceInteractionManager userVoiceInteractionManager =
                     userContext.getSystemService(VoiceInteractionManager.class);
@@ -87,7 +87,7 @@ public class AssistantRoleBehavior implements RoleBehavior {
     @Override
     public void revokeAsUser(@NonNull Role role, @NonNull String packageName,
             @NonNull UserHandle user, @NonNull Context context) {
-        if (android.permission.flags.Flags.assistSettingsPrivacyImprovementsEnabled()) {
+        if (SdkLevel.isAtLeastC()) {
             resetReadScreenContextIfModeDefault(packageName, user, context);
         }
     }
