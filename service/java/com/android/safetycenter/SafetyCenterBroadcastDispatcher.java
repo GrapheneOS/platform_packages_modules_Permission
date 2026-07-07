@@ -49,7 +49,6 @@ import android.util.SparseArray;
 
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
 import com.android.permission.util.PackageUtils;
 import com.android.safetycenter.SafetyCenterConfigReader.Broadcast;
 import com.android.safetycenter.SafetyCenterConfigReader.ExternalSafetySource;
@@ -107,14 +106,12 @@ final class SafetyCenterBroadcastDispatcher {
         BroadcastOptions broadcastOptions = createBroadcastOptions();
 
         ArraySet<String> untrackedSourceIds = SafetyCenterFlags.getUntrackedSourceIds();
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()) {
-            int profileParentUserId = userProfileGroup.getProfileParentUserId();
-            boolean hasSentUserInitiatedRefresh =
-                    mSafetyCenterRefreshTracker.hasUserInitiatedRefreshCompleted(
-                            profileParentUserId);
-            if (hasSentUserInitiatedRefresh) {
-                untrackedSourceIds.addAll(getUntrackedSourceIds(userProfileGroup));
-            }
+        int profileParentUserId = userProfileGroup.getProfileParentUserId();
+        boolean hasSentUserInitiatedRefresh =
+                mSafetyCenterRefreshTracker.hasUserInitiatedRefreshCompleted(
+                        profileParentUserId);
+        if (hasSentUserInitiatedRefresh) {
+            untrackedSourceIds.addAll(getUntrackedSourceIds(userProfileGroup));
         }
 
         String broadcastId =
@@ -136,9 +133,8 @@ final class SafetyCenterBroadcastDispatcher {
         }
 
         if (!hasSentAtLeastOneBroadcast
-                || (Flags.betterSafetyCenterSourceTrackingOnRefresh()
-                       && mSafetyCenterRefreshTracker.getRefreshStatus()
-                          == SafetyCenterStatus.REFRESH_STATUS_NONE)) {
+                || mSafetyCenterRefreshTracker.getRefreshStatus()
+                        == SafetyCenterStatus.REFRESH_STATUS_NONE) {
             mSafetyCenterRefreshTracker.clearRefresh(broadcastId);
             return null;
         }
