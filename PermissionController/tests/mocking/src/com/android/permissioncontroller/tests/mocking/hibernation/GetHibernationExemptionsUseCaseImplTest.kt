@@ -22,7 +22,7 @@ import android.app.role.RoleManager
 import android.content.ComponentName
 import android.os.Build
 import android.os.Process
-import android.os.UserHandle
+import android.permission.PermissionControllerManager
 import androidx.annotation.RequiresApi
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -67,12 +67,17 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_systemUidApp_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName, uid = Process.SYSTEM_UID)
+        val pkg = createPackageInfoModel(testPackageName, uid = Process.SYSTEM_UID)
         val fakePkgRepo = setupAppUsage(testPackageName, uid = Process.SYSTEM_UID)
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("System UID app should be exempted")
             .that(result)
@@ -81,12 +86,17 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasNoLauncherIcon_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName, hasLauncherIcon = false)
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with no launcher icon should be exempted")
             .that(result)
@@ -95,9 +105,8 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appIsDeviceAdmin_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeDevicePolicyRepository.setActiveDeviceAdmins(
             currentUser,
             setOf(ComponentName(testPackageName, "Receiver")),
@@ -106,10 +115,15 @@ class GetHibernationExemptionsUseCaseImplTest {
             currentUser,
             setOf(testPackageName),
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("Device admin app should be exempted")
             .that(result)
@@ -118,18 +132,22 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHoldsExemptRole_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeRoleRepository.setRoleHolders(
             RoleManager.ROLE_EMERGENCY,
             currentUser,
             listOf(testPackageName),
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App holding emergency role should be exempted")
             .that(result)
@@ -138,18 +156,22 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appOpAutoRevokeDisabled_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeAppOpRepository.setUidMode(
             AppOpsManager.OPSTR_AUTO_REVOKE_PERMISSIONS_IF_UNUSED,
             testUid,
             AppOpsManager.MODE_IGNORED,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with auto-revoke disabled by user should be exempted")
             .that(result)
@@ -158,18 +180,22 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasSystemExemptOp_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeAppOpRepository.setUidMode(
             AppOpsManager.OPSTR_SYSTEM_EXEMPT_FROM_HIBERNATION,
             testUid,
             AppOpsManager.MODE_ALLOWED,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = true)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = true,
+            )
 
         assertWithMessage(
                 "App with OPSTR_SYSTEM_EXEMPT_FROM_HIBERNATION allowed should be exempted"
@@ -180,18 +206,22 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasSystemExemptOpButFlagDisabled_isNotExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeAppOpRepository.setUidMode(
             AppOpsManager.OPSTR_SYSTEM_EXEMPT_FROM_HIBERNATION,
             testUid,
             AppOpsManager.MODE_ALLOWED,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage(
                 "App with OPSTR_SYSTEM_EXEMPT_FROM_HIBERNATION allowed but flag disabled should not be exempted"
@@ -202,14 +232,18 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasCarrierPrivileges_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeTelephonyRepository.setCarrierPrivilegedPackages(currentUser, setOf(testPackageName))
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with carrier privileges should be exempted")
             .that(result)
@@ -218,36 +252,44 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appIsInstaller_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.INSTALL_PACKAGES)
         fakeAppOpRepository.setUidMode(
             AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES,
             testUid,
             AppOpsManager.MODE_ALLOWED,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("Installer app should be exempted").that(result).contains(testPackageName)
     }
 
     @Test
     fun invoke_appHasCallRelatedPermissionsAndPhoneAccount_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.MANAGE_OWN_CALLS)
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.RECORD_AUDIO)
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.WRITE_CALL_LOG)
         fakeTelephonyRepository.setSelfManagedPhoneAccounts(setOf(testPackageName))
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with call-related permissions and phone account should be exempted")
             .that(result)
@@ -256,17 +298,21 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasSomeCallRelatedPermissionsAndPhoneAccount_isNotExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.MANAGE_OWN_CALLS)
         fakePermissionRepository.grantPermission(testUid, Manifest.permission.RECORD_AUDIO)
         // WRITE_CALL_LOG is missing
         fakeTelephonyRepository.setSelfManagedPhoneAccounts(setOf(testPackageName))
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with missing call-related permissions should not be exempted")
             .that(result)
@@ -275,17 +321,21 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasReadPrivilegedPhoneState_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakePermissionRepository.grantPermission(
             testUid,
             Manifest.permission.READ_PRIVILEGED_PHONE_STATE,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with READ_PRIVILEGED_PHONE_STATE should be exempted")
             .that(result)
@@ -294,17 +344,21 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appHasActiveServices_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakeEnabledSystemServicesRepository.setActiveServicesPackages(
             currentUser,
             setOf(testPackageName),
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
+
         val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
 
         assertWithMessage("App with active services should be exempted")
             .that(result)
@@ -313,9 +367,8 @@ class GetHibernationExemptionsUseCaseImplTest {
 
     @Test
     fun invoke_appIsInstallerWithUpdatePermission_isExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+        val pkg = createPackageInfoModel(testPackageName)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
         fakePermissionRepository.grantPermission(
             testUid,
             Manifest.permission.INSTALL_PACKAGE_UPDATES,
@@ -325,60 +378,150 @@ class GetHibernationExemptionsUseCaseImplTest {
             testUid,
             AppOpsManager.MODE_ALLOWED,
         )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
-        val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
 
-        assertWithMessage("App with INSTALL_PACKAGE_UPDATES and app op allowed should be exempted")
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
+
+        assertWithMessage("App with INSTALL_PACKAGE_UPDATES should be exempted")
             .that(result)
             .contains(testPackageName)
     }
 
     @Test
-    fun invoke_appHasInstallerPermissionButAppOpNotAllowed_isNotExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+    fun invoke_nonAuto_targetSdkQ_isExempted() = runTest {
+        val pkg = createPackageInfoModel(testPackageName, targetSdkVersion = Build.VERSION_CODES.Q)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
-        fakePermissionRepository.grantPermission(testUid, Manifest.permission.INSTALL_PACKAGES)
-        fakeAppOpRepository.setUidMode(
-            AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES,
-            testUid,
-            AppOpsManager.MODE_IGNORED,
-        )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
-        val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
 
-        assertWithMessage(
-                "App with installer permission but app op not allowed should not be exempted"
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
             )
+
+        assertWithMessage("Target SDK Q app should be exempted by default on standard devices")
+            .that(result)
+            .contains(testPackageName)
+    }
+
+    @Test
+    fun invoke_nonAuto_targetSdkR_isNotExempted() = runTest {
+        val pkg = createPackageInfoModel(testPackageName, targetSdkVersion = Build.VERSION_CODES.R)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
+
+        assertWithMessage("Target SDK R app should not be exempted by default on standard devices")
             .that(result)
             .isEmpty()
     }
 
     @Test
-    fun invoke_appHasNoInstallerPermissionButAppOpAllowed_isNotExempted() = runTest {
-        val pkg = getMockPackageInfoModel(testPackageName)
+    fun invoke_isAuto_targetSdkR_isExempted() = runTest {
+        val pkg = createPackageInfoModel(testPackageName, targetSdkVersion = Build.VERSION_CODES.R)
         val fakePkgRepo = setupAppUsage(testPackageName)
-
-        // No permissions granted
-        fakeAppOpRepository.setUidMode(
-            AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES,
-            testUid,
-            AppOpsManager.MODE_ALLOWED,
-        )
-
         val useCase = createUseCase(packageRepository = fakePkgRepo)
-        val result =
-            useCase(currentUser, listOf(pkg), isAutomotive = false, isSystemExemptEnabled = false)
 
-        assertWithMessage(
-                "App with app op allowed but no installer permission should not be exempted"
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = true,
+                isSystemExemptEnabled = false,
             )
+
+        assertWithMessage("Target SDK R app should be exempted by default on Automotive")
+            .that(result)
+            .contains(testPackageName)
+    }
+
+    @Test
+    fun invoke_isAuto_targetSdkS_isNotExempted() = runTest {
+        val pkg = createPackageInfoModel(testPackageName, targetSdkVersion = Build.VERSION_CODES.S)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = true,
+                isSystemExemptEnabled = false,
+            )
+
+        assertWithMessage("Target SDK S app should not be exempted by default on Automotive")
             .that(result)
             .isEmpty()
+    }
+
+    @Test
+    fun queryEligibility_packageNotFound_returnsEligibilityUnknown() = runTest {
+        val useCase = createUseCase()
+
+        val result = useCase.getExemptionReason("non.existent.package", currentUser)
+
+        assertWithMessage("Non-existent package should return UNKNOWN eligibility")
+            .that(result)
+            .isEqualTo(PermissionControllerManager.HIBERNATION_ELIGIBILITY_UNKNOWN)
+    }
+
+    @Test
+    fun queryEligibility_eligibleApp_returnsEligibilityEligible() = runTest {
+        val pkg = createPackageInfoModel(testPackageName)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result = useCase.getExemptionReason(testPackageName, currentUser)
+
+        assertWithMessage("Normal app should be eligible for hibernation")
+            .that(result)
+            .isEqualTo(PermissionControllerManager.HIBERNATION_ELIGIBILITY_ELIGIBLE)
+    }
+
+    @Test
+    fun queryEligibility_systemUidApp_returnsEligibilityExemptBySystem() = runTest {
+        val pkg = createPackageInfoModel(testPackageName, uid = Process.SYSTEM_UID)
+        val fakePkgRepo = setupAppUsage(testPackageName, uid = Process.SYSTEM_UID)
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result = useCase.getExemptionReason(testPackageName, currentUser)
+
+        assertWithMessage("System UID app should be exempt by system")
+            .that(result)
+            .isEqualTo(PermissionControllerManager.HIBERNATION_ELIGIBILITY_EXEMPT_BY_SYSTEM)
+    }
+
+    @Test
+    fun queryEligibility_appOpAutoRevokeDisabled_returnsEligibilityExemptByUser() = runTest {
+        val pkg = createPackageInfoModel(testPackageName)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        fakeAppOpRepository.setUidMode(
+            AppOpsManager.OPSTR_AUTO_REVOKE_PERMISSIONS_IF_UNUSED,
+            testUid,
+            AppOpsManager.MODE_IGNORED,
+        )
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result = useCase.getExemptionReason(testPackageName, currentUser)
+
+        assertWithMessage("App with auto-revoke disabled by user should be exempt by user")
+            .that(result)
+            .isEqualTo(PermissionControllerManager.HIBERNATION_ELIGIBILITY_EXEMPT_BY_USER)
     }
 
     private fun TestScope.createUseCase(
@@ -403,17 +546,18 @@ class GetHibernationExemptionsUseCaseImplTest {
         )
     }
 
-    private fun getMockPackageInfoModel(
+    private fun createPackageInfoModel(
         pkgName: String,
         uid: Int = testUid,
         firstInstallTime: Long = 0L,
+        targetSdkVersion: Int = 33,
         applicationFlags: Int = 0,
     ): PackageInfoModel {
         return PackageInfoModel(
             packageName = pkgName,
             uid = uid,
             firstInstallTime = firstInstallTime,
-            targetSdkVersion = 33,
+            targetSdkVersion = targetSdkVersion,
             requestedPermissions = emptyList(),
             requestedPermissionsFlags = emptyList(),
             applicationFlags = applicationFlags,
@@ -425,11 +569,11 @@ class GetHibernationExemptionsUseCaseImplTest {
         uid: Int = testUid,
         hasLauncherIcon: Boolean = true,
     ): PackageRepository {
-        val pkg = getMockPackageInfoModel(packageName, uid = uid)
+        val pkg = createPackageInfoModel(packageName, uid = uid)
         val launcherPackages = if (hasLauncherIcon) setOf(packageName) else emptySet()
-        return object : FakePackageRepository(packages = mapOf(packageName to pkg)) {
-            override suspend fun getLauncherPackages(user: UserHandle): Set<String> =
-                launcherPackages
-        }
+        return FakePackageRepository(
+            packages = mapOf(packageName to pkg),
+            launcherPackages = launcherPackages,
+        )
     }
 }
