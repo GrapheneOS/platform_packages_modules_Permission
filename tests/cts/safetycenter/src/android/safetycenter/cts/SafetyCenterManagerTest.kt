@@ -46,7 +46,6 @@ import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
-import com.android.permission.flags.Flags as MainlineFlags
 import com.android.safetycenter.resources.SafetyCenterResourcesApk
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_LONG
 import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
@@ -1331,7 +1330,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_withCalculatedUntrackedSourceThatTimesOut_doesNotTimeOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1368,7 +1366,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_refreshCompletionMarksUserInitiatedRefreshComplete_doesNotTimeOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1406,7 +1403,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_refreshCompletionDoesntMarkUserInitiatedRefreshComplete_timesOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1444,7 +1440,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_withCalculatedTrackedSourceThatTimesOut_timesOut() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.multipleSourcesConfig)
@@ -1482,7 +1477,6 @@ class SafetyCenterManagerTest {
     }
 
     @Test
-    @RequiresFlagsEnabled(MainlineFlags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     fun refreshSafetySources_initialRefresh_usesFlagUntrackedSources() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
         safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)

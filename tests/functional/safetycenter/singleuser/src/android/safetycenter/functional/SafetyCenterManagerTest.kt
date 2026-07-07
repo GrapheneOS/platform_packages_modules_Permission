@@ -885,37 +885,6 @@ class SafetyCenterManagerTest {
         }
     }
 
-    @RequiresFlagsDisabled(Flags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
-    @Test
-    fun refreshSafetySources_timeout_keepsShowingErrorUntilClearedBySource() {
-        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)
-        safetyCenterTestHelper.setConfig(safetyCenterTestConfigs.singleSourceConfig)
-        val listener = safetyCenterTestHelper.addListener()
-        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
-            REFRESH_REASON_RESCAN_BUTTON_CLICK
-        )
-        val scanningData = listener.receiveSafetyCenterData()
-        checkState(scanningData == safetyCenterDataFromConfigScanning)
-        val initialData = listener.receiveSafetyCenterData()
-        checkState(initialData == safetyCenterDataUnknownReviewError)
-
-        SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_LONG)
-        SafetySourceReceiver.setResponse(
-            Request.Rescan(SINGLE_SOURCE_ID),
-            Response.SetData(safetySourceTestData.information),
-        )
-        safetyCenterManager.refreshSafetySourcesWithReceiverPermissionAndWait(
-            REFRESH_REASON_RESCAN_BUTTON_CLICK
-        )
-
-        val safetyCenterDataWhenTryingAgain = listener.receiveSafetyCenterData()
-        assertThat(safetyCenterDataWhenTryingAgain)
-            .isEqualTo(safetyCenterDataUnknownScanningWithError)
-        val safetyCenterDataWhenFinishingRefresh = listener.receiveSafetyCenterData()
-        assertThat(safetyCenterDataWhenFinishingRefresh).isEqualTo(safetyCenterDataOk)
-    }
-
-    @RequiresFlagsEnabled(Flags.FLAG_BETTER_SAFETY_CENTER_SOURCE_TRACKING_ON_REFRESH)
     @Test
     fun refreshSafetySources_timeout_withBetterTracking_keepsShowingErrorUntilClearedBySource() {
         SafetyCenterFlags.setAllRefreshTimeoutsTo(TIMEOUT_SHORT)

@@ -36,7 +36,6 @@ import android.util.SparseBooleanArray;
 
 import androidx.annotation.Nullable;
 
-import com.android.permission.flags.Flags;
 import com.android.safetycenter.logging.SafetyCenterStatsdLogger;
 
 import java.io.PrintWriter;
@@ -221,10 +220,8 @@ public final class SafetyCenterRefreshTracker {
      */
     void clear() {
         clearRefreshInternal();
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()) {
-            mUserInitiatedRefreshesSent.clear();
-            mRefreshCounter = 0;
-        }
+        mUserInitiatedRefreshesSent.clear();
+        mRefreshCounter = 0;
     }
 
     /**
@@ -333,8 +330,7 @@ public final class SafetyCenterRefreshTracker {
     private void maybeUpdateUserInitiatedRefreshes(
                 @RefreshReason int refreshReason, RefreshInProgress refreshInProgress) {
         boolean isUserInitiated = !RefreshReasons.isBackgroundRefresh(refreshReason);
-        if (Flags.betterSafetyCenterSourceTrackingOnRefresh()
-                && isUserInitiated) {
+        if (isUserInitiated) {
             mUserInitiatedRefreshesSent.put(
                     refreshInProgress.getUserProfileGroup().getProfileParentUserId(), true);
         }
