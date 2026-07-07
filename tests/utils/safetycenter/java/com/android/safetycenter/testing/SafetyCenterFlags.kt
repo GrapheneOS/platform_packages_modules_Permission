@@ -43,6 +43,7 @@ import com.android.safetycenter.testing.ShellPermissions.callWithShellPermission
 import com.android.settingslib.widget.SettingsThemeHelper
 import java.time.Duration
 import kotlin.reflect.KProperty
+import kotlinx.coroutines.TimeoutCancellationException
 
 /** A class that facilitates working with Safety Center flags. */
 object SafetyCenterFlags {
@@ -357,6 +358,19 @@ object SafetyCenterFlags {
                     SdkLevel.isAtLeastB()
             }
 
+    /**
+     * Determines whether writes to Safety Center flags via property delegates should block until
+     * they propagate to the local DeviceConfig cache.
+     *
+     * This is useful to avoid race conditions in tests that configure flags and immediately perform
+     * operations relying on those flags.
+     *
+     * TODO(b/529889058): This is a temporary rollout flag to restrict the impact of synchronous
+     *   flag propagation waits to specific test classes. Once proven stable, it can be deleted and
+     *   synchronous flag propagation can be enabled by default.
+     */
+    var waitOnWrite: Boolean = false
+
     /** A property that allows getting and setting the [isEnabledFlag]. */
     var isEnabled: Boolean by isEnabledFlag
 
@@ -490,6 +504,7 @@ object SafetyCenterFlags {
             val value = snapshot[it.namespace]?.getString(key, /* defaultValue */ null)
             it.writeToDeviceConfig(value)
         }
+        waitOnWrite = false
     }
 
     /** Sets the [refreshTimeouts] for all refresh reasons to the given [refreshTimeout]. */
@@ -590,11 +605,28 @@ object SafetyCenterFlags {
             }
 
         operator fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
-            writeToDeviceConfig(parser.toString(value))
+            val stringValue = parser.toString(value)
+            val success = writeToDeviceConfig(stringValue)
+            if (!success || !waitOnWrite) {
+                return
+            }
+            // Wait for the written property to propagate to the local DeviceConfig cache
+            try {
+                Coroutines.waitForWithTimeout(Duration.ofSeconds(5), Duration.ofMillis(50)) {
+                    readFromDeviceConfig(name) == stringValue
+                }
+            } catch (e: TimeoutCancellationException) {
+                error("Flag $name did not propagate to local process cache within 5 seconds")
+            }
+            // Allow a small extra buffer for the update to finish propagating to system_server
+            Thread.sleep(50)
         }
 
-        fun writeToDeviceConfig(stringValue: String?) {
-            callWithShellPermissionIdentity(WRITE_DEVICE_CONFIG, WRITE_ALLOWLISTED_DEVICE_CONFIG) {
+        fun writeToDeviceConfig(stringValue: String?): Boolean {
+            return callWithShellPermissionIdentity(
+                WRITE_DEVICE_CONFIG,
+                WRITE_ALLOWLISTED_DEVICE_CONFIG,
+            ) {
                 val valueWasSet =
                     try {
                         DeviceConfig.setProperty(
@@ -611,6 +643,7 @@ object SafetyCenterFlags {
                 if (writeMustSucceed) {
                     require(valueWasSet) { "Could not set $name to: $stringValue" }
                 }
+                valueWasSet
             }
         }
     }
