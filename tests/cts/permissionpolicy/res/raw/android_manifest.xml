@@ -10491,8 +10491,7 @@
     @hide -->
     <permission
             android:name="android.permission.CONTROL_SIM_AUTO_PIN_MANAGEMENT"
-            android:protectionLevel="signature"
-            android:featureFlag="android.security.auto_sim_pin_management" />
+            android:protectionLevel="signature" />
 
     <!-- Allows an application to access npu model manager api.
          <p>Protection level: signature|privileged
