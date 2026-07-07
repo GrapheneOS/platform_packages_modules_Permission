@@ -24,9 +24,11 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.os.Build
+import android.os.Build.VERSION_CODES_FULL.CINNAMON_BUN_1
 import android.os.Process
 import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
+import android.platform.test.annotations.AsbSecurityTest
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.CheckFlagsRule
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -40,7 +42,6 @@ import com.android.compatibility.common.util.SystemUtil
 import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
-import com.android.modules.utils.build.SdkLevel
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -104,6 +105,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun givenLocalAppThenIsRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromLocalFile(APP_APK_NAME_LATEST)
@@ -116,6 +118,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun givenDownloadedThenAppIsRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
@@ -140,6 +143,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun givenRestrictedAppThenIsNotRestrictedFromNonProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
@@ -152,6 +156,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun givenRestrictedAppThenClearRestrictionNotAllowedByDefault() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
@@ -164,6 +169,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun givenRestrictedAppWhenClearRestrictionThenNotRestrictedFromProtectedSetting() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
@@ -180,6 +186,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun createRestrictedSettingDialogIntentReturnsIntent() {
         installPackageWithInstallSourceAndMetadataFromDownloadedFile(APP_APK_NAME_LATEST)
@@ -193,6 +200,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @Test
     fun grantDialogBlocksRestrictedPermissionsOfSameGroupTogether() {
         Assume.assumeFalse(restrictedPermissionsExempt())
@@ -223,6 +231,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @FlakyTest(bugId = 387927331)
     @Test
     fun grantDialogBlocksRestrictedGroupsThenRequestsUnrestrictedGroupsDespiteOutOfOrderRequest() {
@@ -360,13 +369,13 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         )
 
     private fun hasEcmSecurityFix(): Boolean {
-        // Android C and above will have the fix
-        if (SdkLevel.isAtLeastC()) {
+        // Android 17, minor release 1 and above will have the fix
+        if (Build.VERSION.SDK_INT_FULL >= CINNAMON_BUN_1) {
             return true
         }
 
         val securityPatchDate = parseDate(Build.VERSION.SECURITY_PATCH)
-        return securityPatchDate?.after(parseDate(LAZY_ECM_STATE_EVALUATION_SECURITY_PATH_DATE))
+        return securityPatchDate?.after(parseDate(LAZY_ECM_STATE_EVALUATION_SECURITY_PATCH_DATE))
             ?: false
     }
 
@@ -396,7 +405,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         private const val EXEMPT_SETTINGS_RESOURCE_NAME: String =
             "config_enhancedConfirmationModeExemptSettings"
 
-        private const val LAZY_ECM_STATE_EVALUATION_SECURITY_PATH_DATE = "2026-07-01"
+        private const val LAZY_ECM_STATE_EVALUATION_SECURITY_PATCH_DATE = "2026-08-01"
 
         @Throws(PackageManager.NameNotFoundException::class)
         private fun setAppEcmState(
