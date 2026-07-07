@@ -19,14 +19,13 @@ package com.android.role.controller.behavior.v33;
 import android.app.supervision.SupervisionManager;
 import android.content.Context;
 import android.os.Build;
-import android.permission.flags.Flags;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-
 import com.android.modules.utils.build.SdkLevel;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
 
@@ -39,7 +38,7 @@ public class SystemSupervisionRoleBehavior implements RoleBehavior {
     @Override
     @Nullable
     public Boolean shouldAllowBypassingQualification(@NonNull Role role, @NonNull Context context) {
-        if (!SdkLevel.isAtLeastB() || !Flags.enableSystemSupervisionRoleBehavior()) {
+        if (BuildCompat.SDK_INT_FULL < Build.VERSION_CODES_FULL.BAKLAVA_1) {
             return false;
         }
 
