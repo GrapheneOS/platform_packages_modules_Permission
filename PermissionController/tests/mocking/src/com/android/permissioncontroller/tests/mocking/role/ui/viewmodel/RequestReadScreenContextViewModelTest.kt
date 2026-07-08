@@ -20,8 +20,6 @@ import android.app.AppOpsManager.MODE_ALLOWED
 import android.app.AppOpsManager.MODE_IGNORED
 import android.app.voiceinteraction.VoiceInteractionManager
 import android.os.Build
-import android.platform.test.annotations.RequiresFlagsEnabled
-import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
@@ -48,14 +46,9 @@ import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 /** Unit tests for [RequestReadScreenContextViewModel] */
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-@RequiresFlagsEnabled(
-    RequestReadScreenContextViewModelTest.FLAG_ASSIST_SETTINGS_PRIVACY_IMPROVEMENTS_ENABLED
-)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
 @RunWith(AndroidJUnit4::class)
 class RequestReadScreenContextViewModelTest {
-    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
-
     @Mock private lateinit var application: PermissionControllerApplication
 
     private val appOpsRepository = FakeAppOpRepository(emptyFlow())
@@ -135,12 +128,6 @@ class RequestReadScreenContextViewModelTest {
     }
 
     companion object {
-        // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
-        // package prepended to the flag string
-        const val FLAG_ASSIST_SETTINGS_PRIVACY_IMPROVEMENTS_ENABLED =
-            "com.android.permissioncontroller.jarjar.android.permission.flags." +
-                "assist_settings_privacy_improvements_enabled"
-
         private const val PACKAGE_NAME = "test.assistant.package"
         private const val PACKAGE_UID = FakePackageRepository.TEST_UID
     }

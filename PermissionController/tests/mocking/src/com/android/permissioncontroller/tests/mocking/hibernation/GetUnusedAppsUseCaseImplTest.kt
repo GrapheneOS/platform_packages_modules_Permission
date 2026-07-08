@@ -19,7 +19,6 @@ package com.android.permissioncontroller.tests.mocking.hibernation
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
-import android.app.usage.UsageStats
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -33,6 +32,7 @@ import com.android.permissioncontroller.device.data.repository.v31.DevicePolicyR
 import com.android.permissioncontroller.hibernation.GetHibernationExemptionsUseCase
 import com.android.permissioncontroller.hibernation.GetUnusedAppsUseCaseImpl
 import com.android.permissioncontroller.permission.data.repository.v31.ActivityRepository
+import com.android.permissioncontroller.permission.domain.model.AppUsageStats
 import com.android.permissioncontroller.pm.data.model.v31.PackageInfoModel
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.tests.mocking.device.data.repository.FakeDevicePolicyRepository
@@ -51,7 +51,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when` as whenever
 import org.mockito.MockitoAnnotations
 import org.mockito.MockitoSession
@@ -96,7 +95,6 @@ class GetUnusedAppsUseCaseImplTest {
                 )
                 .startMocking()
 
-        // Default package importance to CACHED (not running/exempt)
         fakeActivityRepository.packageImportances[testPackageName to currentUser] =
             IMPORTANCE_CACHED
     }
@@ -105,10 +103,6 @@ class GetUnusedAppsUseCaseImplTest {
     fun tearDown() {
         mockitoSession?.finishMocking()
     }
-
-    // --- Test Cases ---
-
-    // 1. Device Management
 
     @Test
     fun invoke_deviceManagedAndNotFinanced_skipHibernation() = runTest {
@@ -148,8 +142,6 @@ class GetUnusedAppsUseCaseImplTest {
         assertThat(result[currentUser]?.firstOrNull()?.packageName).isEqualTo(testPackageName)
     }
 
-    // 2. User Filtering
-
     @Test
     fun invoke_invalidUserStates_areFilteredOut() = runTest {
         setupDefaultPrefsAndPolicies()
@@ -180,10 +172,10 @@ class GetUnusedAppsUseCaseImplTest {
                 managedProfiles = setOf(workUser),
             )
 
-        val pkg1 = getMockPackageInfoModel(testPackageName, uid = testUid)
+        val pkg1 = createPackageInfoModel(testPackageName, uid = testUid)
         val workPackageName = "com.work.app"
         val workUid = 54321
-        val pkg2 = getMockPackageInfoModel(workPackageName, uid = workUid)
+        val pkg2 = createPackageInfoModel(workPackageName, uid = workUid)
 
         val fakePackageRepository =
             FakePackageRepository(
@@ -195,10 +187,10 @@ class GetUnusedAppsUseCaseImplTest {
                 userRepository = fakeUserRepository,
             )
 
-        val stats1 = mockUsageStats(testPackageName, lastTimeVisible = 1000L)
+        val stats1 = createAppUsageStats(testPackageName, lastTimeVisible = 1000L)
         fakeUsageStatsRepository.setUsageStats(currentUser, listOf(stats1))
 
-        val stats2 = mockUsageStats(workPackageName, lastTimeVisible = 1000L)
+        val stats2 = createAppUsageStats(workPackageName, lastTimeVisible = 1000L)
         fakeUsageStatsRepository.setUsageStats(workUser, listOf(stats2))
 
         val result = useCase(context)
@@ -207,8 +199,6 @@ class GetUnusedAppsUseCaseImplTest {
         assertWithMessage("Should NOT contain work user").that(result).doesNotContainKey(workUser)
         assertThat(result[currentUser]?.firstOrNull()?.packageName).isEqualTo(testPackageName)
     }
-
-    // 3. Unused App Identification (Usage Stats)
 
     @Test
     fun invoke_appVisibleRecently_isNotUnused() = runTest {
@@ -237,8 +227,6 @@ class GetUnusedAppsUseCaseImplTest {
             .that(useCase(context)[currentUser])
             .isEmpty()
     }
-
-    // 4. Unused App Identification (Install & Tracking Time)
 
     @Test
     fun invoke_appInstalledRecently_isNotUnused() = runTest {
@@ -272,8 +260,6 @@ class GetUnusedAppsUseCaseImplTest {
             .isEmpty()
     }
 
-    // 5. Cross-Profile
-
     @Test
     fun invoke_appUsedInOtherProfileWithCrossProfilePermission_isExempted() = runTest {
         setupDefaultPrefsAndPolicies()
@@ -297,7 +283,7 @@ class GetUnusedAppsUseCaseImplTest {
         )
 
         val workUsage =
-            mockUsageStats(testPackageName, lastTimeVisible = System.currentTimeMillis())
+            createAppUsageStats(testPackageName, lastTimeVisible = System.currentTimeMillis())
         fakeUsageStatsRepository.setUsageStats(workUser, listOf(workUsage))
 
         val result = useCase(context)
@@ -330,7 +316,7 @@ class GetUnusedAppsUseCaseImplTest {
         )
 
         val workUsage =
-            mockUsageStats(testPackageName, lastTimeVisible = System.currentTimeMillis())
+            createAppUsageStats(testPackageName, lastTimeVisible = System.currentTimeMillis())
         fakeUsageStatsRepository.setUsageStats(workUser, listOf(workUsage))
 
         val result = useCase(context)
@@ -346,7 +332,6 @@ class GetUnusedAppsUseCaseImplTest {
         setupDefaultPrefsAndPolicies()
         val fakePackageRepository = setupAppUsage(testPackageName, lastTimeVisible = 1000L)
 
-        // Set importance to IMPORTANCE_CANT_SAVE_STATE
         fakeActivityRepository.packageImportances[testPackageName to currentUser] =
             ActivityManager.RunningAppProcessInfo.IMPORTANCE_CANT_SAVE_STATE
 
@@ -364,7 +349,6 @@ class GetUnusedAppsUseCaseImplTest {
         val installTime = System.currentTimeMillis() - 100L * 24 * 60 * 60 * 1000
         val fakePackageRepository = setupAppUsage(testPackageName, installTime = installTime)
 
-        // Return empty from usage stats
         fakeUsageStatsRepository.setUsageStats(currentUser, emptyList())
 
         val useCase = createUseCase(packageRepository = fakePackageRepository)
@@ -433,7 +417,7 @@ class GetUnusedAppsUseCaseImplTest {
         )
     }
 
-    private fun getMockPackageInfoModel(
+    private fun createPackageInfoModel(
         pkgName: String,
         uid: Int = testUid,
         firstInstallTime: Long = 0L,
@@ -461,7 +445,7 @@ class GetUnusedAppsUseCaseImplTest {
         applicationFlags: Int = 0,
     ): FakePackageRepository {
         val pkg =
-            getMockPackageInfoModel(
+            createPackageInfoModel(
                     packageName,
                     uid = uid,
                     firstInstallTime = installTime,
@@ -471,22 +455,18 @@ class GetUnusedAppsUseCaseImplTest {
 
         val packageRepository = FakePackageRepository(packages = mapOf(packageName to pkg))
 
-        val stats = mockUsageStats(packageName, lastTimeVisible, lastTimeAnyComponentUsed)
+        val stats = createAppUsageStats(packageName, lastTimeVisible, lastTimeAnyComponentUsed)
         fakeUsageStatsRepository.setUsageStats(user, listOf(stats))
 
         return packageRepository
     }
 
-    private fun mockUsageStats(
+    private fun createAppUsageStats(
         packageName: String,
         lastTimeVisible: Long = 0L,
         lastTimeAnyComponentUsed: Long = 0L,
-    ): UsageStats {
-        val stats = mock(UsageStats::class.java)
-        whenever(stats.packageName).thenReturn(packageName)
-        whenever(stats.lastTimeVisible).thenReturn(lastTimeVisible)
-        whenever(stats.lastTimeAnyComponentUsed).thenReturn(lastTimeAnyComponentUsed)
-        return stats
+    ): AppUsageStats {
+        return AppUsageStats(packageName, lastTimeVisible, lastTimeAnyComponentUsed)
     }
 
     companion object {
@@ -497,12 +477,20 @@ class GetUnusedAppsUseCaseImplTest {
 private class FakeGetHibernationExemptionsUseCase : GetHibernationExemptionsUseCase {
     val exemptedPackages = mutableSetOf<String>()
 
-    override suspend fun invoke(
+    override suspend fun getExemptedPackages(
         user: UserHandle,
         unusedApps: List<PackageInfoModel>,
         isAutomotive: Boolean,
         isSystemExemptEnabled: Boolean,
     ): Set<String> {
         return exemptedPackages
+    }
+
+    override suspend fun getExemptionReason(packageName: String, user: UserHandle): Int {
+        return if (packageName in exemptedPackages) {
+            android.permission.PermissionControllerManager.HIBERNATION_ELIGIBILITY_EXEMPT_BY_SYSTEM
+        } else {
+            android.permission.PermissionControllerManager.HIBERNATION_ELIGIBILITY_ELIGIBLE
+        }
     }
 }

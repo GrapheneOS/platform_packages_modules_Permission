@@ -3093,14 +3093,12 @@
         request denial count)
 
         <p>Protection level: signature|installer
-        @FlaggedApi(android.permission.flags.Flags.FLAG_ASSIST_SETTINGS_PRIVACY_IMPROVEMENTS_ENABLED)
         @SystemApi
         @hide
     -->
     <permission
         android:name="android.permission.MANAGE_READ_SCREEN_CONTEXT_REQUEST"
-        android:protectionLevel="signature|installer"
-        android:featureFlag="android.permission.flags.assist_settings_privacy_improvements_enabled" />
+        android:protectionLevel="signature|installer" />
 
     <!-- Allows an application to change an application's personal context mode setting.
 
@@ -4150,6 +4148,24 @@
     -->
     <permission android:name="android.permission.MANAGE_DEVICE_POLICY_MOBILE_NETWORK"
                 android:protectionLevel="internal|role" />
+
+    <!-- Allows an application to set policy related to mobile data usage.
+        <p>{@link Manifest.permission#MANAGE_DEVICE_POLICY_ACROSS_USERS} is
+        required to call APIs protected by this permission on users different to the calling user.
+        <p>Protection level: internal|role
+    -->
+    <permission android:name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                android:protectionLevel="internal|role"
+                android:featureFlag="android.app.admin.flags.policy_streamlining_cellular_data_usage" />
+
+    <!-- Allows the holder to manage the mobile data enabled state on behalf of a device policy.
+         This permission is required to call TelephonyManager.setDataEnabledForReason with
+         the reason code DATA_ENABLED_REASON_DEVICE_POLICY.
+         <p>Protection level: internal
+    -->
+    <permission android:name="android.permission.MANAGE_DEVICE_POLICY_DATA_STATE"
+                android:protectionLevel="internal"
+                android:featureFlag="android.app.admin.flags.policy_streamlining_cellular_data_usage" />
 
     <!-- Allows an application to set policy related to physical media.
         <p>{@link Manifest.permission#MANAGE_DEVICE_POLICY_ACROSS_USERS_FULL} is required to call

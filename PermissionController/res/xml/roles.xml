@@ -1652,6 +1652,12 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
         </permissions>
     </role>
 
@@ -1888,10 +1894,8 @@
             <permission name="android.permission.ACCESS_BACKGROUND_LOCATION" />
             <permission name="android.permission.ACTIVITY_RECOGNITION" />
             <permission name="android.permission.health.READ_HEART_RATE" minSdkVersion="36"/>
-            <permission name="android.permission.health.READ_OXYGEN_SATURATION"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
-            <permission name="android.permission.health.READ_SKIN_TEMPERATURE"
-                featureFlag="android.permission.flags.Flags.skinTempOxygenSaturationHealthServicesPregrantEnabled" />
+            <permission name="android.permission.health.READ_OXYGEN_SATURATION" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_SKIN_TEMPERATURE" minSdkVersion="37" />
             <permission name="android.permission.health.READ_BLOOD_PRESSURE"
                 featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
             <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY"
@@ -2210,6 +2214,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INPUT_METHODS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INSTALL_UNKNOWN_SOURCES" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_LOCK" />
@@ -2227,6 +2234,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />

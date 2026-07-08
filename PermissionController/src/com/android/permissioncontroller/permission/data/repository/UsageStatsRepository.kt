@@ -17,9 +17,11 @@
 package com.android.permissioncontroller.permission.data.repository
 
 import android.app.Application
-import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.os.UserHandle
+import android.util.Log
+import com.android.modules.utils.build.SdkLevel
+import com.android.permissioncontroller.permission.domain.model.AppUsageStats
 import com.android.permissioncontroller.permission.utils.Utils
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -40,7 +42,10 @@ interface UsageStatsRepository {
         user: UserHandle,
         searchTimeMs: Long,
         interval: Int = UsageStatsManager.INTERVAL_MONTHLY,
-    ): List<UsageStats>?
+    ): List<AppUsageStats>?
+
+    /** Returns the last time any component of the package was used. */
+    suspend fun getLastTimeAnyComponentUsed(packageName: String): Long
 
     companion object {
         @Volatile private var instance: UsageStatsRepository? = null
@@ -59,7 +64,7 @@ class UsageStatsRepositoryImpl(
         user: UserHandle,
         searchTimeMs: Long,
         interval: Int,
-    ): List<UsageStats>? =
+    ): List<AppUsageStats>? =
         withContext(dispatcher) {
             if (Utils.isUserDisabledOrWorkProfile(user)) {
                 return@withContext null
@@ -68,6 +73,38 @@ class UsageStatsRepositoryImpl(
             val statsManager =
                 Utils.getUserContext(application, user)
                     .getSystemService(UsageStatsManager::class.java)
-            statsManager?.queryUsageStats(interval, now - searchTimeMs, now)
+            statsManager?.queryUsageStats(interval, now - searchTimeMs, now)?.map {
+                if (SdkLevel.isAtLeastS()) {
+                    AppUsageStats(
+                        packageName = it.packageName,
+                        lastTimeVisible = it.lastTimeVisible,
+                        lastTimeAnyComponentUsed = it.lastTimeAnyComponentUsed,
+                    )
+                } else {
+                    AppUsageStats(
+                        packageName = it.packageName,
+                        lastTimeVisible = it.lastTimeVisible,
+                        lastTimeAnyComponentUsed = 0L,
+                    )
+                }
+            }
+        }
+
+    override suspend fun getLastTimeAnyComponentUsed(packageName: String): Long =
+        withContext(dispatcher) {
+            try {
+                if (!SdkLevel.isAtLeastS()) {
+                    return@withContext 0L
+                }
+                val statsManager = application.getSystemService(UsageStatsManager::class.java)
+                statsManager?.getLastTimeAnyComponentUsed(packageName) ?: 0L
+            } catch (e: Exception) {
+                Log.e(
+                    "UsageStatsRepository",
+                    "Failed to get last time component used for $packageName",
+                    e,
+                )
+                0L
+            }
         }
 }

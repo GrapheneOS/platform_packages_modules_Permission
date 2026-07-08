@@ -504,7 +504,6 @@
             android:enabled="@bool/is_at_least_v37"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:featureFlag="android.permission.flags.assist_settings_privacy_improvements_enabled"
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter android:priority="2">

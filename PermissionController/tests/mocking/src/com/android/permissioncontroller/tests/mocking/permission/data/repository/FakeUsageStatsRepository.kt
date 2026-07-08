@@ -16,23 +16,31 @@
 
 package com.android.permissioncontroller.tests.mocking.permission.data.repository
 
-import android.app.usage.UsageStats
 import android.os.UserHandle
 import com.android.permissioncontroller.permission.data.repository.UsageStatsRepository
+import com.android.permissioncontroller.permission.domain.model.AppUsageStats
 
 class FakeUsageStatsRepository(
-    private val usageStats: MutableMap<UserHandle, List<UsageStats>> = mutableMapOf()
+    private val usageStats: MutableMap<UserHandle, List<AppUsageStats>> = mutableMapOf()
 ) : UsageStatsRepository {
 
     override suspend fun getUsageStats(
         user: UserHandle,
         searchTimeMs: Long,
         interval: Int,
-    ): List<UsageStats>? {
+    ): List<AppUsageStats>? {
         return usageStats[user]
     }
 
-    fun setUsageStats(user: UserHandle, stats: List<UsageStats>) {
+    fun setUsageStats(user: UserHandle, stats: List<AppUsageStats>) {
         usageStats[user] = stats
+    }
+
+    override suspend fun getLastTimeAnyComponentUsed(packageName: String): Long {
+        return usageStats.values
+            .flatten()
+            .filter { it.packageName == packageName }
+            .map { it.lastTimeAnyComponentUsed }
+            .maxOrNull() ?: 0L
     }
 }

@@ -57,6 +57,7 @@ import androidx.annotation.RequiresApi;
 import com.android.permissioncontroller.PermissionControllerProto.PermissionControllerDumpProto;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.ecm.EnhancedConfirmationStatsLogUtils;
+import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.model.AppPermissionGroup;
 import com.android.permissioncontroller.permission.model.AppPermissions;
 import com.android.permissioncontroller.permission.model.Permission;
@@ -110,7 +111,6 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
     public static final String ONE_TIME_PERMISSION_REVOKED_REASON = "one-time permission revoked";
     private static final int MAX_RETRY_ATTEMPTS = 3;
     private static final long RETRY_DELAY_MS = 500;
-
 
     private final PermissionControllerServiceModel mServiceModel = new
             PermissionControllerServiceModel(this);
@@ -779,13 +779,21 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
 
     @Override
     public void onGetUnusedAppCount(@NonNull IntConsumer callback) {
-        mServiceModel.onCountUnusedApps(callback);
+        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+            mServiceModel.onCountUnusedAppsV2(callback);
+        } else {
+            mServiceModel.onCountUnusedApps(callback);
+        }
     }
 
     @Override
     public void onGetHibernationEligibility(@NonNull String packageName,
             @NonNull IntConsumer callback) {
-        mServiceModel.onGetHibernationEligibility(packageName, callback);
+        if (Flags.autoRevokeAndHibernationLiveDataRefactor()) {
+            mServiceModel.onGetHibernationEligibilityV2(packageName, callback);
+        } else {
+            mServiceModel.onGetHibernationEligibility(packageName, callback);
+        }
     }
 
     @Override

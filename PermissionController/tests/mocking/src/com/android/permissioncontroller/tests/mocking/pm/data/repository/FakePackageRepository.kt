@@ -32,6 +32,7 @@ open class FakePackageRepository(
     private val agents: List<String> = emptyList(),
     private val settingsPackageName: String? = null,
     private val systemFeatures: Set<String> = emptySet(),
+    private val launcherPackages: Set<String>? = null,
 ) : PackageRepository {
     override fun getPackageUid(packageName: String, user: UserHandle): Int = TEST_UID
 
@@ -70,7 +71,8 @@ open class FakePackageRepository(
         flags: Int,
     ): List<PackageInfoModel> = packages.values.toList()
 
-    override suspend fun getLauncherPackages(user: UserHandle): Set<String> = packages.keys
+    override suspend fun getLauncherPackages(user: UserHandle): Set<String> =
+        launcherPackages ?: packages.keys
 
     override fun hasSystemFeature(featureName: String): Boolean =
         systemFeatures.contains(featureName)

@@ -21,13 +21,11 @@ package com.android.permissioncontroller.hibernation
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_CANT_SAVE_STATE
-import android.app.usage.UsageStats
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.UserHandle
 import android.util.Log
 import androidx.preference.PreferenceManager
-import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appops.data.repository.v31.AppOpRepository
@@ -38,7 +36,6 @@ import com.android.permissioncontroller.permission.data.repository.v31.EnabledSy
 import com.android.permissioncontroller.permission.data.repository.v31.PermissionRepository
 import com.android.permissioncontroller.permission.data.repository.v31.TelephonyRepository
 import com.android.permissioncontroller.permission.model.livedatatypes.LightPackageInfo
-import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.pm.data.model.v31.PackageInfoModel
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.role.data.repository.v31.RoleRepository
@@ -62,7 +59,7 @@ class GetUnusedAppsUseCaseImpl(
     private val activityRepository: ActivityRepository,
     private val exemptionUseCase: GetHibernationExemptionsUseCase,
     private val permissionRepository: PermissionRepository,
-    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : GetUnusedAppsUseCase {
 
     override suspend fun invoke(context: Context): Map<UserHandle, List<LightPackageInfo>> =
@@ -75,13 +72,10 @@ class GetUnusedAppsUseCaseImpl(
                 return@withContext emptyMap()
             }
 
-            val isTelevision = packageRepository.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
-            val isAutomotive = packageRepository.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
-            val users =
-                userRepository
-                    .getUserProfilesIncludingCurrentUser()
-                    .map { UserHandle.of(it) }
-                    .filterNot { isUserExempted(it, isTelevision) }
+            val allUsers =
+                userRepository.getUserProfilesIncludingCurrentUser().map { UserHandle.of(it) }
+            val exemptUsers = getExemptUsers(userRepository, packageRepository).toSet()
+            val users = allUsers - exemptUsers
 
             val unusedThresholdMs = getUnusedThresholdMs()
             val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -90,12 +84,17 @@ class GetUnusedAppsUseCaseImpl(
             val unusedApps = findUnusedApps(users, trackingStartTime, unusedThresholdMs)
 
             val isSystemExemptEnabled = isSystemExemptFromHibernationEnabled()
+            val isAutomotive = packageRepository.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
 
-            // Filter unused apps for system or user exemptions.
             val filteredUnusedApps = mutableMapOf<UserHandle, List<LightPackageInfo>>()
             for ((user, userApps) in unusedApps) {
                 val exemptedPackages =
-                    exemptionUseCase(user, userApps, isAutomotive, isSystemExemptEnabled)
+                    exemptionUseCase.getExemptedPackages(
+                        user,
+                        userApps,
+                        isAutomotive,
+                        isSystemExemptEnabled,
+                    )
 
                 val filteredUserApps =
                     userApps
@@ -136,62 +135,6 @@ class GetUnusedAppsUseCaseImpl(
             filteredUnusedApps
         }
 
-    private suspend fun isUserExempted(user: UserHandle, isTelevision: Boolean): Boolean {
-        if (!userRepository.isUserUnlocked(user)) {
-            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
-                DumpableLog.d(LOG_TAG, "Skipping user $user - user is locked")
-            }
-            return true
-        }
-        if (!userRepository.isUserEnabled(user)) {
-            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
-                DumpableLog.d(LOG_TAG, "Skipping user $user - user profile is disabled")
-            }
-            return true
-        }
-        if (userRepository.isManagedProfile(user) && !isTelevision) {
-            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
-                DumpableLog.d(LOG_TAG, "Skipping user $user - user is a managed profile")
-            }
-            return true
-        }
-        if (Utils.isHsuAppManagementEnabled() && Utils.isHeadlessSystemUser(user)) {
-            if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
-                DumpableLog.d(LOG_TAG, "Skipping user $user - user is a headless system user")
-            }
-            return true
-        }
-        return false
-    }
-
-    private suspend fun fetchUsageStats(
-        users: List<UserHandle>,
-        thresholdMs: Long,
-    ): Map<UserHandle, Map<String, UsageStats>> {
-        return users
-            .mapNotNull { user ->
-                val stats = usageStatsRepository.getUsageStats(user, thresholdMs)
-                if (stats == null) {
-                    DumpableLog.w(LOG_TAG, "No usage stats found for $user")
-                    return@mapNotNull null
-                }
-                user to stats.aggregateByMostRecentUsage()
-            }
-            .toMap()
-    }
-
-    // different from legacy impl, it ensures we choose recent usage for a package.
-    private fun List<UsageStats>.aggregateByMostRecentUsage(): Map<String, UsageStats> {
-        return this.groupingBy { it.packageName }
-            .reduce { _, accumulator, element ->
-                if (element.lastTimePackageUsed() > accumulator.lastTimePackageUsed()) {
-                    element
-                } else {
-                    accumulator
-                }
-            }
-    }
-
     private suspend fun findUnusedApps(
         users: List<UserHandle>,
         trackingStartTime: Long,
@@ -203,7 +146,7 @@ class GetUnusedAppsUseCaseImpl(
             users.associateWith { user -> packageRepository.getInstalledPackages(user, flags = 0) }
         val allPackagesByUserByUid =
             allPackagesByUser.mapValues { (_, pkgs) -> pkgs.groupBy { it.uid } }
-        val userStats = fetchUsageStats(users, unusedThresholdMs)
+        val userStats = fetchUsageStats(users, unusedThresholdMs, usageStatsRepository)
 
         for ((user, statsMap) in userStats) {
             val installedUserApps = allPackagesByUser[user] ?: continue
@@ -228,8 +171,11 @@ class GetUnusedAppsUseCaseImpl(
                             if (otherUser == user) {
                                 continue
                             }
-                            otherStatsMap[packageInfo.packageName]?.let {
-                                lastTimePkgUsed = maxOf(lastTimePkgUsed, it.lastTimePackageUsed())
+                            for (pkgName in uidPackages) {
+                                otherStatsMap[pkgName]?.let {
+                                    lastTimePkgUsed =
+                                        maxOf(lastTimePkgUsed, it.lastTimePackageUsed())
+                                }
                             }
                         }
                     }
@@ -248,14 +194,6 @@ class GetUnusedAppsUseCaseImpl(
         }
 
         return unusedApps
-    }
-
-    private fun UsageStats.lastTimePackageUsed(): Long {
-        var lastTimePkgUsed = this.lastTimeVisible
-        if (SdkLevel.isAtLeastS()) {
-            lastTimePkgUsed = maxOf(lastTimePkgUsed, this.lastTimeAnyComponentUsed)
-        }
-        return lastTimePkgUsed
     }
 
     private suspend fun isPackageCrossProfile(uid: Int): Boolean {
