@@ -104,8 +104,7 @@ public class AssistantRoleUiBehavior implements RoleUiBehavior {
     @Override
     public ConfirmationDialogInfo getConfirmationDialogInfo(@NonNull Role role,
             @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
-        if (SdkLevel.isAtLeastC()
-                && android.permission.flags.Flags.newDefaultAppConfirmationDialogEnabled()) {
+        if (SdkLevel.isAtLeastC()) {
             ApplicationInfo applicationInfo =
                     PackageUtils.getApplicationInfoAsUser(packageName, user, context);
             String appLabel = applicationInfo != null ? Utils.getFullAppLabel(applicationInfo,

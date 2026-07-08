@@ -26,7 +26,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
 import android.os.UserHandle;
-import android.permission.flags.Flags;
 import android.text.Html;
 import android.util.Log;
 
@@ -34,6 +33,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 
+import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.permission.utils.CollectionUtils;
 import com.android.permissioncontroller.permission.utils.Utils;
@@ -109,8 +109,7 @@ public class HomeRoleUiBehavior implements RoleUiBehavior {
     @Override
     public ConfirmationDialogInfo getConfirmationDialogInfo(@NonNull Role role,
             @NonNull String packageName, @NonNull UserHandle user, @NonNull Context context) {
-        if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
-                        && Flags.newDefaultAppConfirmationDialogEnabled())
+        if (SdkLevel.isAtLeastC()
                 || context.getResources().getBoolean(R.bool.config_showHomeConfirmationDialog)) {
             ApplicationInfo applicationInfo =
                     PackageUtils.getApplicationInfoAsUser(packageName, user, context);
