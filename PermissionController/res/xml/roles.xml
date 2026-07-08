@@ -1652,6 +1652,12 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
         </permissions>
     </role>
 
@@ -2208,6 +2214,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INPUT_METHODS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_INSTALL_UNKNOWN_SOURCES" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_LOCK" />
@@ -2225,6 +2234,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
