@@ -229,7 +229,7 @@
     <string name="auto_revoke_label" msgid="5068393642936571656">"Ukloni dozvole ako se aplikacija ne koristi"</string>
     <string name="unused_apps_label" msgid="2595428768404901064">"Ukloni dozvole i oslobodi prostor"</string>
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Pauziraj aktivnosti ako se ne koristi"</string>
-    <string name="unused_apps_label_v3" msgid="693340578642156657">"Upravljajte aplikacijom ako se ne koristi"</string>
+    <string name="unused_apps_label_v3" msgid="693340578642156657">"Upravljaj aplikacijom ako se ne koristi"</string>
     <string name="unused_apps_summary" msgid="8839466950318403115">"Uklonite dozvole, izbrišite privremene fajlove i zaustavite obaveštenja"</string>
     <string name="unused_apps_summary_v2" msgid="5011313200815115802">"Uklonite dozvole, izbrišite privremene fajlove, zaustavite obaveštenja i arhivirajte aplikaciju"</string>
     <string name="auto_revoke_summary" msgid="5867548789805911683">"Radi zaštite podataka, dozvole za ovu aplikaciju se uklanjaju ako se aplikacija ne koristi par meseci."</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikacije koje vam daju pristup internetu i prikazuju linkove koje možete da dodirnete"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Želite li da podesite <xliff:g id="APP_NAME">%1$s</xliff:g> kao podrazumevanu aplikaciju za pregledanje?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nije potrebna nijedna dozvola"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Aplikacija podrazumevanog pretraživača"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Aplikacija pretraživača"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Navedene aplikacije vam omogućavaju da pretražujete veb iz podrazumevane trake za pretragu na početnom ekranu.\n\nDruge aplikacije mogu da koriste drugi pretraživač."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Želite da koristite <xliff:g id="APP_NAME">%1$s</xliff:g> na početnom ekranu?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Ova aplikacija će se koristiti na podrazumevanoj traci za pretragu na početnom ekranu"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Podrazumevana apl. za telefon"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Aplikacija za telefon"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikacije koje vam omogućavaju da upućujete i primate telefonske pozive na uređaju"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Prevaranti mogu da pokušaju da preuzmu kontrolu nad uređajem tako što će tražiti da za aplikaciju dozvolite pristup za pristupačnost."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Prevaranti često traže ovaj tip radnje tokom telefonskog poziva. Ako vas neko kome ne verujete upućuje na ovu radnju, to bi mogla da bude prevara."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikaciji nije dozvoljen pristup dozvoli: <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Aplikacija je zatražila pristup osetljivoj dozvoli, što može da ugrozi bezbednost ličnih i finansijskih podataka.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Aplikacija možda neće raditi ispravno bez ove ograničene dozvole. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Saznajte kako da dozvolite pristup&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikaciji nije dozvoljen pristup da postane podrazumevana: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>

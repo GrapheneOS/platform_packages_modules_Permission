@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Интернетке кіруге мүмкіндік беретін және түртілген сілтемелерді көрсететін қолданбалар"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> әдепкі браузер қолданбасы болып орнатылсын ба?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Ешқандай рұқсат қажет емес."</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Әдепкі іздеу жүйесі қолданбасы"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Іздеу жүйесі қолданбасы"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Тізімдегі қолданбалар негізгі экрандағы әдепкі іздеу жолағынан интернетті іздеуге мүмкіндік береді.\n\nБасқа қолданбаларыңыз басқа іздеу жүйесін пайдалануы мүмкін."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> қолданбасын негізгі экранда пайдалану керек пе?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Бұл қолданба негізгі экрандағы әдепкі іздеу жолағында пайдаланылады."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Әдепкі телефон қолданбасы"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Телефон қолданбасы"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Құрылғыңызда телефон қоңырауларын шалуға және қабылдауға мүмкіндік беретін қолданбалар"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Алаяқтар қолданбаның арнайы мүмкіндіктерін пайдалануға рұқсат беруіңізді сұрап, құрылғыңызды басқарғысы келуі мүмкін."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Алаяқтар телефонмен сөйлесу кезінде көбіне осындай әрекеттерді жасауды сұрайды. Сенімсіз біреу сізге осылай әрекет етуге нұсқау берсе, бұл алаяқтық болуы мүмкін."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Қолданбаға <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> рұқсаты берілмеді"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Қолданба жеке және қаржылық ақпаратыңызға қауіп төндіруі мүмкін құпия ақпарат рұқсатын сұрады.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Қолданба бұл шектеулі рұқсатсыз дұрыс жұмыс істемеуі мүмкін. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Рұқсат беру туралы ақпарат&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Қолданбаға әдепкі <xliff:g id="ROLE_NAME">%1$s</xliff:g> болу рұқсаты берілмеді"</string>

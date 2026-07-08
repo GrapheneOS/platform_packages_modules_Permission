@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"インターネットにアクセスするためのアプリです。タップしたリンクは、このアプリで開きます。"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> をデフォルトのブラウザアプリとして設定しますか？"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"必要な権限がありません"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"デフォルトの検索エンジンアプリ"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"検索エンジンアプリ"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"表示されているアプリでは、ホーム画面のデフォルトの検索バーからウェブを検索できます。\n\n他のアプリでは、異なる検索エンジンが使用される場合があります。"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"<xliff:g id="APP_NAME">%1$s</xliff:g> をホーム画面で使用しますか？"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"このアプリはホーム画面のデフォルトの検索バーで使用されます"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"デフォルトの電話アプリ"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"電話アプリ"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"電話の発着信に使うアプリです"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>騙されてユーザー補助機能へのアクセスを許可すると、デバイスが操作されてしまう危険性があります。"</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>このような操作は、詐欺師が電話中によく要求します。信頼できない相手からこのような操作を求められた場合は、詐欺の可能性があります。"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"アプリは<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>へのアクセスを拒否されました"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"機密情報に関わる権限へのアクセスをアプリがリクエストしました。この権限へのアクセスは、あなたの個人情報や財務情報を危険にさらす恐れがあります。<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>この制限付きの権限がないとアプリは正しく動作しない可能性があります。&lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;アクセスを許可する方法の詳細&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"アプリはデフォルトの<xliff:g id="ROLE_NAME">%1$s</xliff:g>としてのアクセスを拒否されました"</string>

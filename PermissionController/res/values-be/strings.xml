@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Праграмы, якія даюць доступ да інтэрнэту і паказваюць спасылкі, на якія вы націскаеце"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Прызначыць \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" стандартнай праграмай для прагляду?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Дазволы не патрэбныя"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Стандартная пошукавая сістэма"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Праграма пошукавай сістэмы"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"З дапамогай праграм са спіса вы можаце выконваць пошук у інтэрнэце праз стандартны радок пошуку на галоўным экране.\n\nІншыя праграмы могуць выкарыстоўваць іншую пошукавую сістэму."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Выкарыстоўваць праграму \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" на галоўным экране?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Гэта праграма будзе выкарыстоўвацца ў стандартным радку пошуку на галоўным экране"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Стандартная праграма \"Тэлефон\""</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Тэлефон"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Праграмы, якія дазваляюць вам рабіць і прымаць тэлефонныя выклікі на прыладзе"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Каб атрымаць кантроль над вашай прыладай, махляры могуць запытаць для праграмы доступ да спецыяльных магчымасцей."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>У тэлефонных размовах махляры часта просяць выканаць такія дзеянні. Калі асоба, якой вы не давяраеце, просіць выканаць падобнае дзеянне, гэта можа расцэньвацца як махлярства."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Праграме адмоўлена ў дазволе \"<xliff:g id="PERMISSION_NAME">%1$s</xliff:g>\""</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Праграма запытала дазвол на доступ да канфідэнцыяльнай інфармацыі. Калі вы яго дасце, ваша асабістая і фінансавая інфармацыя можа аказацца ў небяспецы.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Магчыма, без гэтага абмежаванага дазволу праграма не будзе працаваць належным чынам. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Даведацца, як дазволіць доступ&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Праграме адмоўлена ў дазволе стандартна выконваць наступную ролю: <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>
