@@ -57,7 +57,7 @@ class AgentListViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val agentPackageNames = appInteractionRepository.getValidAgents()
+                val agentPackageNames = appInteractionRepository.getAgentPackageNames()
                 _uiStateFlow.value = Stateful.Success(AgentListUiState(agentPackageNames))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
