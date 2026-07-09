@@ -524,6 +524,20 @@
             </intent-filter>
         </activity>
 
+        <activity android:name="com.android.permissioncontroller.role.ui.v37r2.SearchEngineSettingsActivity"
+            android:enabled="@bool/is_at_least_v37_2"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:featureFlag="android.permission.flags.search_engine_role_enabled"
+            android:noHistory="true"
+            android:permission="android.permission.LAUNCH_DEFAULT_SEARCH_ENGINE_SETTINGS"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:priority="1">
+                <action android:name="android.settings.DEFAULT_SEARCH_ENGINE_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity android:name="com.android.permissioncontroller.role.ui.v37.RequestReadScreenContextActivity"
             android:theme="@style/Theme.RequestReadScreenContextActivity.FilterTouches"
             android:excludeFromRecents="true"
