@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"നിങ്ങൾ ടാപ്പ് ചെയ്യുന്ന ലിങ്കുകൾ പ്രദർശിപ്പിക്കുകയും ഇന്റർനെറ്റ് ആക്‌സസ് നൽകുകയും ചെയ്യുന്ന ആപ്പുകൾ"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> എന്നത് നിങ്ങളുടെ ഡിഫോൾട്ട് ബ്രൗസർ ആപ്പായി സജ്ജീകരിക്കണോ?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"അനുമതികൾ ആവശ്യമില്ല"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"ഡിഫോൾട്ട് തിരയൽ എഞ്ചിൻ ആപ്പ്"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"തിരയൽ എഞ്ചിൻ ആപ്പ്"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"ലിസ്റ്റ് ചെയ്തിരിക്കുന്ന ആപ്പുകൾ, നിങ്ങളുടെ ഹോം സ്ക്രീനിലെ ഡിഫോൾട്ട് തിരയൽ ബാറിൽ നിന്ന് വെബ് തിരയാൻ നിങ്ങളെ അനുവദിക്കുന്നു.\n\nനിങ്ങളുടെ മറ്റ് ആപ്പുകൾ മറ്റൊരു തിരയൽ എഞ്ചിൻ ഉപയോഗിച്ചേക്കാം."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ <xliff:g id="APP_NAME">%1$s</xliff:g> ഉപയോഗിക്കണോ?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"നിങ്ങളുടെ ഹോം സ്ക്രീനിലെ ഡിഫോൾട്ട് തിരയൽ ബാറിൽ ഈ ആപ്പ് ഉപയോഗിക്കും"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"ഡിഫോൾട്ട് ഫോൺ ആപ്പ്"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Phone ആപ്പ്"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"നിങ്ങളുടെ ഉപകരണത്തിൽ ടെലിഫോൺ കോളുകൾ ചെയ്യാനും സ്വീകരിക്കാനും അനുവദിക്കുന്ന ആപ്പുകൾ"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>ഒരു ആപ്പിനായുള്ള ഉപയോഗസഹായി ആക്സസ് അനുവദിക്കാൻ നിങ്ങളോട് ആവശ്യപ്പെട്ടുകൊണ്ട് സ്‌കാമർമാർ നിങ്ങളുടെ ഉപകരണത്തിന്റെ നിയന്ത്രണം ഏറ്റെടുക്കാൻ ശ്രമിച്ചേക്കാം."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>ഫോൺ കോൾ സംഭാഷണത്തിനിടെ സ്‌കാമർമാർ പലപ്പോഴും ഇത്തരത്തിലുള്ള പ്രവർത്തനം നടത്താൻ അഭ്യർത്ഥിക്കാറുണ്ട്. വിശ്വസ്തരല്ലാത്തെ ആരെങ്കിലുമാണ് ഈ പ്രവർത്തനം നടത്താൻ നിങ്ങളോട് നിർദ്ദേശിക്കുന്നതെങ്കിൽ, അതൊരു സ്കാം ആയേക്കാം."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"ആപ്പിന് <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> എന്നതിലേക്കുള്ള ആക്‌സസ് നിരസിച്ചു"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"ആപ്പ് സെൻസിറ്റീവ് വിവരങ്ങൾക്കുള്ള അനുമതിയിലേക്ക് ആക്‌സസ് അഭ്യർത്ഥിച്ചു, ഇത് നിങ്ങളുടെ വ്യക്തിപരവും സാമ്പത്തികവുമായ വിവരങ്ങളെ അപകടത്തിലാക്കിയേക്കാം.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>ഈ നിയന്ത്രിത അനുമതിയില്ലാതെ ആപ്പ് ശരിയായി പ്രവർത്തിച്ചേക്കില്ല. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;ആക്സസ് എങ്ങനെ അനുവദിക്കുന്നുവെന്നറിയുക&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"ആപ്പിന് ഡിഫോൾട്ട് <xliff:g id="ROLE_NAME">%1$s</xliff:g> ആകാനുള്ള ആക്‌സസ് നിരസിച്ചു"</string>

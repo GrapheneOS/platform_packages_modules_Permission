@@ -168,7 +168,7 @@
             <permission name="android.permission.EMBED_ANY_APP_IN_UNTRUSTED_MODE"
                 minSdkVersion="35" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.MANAGE_ASSISTANT_AUDIO"
                 minSdkVersion="37"
                 maxTargetSdkVersion="38" />
@@ -772,7 +772,7 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_MTE"
                 minSdkVersion="36" />
             <permission name="android.permission.SHOW_POWER_MENU"
-                featureFlag="android.app.Flags.statusbarApiShowPowerMenu" />
+                minSdkVersion="37" />
             <permission name="android.permission.ACCESS_BIOMETRIC_SENSOR_STRENGTHS"
                 featureFlag="android.hardware.biometrics.Flags.getBiometricSensorStrengths" />
             <permission name="android.permission.DISCOVER_APP_FUNCTIONS"
@@ -1896,14 +1896,10 @@
             <permission name="android.permission.health.READ_HEART_RATE" minSdkVersion="36"/>
             <permission name="android.permission.health.READ_OXYGEN_SATURATION" minSdkVersion="37" />
             <permission name="android.permission.health.READ_SKIN_TEMPERATURE" minSdkVersion="37" />
-            <permission name="android.permission.health.READ_BLOOD_PRESSURE"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_RESPIRATORY_RATE"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
-            <permission name="android.permission.health.READ_VO2_MAX"
-                featureFlag="android.permission.flags.Flags.granularHealthPermissionsPhaseTwoEnabled" />
+            <permission name="android.permission.health.READ_BLOOD_PRESSURE" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_HEART_RATE_VARIABILITY" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_RESPIRATORY_RATE" minSdkVersion="37" />
+            <permission name="android.permission.health.READ_VO2_MAX" minSdkVersion="37" />
             <permission name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" minSdkVersion="36"/>
         </permissions>
     </role>
@@ -2243,6 +2239,7 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
+            <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         </permissions>
     </role>
 

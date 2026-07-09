@@ -56,6 +56,7 @@ class GetHibernationExemptionsUseCaseImpl(
     private val appOpRepository: AppOpRepository,
     private val permissionRepository: PermissionRepository,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    private val hibernationTargetsPreSAppsProvider: () -> Boolean = ::hibernationTargetsPreSApps,
 ) : GetHibernationExemptionsUseCase {
 
     private data class ExemptionData(
@@ -284,7 +285,7 @@ class GetHibernationExemptionsUseCaseImpl(
             )
 
         if (mode == AppOpsManager.MODE_DEFAULT) {
-            if (hibernationTargetsPreSApps()) {
+            if (hibernationTargetsPreSAppsProvider()) {
                 return false
             }
             val maxTargetSdk =

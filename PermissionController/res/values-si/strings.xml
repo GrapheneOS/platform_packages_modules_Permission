@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"අන්තර්ජාලය වෙත ඔබට ප්‍රවේශය දෙන යෙදුම් සහ ඔබ තට්ටු කරන සංදර්ශන සබැඳි"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> ඔබේ පෙරනිමි බ්‍රවුසර යෙදුම ලෙස සකසන්නේද?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"අවසර අවශ්‍ය නැත"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"පෙරනිමි සෙවුම් යන්ත්‍ර යෙදුම"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"සෙවුම් යන්ත්‍ර යෙදුම"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"ලැයිස්තුගත යෙදුම් ඔබට ඔබේ මුල් තිරයේ පෙරනිමි සෙවුම් තීරුවෙන් අන්තර්ජාලය සෙවීමට ඉඩ දෙයි.\n\nඔබේ අනෙකුත් යෙදුම් වෙනස් සෙවුම් යන්ත්‍රයක් භාවිතා කළ හැක."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"ඔබේ මුල් තිරයෙහි <xliff:g id="APP_NAME">%1$s</xliff:g> භාවිත කරන්න ද?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"මෙම යෙදුම ඔබේ මුල් තිරයේ පෙරනිමි සෙවීම් තීරුවේ භාවිත කරනු ඇත"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"පෙරනිමි දුරකථන යෙදුම"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"දුරකථන යෙදුම"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"ඔබට ඔබේ උපාංගය මත දුරකථන ඇමතුම් කිරීමටත් ලැබීමටත් ඉඩ සලසන යෙදුම්"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>වංචාකරුවන් යෙදුමක් සඳහා ප්‍රවේශ්‍යතා ප්‍රවේශයට ඉඩ දෙන ලෙස ඉල්ලා සිටීමෙන් ඔබේ උපාංගයේ පාලනය ලබා ගැනීමට උත්සාහ කළ හැක."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>වංචාකරුවන් බොහෝ විට දුරකථන ඇමතුම් සංවාද අතරතුර මෙවැනි ක්‍රියාමාර්ග ඉල්ලා සිටියි. ඔබ විශ්වාස නොකරන කෙනෙකු විසින් මෙම ක්‍රියාමාර්ගය ගැනීමට ඔබට මඟ පෙන්වනු ලැබුවහොත්, එය වංචාවක් විය හැක."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"යෙදුම <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> වෙත ප්‍රවේශය ප්‍රතික්ෂේප කරන ලදි"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"යෙදුම ඔබේ පුද්ගලික සහ මූල්‍ය තොරතුරු අවදානමට ලක් කළ හැකි සංවේදී අවසරයකට ප්‍රවේශය ඉල්ලා ඇත.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>මෙම සීමා කළ අවසරය නොමැතිව යෙදුම නිසි ලෙස ක්‍රියා නොකරනු ඇත. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;ප්‍රවේශයට ඉඩ දෙන ආකාරය දැන ගන්න&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"යෙදුම පෙරනිමි <xliff:g id="ROLE_NAME">%1$s</xliff:g> වීමට ප්‍රවේශය ප්‍රතික්ෂේප කරන ලදි"</string>

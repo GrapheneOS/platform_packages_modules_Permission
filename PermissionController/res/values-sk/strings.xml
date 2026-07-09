@@ -142,7 +142,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Žiadne prístupy"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"Tento asistent s umelou inteligenciou získal prístup k týmto aplikáciám, aby pre vás získal informácie alebo vykonal akcie. Tento prístup môžete kedykoľvek zmeniť v nastaveniach aplikácie <xliff:g id="APP_NAME">%1$s</xliff:g>."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Panel ochrany súkromia sa zobrazuje iba vtedy, keď sa k aplikáciám získava prístup pomocou funkcií Androidu pre asistentov s umelou inteligenciou."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"Asistencia so zariadením"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Pomoc so zariadením"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Pozrite si, ktoré aplikácie nedávno použili povolenia"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> – používanie"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Zobraziť ostatné povolenia"</string>
@@ -351,7 +351,7 @@
     <string name="app_perms_7d_access" msgid="4945055548894683751">"Naposledy použité <xliff:g id="TIME_DATE_0">%1$s</xliff:g> o <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
     <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Použité za posledných 24 hodín"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Použité v posledných 7 dňoch"</string>
-    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Posledný prístup: <xliff:g id="TIME_DATE">%1$s</xliff:g> • Povolené vždy"</string>
+    <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Naposledy použité <xliff:g id="TIME_DATE">%1$s</xliff:g> • Povolené vždy"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"Posledný prístup včera o <xliff:g id="TIME_DATE">%1$s</xliff:g> • Povolené vždy"</string>
     <string name="app_perms_7d_access_background" msgid="408099213372185627">"Naposledy použité <xliff:g id="TIME_DATE_0">%1$s</xliff:g> o <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Povolené vždy"</string>
     <string name="app_perms_content_provider_24h_background" msgid="3825902995186961496">"Použité v posledných 24 hodinách • Povolené vždy"</string>
@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Aplikácie, ktoré umožňujú prehliadať internet a otvárať webové odkazy"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Chcete <xliff:g id="APP_NAME">%1$s</xliff:g> nastaviť ako predvolený prehliadač?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Nie sú potrebné žiadne povolenia"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Aplikácia predvoleného vyhľadávača"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Aplikácia vyhľadávača"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Uvedené aplikácie vám umožňujú vyhľadávať na internete z predvoleného panela vyhľadávania na ploche.\n\nVaše ďalšie aplikácie môžu používať iný vyhľadávač."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Chcete používať aplikáciu <xliff:g id="APP_NAME">%1$s</xliff:g> na ploche?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Táto aplikácia sa bude používať na predvolenom vyhľadávacom paneli na ploche"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Predvolená telefónna aplikácia"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefónna aplikácia"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Aplikácie, ktoré vám v zariadení umožňujú uskutočňovať a prijímať telefonické hovory"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Podvodníci sa môžu pokúsiť získať kontrolu nad vaším zariadením tým, že vás v prípade nejakej aplikácie požiadajú o povolenie prístupu k dostupnosti."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Podvodníci často žiadajú o tento typ akcie počas telefonických hovorov. Ak vás o túto akciu žiada niekto, koho nepoznáte, môže ísť o podvod."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Aplikácii bol prístup k povoleniu <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> zamietnutý"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Táto aplikácia vyžaduje prístup k citlivému povoleniu, čo môže ohroziť vaše osobné údaje a finančné informácie.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Je možné, že bez tohto obmedzeného povolenia nebude aplikácia správne fungovať. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Ako povoliť prístup&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Aplikácii bol zamietnutý prístup a predvolene nemôže byť <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>

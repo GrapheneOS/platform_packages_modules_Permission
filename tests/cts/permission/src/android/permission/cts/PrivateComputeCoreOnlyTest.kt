@@ -140,6 +140,30 @@ class PrivateComputeCoreOnlyTest {
     }
 
     @Test
+    fun testPccOnly_requestsNonRuntimePermissionWithFlag_appOpErrored() {
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+
+        // SYSTEM_ALERT_WINDOW is an app-op/special permission, not a normal runtime permission.
+        // It's requested with the PCC flag in the manifest. Since the app is not a PCC app,
+        // the AppOp mode should be MODE_ERRORED.
+        val opMode =
+            appOpsManager.checkOpRawNoThrow(
+                AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW,
+                uid,
+                APP_PKG,
+                null,
+            )
+
+        assertEquals(
+            "AppOp should be MODE_ERRORED when privateComputeCoreOnly is used outside PCC for non-runtime permission",
+            AppOpsManager.MODE_ERRORED,
+            opMode,
+        )
+    }
+
+    @Test
     fun testPccOnly_requestsInvalidPermissionWithFlag_permissionDenied() {
         PermissionUtils.install(APK_WITH_PCC_FLAG)
 

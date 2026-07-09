@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Sovellukset, joiden avulla voit käyttää internetiä ja jotka näyttävät napauttamasi linkit"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Asetetaanko <xliff:g id="APP_NAME">%1$s</xliff:g> oletusselainsovellukseksi?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Käyttöoikeuksia ei tarvita"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Oletushakukoneen sovellus"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Hakukonesovellus"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Listattujen sovellusten avulla voit hakea verkosta aloitusnäytön oletushakukentästä.\n\nMuut sovellukset voivat käyttää eri hakukonetta."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Haluatko käyttää <xliff:g id="APP_NAME">%1$s</xliff:g> ‑widgetiä aloitusnäytöllä?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Tätä sovellusta käytetään aloitusnäytön oletushakukentässä"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Oletuspuhelinsovellus"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Puhelinsovellus"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Sovellukset, joiden avulla voit soittaa ja vastaanottaa puheluita laitteellasi"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Huijarit voivat yrittää ottaa laitteen hallintaansa pyytämällä sinua sallimaan sovellukselle pääsyn saavutettavuuspalveluun."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Huijarit pyytävät usein tätä puhelun aikana. Jos joku, johon et luota, kehottaa sinua toimimaan näin, kyseessä voi olla huijaus."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Sovellukselta on evätty pääsy: <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Sovellus on pyytänyt pääsyä arkaluontoiseen lupaan, joka voi vaarantaa henkilökohtaisia tietojasi ja taloustietojasi.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Sovellus ei välttämättä toimi oikein ilman tätä rajoitettua lupaa. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;Lue, miten voit sallia pääsyn&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Sovelluksen lupa olla oletuksena <xliff:g id="ROLE_NAME">%1$s</xliff:g> kielletty"</string>

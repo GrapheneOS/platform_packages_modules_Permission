@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Rakendused, mis võimaldavad juurdepääsu internetile ja kuvavad puudutatavaid linke"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Kas määrata rakendus <xliff:g id="APP_NAME">%1$s</xliff:g> vaikebrauseriks?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Lube ei ole vaja"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Otsingumootori vaikerakendus"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"Otsingumootori rakendus"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"Loetletud rakendused võimaldavad teil veebist otsida avakuva vaikeotsinguriba kaudu.\n\nTeie muud rakendused võivad kasutada teist otsingumootorit."</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"Kas soovite kasutada rakendust <xliff:g id="APP_NAME">%1$s</xliff:g> oma avakuval?"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"Seda rakendust kasutatakse teie avakuva vaikeotsinguribal."</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"Telefoni vaikerakendus"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"Telefonirakendus"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"Rakendused, mis võimaldavad teil seadmes telefonikõnesid teha ja vastu võtta"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>Petised võivad proovida teie seadet oma kontrolli alla haarata, paludes teil lubada rakenduse jaoks juurdepääsu juurdepääsetavusfunktsioonidele."</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>Petised taotlevad telefonivestluse ajal sageli seda tüüpi toimingut. Kui keegi, keda te ei usalda, suunab teid seda toimingut tegema, võib tegu olla pettusega."</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"Rakendusele ei antud luba <xliff:g id="PERMISSION_NAME">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"Rakendus taotles tundlikku luba, mis võib teie isikuandmed ja finantsteabe ohtu seada.<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>Võimalik, et rakendus ei tööta ilma selle piiratud loata korralikult. &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt; Teave juurdepääsu andmise kohta&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"Rakendusele ei antud luba olla vaikimisi <xliff:g id="ROLE_NAME">%1$s</xliff:g>"</string>

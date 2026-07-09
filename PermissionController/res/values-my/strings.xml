@@ -387,16 +387,11 @@
     <string name="role_browser_description" msgid="3465253637499842671">"သင့်ကို အင်တာနက်အသုံးပြုခွင့်ပေးပြီး သင်တို့လိုက်သည့် လင့်ခ်များကို ပြသပေးသော အက်ပ်များ"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> ကို သင့်မူရင်း ဘရောင်ဇာအက်ပ်အဖြစ် သတ်မှတ်လိုပါသလား။"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"ခွင့်ပြုချက် မလိုပါ"</string>
-    <!-- no translation found for role_search_engine_label (3852691125846848783) -->
-    <skip />
-    <!-- no translation found for role_search_engine_short_label (2255662272375936775) -->
-    <skip />
-    <!-- no translation found for role_search_engine_description (3508864455558890206) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_title (5151875469302280640) -->
-    <skip />
-    <!-- no translation found for role_search_engine_request_description (3112118923361005920) -->
-    <skip />
+    <string name="role_search_engine_label" msgid="3852691125846848783">"မူရင်း ရှာဖွေရေး အင်ဂျင်အက်ပ်"</string>
+    <string name="role_search_engine_short_label" msgid="2255662272375936775">"ရှာဖွေရေး အင်ဂျင်အက်ပ်"</string>
+    <string name="role_search_engine_description" msgid="3508864455558890206">"ဖော်ပြထားသော အက်ပ်များသည် ပင်မစာမျက်နှာရှိ မူရင်းရှာဖွေမှုဘားမှတစ်ဆင့် ဝဘ်တွင် ရှာဖွေခွင့်ပြုသည်။\n\nသင်၏ အခြားအက်ပ်များသည် မတူညီသော ရှာဖွေရေး အင်ဂျင်ကို သုံးနိုင်သည်။"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"ပင်မစာမျက်နှာတွင် <xliff:g id="APP_NAME">%1$s</xliff:g> သုံးမလား"</string>
+    <string name="role_search_engine_request_description" msgid="3112118923361005920">"ဤအက်ပ်ကို ပင်မစာမျက်နှာရှိ မူရင်းရှာဖွေမှုဘားတွင် သုံးပါမည်"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"မူရင်း ဖုန်းအက်ပ်"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"ဖုန်းအက်ပ်"</string>
     <string name="role_dialer_description" msgid="8768708633696539612">"သင့်စက်ပစ္စည်းတွင် တယ်လီဖုန်းခေါ်ဆိုမှုများ ပြုလုပ်၊ လက်ခံခွင့်ပြုသော အက်ပ်များ"</string>
@@ -724,8 +719,9 @@
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>လူလိမ်များသည် အက်ပ်အတွက် အများသုံးနိုင်ခွင့်ပြုရန် တောင်းဆိုခြင်းဖြင့် သင့်စက်ကို ထိန်းချုပ်ရန် ကြိုးပမ်းနိုင်သည်။"</string>
-    <!-- no translation found for enhanced_confirmation_phone_state_dialog_generic_desc (6970887230181166226) -->
-    <skip />
+    <string name="enhanced_confirmation_phone_state_dialog_generic_desc" msgid="6970887230181166226">"<xliff:g id="EMPTY_LINE">
+
+</xliff:g>လူလိမ်များသည် ဤကဲ့သို့သော လုပ်ဆောင်ချက်ကို ဖုန်းပြောစဉ် တောင်းဆိုလေ့ရှိကြသည်။ သင်မသိသော ပုဂ္ဂိုလ်တစ်ဦးဦးက ဤလုပ်ဆောင်ချက် ဆောင်ရွက်ရန် ပြောဆိုနေပါက လိမ်လည်လှည့်ဖြားမှုဖြစ်နိုင်သည်။"</string>
     <string name="enhanced_confirmation_dialog_title_permission" msgid="2149144789394238266">"အက်ပ်ကို <xliff:g id="PERMISSION_NAME">%1$s</xliff:g> သုံးခွင့် ငြင်းပယ်ထားသည်"</string>
     <string name="enhanced_confirmation_dialog_desc_permission" msgid="3150778951946468945">"အက်ပ်သည် သင်၏ ပုဂ္ဂိုလ်ရေးနှင့် ငွေကြေးဆိုင်ရာ အချက်အလက်များကို အန္တရာယ်ဖြစ်စေနိုင်သော သတိထားရမည့် ခွင့်ပြုချက်သုံးရန် တောင်းဆိုထားသည်။<xliff:g id="ID_1">&lt;br&gt;&lt;br&gt;</xliff:g>အက်ပ်သည် ဤကန့်သတ်ထားသော ခွင့်ပြုချက်မရှိပါက ကောင်းစွာမလုပ်ဆောင်ခြင်း ဖြစ်နိုင်သည်။ &lt;a href=<xliff:g id="LEARN_MORE_LINK">%1$s</xliff:g>&gt;သုံးခွင့်ပြုနည်းကို လေ့လာရန်&lt;/a&gt;"</string>
     <string name="enhanced_confirmation_dialog_title_role" msgid="1737023798483772780">"အက်ပ်အား မူရင်း <xliff:g id="ROLE_NAME">%1$s</xliff:g> အဖြစ် လုပ်ဆောင်ခွင့် ငြင်းပယ်ထားသည်"</string>

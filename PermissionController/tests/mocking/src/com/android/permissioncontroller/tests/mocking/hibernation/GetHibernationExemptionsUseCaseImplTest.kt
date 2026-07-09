@@ -533,6 +533,7 @@ class GetHibernationExemptionsUseCaseImplTest {
         telephonyRepository: TelephonyRepository = fakeTelephonyRepository,
         appOpRepository: AppOpRepository = fakeAppOpRepository,
         permissionRepository: FakePermissionRepository = fakePermissionRepository,
+        hibernationTargetsPreSAppsProvider: () -> Boolean = { false },
     ): GetHibernationExemptionsUseCaseImpl {
         return GetHibernationExemptionsUseCaseImpl(
             packageRepository = packageRepository,
@@ -543,6 +544,7 @@ class GetHibernationExemptionsUseCaseImplTest {
             appOpRepository = appOpRepository,
             permissionRepository = permissionRepository,
             defaultDispatcher = UnconfinedTestDispatcher(testScheduler),
+            hibernationTargetsPreSAppsProvider = hibernationTargetsPreSAppsProvider,
         )
     }
 
