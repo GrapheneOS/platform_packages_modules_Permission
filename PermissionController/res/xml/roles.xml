@@ -2220,6 +2220,9 @@
                 name="android.permission.MANAGE_DEVICE_POLICY_LOCK_SCREEN_MESSAGE"
                 featureFlag="android.app.admin.flags.Flags.lockscreenInfoCoexistence" />
             <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_MTE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningMemoryTaggingExtension" />
+            <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ORGANIZATION_IDENTITY" />
