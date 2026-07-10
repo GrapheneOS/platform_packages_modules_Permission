@@ -38,3 +38,10 @@ flag {
         purpose: PURPOSE_BUGFIX
     }
 }
+
+flag {
+    name: "privacy_dashboard_pcc_activity_enabled"
+    namespace: "permissions"
+    description: "Flag to enable showing Private Compute Core (PCC) audit logs in privacy dashboard"
+    bug: "512793918"
+}

@@ -53,6 +53,9 @@
         <option name="run-command" value="wm dismiss-keyguard" />
         <!-- Dismiss any system dialogs (e.g. crashes, ANR). -->
         <option name="run-command" value="am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS --receiver-foreground"  />
+        <!-- Keep the device screen awake during the test and revert afterward -->
+        <option name="run-command" value="svc power stayon true" />
+        <option name="teardown-command" value="svc power stayon false" />
     </target_preparer>
 
     <test class="com.android.tradefed.testtype.AndroidJUnitTest">
