@@ -66,6 +66,8 @@ public class NotificationListenerCheckTest extends BaseNotificationListenerCheck
     public void setup() throws Throwable {
         // Skip tests if safety center not allowed
         assumeDeviceSupportsSafetyCenter();
+        assumeTrue("Safety Center must be enabled at runtime",
+                SafetyCenterUtils.isSafetyCenterEnabled());
         // Skip tests if NotificationListener not available
         assumeTrue("Test requires using NotificationListener" , mNotificationListenerSupported);
 
