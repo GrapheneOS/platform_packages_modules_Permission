@@ -54,14 +54,20 @@ object SafetyCenterUtils {
     @JvmStatic
     fun setSafetyCenterEnabled(enabled: Boolean) {
         setDeviceConfigPrivacyProperty(PROPERTY_SAFETY_CENTER_ENABLED, enabled.toString())
-        val safetyCenterManager =
-            instrumentation.targetContext.getSystemService(SafetyCenterManager::class.java)
         assumeTrue(
             "Cannot toggle Safety Center",
-            callWithShellPermissionIdentity {
-                safetyCenterManager?.isSafetyCenterEnabled ?: false
-            } == enabled,
+            isSafetyCenterEnabled() == enabled,
         )
+    }
+
+    /** Returns whether Safety Center is enabled */
+    @JvmStatic
+    fun isSafetyCenterEnabled(): Boolean {
+        val safetyCenterManager =
+            instrumentation.targetContext.getSystemService(SafetyCenterManager::class.java)
+        return callWithShellPermissionIdentity {
+            safetyCenterManager?.isSafetyCenterEnabled ?: false
+        }
     }
 
     @JvmStatic
