@@ -79,7 +79,7 @@ class AppInteractionAccessPrivacySource : PrivacySource {
     /** Companion object for [AppInteractionAccessPrivacySource]. */
     companion object {
         /** Source id for safety center source for app data sharing updates. */
-        const val APP_INTERACTION_ACCESS_SOURCE_ID = "AndroidAppInteractionAccess"
+        const val APP_INTERACTION_ACCESS_SOURCE_ID = "AndroidAppFunctionAccess"
 
         private fun getPendingIntentForAppInteractionAgentList(context: Context): PendingIntent {
             val intent = Intent(AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS)
