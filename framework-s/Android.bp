@@ -80,6 +80,7 @@ java_sdk_library {
     static_libs: [
         "framework-permission-s-shared",
         "modules-utils-build",
+        "android.content.pm.flags-aconfig-java-export",
         "android.permission.flags-aconfig-java-export",
         "com.android.permission.flags-aconfig-java",
     ],
@@ -100,6 +101,7 @@ java_sdk_library {
         "android.permission",
         "android.app.role",
         "android.app.ecm",
+        "android.content.pm",
         "android.safetycenter",
         "android.safetylabel",
     ],
