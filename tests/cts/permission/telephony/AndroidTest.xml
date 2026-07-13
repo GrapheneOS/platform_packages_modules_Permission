@@ -27,6 +27,7 @@
     <!-- Disable package verifier before installing APKs -->
     <target_preparer class="com.android.tradefed.targetprep.DeviceSetup">
         <option name="set-global-setting" key="verifier_verify_adb_installs" value="0" />
+        <option name="set-secure-setting" key="screensaver_enabled" value="0" />
         <option name="restore-settings" value="true" />
         <option name="force-skip-system-props" value="true" />
     </target_preparer>
