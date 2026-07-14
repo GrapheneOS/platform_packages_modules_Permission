@@ -19,7 +19,7 @@
     <string name="role_dialer_request_description" msgid="6188305064871543419">"แอปนี้จะได้รับอนุญาตให้ส่งการแจ้งเตือนและมีสิทธิ์เข้าถึงกล้อง รายชื่อติดต่อ ไมโครโฟน โทรศัพท์ และ SMS"</string>
     <string name="role_sms_request_description" msgid="1506966389698625395">"แอปนี้จะได้รับอนุญาตให้ส่งการแจ้งเตือนและมีสิทธิ์เข้าถึงกล้องถ่ายรูป รายชื่อติดต่อ ไฟล์ ไมโครโฟน โทรศัพท์ และ SMS"</string>
     <string name="permission_description_summary_storage" msgid="1917071243213043858">"แอปที่มีสิทธิ์นี้จะเข้าถึงไฟล์ทั้งหมดในอุปกรณ์นี้ได้"</string>
-    <string name="work_policy_title" msgid="832967780713677409">"ข้อมูลนโยบายงาน"</string>
+    <string name="work_policy_title" msgid="832967780713677409">"ข้อมูลนโยบายการทำงาน"</string>
     <string name="work_policy_summary" msgid="3886113358084963931">"การตั้งค่าที่ผู้ดูแลระบบไอทีจัดการ"</string>
     <string name="safety_center_entry_group_expand_action" msgid="5358289574941779652">"ขยายและแสดงรายการ"</string>
     <string name="safety_center_entry_group_collapse_action" msgid="1525710152244405656">"ยุบรายการและซ่อนการตั้งค่า"</string>
