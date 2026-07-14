@@ -943,6 +943,34 @@ public class RoleManagerTest {
         pressBack();
     }
 
+    // TODO: b/533427183. Use CINNAMON_BUN_2 for sdk version check.
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+    public void openDefaultSearchEngineSettingsWithoutPermissionThenThrowsSecurityException() {
+        assertThrows(SecurityException.class, () -> sContext.startActivity(new Intent(
+                Settings.ACTION_DEFAULT_SEARCH_ENGINE_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)));
+    }
+
+    // TODO: b/533427183. Use CINNAMON_BUN_2 for sdk version check.
+    @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
+    @Test
+    @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+    public void openDefaultSearchEngineSettingsThenHasDefaultSearchEngineSettings()
+            throws Exception {
+        assumeTrue(callWithShellPermissionIdentity(
+                () -> sRoleManager.isRoleAvailable(RoleManager.ROLE_SEARCH_ENGINE)));
+
+        runWithShellPermissionIdentity(() -> sContext.startActivity(new Intent(
+                Settings.ACTION_DEFAULT_SEARCH_ENGINE_SETTINGS)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)));
+
+        pressBack();
+    }
+
     private void waitForEnhancedConfirmationRestrictedAppOpMode(@NonNull Context context,
             @NonNull String packageName, int expectedMode)
             throws PackageManager.NameNotFoundException {
