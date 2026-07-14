@@ -301,8 +301,9 @@ public final class RoleManager {
      *
      * @deprecated The automatic dependency installation feature is no longer supported.
      */
+    @SuppressWarnings("FlaggedApiLiteral")
     @Deprecated
-    @FlaggedApi(android.content.pm.Flags.FLAG_SDK_DEPENDENCY_INSTALLER_DEPRECATION)
+    @FlaggedApi("android.content.pm.sdk_dependency_installer_deprecation")
     @SystemApi
     public static final String ROLE_SYSTEM_DEPENDENCY_INSTALLER =
             "android.app.role.SYSTEM_DEPENDENCY_INSTALLER";
