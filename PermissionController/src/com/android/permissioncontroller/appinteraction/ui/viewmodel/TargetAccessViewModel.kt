@@ -68,7 +68,7 @@ class TargetAccessViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val agentPackageNames = appInteractionRepository.getValidAgents()
+                val agentPackageNames = appInteractionRepository.getAgentPackageNames()
                 val accessRequestStates =
                     getAccessRequestStateUseCase(agentPackageNames, targetPackageName)
                 _uiStateFlow.value =

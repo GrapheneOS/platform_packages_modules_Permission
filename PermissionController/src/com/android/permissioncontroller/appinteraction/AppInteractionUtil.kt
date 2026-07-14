@@ -33,13 +33,16 @@ object AppInteractionUtil {
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     fun isValidAgent(packageName: String, context: Context): Boolean =
         Flags.appInteractionAccessControlEnabled() &&
-            packageName in context.getSystemService(AppInteractionManager::class.java).validAgents
+            packageName in
+                context.getSystemService(AppInteractionManager::class.java).agentPackageNames
 
     @JvmStatic
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     fun isValidTarget(packageName: String, context: Context): Boolean =
         Flags.appInteractionAccessControlEnabled() &&
-            packageName in context.getSystemService(AppInteractionManager::class.java).validTargets
+            context
+                .getSystemService(AppInteractionManager::class.java)
+                .getTargetAccessFlags(packageName) != null
 
     @JvmStatic
     fun isAppInteractionUiEnabled(context: Context): Boolean {
