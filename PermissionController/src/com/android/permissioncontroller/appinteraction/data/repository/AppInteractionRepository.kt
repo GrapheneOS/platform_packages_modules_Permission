@@ -48,16 +48,13 @@ interface AppInteractionRepository {
     suspend fun getAccessHistory(context: Context, userHandle: UserHandle): List<AccessHistory>
 
     /**
-     * Returns a list of all valid agents. See [AppInteractionManager#getValidAgents] for more
+     * Returns a list of all valid agents. See [AppInteractionManager#getAgentPackageNames] for more
      * details.
      */
-    suspend fun getValidAgents(): List<String>
+    suspend fun getAgentPackageNames(): List<String>
 
-    /**
-     * Returns a list of all valid targets. See [AppInteractionManager#getValidTargets] for more
-     * details.
-     */
-    suspend fun getValidTargets(): List<String>
+    /** Returns a list of all targets for a given agent package. */
+    suspend fun getTargetPackageNamesForAgent(packageName: String): List<String>
 
     /**
      * Checks whether the given agent has access to app interaction of the given target app. See
@@ -149,11 +146,13 @@ class AppInteractionRepositoryImpl(
             null
         }
 
-    override suspend fun getValidAgents(): List<String> =
-        withContext(dispatcher) { appInteractionManager?.getValidAgents() ?: emptyList() }
+    override suspend fun getAgentPackageNames(): List<String> =
+        withContext(dispatcher) { appInteractionManager?.agentPackageNames ?: emptyList() }
 
-    override suspend fun getValidTargets(): List<String> =
-        withContext(dispatcher) { appInteractionManager?.getValidTargets() ?: emptyList() }
+    override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> =
+        withContext(dispatcher) {
+            appInteractionManager?.getAgentAccessFlags(packageName)?.keys?.toList() ?: emptyList()
+        }
 
     override suspend fun getAccessRequestState(
         agentPackageName: String,

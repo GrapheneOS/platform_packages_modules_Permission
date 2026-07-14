@@ -49,9 +49,9 @@ class FakeAppInteractionRepository(
         userHandle: UserHandle,
     ): List<AccessHistory> = accessHistory
 
-    override suspend fun getValidAgents(): List<String> = agents
+    override suspend fun getAgentPackageNames(): List<String> = agents
 
-    override suspend fun getValidTargets(): List<String> = targets
+    override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> = targets
 
     override suspend fun getAccessRequestState(
         agentPackageName: String,
