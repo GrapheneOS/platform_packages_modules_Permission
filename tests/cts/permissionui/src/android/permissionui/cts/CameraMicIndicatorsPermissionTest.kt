@@ -824,9 +824,7 @@ class CameraMicIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
 
     private fun assertSafetyCenterMicViewNotNull() {
         val safetyCenterMicLabel = getPermissionControllerString(MIC_LABEL_NAME)
-        val micView =
-            waitFindObject(By.descContains(micLabel))
-                ?: waitFindObject(byOneOfText(originalMicLabel, safetyCenterMicLabel))
+        val micView = waitFindObject(byOneOfText(originalMicLabel, safetyCenterMicLabel))
         assertNotNull(
             "View with text '$originalMicLabel' or '$safetyCenterMicLabel' not found",
             micView,
@@ -835,9 +833,7 @@ class CameraMicIndicatorsPermissionTest : StsExtraBusinessLogicTestCase {
 
     private fun assertSafetyCenterCameraViewNotNull() {
         val safetyCenterCameraLabel = getPermissionControllerString(CAMERA_LABEL_NAME)
-        val cameraView =
-            waitFindObject(By.descContains(cameraLabel))
-                ?: waitFindObject(byOneOfText(originalCameraLabel, safetyCenterCameraLabel))
+        val cameraView = waitFindObject(byOneOfText(originalCameraLabel, safetyCenterCameraLabel))
         assertNotNull(
             "View with text '$originalCameraLabel' or '$safetyCenterCameraLabel' not found",
             cameraView,
