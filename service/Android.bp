@@ -23,7 +23,11 @@ filegroup {
         "java/**/*.java",
     ],
     path: "java",
-    visibility: ["//visibility:private"],
+    visibility: [
+        "//packages/modules/Permission/service",
+        // To help detect shell commands -> API calls in xTS tests.
+        "//cts/tools/shell-api-extractor",
+    ],
 }
 
 java_library {
