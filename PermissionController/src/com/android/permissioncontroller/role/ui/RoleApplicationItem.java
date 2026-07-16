@@ -16,9 +16,11 @@
 
 package com.android.permissioncontroller.role.ui;
 
+import android.content.ComponentName;
 import android.content.pm.ApplicationInfo;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * Information about an application to be displayed in a list of applications qualifying for a role.
@@ -44,17 +46,24 @@ public class RoleApplicationItem {
      * {@link android.app.AppOpsManager#MODE_DEFAULT}, else {@code false}
      */
     private final boolean mReadScreenContextEnabled;
+    @Nullable
+    private final ComponentName mUnderstanderComponentName;
+    private final boolean mUnderstanderComponentEnabled;
 
     public RoleApplicationItem(@NonNull ApplicationInfo applicationInfo,
             boolean isHolderApplication) {
-        this(applicationInfo, isHolderApplication, false);
+        this(applicationInfo, isHolderApplication, false, null, false);
     }
 
     public RoleApplicationItem(@NonNull ApplicationInfo applicationInfo,
-            boolean isHolderApplication, boolean isReadScreenContextEnabled) {
+            boolean isHolderApplication, boolean isReadScreenContextEnabled,
+            @Nullable ComponentName understanderComponentName,
+            boolean isUnderstanderComponentEnabled) {
         mApplicationInfo = applicationInfo;
         mIsHolderApplication = isHolderApplication;
         mReadScreenContextEnabled = isReadScreenContextEnabled;
+        mUnderstanderComponentName = understanderComponentName;
+        mUnderstanderComponentEnabled = isUnderstanderComponentEnabled;
     }
 
     @NonNull
@@ -75,5 +84,23 @@ public class RoleApplicationItem {
      */
     public boolean isReadScreenContextEnabled() {
         return mReadScreenContextEnabled;
+    }
+
+    /**
+     * The ComponentName of the understander defined in the application's
+     * VoiceInteractionService metadata, or null if not defined.
+     * Only relevant for {@link android.app.role.RoleManager#ROLE_ASSISTANT}.
+     */
+    @Nullable
+    public ComponentName getUnderstanderComponentName() {
+        return mUnderstanderComponentName;
+    }
+
+    /**
+     * Whether the understander component is enabled for this application.
+     * Only relevant for {@link android.app.role.RoleManager#ROLE_ASSISTANT}.
+     */
+    public boolean isUnderstanderComponentEnabled() {
+        return mUnderstanderComponentEnabled;
     }
 }

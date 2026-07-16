@@ -2280,7 +2280,12 @@
     <string name="read_screen_context_setting_default_description">Allow assistant to access info and content from the app open on your screen</string>
     <!-- Label for the description of request read screen context dialog [CHAR LIMIT=150]-->
     <string name="read_screen_context_setting_description">Allow <xliff:g id="assistant_app_name" example="Example Assistant App">%1$s</xliff:g> to access info and content from the app open on your screen</string>
-
+    <!-- Label for the title of request allow personal context dialog [CHAR LIMIT=60]-->
+    <string name="allow_personal_context_setting_title">Proactive Assistance</string>
+    <!-- Label for the description of request allow personal context dialog [CHAR LIMIT=300]-->
+    <string name="allow_personal_context_setting_default_description">Get personalized suggestions at the right time, based on the content of your screen, notifications, and info from apps</string>
+    <!-- Label for the description of request allow personal context dialog [CHAR LIMIT=360]-->
+    <string name="allow_personal_context_setting_description">Get personalized suggestions at the right time from <xliff:g id="assistant_app_name" example="Example Assistant App">%1$s</xliff:g>, based on the content of your screen, notifications, and info from apps</string>
     <!-- END READ SCREEN CONTEXT SETTINGS  -->
 
     <!-- START LOCATION BUTTON GRANT DIALOG -->

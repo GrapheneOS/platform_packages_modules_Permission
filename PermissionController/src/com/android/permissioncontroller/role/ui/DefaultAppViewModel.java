@@ -20,9 +20,12 @@ import android.app.AppOpsManager;
 import android.app.Application;
 import android.app.role.RoleManager;
 import android.app.voiceinteraction.VoiceInteractionManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.os.Build;
 import android.os.UserHandle;
+import android.service.personalcontext.Flags;
+import android.service.personalcontext.PersonalContextManager;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -161,6 +164,46 @@ public class DefaultAppViewModel extends AndroidViewModel {
                 holderApplicationItem.getApplicationInfo().uid, appOpMode);
         if (enabled) {
             mVoiceInteractionManager.clearReadScreenContextRequestDeniedCount();
+        }
+    }
+
+    /** Sets whether the personal context understander is enabled for the specified application */
+    // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_1)
+    public void setPersonalContextUnderstanderEnabled(@NonNull ComponentName understanderComponent,
+            boolean enabled) {
+        if (!Flags.allowUnderstanderRegistration()) {
+            return;
+        }
+        Context userContext = getApplication().createContextAsUser(mUser, 0);
+        PersonalContextManager userPersonalContextManager = userContext.getSystemService(
+                PersonalContextManager.class);
+        if (userPersonalContextManager != null) {
+            userPersonalContextManager.setUnderstanderEnabled(understanderComponent,
+                    PersonalContextManager.UNDERSTANDER_TYPE_AGENT, enabled);
+        }
+    }
+
+    /**
+     * Requests enabling the personal context understander for the specified application.
+     * <p>
+     * If the user has not previously consented to using the understander, they will be
+     * prompted to consent via a UI not provided by the PermissionController. The user will have the
+     * opportunity to deny this request, in which case the understander will not be enabled.
+     */
+    // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_1)
+    public void requestPersonalContextUnderstanderEnabled(
+            @NonNull ComponentName understanderComponent) {
+        if (!Flags.allowUnderstanderRegistration()) {
+            return;
+        }
+        Context userContext = getApplication().createContextAsUser(mUser, 0);
+        PersonalContextManager userPersonalContextManager = userContext.getSystemService(
+                PersonalContextManager.class);
+        if (userPersonalContextManager != null) {
+            userPersonalContextManager.requestUnderstanderEnabled(understanderComponent,
+                    PersonalContextManager.UNDERSTANDER_TYPE_AGENT);
         }
     }
 
