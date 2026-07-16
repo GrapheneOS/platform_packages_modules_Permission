@@ -54,6 +54,10 @@ rule android.security.*FeatureFlags* com.android.permissioncontroller.jarjar.@0
 rule android.security.FeatureFlags* com.android.permissioncontroller.jarjar.@0
 rule android.security.FeatureFlags com.android.permissioncontroller.jarjar.@0
 rule android.security.Flags com.android.permissioncontroller.jarjar.@0
+rule android.service.personalcontext.*FeatureFlags* com.android.permissioncontroller.jarjar.@0
+rule android.service.personalcontext.FeatureFlags* com.android.permissioncontroller.jarjar.@0
+rule android.service.personalcontext.FeatureFlags com.android.permissioncontroller.jarjar.@0
+rule android.service.personalcontext.Flags com.android.permissioncontroller.jarjar.@0
 rule android.view.contentprotection.flags.*FeatureFlags* com.android.permissioncontroller.jarjar.@0
 rule android.view.contentprotection.flags.FeatureFlags* com.android.permissioncontroller.jarjar.@0
 rule android.view.contentprotection.flags.FeatureFlags com.android.permissioncontroller.jarjar.@0

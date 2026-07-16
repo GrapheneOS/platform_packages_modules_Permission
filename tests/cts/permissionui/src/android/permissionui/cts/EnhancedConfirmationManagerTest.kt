@@ -268,6 +268,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @FlakyTest(bugId = 387927331)
     @Test
     fun grantDialogBlocksRestrictedGroupsThenRequestsUnrestrictedHighPriorityGroups() {
@@ -293,6 +294,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
     }
 
     @RequiresFlagsEnabled(Flags.FLAG_ENHANCED_CONFIRMATION_MODE_APIS_ENABLED)
+    @AsbSecurityTest(cveBugId = [349318333])
     @FlakyTest(bugId = 390440965)
     @Test
     fun grantDialogBlocksRestrictedGroupsThenRequestsUnrestrictedLowPriorityGroups() {
@@ -405,7 +407,7 @@ class EnhancedConfirmationManagerTest : BaseUsePermissionTest() {
         private const val EXEMPT_SETTINGS_RESOURCE_NAME: String =
             "config_enhancedConfirmationModeExemptSettings"
 
-        private const val LAZY_ECM_STATE_EVALUATION_SECURITY_PATCH_DATE = "2026-08-01"
+        private const val LAZY_ECM_STATE_EVALUATION_SECURITY_PATCH_DATE = "2026-09-01"
 
         @Throws(PackageManager.NameNotFoundException::class)
         private fun setAppEcmState(

@@ -17,12 +17,21 @@
 package com.android.permissioncontroller.role.ui;
 
 import android.app.AppOpsManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
+import android.os.Build;
 import android.os.UserHandle;
+import android.annotation.SuppressLint;
+import android.service.personalcontext.Flags;
+import android.service.personalcontext.PersonalContextManager;
+import android.service.personalcontext.UnderstanderSettings;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import com.android.permissioncontroller.role.utils.UserUtils;
+import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 
 import java.util.Objects;
@@ -31,16 +40,40 @@ import java.util.Objects;
  * A {@link RoleLiveData} that fills in the {@link RoleApplicationItem} isReadScreenContextEnabled
  * value using {@link AppOpsManager#OPSTR_READ_SCREEN_CONTEXT} mode.
  */
+@SuppressLint("NewApi")
 public class AssistantRoleLiveData extends RoleLiveData
         implements AppOpsManager.OnOpChangedListener {
 
     @NonNull
     private final AppOpsManager mAppOpsManager;
+    @Nullable
+    private final PersonalContextManager mPersonalContextManager;
+    @Nullable
+    private final PersonalContextManager.UnderstanderCallback mUnderstanderCallback;
+    @Nullable
+    private final UnderstanderSettings mUnderstanderSettings;
 
     public AssistantRoleLiveData(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
         super(role, user, context);
         mAppOpsManager = context.getSystemService(AppOpsManager.class);
+        if (Flags.allowUnderstanderRegistration()
+                // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
+                && BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1) {
+            mPersonalContextManager = context.getSystemService(PersonalContextManager.class);
+            mUnderstanderCallback = new PersonalContextManager.UnderstanderCallback() {
+                @Override
+                public void onEnabledUnderstandersChanged() {
+                    loadValue();
+                }
+            };
+            mUnderstanderSettings = new UnderstanderSettings(UserUtils.getUserContext(context,
+                    user));
+        } else {
+            mPersonalContextManager = null;
+            mUnderstanderCallback = null;
+            mUnderstanderSettings = null;
+        }
     }
 
     @Override
@@ -48,12 +81,19 @@ public class AssistantRoleLiveData extends RoleLiveData
         super.onActive();
         mAppOpsManager.startWatchingMode(AppOpsManager.OPSTR_READ_SCREEN_CONTEXT,
                 null, this);
+        if (mUnderstanderCallback != null && mPersonalContextManager != null) {
+            mPersonalContextManager.registerUnderstanderCallback(mContext.getMainExecutor(),
+                    mUnderstanderCallback);
+        }
     }
 
     @Override
     protected void onInactive() {
         super.onInactive();
         mAppOpsManager.stopWatchingMode(this);
+        if (mUnderstanderCallback != null && mPersonalContextManager != null) {
+            mPersonalContextManager.unregisterUnderstanderCallback(mUnderstanderCallback);
+        }
     }
 
     @NonNull
@@ -65,8 +105,13 @@ public class AssistantRoleLiveData extends RoleLiveData
                 applicationInfo.packageName);
         boolean isReadScreenContextEnabled = appOpMode == AppOpsManager.MODE_ALLOWED
                 || appOpMode == AppOpsManager.MODE_DEFAULT;
+        ComponentName understanderComponent = mUnderstanderSettings != null
+                ? mUnderstanderSettings.getUnderstanderFromPackage(applicationInfo.packageName)
+                : null;
+        boolean isUnderstanderComponentEnabled = understanderComponent != null
+                && mUnderstanderSettings.isUnderstanderEnabled(understanderComponent);
         return new RoleApplicationItem(applicationInfo, isHolderApplication,
-                isReadScreenContextEnabled);
+                isReadScreenContextEnabled, understanderComponent, isUnderstanderComponentEnabled);
     }
 
     @Override
