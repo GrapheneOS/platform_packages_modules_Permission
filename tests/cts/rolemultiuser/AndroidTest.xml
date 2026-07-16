@@ -47,6 +47,9 @@
         <option name="run-command" value="setprop debug.wm.disable_deprecated_abi_dialog 1" />
         <!-- Disable DeprecatedTargetSdk warning -->
         <option name="run-command" value="setprop debug.wm.disable_deprecated_target_sdk_dialog 1" />
+        <!-- Disable screensaver -->
+        <option name="run-command" value="settings put secure screensaver_enabled 0" />
+        <option name="teardown-command" value="settings delete secure screensaver_enabled" />
         <!-- Dismiss any system dialogs (e.g. crashes, ANR). -->
         <option name="run-command" value="am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS --receiver-foreground" />
         <!-- Ensure all broadcasts are dispatched prior to running our tests. -->
