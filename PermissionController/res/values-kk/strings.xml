@@ -114,7 +114,7 @@
     <string name="permission_access_always" msgid="1474641821883823446">"Біржола рұқсат ету"</string>
     <string name="permission_access_only_foreground" msgid="7801170728159326195">"Қолданбаны пайдаланғанда ғана рұқсат ету"</string>
     <string name="permission_access_never" msgid="4647014230217936900">"Рұқсат бермеу"</string>
-    <string name="loading" msgid="4789365003890741082">"Жүктелуде…"</string>
+    <string name="loading" msgid="4789365003890741082">"Жүктеліп жатыр…"</string>
     <string name="all_permissions" msgid="6911125611996872522">"Барлық рұқсат"</string>
     <string name="other_permissions" msgid="2901186127193849594">"Басқа қолданба мүмкіндіктері"</string>
     <string name="permission_request_title" msgid="8790310151025020126">"Рұқсат сұрау"</string>
