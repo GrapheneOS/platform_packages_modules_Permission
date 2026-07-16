@@ -40,7 +40,6 @@ import java.util.Objects;
  * A {@link RoleLiveData} that fills in the {@link RoleApplicationItem} isReadScreenContextEnabled
  * value using {@link AppOpsManager#OPSTR_READ_SCREEN_CONTEXT} mode.
  */
-@SuppressLint("NewApi")
 public class AssistantRoleLiveData extends RoleLiveData
         implements AppOpsManager.OnOpChangedListener {
 
@@ -53,6 +52,8 @@ public class AssistantRoleLiveData extends RoleLiveData
     @Nullable
     private final UnderstanderSettings mUnderstanderSettings;
 
+    // TODO(b/534541167): Remove when SDK check is updated to CINNAMON_BUN_2
+    @SuppressLint("NewApi")
     public AssistantRoleLiveData(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
         super(role, user, context);
