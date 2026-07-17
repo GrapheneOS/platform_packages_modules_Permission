@@ -17,7 +17,7 @@
 
 <!-- themes for the permission grant dialog. -->
 <resources>
-    <style name="GrantPermissions"
+    <style name="Base.GrantPermissions"
            parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>

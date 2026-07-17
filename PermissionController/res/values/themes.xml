@@ -48,7 +48,7 @@
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
     </style>
 
-    <style name="GrantPermissions"
+    <style name="Base.GrantPermissions"
            parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -60,6 +60,8 @@
              the window is cropped -->
         <item name="android:windowElevation">0dp</item>
     </style>
+
+    <style name="GrantPermissions" parent="Base.GrantPermissions" />
 
     <style name="GrantPermissions.Car" parent="Theme.CarUi.NoToolbar">
         <item name="android:windowNoTitle">true</item>
