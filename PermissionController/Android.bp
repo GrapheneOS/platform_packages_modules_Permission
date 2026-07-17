@@ -91,6 +91,7 @@ android_library {
     libs: [
         "android.car-stubs",
         "safety-center-annotations",
+        "com.android.extensions.appfunctions.stubs",
     ],
     static_libs: [
         "permissioncontroller-protos",
