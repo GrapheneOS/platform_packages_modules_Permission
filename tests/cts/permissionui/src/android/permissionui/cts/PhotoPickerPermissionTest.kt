@@ -23,6 +23,7 @@ import android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
 import android.app.UiAutomation.ROTATION_FREEZE_0
 import android.app.UiAutomation.ROTATION_FREEZE_270
 import android.app.UiAutomation.ROTATION_UNFREEZE
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.FLAG_PERMISSION_ONE_TIME
 import android.content.pm.PackageManager.FLAG_PERMISSION_REVOKED_COMPAT
@@ -33,6 +34,7 @@ import android.cts.photopicker.lib.PhotoPickerTestRule
 import android.cts.photopicker.lib.TestMedia
 import android.cts.photopicker.lib.WithTestMedia
 import android.os.Build
+import android.provider.MediaStore
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
 import androidx.test.uiautomator.By
@@ -185,16 +187,17 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
     @WithTestMedia(media = [TestMedia(type = MediaType.IMAGE)])
     fun testNonImplicitAutomaticallyShowsPickerWhenUserFixed() {
         installPackage(APP_APK_PATH_LATEST)
-        requestAppPermissions(READ_MEDIA_IMAGES, waitForWindowTransition = false) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+        val intent = Intent(MediaStore.ACTION_USER_SELECT_IMAGES_FOR_APP).setType(MIME_TYPE_IMAGE)
+        requestAppPermissions(READ_MEDIA_IMAGES) {
+            waitForTargetActivity(intent) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            photoPickerRule.confirmSelection()
         }
 
-        requestAppPermissions(READ_MEDIA_IMAGES, waitForWindowTransition = false) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+        requestAppPermissions(READ_MEDIA_IMAGES) {
+            waitForTargetActivity(intent) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
-            doAndWaitForWindowTransition { photoPickerRule.confirmSelection() }
+            photoPickerRule.confirmSelection()
         }
 
         assertPermissionFlags(READ_MEDIA_VISUAL_USER_SELECTED, FLAG_PERMISSION_USER_FIXED to true)
@@ -453,5 +456,9 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
         installPackage(APP_APK_PATH_LATEST)
         navigateToIndividualPermissionSetting(READ_MEDIA_IMAGES)
         UiAutomatorUtils2.waitUntilObjectGone(By.res(EDIT_PHOTOS_BUTTON))
+    }
+
+    companion object {
+        private const val MIME_TYPE_IMAGE = "image/*"
     }
 }
