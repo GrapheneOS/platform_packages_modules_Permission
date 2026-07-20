@@ -1658,6 +1658,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_MANAGED_SUBSCRIPTIONS"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
         </permissions>
     </role>
 
@@ -2204,12 +2207,21 @@
         featureFlag="android.app.admin.flags.Flags.multiUserManagementDeviceProvisioning"
         visible="false">
         <permissions>
+            <permission
+                name="android.permission.DEVICE_POWER"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_COMMON_CRITERIA_MODE" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_CONTENT_PROTECTION" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_DEBUGGING_FEATURES" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_IDENTIFIERS"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
@@ -2226,6 +2238,9 @@
                 name="android.permission.MANAGE_DEVICE_POLICY_NETWORK_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningNetworkLoggingEnabled" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_ORGANIZATION_IDENTITY" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_IDENTIFIERS"
+                featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_PHYSICAL_SIM"
                 featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
             <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
@@ -2239,9 +2254,6 @@
             <permission name="android.permission.MANAGE_DEVICE_POLICY_VPN" />
             <permission name="android.permission.SET_TIME" />
             <permission name="android.permission.SET_TIME_ZONE" />
-            <permission
-                name="android.permission.MANAGE_DEVICE_POLICY_CELLULAR_DATA_USAGE"
-                featureFlag="android.app.admin.flags.Flags.policyStreamliningCellularDataUsage" />
             <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
         </permissions>
     </role>
