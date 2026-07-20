@@ -24,14 +24,18 @@ import android.os.UserHandle
 import android.provider.DeviceConfig
 import android.safetycenter.SafetyCenterIssue
 import android.safetycenter.SafetyCenterManager
+import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
 import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
 import com.android.safetycenter.internaldata.SafetyCenterIds
 import com.android.safetycenter.internaldata.SafetyCenterIssueId
 import com.android.safetycenter.internaldata.SafetyCenterIssueKey
+import com.android.safetycenter.testing.Coroutines.TIMEOUT_SHORT
+import com.android.safetycenter.testing.Coroutines.waitForWithTimeout
 import java.util.regex.Pattern
 import org.junit.Assert
 import org.junit.Assume.assumeTrue
@@ -39,6 +43,8 @@ import org.junit.Assume.assumeTrue
 object SafetyCenterUtils {
     /** Name of the flag that determines whether SafetyCenter is enabled. */
     const val PROPERTY_SAFETY_CENTER_ENABLED = "safety_center_is_enabled"
+
+    private const val TAG = "SafetyCenterUtils"
 
     private val instrumentation: Instrumentation = InstrumentationRegistry.getInstrumentation()
 
@@ -54,10 +60,7 @@ object SafetyCenterUtils {
     @JvmStatic
     fun setSafetyCenterEnabled(enabled: Boolean) {
         setDeviceConfigPrivacyProperty(PROPERTY_SAFETY_CENTER_ENABLED, enabled.toString())
-        assumeTrue(
-            "Cannot toggle Safety Center",
-            isSafetyCenterEnabled() == enabled,
-        )
+        assumeTrue("Cannot toggle Safety Center", isSafetyCenterEnabled() == enabled)
     }
 
     /** Returns whether Safety Center is enabled */
@@ -72,9 +75,30 @@ object SafetyCenterUtils {
 
     @JvmStatic
     fun assertSafetyCenterStarted() {
-        // CollapsingToolbar title can't be found by text, so using description instead.
-        // Title description can vary between "Security & privacy" and "Security and privacy".
-        waitFindObject(By.desc(Pattern.compile("Security (&|and) privacy")))
+        // Title might be in text or content description, depending on settings UI variations
+        // (e.g., CollapsingToolbar vs regular action bar).
+        val pattern = Pattern.compile("Security (&|and) privacy", Pattern.CASE_INSENSITIVE)
+        val uiDevice = UiDevice.getInstance(instrumentation)
+
+        try {
+            waitForWithTimeout {
+                uiDevice.hasObject(By.text(pattern)) || uiDevice.hasObject(By.desc(pattern))
+            }
+            Log.i(TAG, "Found Safety Center title during quick polling")
+            return
+        } catch (e: Exception) {
+            // fallthrough
+        }
+
+        // We couldn't find the title quickly, so use waitFindObject to try one last time including
+        // scroll attempts (if scrollable), and eventually fail with the standard UI dump.
+        try {
+            waitFindObject(By.text(pattern), TIMEOUT_SHORT.toMillis())
+            Log.i(TAG, "Found Safety Center title via fallback by text")
+        } catch (t: Throwable) {
+            waitFindObject(By.desc(pattern), TIMEOUT_SHORT.toMillis())
+            Log.i(TAG, "Found Safety Center title via fallback by desc")
+        }
     }
 
     @JvmStatic
