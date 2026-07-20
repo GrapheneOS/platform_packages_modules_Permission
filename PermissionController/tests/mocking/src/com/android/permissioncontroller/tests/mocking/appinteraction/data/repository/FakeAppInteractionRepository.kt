@@ -18,9 +18,6 @@ package com.android.permissioncontroller.tests.mocking.appinteraction.data.repos
 
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_DENIED
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import android.app.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
@@ -52,18 +49,6 @@ class FakeAppInteractionRepository(
     override suspend fun getAgentPackageNames(): List<String> = agents
 
     override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> = targets
-
-    override suspend fun getAccessRequestState(
-        agentPackageName: String,
-        targetPackageName: String,
-    ): Int {
-        val flags = _accessFlags.getOrDefault(agentPackageName to targetPackageName, 0)
-        return when {
-            (flags and FLAG_MASK) == ACCESS_FLAG_USER_GRANTED -> ACCESS_REQUEST_STATE_GRANTED
-            (flags and FLAG_MASK) == ACCESS_FLAG_USER_DENIED -> ACCESS_REQUEST_STATE_DENIED
-            else -> ACCESS_REQUEST_STATE_UNREQUESTABLE
-        }
-    }
 
     override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =
         _accessFlags.getOrDefault(agentPackageName to targetPackageName, 0)

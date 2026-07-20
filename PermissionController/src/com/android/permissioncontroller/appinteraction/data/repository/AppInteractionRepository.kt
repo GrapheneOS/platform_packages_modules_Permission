@@ -18,7 +18,6 @@ package com.android.permissioncontroller.appinteraction.data.repository
 
 import android.app.AppInteractionContract
 import android.app.AppInteractionManager
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
 import android.content.ContentResolver
@@ -55,19 +54,6 @@ interface AppInteractionRepository {
 
     /** Returns a list of all targets for a given agent package. */
     suspend fun getTargetPackageNamesForAgent(packageName: String): List<String>
-
-    /**
-     * Checks whether the given agent has access to app interaction of the given target app. See
-     * [AppInteractionManager#getAccessRequestState] for more details.
-     *
-     * @param agentPackageName The package name of the agent.
-     * @param targetPackageName The package name of the target app.
-     * @return The state of the access, one of {@link
-     *   AppInteractionManager#ACCESS_REQUEST_STATE_GRANTED}, {@link
-     *   AppInteractionManager#ACCESS_REQUEST_STATE_DENIED}, or {@link
-     *   AppInteractionManager#ACCESS_REQUEST_STATE_UNREQUESTABLE}.
-     */
-    suspend fun getAccessRequestState(agentPackageName: String, targetPackageName: String): Int
 
     /**
      * Returns the access flags for the given agent and target package name. See
@@ -147,20 +133,12 @@ class AppInteractionRepositoryImpl(
         }
 
     override suspend fun getAgentPackageNames(): List<String> =
-        withContext(dispatcher) { appInteractionManager?.agentPackageNames ?: emptyList() }
+        withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }
 
     override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> =
         withContext(dispatcher) {
-            appInteractionManager?.getAgentAccessFlags(packageName)?.keys?.toList() ?: emptyList()
-        }
-
-    override suspend fun getAccessRequestState(
-        agentPackageName: String,
-        targetPackageName: String,
-    ): Int =
-        withContext(dispatcher) {
-            appInteractionManager?.getAccessRequestState(agentPackageName, targetPackageName)
-                ?: ACCESS_REQUEST_STATE_UNREQUESTABLE
+            appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()
+                ?: emptyList()
         }
 
     override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =

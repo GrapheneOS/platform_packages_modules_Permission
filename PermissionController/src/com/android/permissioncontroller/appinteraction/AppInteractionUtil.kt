@@ -34,7 +34,9 @@ object AppInteractionUtil {
     fun isValidAgent(packageName: String, context: Context): Boolean =
         Flags.appInteractionAccessControlEnabled() &&
             packageName in
-                context.getSystemService(AppInteractionManager::class.java).agentPackageNames
+                context
+                    .getSystemService(AppInteractionManager::class.java)
+                    .getInteractorPackageNames()
 
     @JvmStatic
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)

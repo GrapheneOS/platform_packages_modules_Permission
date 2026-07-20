@@ -16,7 +16,6 @@
 
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
-import android.app.AppInteractionManager
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
 import android.os.Build
@@ -29,6 +28,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_GRANTED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_UNREQUESTABLE
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
@@ -76,18 +77,18 @@ class ManageAccessViewModel(
             try {
                 val grantState = getAccessRequestStateUseCase(agentPackageName, targetPackageName)
                 _uiStateFlow.value =
-                    if (grantState != AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE) {
+                    if (grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                         Stateful.Success(
                             ManageAccessUiState(
                                 agentPackageName,
                                 targetPackageName,
-                                grantState == AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED,
+                                grantState == APP_INTERACTION_UI_STATE_GRANTED,
                             )
                         )
                     } else {
                         Stateful.Failure(
                             throwable =
-                                IllegalArgumentException("ACCESS_REQUEST_STATE_UNREQUESTABLE")
+                                IllegalArgumentException("APP_INTERACTION_UI_STATE_UNREQUESTABLE")
                         )
                     }
             } catch (e: Exception) {

@@ -17,7 +17,8 @@ package android.permissionui.cts
 
 import android.app.AppInteractionManager
 import android.app.AppInteractionManager.ACCESS_FLAG_MASK_ALL
-import android.app.AppInteractionManager.ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACTION_MANAGE_INTERACTOR_ACCESS
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
@@ -65,13 +66,21 @@ class AgentAccessTest : BaseUsePermissionTest() {
         installPackage(AGENT_APP_APK_PATH)
         installPackage(TARGET_APP_APK_PATH)
 
-        setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+        setAppInteractionFlags(
+            ACCESS_FLAG_USER_DENIED,
+            AGENT_APP_PACKAGE_NAME,
+            TARGET_APP_PACKAGE_NAME,
+        )
     }
 
     @After
     fun cleanup() {
         if (::appInteractionManager.isInitialized) {
-            setAppInteractionFlags(0, AGENT_APP_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+            setAppInteractionFlags(
+                ACCESS_FLAG_USER_DENIED,
+                AGENT_APP_PACKAGE_NAME,
+                TARGET_APP_PACKAGE_NAME,
+            )
         }
 
         uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
@@ -141,18 +150,23 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
             // Install target and verify it's shown
             installPackage(TARGET_APP_APK_PATH)
+            setAppInteractionFlags(
+                ACCESS_FLAG_USER_DENIED,
+                AGENT_APP_PACKAGE_NAME,
+                TARGET_APP_PACKAGE_NAME,
+            )
             eventually { findView(By.textContains(TARGET_APP_LABEL), true) }
         } finally {
             pressBack()
         }
     }
 
-    /** Starts activity with intent [ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS]. */
+    /** Starts activity with intent [ACTION_MANAGE_INTERACTOR_ACCESS]. */
     private fun startAppInteractionAgentAccessActivity() {
         doAndWaitForWindowTransition {
             runWithShellPermissionIdentity {
                 context.startActivity(
-                    Intent(ACTION_MANAGE_AGENT_APP_INTERACTION_ACCESS).apply {
+                    Intent(ACTION_MANAGE_INTERACTOR_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
                         putExtra(Intent.EXTRA_PACKAGE_NAME, AGENT_APP_PACKAGE_NAME)
                     }

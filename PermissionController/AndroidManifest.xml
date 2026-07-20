@@ -608,7 +608,7 @@
             android:label="@string/app_interaction_agent_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.action.MANAGE_AGENT_APP_INTERACTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_INTERACTOR_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -619,7 +619,7 @@
             android:label="@string/app_interaction_target_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
-                <action android:name="android.app.action.MANAGE_TARGET_APP_INTERACTION_ACCESS" />
+                <action android:name="android.app.action.MANAGE_TARGET_ACCESS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
