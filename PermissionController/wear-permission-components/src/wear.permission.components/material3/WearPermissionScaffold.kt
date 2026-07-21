@@ -31,11 +31,16 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.foundation.ExpandableState
 import androidx.wear.compose.foundation.ScrollInfoProvider
 import androidx.wear.compose.foundation.expandableButton
@@ -189,10 +194,19 @@ private fun WearPermissionScaffoldInternal(
 
     val scalingListState = rememberScalingLazyListState()
     val transformingLazyColumnState = rememberTransformingLazyColumnState()
+    val listFocusRequester = remember { FocusRequester() }
     LaunchedEffect(title, subtitle) {
         // When the title/subtitle changes go to the top. Ex: A chain of permission requests.
         scalingListState.scrollToItem(index = 0)
         transformingLazyColumnState.scrollToItem(index = 0)
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(isLoading) {
+        if (!isLoading) {
+            lifecycleOwner.repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
+                listFocusRequester.requestFocus()
+            }
+        }
     }
     val listState = if (asScalingList) scalingListState else transformingLazyColumnState
     val scrollInfoProvider =
@@ -230,6 +244,7 @@ private fun WearPermissionScaffoldInternal(
                                 content = content,
                                 titleTestTag = titleTestTag,
                                 subtitleTestTag = subtitleTestTag,
+                                listFocusRequester = listFocusRequester,
                             )
                         }
                     }
@@ -250,6 +265,7 @@ private fun BoxScope.LazyColumnView(
     content: ListScopeWrapper.() -> Unit,
     titleTestTag: String? = null,
     subtitleTestTag: String? = null,
+    listFocusRequester: FocusRequester,
 ) {
     val paddingDefaults = rememberPaddingDefaults()
     val scrollContentPadding =
@@ -289,14 +305,18 @@ private fun BoxScope.LazyColumnView(
             contentPadding = scrollContentPadding,
             state = listState as ScalingLazyListState,
             autoCentering = null,
-            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            modifier =
+                Modifier.focusRequester(listFocusRequester)
+                    .background(MaterialTheme.colorScheme.background),
             content = { scrollingViewContent(ScalingScopeConverter(this)) },
         )
     } else {
         TransformingLazyColumn(
             contentPadding = scrollContentPadding,
             state = listState as TransformingLazyColumnState,
-            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            modifier =
+                Modifier.focusRequester(listFocusRequester)
+                    .background(MaterialTheme.colorScheme.background),
             content = { scrollingViewContent(TransformingScopeConverter(this)) },
         )
     }
@@ -354,48 +374,44 @@ private fun ListScopeWrapper.titleItem(
     testTag: String?,
     contentPaddingValues: PaddingValues,
     modifier: Modifier = Modifier,
-) =
-    text?.let {
-        item(contentType = "header") {
-            val style =
-                if (asScalingList) {
-                    MaterialTheme.typography.titleMedium
-                } else {
-                    MaterialTheme.typography.titleLarge
-                }
-            ListHeader(
-                modifier =
-                    modifier
-                        .fillMaxWidth()
-                        .requiredHeightIn(1.dp), // We do not want default min height
-                contentPadding = contentPaddingValues,
-            ) {
-                Text(
-                    text = it,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.optionalTestTag(testTag),
-                    maxLines = Int.MAX_VALUE,
-                    style = style,
-                )
+) = text?.let {
+    item(contentType = "header") {
+        val style =
+            if (asScalingList) {
+                MaterialTheme.typography.titleMedium
+            } else {
+                MaterialTheme.typography.titleLarge
             }
+        ListHeader(
+            modifier =
+                modifier.fillMaxWidth().requiredHeightIn(1.dp), // We do not want default min height
+            contentPadding = contentPaddingValues,
+        ) {
+            Text(
+                text = it,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.optionalTestTag(testTag),
+                maxLines = Int.MAX_VALUE,
+                style = style,
+            )
         }
     }
+}
 
 private fun ListScopeWrapper.subtitleItem(
     text: CharSequence?,
     testTag: String?,
     modifier: Modifier = Modifier,
-) =
-    text?.let {
-        item {
-            AnnotatedText(
-                text = it,
-                style =
-                    MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                modifier = modifier.optionalTestTag(testTag),
-                shouldCapitalize = true,
-            )
-        }
+) = text?.let {
+    item {
+        AnnotatedText(
+            text = it,
+            style =
+                MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                ),
+            modifier = modifier.optionalTestTag(testTag),
+            shouldCapitalize = true,
+        )
     }
+}
