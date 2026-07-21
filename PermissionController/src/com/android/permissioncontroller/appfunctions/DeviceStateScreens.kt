@@ -188,9 +188,11 @@ class AppPermissionGrantStateScreen(
     override fun getDeviceStateItems(): List<DeviceStateItem> {
         val result: MutableList<DeviceStateItem> = mutableListOf()
         val permissionGroupLabel: String = getPermGroupLabel(context, permissionGroup).toString()
+        // Extract the last part of a full permission group, e.g. android.permission-group.CAMERA
+        val groupKey = permissionGroup.substringAfterLast('.').lowercase()
         val permissionStateItem =
             DeviceStateItem(
-                key = "${permissionGroupLabel.lowercase()}_permission_state",
+                key = "${groupKey}_permission_state",
                 name = LocalizedString(english = "$permissionGroupLabel access for this app"),
                 jsonValue = translatePermissionGrantState(),
             )
