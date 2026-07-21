@@ -774,6 +774,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"화면 및 앱 데이터 사용"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"어시스턴트가 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스하도록 허용"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> 앱이 화면에 열려 있는 앱의 정보 및 콘텐츠에 액세스하도록 허용"</string>
+    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"허용"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"허용 안함"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"위치를 공유하도록 선택할 때 &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱이 정확한 위치에 액세스하도록 허용하시겠습니까?"</string>

@@ -774,6 +774,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gebruik skerm- en appdata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Gee assistent toegang tot inligting en inhoud van die app wat op jou skerm oop is"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Gee <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang tot inligting en inhoud van die app wat op jou skerm oop is"</string>
+    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Laat toe"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Moenie toelaat nie"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Wil jy vir &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; toegang tot presiese ligging gee wanneer jy kies om dit te deel?"</string>

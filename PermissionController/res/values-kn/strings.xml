@@ -774,6 +774,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ಸ್ಕ್ರೀನ್ ಮತ್ತು ಆ್ಯಪ್ ಡೇಟಾವನ್ನು ಬಳಸಿ"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ತೆರೆದಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಮಾಹಿತಿ ಮತ್ತು ಕಂಟೆಂಟ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಅಸಿಸ್ಟೆಂಟ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ತೆರೆದಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಮಾಹಿತಿ ಮತ್ತು ಕಂಟೆಂಟ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ಗೆ ಅನುಮತಿ ನೀಡಿ"</string>
+    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ಅನುಮತಿಸಿ"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ಅನುಮತಿಸಬೇಡಿ"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ನಿಮ್ಮ ನಿಖರವಾದ ಸ್ಥಳವನ್ನು ಹಂಚಿಕೊಳ್ಳುವ ಆಯ್ಕೆ ನೀವು ಮಾಡಿದಾಗ ಅದನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ಗೆ ಅನುಮತಿ ನೀಡಬೇಕೇ?"</string>
