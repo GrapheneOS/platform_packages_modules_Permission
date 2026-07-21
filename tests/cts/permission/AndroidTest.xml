@@ -165,6 +165,8 @@
     <test class="com.android.tradefed.testtype.AndroidJUnitTest" >
         <option name="package" value="android.permission.cts" />
         <option name="runtime-hint" value="13m" />
+        <!-- Ignores tests introduced by the transitive dependency guava-android-testlib (via safety-center-test-util-lib). -->
+        <option name="exclude-annotation" value="org.junit.Ignore" />
     </test>
 
     <system_checker class="com.android.tradefed.suite.checker.UserChecker" >
