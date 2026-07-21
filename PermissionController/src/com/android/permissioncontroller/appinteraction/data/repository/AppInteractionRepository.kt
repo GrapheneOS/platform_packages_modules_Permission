@@ -19,8 +19,8 @@ package com.android.permissioncontroller.appinteraction.data.repository
 import android.app.AppInteractionContract
 import android.app.AppInteractionManager
 import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
-import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.app.Application
+import android.app.OnAppInteractionAccessChangedListener
 import android.content.ContentResolver
 import android.content.Context
 import android.database.Cursor

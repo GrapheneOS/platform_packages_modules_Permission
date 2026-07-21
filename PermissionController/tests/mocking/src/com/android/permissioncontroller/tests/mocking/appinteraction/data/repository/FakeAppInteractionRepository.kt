@@ -21,7 +21,7 @@ import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_DENIED
 import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
 import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
-import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
+import android.app.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
 import android.os.UserHandle

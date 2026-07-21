@@ -774,6 +774,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Använd skärm- och appdata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Tillåt att assistenten får åtkomst till information och innehåll från appen som är öppen på skärmen"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Tillåt att <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> får åtkomst till information och innehåll från appen som är öppen på skärmen"</string>
+    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Tillåt"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Tillåt inte"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vill du ge &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; åtkomst till din exakta plats när du väljer att dela den?"</string>

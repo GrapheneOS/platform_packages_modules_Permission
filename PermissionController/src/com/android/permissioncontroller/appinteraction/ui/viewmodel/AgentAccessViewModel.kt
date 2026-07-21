@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
-import android.app.AppInteractionManager.OnAppInteractionAccessChangedListener
 import android.app.Application
+import android.app.OnAppInteractionAccessChangedListener
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
