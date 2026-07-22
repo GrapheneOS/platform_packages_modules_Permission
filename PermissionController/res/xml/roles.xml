@@ -2282,7 +2282,7 @@
       -->
     <role
         name="android.app.role.SEARCH_ENGINE"
-        behavior="SearchEngineRoleBehavior"
+        behavior="v37r2.SearchEngineRoleBehavior"
         defaultHolders="config_defaultSearchEngine"
         description="@string/role_search_engine_description"
         exclusive="true"

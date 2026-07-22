@@ -132,5 +132,17 @@
         <activity
             android:name=".RequestReadScreenContextActivity"
             android:exported="true" />
+
+        <!-- Search engine role -->
+        <receiver
+            android:name=".SearchBoxWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/searchbox_widget_info" />
+        </receiver>
     </application>
 </manifest>
