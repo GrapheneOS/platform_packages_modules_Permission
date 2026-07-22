@@ -18,13 +18,14 @@ package android.app.role.cts
 
 import android.app.SearchManager
 import android.app.role.RoleManager
-import android.content.pm.PackageManager
+import android.os.Build
 import android.os.UserHandle
 import android.os.allowlist.AllowlistManager
 import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.annotations.RequireNotWatch
@@ -36,7 +37,6 @@ import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionId
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Assert.assertThrows
-import org.junit.Assume.assumeFalse
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Rule
@@ -48,6 +48,7 @@ import org.junit.runner.RunWith
 @AppModeFull(reason = "Instant apps cannot access RoleManager")
 @RequireNotWatch(reason = "Search engine role is not supported on Wear")
 @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
 class SearchEngineRoleTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.context
@@ -63,7 +64,6 @@ class SearchEngineRoleTest {
 
     @Before
     fun setUp() {
-        assumeFalse(context.packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH))
         installApps()
 
         searchManager = context.getSystemService(SearchManager::class.java)!!
@@ -82,8 +82,6 @@ class SearchEngineRoleTest {
 
     @After
     fun tearDown() {
-        assumeFalse(context.packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH))
-
         runWithShellPermissionIdentity {
             searchManager.isSearchEngineRoleAvailable = originalRoleAvailable
             searchManager.userSetupSearchEngineRoleHolder = originalSetupSearchEngine
