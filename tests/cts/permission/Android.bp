@@ -58,6 +58,7 @@ android_test {
         "androidx.test.rules",
         "kotlinx_coroutines_test",
         "android.app.privatecompute.flags-aconfig-java-export",
+        "safety-center-test-util-lib",
     ],
     jni_libs: [
         "libctspermission_jni",

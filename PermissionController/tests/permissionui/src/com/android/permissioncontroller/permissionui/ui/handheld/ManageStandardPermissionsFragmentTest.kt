@@ -57,6 +57,11 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
                 }
             )
         }
+        // Wait for the permission controller's UI to actually load and populate before proceeding.
+        // "Location" is a standard permission that sits above the fold on all form factors.
+        // This implicitly prevents subsequent scrollToEnd calls from silently succeeding on an
+        // empty layout.
+        waitFindObjectOrNull(By.text("Location"))
     }
 
     @After
@@ -94,15 +99,19 @@ class ManageStandardPermissionsFragmentTest : BaseHandheldPermissionUiTest() {
      * @return number of additional permissions
      */
     private fun getAdditionalPermissionCount(): Int {
-        waitFindObjectOrNull(By.textContains(ADDITIONAL_PERMISSIONS_LABEL)) ?: return 0
-
         try {
             // "Additional permissions" is at the end of the list. Force scroll to the bottom to
             // bypass a UiScrollable bug where bottom-most items are not properly brought into view.
-            UiScrollable(UiSelector().scrollable(true)).scrollToEnd(/* maxSwipes= */ 1)
+            UiScrollable(
+                    UiSelector().packageNameMatches(".*permissioncontroller.*").scrollable(true)
+                )
+                .scrollToEnd(/* maxSwipes= */ 5)
         } catch (e: Exception) {
             // Ignore
         }
+
+        // Wait to find the text after potentially scrolling to the bottom
+        waitFindObjectOrNull(By.textContains(ADDITIONAL_PERMISSIONS_LABEL)) ?: return 0
 
         // Sometimes the entire preference disappears while it's searching for the app count
         // (during uninstalling). Hence also return the count as 0 if count doesn't exist
