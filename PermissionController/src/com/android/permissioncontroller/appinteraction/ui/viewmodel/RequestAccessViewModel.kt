@@ -16,8 +16,6 @@
 
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
 import android.app.Application
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -29,6 +27,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_GRANTED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_UNREQUESTABLE
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import kotlinx.coroutines.CoroutineDispatcher
@@ -58,8 +58,8 @@ class RequestAccessViewModel(
             try {
                 val grantState = getAccessRequestStateUseCase(agentPackageName, targetPackageName)
                 val isRequestable =
-                    grantState != ACCESS_REQUEST_STATE_GRANTED &&
-                        grantState != ACCESS_REQUEST_STATE_UNREQUESTABLE
+                    grantState != APP_INTERACTION_UI_STATE_GRANTED &&
+                        grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE
                 _uiStateFlow.value =
                     Stateful.Success(
                         RequestAccessUiState(agentPackageName, targetPackageName, isRequestable)
