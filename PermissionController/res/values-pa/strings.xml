@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ਸਕ੍ਰੀਨ ਅਤੇ ਐਪ ਡਾਟਾ ਵਰਤੋ"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ਅਸਿਸਟੈਂਟ ਨੂੰ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਖੁੱਲ੍ਹੀ ਐਪ ਤੋਂ ਜਾਣਕਾਰੀ ਅਤੇ ਸਮੱਗਰੀ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਦਿਓ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ਨੂੰ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ \'ਤੇ ਖੁੱਲ੍ਹੀ ਐਪ ਤੋਂ ਜਾਣਕਾਰੀ ਅਤੇ ਸਮੱਗਰੀ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਦਿਓ"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"ਚੁਸਤ ਸਹਾਇਤਾ"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"ਆਪਣੀ ਸਕ੍ਰੀਨ ਦੀ ਸਮੱਗਰੀ, ਸੂਚਨਾਵਾਂ ਅਤੇ ਐਪਾਂ ਤੋਂ ਮਿਲੀ ਜਾਣਕਾਰੀ ਦੇ ਮੁਤਾਬਕ, ਸਹੀ ਸਮੇਂ \'ਤੇ ਆਪਣੇ ਲਈ ਵਿਅਕਤੀਗਤ ਸੁਝਾਅ ਪ੍ਰਾਪਤ ਕਰੋ"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ਤੋਂ ਸਹੀ ਸਮੇਂ \'ਤੇ ਵਿਅਕਤੀਗਤ ਸੁਝਾਅ ਪ੍ਰਾਪਤ ਕਰੋ, ਜੋ ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਦੀ ਸਮੱਗਰੀ, ਸੂਚਨਾਵਾਂ ਅਤੇ ਐਪਾਂ ਤੋਂ ਪ੍ਰਾਪਤ ਜਾਣਕਾਰੀ \'ਤੇ ਆਧਾਰਿਤ ਹੁੰਦੇ ਹਨ"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ਆਗਿਆ ਦਿਓ"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ਆਗਿਆ ਨਾ ਦਿਓ"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ਕੀ ਸਾਂਝਾ ਕਰਨ ਦੀ ਚੋਣ ਕਰਨ \'ਤੇ ਤੁਸੀਂ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ਨੂੰ ਸਹੀ ਟਿਕਾਣੇ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਦੀ ਆਗਿਆ ਦੇਣੀ ਹੈ?"</string>

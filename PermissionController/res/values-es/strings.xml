@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usar datos de pantalla y de aplicación"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permite que el asistente acceda a la información y al contenido de la aplicación abierta en tu pantalla"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permite que <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> acceda a la información y al contenido de la aplicación abierta en tu pantalla"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Asistencia Proactiva"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Recibe sugerencias personalizadas en el momento oportuno, basadas en el contenido de tu pantalla, las notificaciones y la información de las aplicaciones"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Recibe sugerencias personalizadas de <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> en el momento adecuado, basadas en el contenido de tu pantalla, las notificaciones y la información de las aplicaciones"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permitir"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"No permitir"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"¿Permitir que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; acceda a la ubicación precisa cuando decidas compartirla?"</string>

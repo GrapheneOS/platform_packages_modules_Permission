@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रीन और ऐप्लिकेशन का डेटा ऐक्सेस करने की अनुमति दें"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"असिस्टेंट को स्क्रीन पर खुले ऐप्लिकेशन से जानकारी और कॉन्टेंट ऐक्सेस करने की अनुमति दें"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> को डिवाइस की स्क्रीन पर खुले ऐप्लिकेशन से जानकारी और कॉन्टेंट ऐक्सेस करने की अनुमति दें"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"अपने-आप मिलने वाली मदद"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"स्क्रीन पर मौजूद कॉन्टेंट, सूचनाओं, और ऐप्लिकेशन से मिली जानकारी के आधार पर, सही समय पर अपनी दिलचस्पी के हिसाब से सुझाव पाएं"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> से, स्क्रीन पर मौजूद कॉन्टेंट, सूचनाओं, और ऐप्लिकेशन से मिली जानकारी के आधार पर, सही समय पर अपनी दिलचस्पी के हिसाब से सुझाव पाएं"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमति दें"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमति न दें"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"क्या &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; को जगह की सटीक जानकारी एक्सेस करने की अनुमति देनी है, जब आप इसे शेयर करें?"</string>

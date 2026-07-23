@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Dùng dữ liệu của màn hình và ứng dụng"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Cho phép trợ lý truy cập vào thông tin và nội dung của ứng dụng đang mở trên màn hình của bạn"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Cho phép <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> truy cập vào thông tin và nội dung của ứng dụng đang mở trên màn hình của bạn"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Trợ giúp chủ động"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Nhận đề xuất dành riêng cho bạn vào đúng thời điểm, dựa trên nội dung trên màn hình, thông báo và thông tin từ các ứng dụng"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Nhận đề xuất dành riêng cho bạn vào đúng thời điểm từ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, dựa trên nội dung trên màn hình, thông báo và thông tin từ các ứng dụng"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Cho phép"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Không cho phép"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Cho phép &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; truy cập vào vị trí chính xác khi bạn chọn chia sẻ?"</string>

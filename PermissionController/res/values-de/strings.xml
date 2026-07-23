@@ -272,7 +272,7 @@
     <string name="app_permission_most_recent_denied_summary" msgid="7659497197737708112">"Zurzeit nicht zugelassen/Letzter Zugriff: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_permission_never_accessed_summary" msgid="401346181461975090">"Bisher kein Zugriff auf diese Berechtigung"</string>
     <string name="app_permission_never_accessed_denied_summary" msgid="6596000497490905146">"Abgelehnt/Kein Zugriff auf diese Berechtigung"</string>
-    <string name="allowed_header" msgid="7769277978004790414">"Zugelassen"</string>
+    <string name="allowed_header" msgid="7769277978004790414">"Erlaubt"</string>
     <string name="allowed_always_header" msgid="6455903312589013545">"Immer zugelassen"</string>
     <string name="allowed_foreground_header" msgid="6845655788447833353">"Nur während der Nutzung zugelassen"</string>
     <string name="allowed_for_compatibility_header" msgid="9184156612214246427">"App darf weiter ausgeführt werden"</string>
@@ -616,7 +616,7 @@
     <string name="safety_status_preference_title_and_summary_content_description" msgid="3511373256505058464">"Sicherheits- und Datenschutzstatus. <xliff:g id="OVERALL_SAFETY_STATUS">%1$s</xliff:g>. <xliff:g id="SUMMARY_OF_DEVICE_STATUS">%2$s</xliff:g>"</string>
     <string name="security_settings" msgid="3808106921175271317">"Sicherheitseinstellungen"</string>
     <string name="sensor_permissions_qs" msgid="1022267900031317472">"Berechtigungen"</string>
-    <string name="safety_privacy_qs_tile_title" msgid="727301867710374052">"Datenschutz &amp; Sicherheit"</string>
+    <string name="safety_privacy_qs_tile_title" msgid="727301867710374052">"Datenschutz &amp; Sicherheit"</string>
     <string name="safety_privacy_qs_tile_subtitle" msgid="3621544532041936749">"Status prüfen"</string>
     <string name="privacy_controls_qs" msgid="5780144882040591169">"Datenschutzeinstellungen"</string>
     <string name="security_settings_button_label_qs" msgid="8280343822465962330">"Weitere Einstellungen"</string>
@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Bildschirm- und App-Daten verwenden"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Dem Assistenten erlauben, auf Informationen und Inhalte der App zuzugreifen, die auf deinem Bildschirm geöffnet ist"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> erlauben, auf Informationen und Inhalte der App zuzugreifen, die auf deinem Bildschirm geöffnet ist"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proaktive Unterstützung"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Du erhältst personalisierte Vorschläge zum richtigen Zeitpunkt, basierend auf dem Bildschirminhalt, Benachrichtigungen und Informationen aus Apps"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Du erhältst von <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> personalisierte Vorschläge zum richtigen Zeitpunkt, basierend auf dem Bildschirminhalt, Benachrichtigungen und Informationen aus Apps"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Erlauben"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Nicht erlauben"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; erlauben, auf deinen genauen Standort zuzugreifen, wenn du ihn teilst?"</string>

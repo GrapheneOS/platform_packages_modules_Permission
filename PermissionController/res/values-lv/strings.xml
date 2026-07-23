@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Ekrāna un lietotnes datu izmantošana"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Atļaujiet Asistentam piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Atļaujiet lietotnei <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proaktīva palīdzība"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Saņemiet personalizētus ieteikumus īstajā brīdī, pamatojoties uz ekrānā redzamo saturu, paziņojumiem un informāciju no lietotnēm."</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Saņemiet personalizētus ieteikumus īstajā brīdī no <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, pamatojoties uz ekrānā redzamo saturu, paziņojumiem un informāciju no lietotnēm"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Atļaut"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Neatļaut"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt precīzai atrašanās vietai, kad izvēlaties to kopīgot?"</string>

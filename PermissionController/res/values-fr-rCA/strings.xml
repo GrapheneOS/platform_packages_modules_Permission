@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Utiliser les données de l\'écran et de l\'appli"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Autorisez l\'assistant à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Autorisez <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> à accéder aux informations et au contenu de l\'appli ouverte sur votre écran"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Assistance proactive"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Obtenir des suggestions personnalisées au bon moment, en fonction du contenu de votre écran, de vos notifications et des informations provenant des applis"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Obtenir des suggestions personnalisées au bon moment de <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, en fonction du contenu de votre écran, de vos notifications et des informations provenant des applis"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Autoriser"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ne pas autoriser"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Autoriser &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; à accéder à la position exacte lorsque vous choisissez de la partager?"</string>

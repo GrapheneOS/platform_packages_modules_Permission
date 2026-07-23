@@ -736,7 +736,7 @@
     <string name="privacy_dashboard_emergency_location_dialog_title" msgid="849723944428031911">"La ubicació s\'ha enviat als serveis d\'emergències"</string>
     <string name="privacy_dashboard_emergency_location_dialog_description" msgid="5815970230573483329">"Aquesta aplicació ha accedit a la ubicació del teu dispositiu mentre feies una trucada o enviaves un missatge de text a un número d\'emergència. Això pot passar fins i tot quan l\'aplicació no té permís d\'ubicació o la ubicació del dispositiu està desactivada. "<a href="https://support.google.com/android/answer/9319337">"Més informació"</a></string>
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Comprova el telèfon"</string>
-    <string name="wear_phone_connection_error" msgid="8934350845737930783">"No s\'ha pogut contactar amb el telèfon"</string>
+    <string name="wear_phone_connection_error" msgid="8934350845737930783">"No s\'ha pogut connectar amb el telèfon"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vols tornar-ho a provar?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agents"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agents que poden accedir a informació o actuar en aplicacions"</string>
@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Utilitza les dades de la pantalla i de l\'aplicació"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permet que l\'assistent accedeixi a informació i a contingut de l\'aplicació oberta en pantalla"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permet que <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> accedeixi a informació i a contingut de l\'aplicació oberta en pantalla"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Assistència proactiva"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Obtén suggeriments personalitzats en el moment oportú, basats en el contingut de la pantalla, les notificacions i la informació de les aplicacions"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Obtén suggeriments personalitzats en el moment oportú de <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, basats en el contingut de la pantalla, les notificacions i la informació de les aplicacions"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permet"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"No permetis"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vols permetre que &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; accedeixi a la ubicació precisa quan decideixis compartir-la?"</string>

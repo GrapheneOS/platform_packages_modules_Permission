@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"استخدام محتوى الشاشة وبيانات التطبيقات"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"السماح للمساعد بالوصول إلى المعلومات والمحتوى من التطبيق المفتوح على شاشتك"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"السماح لـ \"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>\" بالوصول إلى المعلومات والمحتوى من التطبيق المفتوح على شاشتك"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"المساعدة الاستباقية"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"ستصلك اقتراحات مخصَّصة في الوقت المناسب استنادًا إلى محتوى شاشتك والإشعارات والمعلومات من التطبيقات"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"ستصلك اقتراحات مخصَّصة في الوقت المناسب من \"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>\" استنادًا إلى محتوى شاشتك والإشعارات والمعلومات من التطبيقات"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"السماح"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"عدم السماح"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"‏السماح لـ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; بالوصول إلى الموقع الجغرافي الدقيق عند اختيار مشاركته؟"</string>
