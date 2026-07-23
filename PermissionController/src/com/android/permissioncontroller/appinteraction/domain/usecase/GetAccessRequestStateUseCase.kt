@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_GRANTED
-import android.app.AppInteractionManager.ACCESS_REQUEST_STATE_UNREQUESTABLE
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
@@ -35,12 +35,14 @@ class GetAccessRequestStateUseCase(private val appInteractionRepository: AppInte
         val agentTargetAccessMap = mutableMapOf<String, Boolean>()
         for (targetPackageName in targetPackageNames) {
             val accessRequestState =
-                appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
-            if (accessRequestState == ACCESS_REQUEST_STATE_UNREQUESTABLE) {
+                getAppInteractionUiState(
+                    appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+                )
+            if (accessRequestState == APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                 continue
             }
             agentTargetAccessMap[targetPackageName] =
-                accessRequestState == ACCESS_REQUEST_STATE_GRANTED
+                accessRequestState == APP_INTERACTION_UI_STATE_GRANTED
         }
         return agentTargetAccessMap
     }
@@ -52,16 +54,38 @@ class GetAccessRequestStateUseCase(private val appInteractionRepository: AppInte
         val agentTargetAccessMap = mutableMapOf<String, Boolean>()
         for (agentPackageName in agentPackageNames) {
             val accessRequestState =
-                appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
-            if (accessRequestState == ACCESS_REQUEST_STATE_UNREQUESTABLE) {
+                getAppInteractionUiState(
+                    appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+                )
+            if (accessRequestState == APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                 continue
             }
             agentTargetAccessMap[agentPackageName] =
-                accessRequestState == ACCESS_REQUEST_STATE_GRANTED
+                accessRequestState == APP_INTERACTION_UI_STATE_GRANTED
         }
         return agentTargetAccessMap
     }
 
     suspend operator fun invoke(agentPackageName: String, targetPackageName: String): Int =
-        appInteractionRepository.getAccessRequestState(agentPackageName, targetPackageName)
+        getAppInteractionUiState(
+            appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+        )
+
+    private fun getAppInteractionUiState(accessFlag: Int): Int {
+        // TODO (b/526719903): This is just a placeholder logic. Add the UI state logic as needed
+        // when working on b/526719903.
+        if (accessFlag and ACCESS_FLAG_USER_GRANTED != 0) {
+            return APP_INTERACTION_UI_STATE_GRANTED
+        }
+        if (accessFlag and ACCESS_FLAG_USER_DENIED != 0) {
+            return APP_INTERACTION_UI_STATE_DENIED
+        }
+        return APP_INTERACTION_UI_STATE_UNREQUESTABLE
+    }
+
+    companion object {
+        const val APP_INTERACTION_UI_STATE_DENIED = 0
+        const val APP_INTERACTION_UI_STATE_GRANTED = 1
+        const val APP_INTERACTION_UI_STATE_UNREQUESTABLE = 2
+    }
 }
