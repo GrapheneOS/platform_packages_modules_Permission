@@ -10663,7 +10663,7 @@
          <p>Protection level: internal|installer
     -->
     <permission android:name="android.permission.GET_REGISTERED_APP_STORE_INFO"
-        android:protectionLevel="internal|installer"
+        android:protectionLevel="signature|privileged"
         android:featureFlag="android.permission.flags.registered_app_store" />
 
     <!-- Must be required by a ContentCaptureProcessingConfigurationProviderService,
