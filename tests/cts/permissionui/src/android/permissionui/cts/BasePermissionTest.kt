@@ -473,6 +473,7 @@ abstract class BasePermissionTest {
             foundObject =
                 scrollableObject.scrollUntil(Direction.DOWN, Until.findObject(By.text(text)))
         } else {
+            // 1. Primary Path: Fast standard full-viewport swipe
             val scrollable =
                 UiScrollable(UiSelector().scrollable(true)).apply {
                     this.maxSearchSwipes = maxSearchSwipes
@@ -482,6 +483,19 @@ abstract class BasePermissionTest {
                 uiDevice.findObject(
                     By.text(text).pkg(context.packageManager.permissionControllerPackageName)
                 )
+
+            // 2. Recovery Fallback: Triggered ONLY when full-viewport swipe overshoots and misses
+            // the target
+            if (foundObject == null) {
+                scrollable.scrollToBeginning(maxSearchSwipes)
+                val scrollableObject =
+                    uiDevice.findObject(
+                        By.scrollable(true)
+                            .pkg(context.packageManager.permissionControllerPackageName)
+                    )
+                foundObject =
+                    scrollableObject?.scrollUntil(Direction.DOWN, Until.findObject(By.text(text)))
+            }
         }
         Assert.assertNotNull("View not found after scrolling", foundObject)
         return foundObject
