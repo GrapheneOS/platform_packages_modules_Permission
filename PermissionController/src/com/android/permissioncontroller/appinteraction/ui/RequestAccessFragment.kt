@@ -44,13 +44,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class RequestAccessFragment : DialogFragment() {
-    private lateinit var agentPackageName: String
+    private lateinit var interactorPackageName: String
     private lateinit var targetPackageName: String
 
     private lateinit var viewModel: RequestAccessViewModel
     private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
 
-    private lateinit var agentIconView: ImageView
+    private lateinit var interactorIconView: ImageView
     private lateinit var targetIconView: ImageView
     private lateinit var titleTextView: TextView
     private lateinit var messageTextView: TextView
@@ -61,7 +61,7 @@ class RequestAccessFragment : DialogFragment() {
         super.onCreate(savedInstanceState)
 
         val arguments = arguments!!
-        agentPackageName = arguments.getString(AGENT_PACKAGE_NAME)!!
+        interactorPackageName = arguments.getString(INTERACTOR_PACKAGE_NAME)!!
         targetPackageName = arguments.getString(TARGET_PACKAGE_NAME)!!
     }
 
@@ -71,7 +71,7 @@ class RequestAccessFragment : DialogFragment() {
         val factory =
             RequestAppFunctionAccessViewModelFactory(
                 requireActivity().getApplication(),
-                agentPackageName,
+                interactorPackageName,
                 targetPackageName,
             )
 
@@ -89,9 +89,9 @@ class RequestAccessFragment : DialogFragment() {
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
-                                val agentPackageInfo =
+                                val interactorPackageInfo =
                                     getAppFunctionPackageInfoUseCase(
-                                        uiState.value.agentPackageName,
+                                        uiState.value.interactorPackageName,
                                         requireContext(),
                                         Process.myUserHandle(),
                                     )!!
@@ -103,9 +103,9 @@ class RequestAccessFragment : DialogFragment() {
                                     )!!
                                 Stateful.Success(
                                     RequestAccessRichUiState(
-                                        agentPackageInfo.label,
+                                        interactorPackageInfo.label,
                                         targetPackageInfo.label,
-                                        agentPackageInfo.icon,
+                                        interactorPackageInfo.icon,
                                         targetPackageInfo.icon,
                                         uiState.value.isRequestable,
                                     )
@@ -125,7 +125,7 @@ class RequestAccessFragment : DialogFragment() {
             LayoutInflater.from(activity)
                 .inflate(R.layout.request_app_interaction_access_dialog, null)
                 .apply {
-                    agentIconView = requireViewById<ImageView>(R.id.agent_icon)
+                    interactorIconView = requireViewById<ImageView>(R.id.agent_icon)
                     targetIconView = requireViewById<ImageView>(R.id.target_icon)
                     titleTextView = requireViewById<TextView>(R.id.title)
                     messageTextView = requireViewById<TextView>(R.id.description)
@@ -147,17 +147,17 @@ class RequestAccessFragment : DialogFragment() {
         val title =
             getString(
                 R.string.request_app_interaction_access_dialog_title,
-                uiData.agentLabel,
+                uiData.interactorLabel,
                 uiData.targetLabel,
             )
         val message =
             getString(
                 R.string.request_app_interaction_access_dialog_description,
-                uiData.agentLabel,
+                uiData.interactorLabel,
                 uiData.targetLabel,
             )
 
-        agentIconView.setImageDrawable(uiData.agentIcon)
+        interactorIconView.setImageDrawable(uiData.interactorIcon)
         targetIconView.setImageDrawable(uiData.targetIcon)
         titleTextView.text = title
         messageTextView.text = message
@@ -181,26 +181,26 @@ class RequestAccessFragment : DialogFragment() {
 
     /** The data class for UI state of RequestAppFunctionAccess dialog. */
     data class RequestAccessRichUiState(
-        val agentLabel: String,
+        val interactorLabel: String,
         val targetLabel: String,
-        val agentIcon: Drawable?,
+        val interactorIcon: Drawable?,
         val targetIcon: Drawable?,
         val isRequestable: Boolean,
     )
 
     companion object {
-        private const val AGENT_PACKAGE_NAME = "AGENT_PACKAGE_NAME"
+        private const val INTERACTOR_PACKAGE_NAME = "INTERACTOR_PACKAGE_NAME"
         private const val TARGET_PACKAGE_NAME = "TARGET_PACKAGE_NAME"
 
         fun newInstance(
-            agentPackageName: String,
+            interactorPackageName: String,
             targetPackageName: String,
         ): RequestAccessFragment {
             val fragment =
                 RequestAccessFragment().apply {
                     arguments =
                         Bundle().apply {
-                            putString(AGENT_PACKAGE_NAME, agentPackageName)
+                            putString(INTERACTOR_PACKAGE_NAME, interactorPackageName)
                             putString(TARGET_PACKAGE_NAME, targetPackageName)
                         }
                 }

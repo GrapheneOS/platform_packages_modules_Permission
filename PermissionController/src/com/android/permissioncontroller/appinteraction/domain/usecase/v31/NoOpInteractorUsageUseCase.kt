@@ -13,20 +13,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package com.android.permissioncontroller.appinteraction.domain.usecase.v31
 
-package com.android.permissioncontroller.appinteraction.domain.model.v31
-
-import android.os.UserHandle
+import android.content.Context
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
 
 /**
- * Model for an app function agent or target package.
+ * A no-op implementation of [GetInteractorUsageUseCase].
  *
- * @param accessCount24Hours The count of target apps that an agent has accessed in past 24 hours
- * @param accessCount7Days The count of target apps that an agent has accessed in past 7 days
+ * This implementation always returns an empty map, indicating no usage.
  */
-data class AgentActivityItem(
-    val agentPackageName: String,
-    val userHandle: UserHandle,
-    val accessCount24Hours: Int,
-    val accessCount7Days: Int,
-)
+class NoOpInteractorUsageUseCase : GetInteractorUsageUseCase {
+    override suspend operator fun invoke(context: Context): List<InteractorActivityItem> {
+        return emptyList()
+    }
+}

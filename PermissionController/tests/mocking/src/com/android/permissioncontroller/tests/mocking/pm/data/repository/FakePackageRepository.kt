@@ -29,7 +29,7 @@ open class FakePackageRepository(
     private val packageAttributions: Map<String, PackageAttributionModel> = emptyMap(),
     private val packagesAndLabels: Map<String, String> = emptyMap(),
     private val packageIcons: Map<String, Drawable> = emptyMap(),
-    private val agents: List<String> = emptyList(),
+    private val interactors: List<String> = emptyList(),
     private val settingsPackageName: String? = null,
     private val systemFeatures: Set<String> = emptySet(),
     private val launcherPackages: Set<String>? = null,
@@ -64,7 +64,7 @@ open class FakePackageRepository(
     override fun getPackagesHoldingPermissions(
         permissions: List<String>,
         user: UserHandle,
-    ): List<String> = agents
+    ): List<String> = interactors
 
     override suspend fun getInstalledPackages(
         user: UserHandle,

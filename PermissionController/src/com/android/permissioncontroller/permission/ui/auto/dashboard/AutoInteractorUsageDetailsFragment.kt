@@ -29,10 +29,10 @@ import com.android.car.ui.preference.CarUiPreference
 import com.android.permissioncontroller.DumpableLog
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsUiState
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModel
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModelFactory
+import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModelFactory
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment
 import com.android.permissioncontroller.permission.ui.auto.AutoDividerPreference
 import java.time.ZoneId
@@ -41,12 +41,12 @@ import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-/** Fragment for the agent timeline dashboard to be used on Automotive devices. */
+/** Fragment for the interactor timeline dashboard to be used on Automotive devices. */
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
-class AutoAgentUsageDetailsFragment : AutoSettingsFrameFragment() {
+class AutoInteractorUsageDetailsFragment : AutoSettingsFrameFragment() {
 
     companion object {
-        private const val LOG_TAG = "AutoAgentUsageDetailsFragment"
+        private const val LOG_TAG = "AutoInteractorUsageDetailsFragment"
 
         private val MIDNIGHT_TODAY =
             ZonedDateTime.now(ZoneId.systemDefault()).truncatedTo(ChronoUnit.DAYS).toEpochSecond() *
@@ -57,20 +57,23 @@ class AutoAgentUsageDetailsFragment : AutoSettingsFrameFragment() {
                 .truncatedTo(ChronoUnit.DAYS)
                 .toEpochSecond() * 1000L
 
-        /** Creates a new instance of [AutoAgentUsageDetailsFragment]. */
-        fun newInstance(agentPackageName: String, user: UserHandle): AutoAgentUsageDetailsFragment {
-            return AutoAgentUsageDetailsFragment().apply {
+        /** Creates a new instance of [AutoInteractorUsageDetailsFragment]. */
+        fun newInstance(
+            interactorPackageName: String,
+            user: UserHandle,
+        ): AutoInteractorUsageDetailsFragment {
+            return AutoInteractorUsageDetailsFragment().apply {
                 arguments =
                     Bundle().apply {
-                        putString(Intent.EXTRA_PACKAGE_NAME, agentPackageName)
+                        putString(Intent.EXTRA_PACKAGE_NAME, interactorPackageName)
                         putParcelable(Intent.EXTRA_USER, user)
                     }
             }
         }
     }
 
-    private lateinit var usageViewModel: AgentUsageDetailsViewModel
-    private lateinit var agentPackageName: String
+    private lateinit var usageViewModel: InteractorUsageDetailsViewModel
+    private lateinit var interactorPackageName: String
     private lateinit var user: UserHandle
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,20 +91,23 @@ class AutoAgentUsageDetailsFragment : AutoSettingsFrameFragment() {
             return
         }
 
-        agentPackageName = argumentPackageName
+        interactorPackageName = argumentPackageName
         user = argumentUser
         headerLabel = resources.getString(R.string.permission_usage_agent_activity_title)
 
         val factory =
-            AgentUsageDetailsViewModelFactory(
+            InteractorUsageDetailsViewModelFactory(
                 PermissionControllerApplication.get(),
-                agentPackageName,
+                interactorPackageName,
                 user,
             )
 
-        usageViewModel = ViewModelProvider(this, factory)[AgentUsageDetailsViewModel::class.java]
+        usageViewModel =
+            ViewModelProvider(this, factory)[InteractorUsageDetailsViewModel::class.java]
 
-        usageViewModel.agentUsageDetailsUiDataFlow.onEach { updateUI(it) }.launchIn(lifecycleScope)
+        usageViewModel.interactorUsageDetailsUiDataFlow
+            .onEach { updateUI(it) }
+            .launchIn(lifecycleScope)
     }
 
     override fun onCreatePreferences(bundle: Bundle?, s: String?) {
@@ -112,28 +118,30 @@ class AutoAgentUsageDetailsFragment : AutoSettingsFrameFragment() {
         addTimelineDescriptionPreference()
         preferenceScreen.addPreference(AutoDividerPreference(context))
         // AutoPermissionUsageDetailsFragment has a Manage Permission preference; we don't have one
-        // right now for Agents.
+        // right now for Interactors.
     }
 
-    private fun updateUI(uiInfo: AgentUsageDetailsUiState) {
-        if (activity == null || uiInfo is AgentUsageDetailsUiState.Loading) {
+    private fun updateUI(uiInfo: InteractorUsageDetailsUiState) {
+        if (activity == null || uiInfo is InteractorUsageDetailsUiState.Loading) {
             return
         }
         preferenceScreen.removeAll()
         setupHeaderPreferences()
 
-        if (uiInfo is AgentUsageDetailsUiState.Failure) {
+        if (uiInfo is InteractorUsageDetailsUiState.Failure) {
             return
         }
-        val uiData = uiInfo as AgentUsageDetailsUiState.Success
+        val uiData = uiInfo as InteractorUsageDetailsUiState.Success
 
-        renderHistoryPreferences(uiData.agentTimelineItems, preferenceScreen)
+        renderHistoryPreferences(uiData.interactorTimelineItems, preferenceScreen)
 
         setLoading(false)
     }
 
-    fun createAgentHistoryPreference(historyPreferenceData: AgentTimelineItem): Preference {
-        return AutoAgentHistoryPreference(requireContext(), historyPreferenceData)
+    fun createInteractorHistoryPreference(
+        historyPreferenceData: InteractorTimelineItem
+    ): Preference {
+        return AutoInteractorHistoryPreference(requireContext(), historyPreferenceData)
     }
 
     private fun addTimelineDescriptionPreference() {
@@ -147,11 +155,11 @@ class AutoAgentUsageDetailsFragment : AutoSettingsFrameFragment() {
 
     /** Render the provided [historyPreferenceDataList] into the [preferenceScreen] UI. */
     private fun renderHistoryPreferences(
-        historyPreferenceDataList: List<AgentTimelineItem>,
+        historyPreferenceDataList: List<InteractorTimelineItem>,
         preferenceScreen: PreferenceScreen,
     ) {
         historyPreferenceDataList.forEach {
-            preferenceScreen.addPreference(createAgentHistoryPreference(it))
+            preferenceScreen.addPreference(createInteractorHistoryPreference(it))
         }
     }
 }

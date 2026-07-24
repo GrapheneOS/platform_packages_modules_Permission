@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class AgentListViewModel(
+class InteractorListViewModel(
     application: Application,
     private val appInteractionRepository: AppInteractionRepository,
     scope: CoroutineScope? = null,
@@ -42,8 +42,8 @@ class AgentListViewModel(
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
-    private val _uiStateFlow = MutableStateFlow<Stateful<AgentListUiState>>(Stateful.Loading())
-    val uiStateFlow: StateFlow<Stateful<AgentListUiState>> = _uiStateFlow
+    private val _uiStateFlow = MutableStateFlow<Stateful<InteractorListUiState>>(Stateful.Loading())
+    val uiStateFlow: StateFlow<Stateful<InteractorListUiState>> = _uiStateFlow
 
     init {
         packageChangeListener.register()
@@ -57,8 +57,8 @@ class AgentListViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val agentPackageNames = appInteractionRepository.getAgentPackageNames()
-                _uiStateFlow.value = Stateful.Success(AgentListUiState(agentPackageNames))
+                val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
+                _uiStateFlow.value = Stateful.Success(InteractorListUiState(interactorPackageNames))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -66,13 +66,14 @@ class AgentListViewModel(
     }
 }
 
-data class AgentListUiState(val agentPackageNames: List<String> = emptyList())
+data class InteractorListUiState(val interactorPackageNames: List<String> = emptyList())
 
-/** Factory for [AgentListViewModel]. */
-class AgentListViewModelFactory(private val application: Application) : ViewModelProvider.Factory {
+/** Factory for [InteractorListViewModel]. */
+class InteractorListViewModelFactory(private val application: Application) :
+    ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        return AgentListViewModel(application, appInteractionRepository) as T
+        return InteractorListViewModel(application, appInteractionRepository) as T
     }
 }

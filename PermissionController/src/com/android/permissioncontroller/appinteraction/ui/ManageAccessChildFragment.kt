@@ -41,7 +41,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Child fragment for modifying agent access of target apps.
+ * Child fragment for modifying interactor access of target apps.
  *
  * <p>
  * Must be added as a child fragment and its parent fragment must be a {@link
@@ -51,7 +51,7 @@ import kotlinx.coroutines.launch
  */
 class ManageAccessChildFragment<PF> : Fragment()
     where PF : PreferenceFragmentCompat, PF : ManageAccessChildFragment.Parent {
-    private lateinit var agentPackageName: String
+    private lateinit var interactorPackageName: String
     private lateinit var targetPackageName: String
 
     private lateinit var introPreference: Preference
@@ -66,13 +66,14 @@ class ManageAccessChildFragment<PF> : Fragment()
         super.onCreate(savedInstanceState)
 
         val arguments = arguments!!
-        agentPackageName = arguments.getString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME)!!
+        interactorPackageName =
+            arguments.getString(ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME)!!
         targetPackageName = arguments.getString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME)!!
 
         val factory =
             ManageAccessViewModelFactory(
                 requireActivity().application,
-                agentPackageName,
+                interactorPackageName,
                 targetPackageName,
             )
         viewModel = ViewModelProvider(this, factory).get(ManageAccessViewModel::class.java)
@@ -109,9 +110,9 @@ class ManageAccessChildFragment<PF> : Fragment()
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
-                                val agentPackageInfo =
+                                val interactorPackageInfo =
                                     getAppFunctionPackageInfoUseCase(
-                                        uiState.value.agentPackageName,
+                                        uiState.value.interactorPackageName,
                                         requireActivity(),
                                         Process.myUserHandle(),
                                     )!!
@@ -123,7 +124,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                                     )!!
                                 Stateful.Success(
                                     ManageAccessRichUiState(
-                                        agentPackageInfo,
+                                        interactorPackageInfo,
                                         targetPackageInfo,
                                         uiState.value.accessGranted,
                                     )
@@ -146,7 +147,7 @@ class ManageAccessChildFragment<PF> : Fragment()
             is Stateful.Success -> {
                 val preferenceFragment = requirePreferenceFragment()
 
-                val agentLabel = uiState.value.agentPackageInfo.label
+                val interactorLabel = uiState.value.interactorPackageInfo.label
                 val targetLabel = uiState.value.targetPackageInfo.label
 
                 val title = getString(R.string.app_interaction_manage_access_title, targetLabel)
@@ -155,7 +156,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                 val groupTitle =
                     getString(
                         R.string.app_interaction_manage_access_radiobutton_group_title,
-                        agentLabel,
+                        interactorLabel,
                         targetLabel,
                     )
 
@@ -181,7 +182,7 @@ class ManageAccessChildFragment<PF> : Fragment()
 
     /** The data class for UI state of ManageAccess screen that includes drawables and labels. */
     data class ManageAccessRichUiState(
-        val agentPackageInfo: AppInteractionPackageInfo,
+        val interactorPackageInfo: AppInteractionPackageInfo,
         val targetPackageInfo: AppInteractionPackageInfo,
         val accessGranted: Boolean,
     )
@@ -213,17 +214,20 @@ class ManageAccessChildFragment<PF> : Fragment()
         /**
          * Create a new instance of ManageAccessChildFragment
          *
-         * @param agentPackageName agent package to modify access for
+         * @param interactorPackageName interactor package to modify access for
          * @param targetPackageName target package to modify access for
          * @return a new instance of ManageAccessChildFragment
          */
         fun newInstance(
-            agentPackageName: String,
+            interactorPackageName: String,
             targetPackageName: String,
         ): ManageAccessChildFragment<*> {
             val arguments =
                 Bundle().apply {
-                    putString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME, agentPackageName)
+                    putString(
+                        ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME,
+                        interactorPackageName,
+                    )
                     putString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME, targetPackageName)
                 }
             return ManageAccessChildFragment<Nothing>().apply { setArguments(arguments) }

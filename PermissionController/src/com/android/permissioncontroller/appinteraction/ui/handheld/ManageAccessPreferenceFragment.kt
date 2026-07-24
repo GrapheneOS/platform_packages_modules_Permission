@@ -22,20 +22,21 @@ import com.android.permissioncontroller.appinteraction.ui.ManageAccessChildFragm
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 
 /**
- * Handheld preference fragment for the management of app interaction agent access of targets.
+ * Handheld preference fragment for the management of app interaction interactor access of targets.
  *
  * Must be added as a child fragment and its parent fragment must implement [Parent].
  */
 class ManageAccessPreferenceFragment :
     SettingsBasePreferenceFragment(), ManageAccessChildFragment.Parent {
-    private lateinit var agentPackageName: String
+    private lateinit var interactorPackageName: String
     private lateinit var targetPackageName: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val arguments = arguments!!
-        agentPackageName = arguments.getString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME)!!
+        interactorPackageName =
+            arguments.getString(ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME)!!
         targetPackageName = arguments.getString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME)!!
     }
 
@@ -44,7 +45,7 @@ class ManageAccessPreferenceFragment :
 
         if (savedInstanceState == null) {
             val fragment =
-                ManageAccessChildFragment.newInstance(agentPackageName, targetPackageName)
+                ManageAccessChildFragment.newInstance(interactorPackageName, targetPackageName)
             childFragmentManager.beginTransaction().add(fragment, null).commit()
         }
     }
@@ -85,18 +86,21 @@ class ManageAccessPreferenceFragment :
         /**
          * Create a new instance of this fragment.
          *
-         * @param agentPackageName agent package to modify access for
+         * @param interactorPackageName interactor package to modify access for
          * @param targetPackageName target package to modify access for
          * @return a new instance of this fragment
          */
         @JvmStatic
         fun newInstance(
-            agentPackageName: String,
+            interactorPackageName: String,
             targetPackageName: String,
         ): ManageAccessPreferenceFragment {
             val arguments =
                 Bundle().apply {
-                    putString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME, agentPackageName)
+                    putString(
+                        ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME,
+                        interactorPackageName,
+                    )
                     putString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME, targetPackageName)
                 }
             return ManageAccessPreferenceFragment().apply { setArguments(arguments) }

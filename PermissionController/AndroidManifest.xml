@@ -400,7 +400,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorUsageDetailsActivity"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches"
             android:exported="false"
             android:enabled="@bool/is_at_least_v37" />
@@ -592,7 +592,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentListActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorListActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
             android:label="@string/app_interaction_agent_list_title"
@@ -603,7 +603,7 @@
             </intent-filter>
         </activity>
 
-        <activity android:name="com.android.permissioncontroller.appinteraction.ui.AgentAccessActivity"
+        <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
             android:label="@string/app_interaction_agent_access_title"

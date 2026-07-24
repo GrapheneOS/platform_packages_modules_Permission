@@ -36,10 +36,10 @@ import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetInteractorUsageUseCase
 import com.android.permissioncontroller.appops.data.model.v31.PackageAppOpUsageModel
 import com.android.permissioncontroller.appops.data.model.v31.PackageAppOpUsageModel.AppOpUsageModel
 import com.android.permissioncontroller.flags.Flags
@@ -274,7 +274,7 @@ class PermissionUsageViewModelTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun verifyAgentUsagesAreShownForPast24Hours() = runTest {
+    fun verifyInteractorUsagesAreShownForPast24Hours() = runTest {
         assumeFalse(isTv() || isWatch())
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
@@ -284,43 +284,44 @@ class PermissionUsageViewModelTest {
         val accessHistory =
             listOf(
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_3,
                     accessTime = now - TimeUnit.DAYS.toMillis(3),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_2,
+                    interactorPackageName = INTERACTOR_NAME_2,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(3),
                 ),
             )
-        val agents = listOf(AGENT_NAME_1, AGENT_NAME_2)
+        val interactors = listOf(INTERACTOR_NAME_1, INTERACTOR_NAME_2)
         val permissionUsageUseCase = getPermissionGroupUsageUseCase()
         val appFunctionPackageInfoUseCase = getAppFunctionPackageInfoUseCase()
-        val appFunctionAgentUsageUseCase = getAppFunctionAgentUsageUseCase(accessHistory, agents)
+        val appFunctionInteractorUsageUseCase =
+            getAppFunctionInteractorUsageUseCase(accessHistory, interactors)
         val permissionUsageViewModel =
             getViewModel(
                 permissionUsageUseCase = permissionUsageUseCase,
-                appFunctionAgentUsageUseCase = appFunctionAgentUsageUseCase,
+                appFunctionInteractorUsageUseCase = appFunctionInteractorUsageUseCase,
                 appFunctionPackageInfoUseCase = appFunctionPackageInfoUseCase,
                 savedStateHandle = SavedStateHandle(mapOf("show7Days" to false)),
             )
-        val agentUsages = getPermissionUsageUiState(permissionUsageViewModel).agentUsages
-        assertThat(agentUsages).hasSize(2)
-        assertThat(agentUsages[0].agentPackageName).isEqualTo(AGENT_NAME_1)
-        assertThat(agentUsages[0].accessCount24Hours).isEqualTo(2)
-        assertThat(agentUsages[1].agentPackageName).isEqualTo(AGENT_NAME_2)
-        assertThat(agentUsages[1].accessCount24Hours).isEqualTo(1)
+        val interactorUsages = getPermissionUsageUiState(permissionUsageViewModel).interactorUsages
+        assertThat(interactorUsages).hasSize(2)
+        assertThat(interactorUsages[0].interactorPackageName).isEqualTo(INTERACTOR_NAME_1)
+        assertThat(interactorUsages[0].accessCount24Hours).isEqualTo(2)
+        assertThat(interactorUsages[1].interactorPackageName).isEqualTo(INTERACTOR_NAME_2)
+        assertThat(interactorUsages[1].accessCount24Hours).isEqualTo(1)
     }
 
     @Test
@@ -328,7 +329,7 @@ class PermissionUsageViewModelTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun verifyAgentUsagesAreShownForPast7Days() = runTest {
+    fun verifyInteractorUsagesAreShownForPast7Days() = runTest {
         assumeFalse(isTv() || isWatch())
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
@@ -338,41 +339,42 @@ class PermissionUsageViewModelTest {
         val accessHistory =
             listOf(
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.DAYS.toMillis(3),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_3,
                     accessTime = now - TimeUnit.DAYS.toMillis(10),
                 ),
             )
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val permissionUsageUseCase = getPermissionGroupUsageUseCase()
         val appFunctionPackageInfoUseCase = getAppFunctionPackageInfoUseCase()
-        val appFunctionAgentUsageUseCase = getAppFunctionAgentUsageUseCase(accessHistory, agents)
+        val appFunctionInteractorUsageUseCase =
+            getAppFunctionInteractorUsageUseCase(accessHistory, interactors)
         val permissionUsageViewModel =
             getViewModel(
                 permissionUsageUseCase = permissionUsageUseCase,
-                appFunctionAgentUsageUseCase = appFunctionAgentUsageUseCase,
+                appFunctionInteractorUsageUseCase = appFunctionInteractorUsageUseCase,
                 appFunctionPackageInfoUseCase = appFunctionPackageInfoUseCase,
                 savedStateHandle = SavedStateHandle(mapOf("show7Days" to true)),
             )
-        val agentUsages = getPermissionUsageUiState(permissionUsageViewModel).agentUsages
-        assertThat(agentUsages).hasSize(1)
-        assertThat(agentUsages[0].accessCount7Days).isEqualTo(2)
+        val interactorUsages = getPermissionUsageUiState(permissionUsageViewModel).interactorUsages
+        assertThat(interactorUsages).hasSize(1)
+        assertThat(interactorUsages[0].accessCount7Days).isEqualTo(2)
     }
 
     @Test
     @SdkSuppress(maxSdkVersion = Build.VERSION_CODES.BAKLAVA)
     @RequiresFlagsDisabled(Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED)
-    fun verifyNoAgentUsagesBelowC() = runTest {
+    fun verifyNoInteractorUsagesBelowC() = runTest {
         assumeFalse(isTv() || isWatch())
         assumeTrue(
             "Skipping: skip test if feature is enabled and on automotive",
@@ -382,30 +384,32 @@ class PermissionUsageViewModelTest {
         val accessHistory =
             listOf(
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 )
             )
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val permissionUsageUseCase = getPermissionGroupUsageUseCase()
         val appFunctionPackageInfoUseCase = getAppFunctionPackageInfoUseCase()
-        val appFunctionAgentUsageUseCase = getAppFunctionAgentUsageUseCase(accessHistory, agents)
+        val appFunctionInteractorUsageUseCase =
+            getAppFunctionInteractorUsageUseCase(accessHistory, interactors)
         val permissionUsageViewModel =
             getViewModel(
                 permissionUsageUseCase = permissionUsageUseCase,
-                appFunctionAgentUsageUseCase = appFunctionAgentUsageUseCase,
+                appFunctionInteractorUsageUseCase = appFunctionInteractorUsageUseCase,
                 appFunctionPackageInfoUseCase = appFunctionPackageInfoUseCase,
                 savedStateHandle = SavedStateHandle(mapOf("show7Days" to false)),
             )
-        val agentUsages = getPermissionUsageUiState(permissionUsageViewModel).agentUsages
-        // We should be using NoOpAgentUsageUseCase. Hence no agent usages should be returned.
-        assertThat(agentUsages).hasSize(0)
+        val interactorUsages = getPermissionUsageUiState(permissionUsageViewModel).interactorUsages
+        // We should be using NoOpAgentUsageUseCase. Hence no interactor usages should be returned.
+        assertThat(interactorUsages).hasSize(0)
     }
 
     private fun TestScope.getViewModel(
         permissionUsageUseCase: GetPermissionGroupUsageUseCase = getPermissionGroupUsageUseCase(),
-        appFunctionAgentUsageUseCase: GetAgentUsageUseCase = getAppFunctionAgentUsageUseCase(),
+        appFunctionInteractorUsageUseCase: GetInteractorUsageUseCase =
+            getAppFunctionInteractorUsageUseCase(),
         appFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase =
             getAppFunctionPackageInfoUseCase(),
         savedStateHandle: SavedStateHandle = SavedStateHandle(emptyMap()),
@@ -414,7 +418,7 @@ class PermissionUsageViewModelTest {
             application,
             permissionRepository,
             permissionUsageUseCase,
-            appFunctionAgentUsageUseCase,
+            appFunctionInteractorUsageUseCase,
             appFunctionPackageInfoUseCase,
             backgroundScope,
             StandardTestDispatcher(testScheduler),
@@ -430,10 +434,10 @@ class PermissionUsageViewModelTest {
     }
 
     private fun createAccessHistory(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         accessTime: Long,
-    ) = AccessHistory(agentPackageName, targetPackageName, null, null, null, accessTime)
+    ) = AccessHistory(interactorPackageName, targetPackageName, null, null, null, accessTime)
 
     private fun getPermissionGroupUsageUseCase(
         packageAppOpsUsages: List<PackageAppOpUsageModel> = emptyList()
@@ -451,13 +455,13 @@ class PermissionUsageViewModelTest {
         )
     }
 
-    private fun getAppFunctionAgentUsageUseCase(
+    private fun getAppFunctionInteractorUsageUseCase(
         accessHistory: List<AccessHistory> = emptyList(),
-        agents: List<String> = emptyList(),
-    ): GetAgentUsageUseCase {
+        interactors: List<String> = emptyList(),
+    ): GetInteractorUsageUseCase {
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        return GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        return GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
     }
 
     private fun getAppFunctionPackageInfoUseCase(): GetAppInteractionPackageInfoUseCase {
@@ -490,8 +494,8 @@ class PermissionUsageViewModelTest {
         private val RECORD_AUDIO_PERMISSION = android.Manifest.permission.RECORD_AUDIO
         private val CAMERA_PERMISSION_GROUP = android.Manifest.permission_group.CAMERA
         private val MICROPHONE_PERMISSION_GROUP = android.Manifest.permission_group.MICROPHONE
-        const val AGENT_NAME_1 = "agent1"
-        const val AGENT_NAME_2 = "agent2"
+        const val INTERACTOR_NAME_1 = "interactor1"
+        const val INTERACTOR_NAME_2 = "interactor2"
         const val TARGET_NAME_1 = "target1"
         const val TARGET_NAME_2 = "target2"
         const val TARGET_NAME_3 = "target3"

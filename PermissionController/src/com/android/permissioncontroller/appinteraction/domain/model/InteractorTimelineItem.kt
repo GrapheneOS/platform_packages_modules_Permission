@@ -19,19 +19,19 @@ package com.android.permissioncontroller.appinteraction.domain.model
 import android.os.UserHandle
 
 /**
- * Data class for the agent access entries on the agent timeline dashboard
+ * Data class for the interactor access entries on the interactor timeline dashboard
  *
- * @param agentUid The UID of the agent app
- * @param agentPackageName The package name of the agent app
+ * @param interactorUid The UID of the interactor app
+ * @param interactorPackageName The package name of the interactor app
  * @param targetPackageName The package name of the target app
- * @param user The UserHandle for the agent timeline
+ * @param user The UserHandle for the interactor timeline
  * @param lastAccessTime The timestamp (in milliseconds) when the app interaction was accessed
  * @param interactionUri A URI linking to the original interaction context
  * @param isDeviceAssistanceAccess Whether the target app is a device assistance
  */
-data class AgentTimelineItem(
-    val agentUid: Int,
-    val agentPackageName: String,
+data class InteractorTimelineItem(
+    val interactorUid: Int,
+    val interactorPackageName: String,
     val targetPackageName: String,
     val user: UserHandle,
     val lastAccessTime: Long,

@@ -20,7 +20,7 @@ import android.os.Bundle
 import androidx.preference.PreferenceFragmentCompat
 import com.android.permissioncontroller.common.ui.handheld.SettingsFragment
 
-/** Fragment for the app interaction agent list. */
+/** Fragment for the app interaction interactor list. */
 class TargetAccessFragment : SettingsFragment(), TargetAccessPreferenceFragment.Parent {
     private lateinit var targetPackageName: String
 

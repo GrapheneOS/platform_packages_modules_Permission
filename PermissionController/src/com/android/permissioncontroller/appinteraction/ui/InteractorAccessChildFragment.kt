@@ -36,8 +36,8 @@ import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentAccessViewModel
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentAccessViewModelFactory
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModelFactory
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import kotlinx.coroutines.Dispatchers
@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Child fragment for modifying agent access of target apps.
+ * Child fragment for modifying interactor access of target apps.
  *
  * <p>
  * Must be added as a child fragment and its parent fragment must be a {@link
@@ -54,21 +54,22 @@ import kotlinx.coroutines.launch
  *
  * @param <PF> type of the parent fragment
  */
-class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickListener
-    where PF : PreferenceFragmentCompat, PF : AgentAccessChildFragment.Parent {
-    private lateinit var agentPackageName: String
+class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickListener
+    where PF : PreferenceFragmentCompat, PF : InteractorAccessChildFragment.Parent {
+    private lateinit var interactorPackageName: String
 
-    private lateinit var viewModel: AgentAccessViewModel
+    private lateinit var viewModel: InteractorAccessViewModel
     private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
     private lateinit var targetListComparator: Comparator<AppInteractionPackageInfo>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        agentPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
+        interactorPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
 
-        val factory = AgentAccessViewModelFactory(requireActivity().application, agentPackageName)
-        viewModel = ViewModelProvider(this, factory).get(AgentAccessViewModel::class.java)
+        val factory =
+            InteractorAccessViewModelFactory(requireActivity().application, interactorPackageName)
+        viewModel = ViewModelProvider(this, factory).get(InteractorAccessViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
         getAppFunctionPackageInfoUseCase =
@@ -89,9 +90,9 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
-                                val agentPackageInfo =
+                                val interactorPackageInfo =
                                     getAppFunctionPackageInfoUseCase(
-                                        uiState.value.agentPackageName,
+                                        uiState.value.interactorPackageName,
                                         requireContext(),
                                         Process.myUserHandle(),
                                     )!!
@@ -116,8 +117,8 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
                                         }
                                         .sortedWith(targetListComparator)
                                 Stateful.Success(
-                                    AgentAccessRichUiState(
-                                        agentPackageInfo,
+                                    InteractorAccessRichUiState(
+                                        interactorPackageInfo,
                                         allowedTargets,
                                         notAllowedTargets,
                                     )
@@ -131,7 +132,7 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
         }
     }
 
-    private fun onUiStateChanged(uiState: Stateful<AgentAccessRichUiState>) {
+    private fun onUiStateChanged(uiState: Stateful<InteractorAccessRichUiState>) {
         if (uiState is Stateful.Loading) {
             // do nothing
             return
@@ -164,12 +165,12 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
             clearPreferences(preferenceScreen, oldPreferences)
         }
 
-        val agentLabel = uiState.value?.agent?.label ?: agentPackageName
-        val agentIcon = uiState.value?.agent?.icon
+        val interactorLabel = uiState.value?.interactor?.label ?: interactorPackageName
+        val interactorIcon = uiState.value?.interactor?.icon
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
 
-        addHeaderPreference(preferenceScreen, agentLabel, agentIcon, oldPreferences)
+        addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
         addAllowedTargetsPreferenceCategory(
             oldAllowedTargetPreferenceCategory,
             preferenceScreen,
@@ -214,8 +215,8 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
 
     private fun addHeaderPreference(
         preferenceGroup: PreferenceGroup,
-        agentLabel: String,
-        agentIcon: Drawable?,
+        interactorLabel: String,
+        interactorIcon: Drawable?,
         oldPreferences: Map<String, Preference>,
     ) {
         val preference =
@@ -226,8 +227,8 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
                 }
         // Old preference might need to be updated
         preference.apply {
-            icon = agentIcon
-            title = agentLabel
+            icon = interactorIcon
+            title = interactorLabel
         }
         preferenceGroup.addPreference(preference)
     }
@@ -313,7 +314,7 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
                 oldPreferences[targetPackageName]
                     ?: preferenceFragment.createPreference().apply {
                         key = targetPackageName
-                        onPreferenceClickListener = this@AgentAccessChildFragment
+                        onPreferenceClickListener = this@InteractorAccessChildFragment
                     }
             // Ensure current ux state reflects the data state
             preference.apply {
@@ -327,7 +328,11 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
     override fun onPreferenceClick(preference: Preference): Boolean {
         val targetPackageName = preference.key
         val intent =
-            ManageAccessActivity.createIntent(requireContext(), agentPackageName, targetPackageName)
+            ManageAccessActivity.createIntent(
+                requireContext(),
+                interactorPackageName,
+                targetPackageName,
+            )
         startActivity(intent)
         return true
     }
@@ -336,8 +341,8 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
     private fun requirePreferenceFragment(): PF = requireParentFragment() as PF
 
     /** The data class for UI state of ManageAccess screen that includes drawables and labels. */
-    data class AgentAccessRichUiState(
-        val agent: AppInteractionPackageInfo,
+    data class InteractorAccessRichUiState(
+        val interactor: AppInteractionPackageInfo,
         val allowedTargets: List<AppInteractionPackageInfo> = emptyList(),
         val notAllowedTargets: List<AppInteractionPackageInfo> = emptyList(),
     )
@@ -358,28 +363,28 @@ class AgentAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceClickLis
     }
 
     companion object {
-        private val LOG_TAG = AgentAccessChildFragment::class.java.simpleName
+        private val LOG_TAG = InteractorAccessChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
-            AgentAccessChildFragment::class.java.name + ".preference.INTRO"
+            InteractorAccessChildFragment::class.java.name + ".preference.INTRO"
         private val PREFERENCE_KEY_ALLOWED_CATEGORY =
-            AgentAccessChildFragment::class.java.name + ".preference.ALLOWED_CATEGORY"
+            InteractorAccessChildFragment::class.java.name + ".preference.ALLOWED_CATEGORY"
         private val PREFERENCE_KEY_NOT_ALLOWED_CATEGORY =
-            AgentAccessChildFragment::class.java.name + ".preference.NOT_ALLOWED_CATEGORY"
+            InteractorAccessChildFragment::class.java.name + ".preference.NOT_ALLOWED_CATEGORY"
         private val PREFERENCE_KEY_ZERO_STATE_ALLOWED =
-            AgentAccessChildFragment::class.java.name + ".preference.ZERO_STATE_ALLOWED"
+            InteractorAccessChildFragment::class.java.name + ".preference.ZERO_STATE_ALLOWED"
         private val PREFERENCE_KEY_ZERO_STATE_NOT_ALLOWED =
-            AgentAccessChildFragment::class.java.name + ".preference.ZERO_STATE_NOT_ALLOWED"
+            InteractorAccessChildFragment::class.java.name + ".preference.ZERO_STATE_NOT_ALLOWED"
 
         /**
-         * Create a new instance of AgentAccessChildFragment
+         * Create a new instance of InteractorAccessChildFragment
          *
-         * @param agentPackageName agent package to modify access for
-         * @return a new instance of AgentAccessChildFragment
+         * @param interactorPackageName interactor package to modify access for
+         * @return a new instance of InteractorAccessChildFragment
          */
-        fun newInstance(agentPackageName: String): AgentAccessChildFragment<*> {
+        fun newInstance(interactorPackageName: String): InteractorAccessChildFragment<*> {
             val arguments =
-                Bundle().apply { putString(Intent.EXTRA_PACKAGE_NAME, agentPackageName) }
-            return AgentAccessChildFragment<Nothing>().apply { setArguments(arguments) }
+                Bundle().apply { putString(Intent.EXTRA_PACKAGE_NAME, interactorPackageName) }
+            return InteractorAccessChildFragment<Nothing>().apply { setArguments(arguments) }
         }
     }
 }

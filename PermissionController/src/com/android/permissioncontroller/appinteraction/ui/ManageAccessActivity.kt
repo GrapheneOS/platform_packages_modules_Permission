@@ -39,12 +39,12 @@ class ManageAccessActivity : SettingsActivity() {
             return
         }
 
-        val agentPackageName = intent.getStringExtra(EXTRA_AGENT_PACKAGE_NAME)
+        val interactorPackageName = intent.getStringExtra(EXTRA_INTERACTOR_PACKAGE_NAME)
         if (
-            agentPackageName.isNullOrEmpty() ||
-                !AppInteractionUtil.isValidAgent(agentPackageName, this)
+            interactorPackageName.isNullOrEmpty() ||
+                !AppInteractionUtil.isValidInteractor(interactorPackageName, this)
         ) {
-            Log.e(LOG_TAG, "Unknown/Invalid package: $agentPackageName")
+            Log.e(LOG_TAG, "Unknown/Invalid package: $interactorPackageName")
             finish()
             return
         }
@@ -60,15 +60,16 @@ class ManageAccessActivity : SettingsActivity() {
         }
 
         if (savedInstanceState == null) {
-            val fragment = ManageAccessFragment.newInstance(agentPackageName, targetPackageName)
+            val fragment =
+                ManageAccessFragment.newInstance(interactorPackageName, targetPackageName)
             supportFragmentManager.beginTransaction().add(R.id.content, fragment).commit()
         }
     }
 
     companion object {
         private val LOG_TAG = ManageAccessActivity::class.java.simpleName
-        const val EXTRA_AGENT_PACKAGE_NAME =
-            "com.android.permissioncontroller.extra.AGENT_PACKAGE_NAME"
+        const val EXTRA_INTERACTOR_PACKAGE_NAME =
+            "com.android.permissioncontroller.extra.INTERACTOR_PACKAGE_NAME"
         const val EXTRA_TARGET_PACKAGE_NAME =
             "com.android.permissioncontroller.extra.TARGET_PACKAGE_NAME"
 
@@ -76,13 +77,18 @@ class ManageAccessActivity : SettingsActivity() {
          * Create an intent for starting this activity.
          *
          * @param context the context to create the intent
-         * @param agentPackageName the agent package whose access will be managed by the activity
+         * @param interactorPackageName the interactor package whose access will be managed by the
+         *   activity
          * @param targetPackageName the target package whose access will be managed by the activity
          * @return an intent to start this activity
          */
-        fun createIntent(context: Context, agentPackageName: String, targetPackageName: String) =
+        fun createIntent(
+            context: Context,
+            interactorPackageName: String,
+            targetPackageName: String,
+        ) =
             Intent(context, ManageAccessActivity::class.java)
-                .putExtra(EXTRA_AGENT_PACKAGE_NAME, agentPackageName)
+                .putExtra(EXTRA_INTERACTOR_PACKAGE_NAME, interactorPackageName)
                 .putExtra(EXTRA_TARGET_PACKAGE_NAME, targetPackageName)
     }
 }

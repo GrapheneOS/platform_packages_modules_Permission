@@ -32,7 +32,7 @@ import com.android.permissioncontroller.PermissionControllerStatsLog
 import com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_USAGE_FRAGMENT_INTERACTION
 import com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_USAGE_FRAGMENT_INTERACTION__ACTION__SHOW_SYSTEM_CLICKED
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity
+import com.android.permissioncontroller.appinteraction.ui.InteractorUsageDetailsActivity
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment
 import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permission.ui.model.v31.PermissionUsageControlPreferenceUtils
@@ -164,7 +164,7 @@ class AutoPermissionUsageFragment : AutoSettingsFrameFragment() {
         preferenceScreen.addPreference(permissionsCategory)
 
         val shouldCollapse = !isExpanded && sortedEntries.size > COLLAPSED_ITEM_COUNT
-        if (agentActivityUiEnabled() && shouldCollapse) {
+        if (interactorActivityUiEnabled() && shouldCollapse) {
             for (i in 0 until COLLAPSED_ITEM_COUNT) {
                 addPermissionPreference(sortedEntries[i], permissionsCategory)
             }
@@ -175,22 +175,25 @@ class AutoPermissionUsageFragment : AutoSettingsFrameFragment() {
             }
         }
 
-        if (agentActivityUiEnabled() && successData.agentUsages.isNotEmpty()) {
-            val agentsCategory = PreferenceCategory(requireContext())
-            agentsCategory.title = getString(R.string.permission_usage_agent_activity_title)
-            preferenceScreen.addPreference(agentsCategory)
+        if (interactorActivityUiEnabled() && successData.interactorUsages.isNotEmpty()) {
+            val interactorsCategory = PreferenceCategory(requireContext())
+            interactorsCategory.title = getString(R.string.permission_usage_agent_activity_title)
+            preferenceScreen.addPreference(interactorsCategory)
 
-            val sortedAgents =
-                successData.agentUsages.sortedBy {
-                    mViewModel.getAppFunctionAgentLabel(requireContext(), it.agentPackageName)
+            val sortedInteractors =
+                successData.interactorUsages.sortedBy {
+                    mViewModel.getAppFunctionInteractorLabel(
+                        requireContext(),
+                        it.interactorPackageName,
+                    )
                 }
 
-            for (entry in sortedAgents) {
-                addAgentPreference(
-                    entry.agentPackageName,
+            for (entry in sortedInteractors) {
+                addInteractorPreference(
+                    entry.interactorPackageName,
                     entry.userHandle,
                     entry.accessCount24Hours,
-                    agentsCategory,
+                    interactorsCategory,
                 )
             }
         }
@@ -219,46 +222,44 @@ class AutoPermissionUsageFragment : AutoSettingsFrameFragment() {
         val expandPreference = CarUiPreference(requireContext())
         expandPreference.title = getString(R.string.perm_usage_adv_info_title)
         expandPreference.setIcon(R.drawable.ic_expand_more)
-        expandPreference.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                isExpanded = true
-                mViewModel.permissionUsagesUiLiveData.value?.let { updateAllUI(it) }
-                true
-            }
+        expandPreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
+            isExpanded = true
+            mViewModel.permissionUsagesUiLiveData.value?.let { updateAllUI(it) }
+            true
+        }
         category.addPreference(expandPreference)
     }
 
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
-    private fun addAgentPreference(
+    private fun addInteractorPreference(
         packageName: String,
         user: UserHandle,
         accessCount: Int,
         category: PreferenceCategory,
     ) {
-        val agentUsagePreference = CarUiPreference(requireContext())
-        agentUsagePreference.icon =
+        val interactorUsagePreference = CarUiPreference(requireContext())
+        interactorUsagePreference.icon =
             KotlinUtils.getBadgedPackageIcon(requireActivity().application, packageName, user)
-        agentUsagePreference.title =
-            mViewModel.getAppFunctionAgentLabel(requireContext(), packageName)
-        agentUsagePreference.summary =
+        interactorUsagePreference.title =
+            mViewModel.getAppFunctionInteractorLabel(requireContext(), packageName)
+        interactorUsagePreference.summary =
             StringUtils.getIcuPluralsString(
                 requireContext(),
                 R.string.agent_usage_preference_label,
                 accessCount,
             )
-        agentUsagePreference.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                val intent = Intent(requireContext(), AgentUsageDetailsActivity::class.java)
-                intent.putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
-                intent.putExtra(Intent.EXTRA_USER, user)
-                requireContext().startActivity(intent)
-                true
-            }
-        category.addPreference(agentUsagePreference)
+        interactorUsagePreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
+            val intent = Intent(requireContext(), InteractorUsageDetailsActivity::class.java)
+            intent.putExtra(Intent.EXTRA_PACKAGE_NAME, packageName)
+            intent.putExtra(Intent.EXTRA_USER, user)
+            requireContext().startActivity(intent)
+            true
+        }
+        category.addPreference(interactorUsagePreference)
     }
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.CINNAMON_BUN)
-    private fun agentActivityUiEnabled(): Boolean {
+    private fun interactorActivityUiEnabled(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN &&
             Flags.automotivePrivacyDashboardAgentActivityEnabled() &&
             android.app.appfunctions.flags.Flags.enableAppInteractionApi()
