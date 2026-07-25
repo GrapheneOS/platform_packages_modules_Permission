@@ -1661,6 +1661,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_MANAGED_SUBSCRIPTIONS"
                 featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DATA_LEAK_PREVENTION"
+                featureFlag="android.app.dataleakprevention.flags.Flags.enableDataLeakPrevention" />
         </permissions>
     </role>
 

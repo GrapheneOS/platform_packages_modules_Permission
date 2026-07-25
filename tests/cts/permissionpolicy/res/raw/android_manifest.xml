@@ -3963,6 +3963,14 @@
                 android:protectionLevel="signature|role"
                 android:permissionFlags="allowedInPrivateComputeCore" />
 
+    <!-- Allows an application to manage the data leak prevention policy.
+        <p>Protection level: internal|role
+        @FlaggedApi(android.app.dataleakprevention.flags.Flags.FLAG_ENABLE_DATA_LEAK_PREVENTION)
+    -->
+    <permission android:name="android.permission.MANAGE_DEVICE_POLICY_DATA_LEAK_PREVENTION"
+        android:protectionLevel="internal|role"
+        android:featureFlag="android.app.dataleakprevention.flags.enable_data_leak_prevention" />
+
     <!-- @SystemApi @hide Allows an application to exempt apps from platform restrictions.-->
     <permission android:name="android.permission.MANAGE_DEVICE_POLICY_APP_EXEMPTIONS"
                 android:protectionLevel="internal|role" />

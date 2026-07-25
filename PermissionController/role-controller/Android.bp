@@ -33,6 +33,7 @@ java_library {
     static_libs: [
         "android.app.appfunctions.exported-flags-aconfig-java",
         "android.app.contentsafety-aconfig-java-export",
+        "android.app.dataleakprevention.flags-aconfig-java-export",
         "android.app.flags-aconfig-java-export",
         "android.app.supervision.flags-aconfig-java-export",
         "android.companion.flags-aconfig-java-export",
