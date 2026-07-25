@@ -16,10 +16,21 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
+filegroup {
+    name: "CtsAppThatRequestsPermissionsPcc-srcs",
+    srcs: [
+        "src/**/*.kt",
+    ],
+}
+
 android_test_helper_app {
     name: "CtsAppThatRequestsPermissionsWithPccOnlyFlag",
     defaults: ["cts_defaults"],
     sdk_version: "current",
+    srcs: [":CtsAppThatRequestsPermissionsPcc-srcs"],
+    static_libs: [
+        "kotlin-stdlib",
+    ],
     test_suites: [
         "cts",
         "general-tests",

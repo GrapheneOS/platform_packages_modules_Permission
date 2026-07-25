@@ -20,6 +20,10 @@ android_test_helper_app {
     name: "CtsAppThatRequestsPermissionsWithoutPccFlag",
     defaults: ["cts_defaults"],
     sdk_version: "current",
+    srcs: [":CtsAppThatRequestsPermissionsPcc-srcs"],
+    static_libs: [
+        "kotlin-stdlib",
+    ],
     test_suites: [
         "cts",
         "general-tests",
