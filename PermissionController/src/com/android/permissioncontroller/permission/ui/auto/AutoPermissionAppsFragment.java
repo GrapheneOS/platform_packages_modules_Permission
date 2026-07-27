@@ -24,7 +24,7 @@ import static com.android.permissioncontroller.permission.ui.Category.ALLOWED_FO
 import static com.android.permissioncontroller.permission.ui.Category.ASK;
 import static com.android.permissioncontroller.permission.ui.Category.DENIED;
 import static com.android.permissioncontroller.permission.ui.Category.FOOTER;
-import static com.android.permissioncontroller.permission.ui.Category.STORAGE_FOOTER;
+import static com.android.permissioncontroller.permission.ui.Category.SPECIAL_APP_ACCESS_FOOTER;
 import static com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.EXTRA_CALLER_NAME;
 
 import android.Manifest;
@@ -207,8 +207,8 @@ public class AutoPermissionAppsFragment extends AutoSettingsFrameFragment implem
         // Hide allowed foreground label by default, to avoid briefly showing it before updating
         findPreference(ALLOWED_FOREGROUND.getCategoryName()).setVisible(false);
 
-        // Hide storage footer category
-        findPreference(STORAGE_FOOTER.getCategoryName()).setVisible(false);
+        // Hide special app access footer category
+        findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName()).setVisible(false);
 
         findPreference(FOOTER.getCategoryName()).setVisible(false);
 
