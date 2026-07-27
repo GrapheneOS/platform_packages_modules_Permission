@@ -18,6 +18,10 @@ rule android.app.contentsafety.flags.*FeatureFlags* com.android.permission.jarja
 rule android.app.contentsafety.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.contentsafety.flags.FeatureFlags com.android.permission.jarjar.@0
 rule android.app.contentsafety.flags.Flags com.android.permission.jarjar.@0
+rule android.app.dataleakprevention.flags.*FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.dataleakprevention.flags.FeatureFlags* com.android.permission.jarjar.@0
+rule android.app.dataleakprevention.flags.FeatureFlags com.android.permission.jarjar.@0
+rule android.app.dataleakprevention.flags.Flags com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.*FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.FeatureFlags* com.android.permission.jarjar.@0
 rule android.app.privatecompute.flags.FeatureFlags com.android.permission.jarjar.@0
