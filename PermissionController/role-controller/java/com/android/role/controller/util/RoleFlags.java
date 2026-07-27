@@ -16,23 +16,7 @@
 
 package com.android.role.controller.util;
 
-import android.os.Build;
-
-import androidx.annotation.ChecksSdkIntAtLeast;
-
-import com.android.modules.utils.build.SdkLevel;
-
 /** Util class for getting shared feature flag check logic. */
 public final class RoleFlags {
     private RoleFlags() { /* cannot be instantiated */ }
-
-    /**
-     * Returns whether the role managers can manage {@link android.app.role.RoleManager#ROLE_NOTES}
-     * via {@link android.app.role.RoleManager#getDefaultApplication(String)} and
-     * {@link android.app.role.RoleManager#setDefaultApplication(String, String, int,
-     * java.util.concurrent.Executor, java.util.function.Consumer)}.
-     */
-    public static boolean canManageDefaultNotesRolePackage() {
-        return android.permission.flags.Flags.manageDefaultNotesRolePackageEnabled();
-    }
 }
