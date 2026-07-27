@@ -2248,6 +2248,8 @@
                 featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
             <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SAFE_BOOT" />
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_SUPPORT_MESSAGE"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningShortSupportMessage" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_TETHERING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningTetheringSettings" />
