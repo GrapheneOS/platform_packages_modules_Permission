@@ -103,6 +103,7 @@ class SafetyCenterNotificationTest {
 
     @Before
     fun enableNotificationsForTestSourceBeforeTest() {
+        SafetyCenterFlags.waitOnWrite = true
         SafetyCenterFlags.notificationsEnabled = true
         uniqueSafetySourceId = testNameRule.methodName
         setFlagsForImmediateNotifications(uniqueSafetySourceId)
