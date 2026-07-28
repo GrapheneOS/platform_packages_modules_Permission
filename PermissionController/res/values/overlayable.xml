@@ -501,6 +501,9 @@
             <item type="dimen" name="car_preference_icon_size" />
             <item type="dimen" name="car_preference_row_vertical_margin" />
             <item type="dimen" name="car_radius_1" />
+            <item type="dimen" name="car_divider_preference_height" />
+            <item type="dimen" name="car_divider_preference_margin_top" />
+            <item type="dimen" name="car_divider_preference_margin_bottom" />
             <!-- END CAR DIMENS -->
 
             <!-- START CAR COLORS -->
