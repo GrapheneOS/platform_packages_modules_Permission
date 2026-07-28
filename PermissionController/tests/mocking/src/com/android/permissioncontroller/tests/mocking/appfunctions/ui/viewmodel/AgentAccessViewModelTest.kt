@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -125,7 +125,7 @@ class AgentAccessViewModelTest {
             accessFlags
                 .filter { it.key.first == testAgent }
                 .filter {
-                    it.value == ACCESS_FLAG_USER_GRANTED || it.value == ACCESS_FLAG_USER_DENIED
+                    it.value == ACCESS_FLAG_USER_GRANTED || it.value == ACCESS_FLAG_USER_REVOKED
                 }
                 .mapValues { it.value == ACCESS_FLAG_USER_GRANTED }
         val expectedAllowedTargets =
@@ -229,11 +229,11 @@ class AgentAccessViewModelTest {
                 (TEST_AGENT_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
                     ACCESS_FLAG_USER_GRANTED,
                 (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_GRANTED,
-                (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_DENIED,
+                (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_REVOKED,
                 (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME3) to 0, // invalid
                 (TEST_AGENT_PACKAGE_NAME2 to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
                     ACCESS_FLAG_USER_GRANTED,
-                (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_DENIED,
+                (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_REVOKED,
                 (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_GRANTED,
                 (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME3) to 0, // invalid
             )

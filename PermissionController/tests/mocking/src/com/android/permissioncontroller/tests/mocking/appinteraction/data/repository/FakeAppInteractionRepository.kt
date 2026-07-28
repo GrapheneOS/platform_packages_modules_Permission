@@ -16,8 +16,8 @@
 
 package com.android.permissioncontroller.tests.mocking.appinteraction.data.repository
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.app.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
@@ -79,6 +79,6 @@ class FakeAppInteractionRepository(
     }
 
     companion object {
-        private const val FLAG_MASK = ACCESS_FLAG_USER_GRANTED or ACCESS_FLAG_USER_DENIED
+        private const val FLAG_MASK = ACCESS_FLAG_USER_GRANTED or ACCESS_FLAG_USER_REVOKED
     }
 }
