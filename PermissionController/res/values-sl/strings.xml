@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Uporaba podatkov na zaslonu in podatkov aplikacije"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Pomočniku dovolite dostop do podatkov in vsebine iz aplikacije, ki je odprta na zaslonu"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Aplikaciji <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> dovolite dostop do informacij in vsebine iz aplikacije, ki je odprta na zaslonu"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proaktivna pomoč"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Prejemanje osebno prilagojenih predlogov ob pravem času na podlagi vsebine na zaslonu, obvestil in podatkov iz aplikacij"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Prejemanje osebno prilagojenih predlogov ob pravem času iz aplikacije <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> na podlagi vsebine na zaslonu, obvestil in podatkov iz aplikacij"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Dovoli"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ne dovoli"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Želite aplikaciji &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; dovoliti dostop do natančne lokacije, ko jo želite deliti?"</string>

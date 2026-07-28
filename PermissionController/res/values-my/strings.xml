@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"စခရင်နှင့် အက်ပ်ဒေတာ သုံးရန်"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"အထောက်အကူအား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> အား သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုခွင့်ပြုပါ"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"ကြိုတင်ပြင်ဆင် ကူညီမှုစနစ်"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"သင့်စခရင်၏ အကြောင်းအရာ၊ အကြောင်းကြားချက်များနှင့် အက်ပ်များမှ အချက်အလက်များအပေါ် အခြေခံ၍ သင့်တော်သောအချိန်၌ ပုဂ္ဂိုလ်ရေးသီးသန့် အကြံပြုချက်များ ရယူနိုင်သည်"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"သင့်စခရင်၏ အကြောင်းအရာ၊ အကြောင်းကြားချက်များနှင့် အက်ပ်များမှ အချက်အလက်များအပေါ် အခြေခံ၍ သင့်တော်သောအချိန်၌ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> မှ ပုဂ္ဂိုလ်ရေးသီးသန့် အကြံပြုချက်များ ရယူနိုင်သည်"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ခွင့်ပြုရန်"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ခွင့်မပြုပါ"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"နေရာအတိအကျကို မျှဝေရန် သင်ရွေးချယ်သောအခါ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား ၎င်းကို သုံးခွင့်ပြုမလား။"</string>

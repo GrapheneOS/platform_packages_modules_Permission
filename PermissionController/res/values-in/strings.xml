@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gunakan data layar dan aplikasi"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Izinkan asisten mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Izinkan <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> mengakses info dan konten dari aplikasi yang terbuka di layar"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Bantuan Proaktif"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Dapatkan saran yang dipersonalisasi pada saat yang tepat, berdasarkan konten layar, notifikasi, serta info dari aplikasi"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Dapatkan saran yang dipersonalisasi pada saat yang tepat dari <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, berdasarkan konten layar, notifikasi, serta info dari aplikasi Anda"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Izinkan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Jangan izinkan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Izinkan &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; mengakses lokasi presisi saat Anda memilih untuk membagikannya?"</string>

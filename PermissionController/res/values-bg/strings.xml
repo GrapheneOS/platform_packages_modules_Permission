@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Използване на данните от екрана и приложението"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Разрешаване на асистента да осъществява достъп до информацията и съдържанието от приложението, отворено на екрана ви"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Разрешаване на <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> да осъществява достъп до информацията и съдържанието от приложението, отворено на екрана ви"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Проактивна помощ"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Получавайте персонализирани предложения в подходящия момент въз основа на съдържанието на екрана ви, известията и информацията от приложенията"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Получавайте персонализирани предложения в подходящия момент от <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> въз основа на съдържанието на екрана ви, известията и информацията от приложенията"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Разрешаване"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Забраняване"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Да се разреши ли на &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; да осъществява достъп до точното местоположение, когато решите да го споделите?"</string>

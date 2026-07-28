@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Sebenzisa idatha yesikrini neye-app"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Vumela umsizi afinyelele ulwazi nekhontenti evela ku-app evulwe esikrinini sakho"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Vumela i-<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ukuthi ifinyelele ulwazi nekhontenti evela ku-app evulwe esikrinini sakho"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Usizo Oluyisendlalelo"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Thola iziphakamiso eziqondaniswe nomuntu siqu ngesikhathi esifanele, ngokusekelwe kukhontenti yesikrini sakho, izaziso, kanye nolwazi oluvela kuma-app"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Thola iziphakamiso eziqondaniswe nomuntu siqu ngesikhathi esifanele ku-<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, ngokusekelwe kukhontenti yesikrini sakho, izaziso, kanye nolwazi oluvela kuma-app"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Vumela"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ungavumeli"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vumela &lt;b&gt;i-<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ukuthi ifinyelele indawo ngqo uma ukhetha ukwabelana ngayo?"</string>

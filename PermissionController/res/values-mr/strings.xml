@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रीन आणि अ‍ॅप डेटा वापरा"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"असिस्टंटला तुमच्या स्क्रीनवर उघड्या असलेल्या ॲपमधील माहिती आणि आशय ॲक्सेस करण्याची अनुमती द्या"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ला तुमच्या स्क्रीनवर उघड्या असलेल्या ॲपमधील माहिती आणि आशय ॲक्सेस करण्याची अनुमती द्या"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"प्रोअ‍ॅक्टिव्ह साहाय्य"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"तुमच्या स्क्रीनवरील आशय, नोटिफिकेशन आणि ॲप्समधील माहितीच्या आधारे, योग्य वेळी पर्सनलाइझ केलेल्या सूचना मिळवा"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"तुमच्या स्क्रीनवरील आशय, नोटिफिकेशन आणि ॲप्समधील माहितीच्या आधारे, <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> कडून योग्य वेळी पर्सनलाइझ केलेल्या सूचना"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमती द्या"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमती देऊ नका"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"तुम्ही अचूक स्थान शेअर करणे निवडता, तेव्हा &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ला ते अ‍ॅक्सेस करण्याची अनुमती द्यायची आहे का?"</string>
