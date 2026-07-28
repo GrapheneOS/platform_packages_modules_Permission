@@ -75,7 +75,6 @@ import com.android.permission.util.UserUtils;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.Roles;
 import com.android.role.controller.service.RoleControllerServiceImpl;
-import com.android.role.controller.util.RoleFlags;
 import com.android.server.LocalManagerRegistry;
 import com.android.server.SystemService;
 import com.android.server.role.RoleServicePlatformHelper;
@@ -127,7 +126,7 @@ public class RoleService extends SystemService implements RoleUserState.Callback
             defaultApplicationRoles.add(
                     RoleManager.ROLE_RESERVED_FOR_TESTING_PROFILE_GROUP_EXCLUSIVITY);
         }
-        if (RoleFlags.canManageDefaultNotesRolePackage()) {
+        if (SdkLevel.isAtLeastC()) {
             defaultApplicationRoles.add(RoleManager.ROLE_NOTES);
         }
         if (Flags.searchEngineRoleEnabled()) {
