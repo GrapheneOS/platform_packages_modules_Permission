@@ -459,9 +459,26 @@ public class RequestRoleFragment extends DialogFragment {
         return Objects.equals(userPackage, UserPackage.of(Process.myUserHandle(), mPackageName));
     }
 
-    static void reportRequestResult(int requestingUid, String requestingPackageName,
-            String roleName, int qualifyingCount, int currentUid, String currentPackageName,
-            int grantedAnotherUid, String grantedAnotherPackageName, int result) {
+    /**
+     * Reports the outcome of a role request to {@link PermissionControllerStatsLog} and logs it.
+     *
+     * @param requestingUid the UID of the requesting application
+     * @param requestingPackageName the package name of the requesting application
+     * @param roleName the name of the requested role
+     * @param qualifyingCount the number of qualifying applications for the role
+     * @param currentUid the UID of the current role holder, or -1 if none
+     * @param currentPackageName the package name of the current role holder, or {@code null} if
+     *        none
+     * @param grantedAnotherUid the UID of another application granted the role instead, or -1 if
+     *        none
+     * @param grantedAnotherPackageName the package name of another application granted the role
+     *        instead, or {@code null} if none
+     * @param result the request result code from {@link PermissionControllerStatsLog}
+     */
+    public static void reportRequestResult(int requestingUid,
+            @NonNull String requestingPackageName, @NonNull String roleName, int qualifyingCount,
+            int currentUid, @Nullable String currentPackageName, int grantedAnotherUid,
+            @Nullable String grantedAnotherPackageName, int result) {
         Log.i(LOG_TAG, "Role request result"
                 + " requestingUid=" + requestingUid
                 + " requestingPackageName=" + requestingPackageName

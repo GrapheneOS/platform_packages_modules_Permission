@@ -1357,6 +1357,9 @@
     <!-- Label for the button to set an application as the default application [CHAR LIMIT=20] -->
     <string name="request_role_set_as_default">Set as default</string>
 
+    <!-- Label for the negative button in a role request dialog [CHAR LIMIT=20] -->
+    <string name="request_search_engine_role_not_now">Not now</string>
+
     <!-- Message telling the user that a phone call is currently using the microphone [CHAR LIMIT=none] -->
     <string name="phone_call_uses_microphone">Microphone is used in &lt;b>phone call&lt;/b></string>
     <!-- Message telling the user that a phone call is currently using the microphone and the camera [CHAR LIMIT=none] -->
