@@ -4800,6 +4800,16 @@
     <permission android:name="android.permission.MANAGE_DEVICE_POLICY_STORAGE_LIMIT"
                 android:protectionLevel="internal" />
 
+    <!-- Allows an application to manage policy related to task continuity handoff.
+        <p>{@link Manifest.permission#MANAGE_DEVICE_POLICY_ACROSS_USERS} is required to call
+        APIs protected by this permission on users different to the calling user.
+        <p>Protection level: internal|role
+        @FlaggedApi(android.app.admin.flags.Flags.FLAG_POLICY_STREAMLINING_TASK_CONTINUITY_HANDOFF)
+    -->
+    <permission android:name="android.permission.MANAGE_DEVICE_POLICY_TASK_CONTINUITY_HANDOFF"
+                android:featureFlag="android.app.admin.flags.policy_streamlining_task_continuity_handoff"
+                android:protectionLevel="internal|role" />
+
     <!-- Allows an application to access EnhancedConfirmationManager.
         @SystemApi
         @FlaggedApi("android.permission.flags.enhanced_confirmation_mode_apis_enabled")
