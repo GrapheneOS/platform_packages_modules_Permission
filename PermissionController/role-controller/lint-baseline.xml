@@ -107,4 +107,35 @@
             column="20"/>
     </issue>
 
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.content.pm.PackageManager#isQualifiedRegisteredAppStore`"
+        errorLine1="        return userPackageManager.isQualifiedRegisteredAppStore(packageName);"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37r2/RegisteredAppStoreRoleBehavior.java"
+            line="41"
+            column="35"/>
+    </issue>
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.SearchManager#isSearchEngineRoleAvailable`"
+        errorLine1="        return userSearchManager.isSearchEngineRoleAvailable();"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37r2/SearchEngineRoleBehavior.java"
+            line="71"
+            column="34"/>
+    </issue>
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.SearchManager#getUserSetupSearchEngineRoleHolder`"
+        errorLine1="                userSearchManager.getUserSetupSearchEngineRoleHolder();"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37r2/SearchEngineRoleBehavior.java"
+            line="98"
+            column="35"/>
+    </issue>
+
 </issues>
