@@ -47,26 +47,26 @@ interface AppInteractionRepository {
     suspend fun getAccessHistory(context: Context, userHandle: UserHandle): List<AccessHistory>
 
     /**
-     * Returns a list of all valid agents. See [AppInteractionManager#getAgentPackageNames] for more
-     * details.
+     * Returns a list of all valid interactors. See
+     * [AppInteractionManager#getInteractorPackageNames] for more details.
      */
-    suspend fun getAgentPackageNames(): List<String>
+    suspend fun getInteractorPackageNames(): List<String>
 
-    /** Returns a list of all targets for a given agent package. */
-    suspend fun getTargetPackageNamesForAgent(packageName: String): List<String>
+    /** Returns a list of all targets for a given interactor package. */
+    suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String>
 
     /**
-     * Returns the access flags for the given agent and target package name. See
+     * Returns the access flags for the given interactor and target package name. See
      * [AppInteractionManager#getAccessFlags] for more details.
      */
-    suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int
+    suspend fun getAccessFlags(interactorPackageName: String, targetPackageName: String): Int
 
     /**
-     * Updates the access flags for the given agent and target package name. See
+     * Updates the access flags for the given interactor and target package name. See
      * [AppInteractionManager#updateAccessFlags] for more details.
      */
     suspend fun updateAccessFlags(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         flagMask: Int,
         flags: Int,
@@ -132,30 +132,33 @@ class AppInteractionRepositoryImpl(
             null
         }
 
-    override suspend fun getAgentPackageNames(): List<String> =
+    override suspend fun getInteractorPackageNames(): List<String> =
         withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }
 
-    override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> =
+    override suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String> =
         withContext(dispatcher) {
             appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()
                 ?: emptyList()
         }
 
-    override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =
+    override suspend fun getAccessFlags(
+        interactorPackageName: String,
+        targetPackageName: String,
+    ): Int =
         withContext(dispatcher) {
             // API returns 0 if the combination is not valid
-            appInteractionManager?.getAccessFlags(agentPackageName, targetPackageName) ?: 0
+            appInteractionManager?.getAccessFlags(interactorPackageName, targetPackageName) ?: 0
         }
 
     override suspend fun updateAccessFlags(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         flagMask: Int,
         flags: Int,
     ) {
         withContext(dispatcher) {
             appInteractionManager?.updateAccessFlags(
-                agentPackageName,
+                interactorPackageName,
                 targetPackageName,
                 flagMask,
                 flags,
@@ -193,7 +196,7 @@ class AppInteractionRepositoryImpl(
                 cursor.requireStringOrThrow(AppInteractionContract.COLUMN_TARGET_PACKAGE_NAME)
 
             return AccessHistory(
-                agentPackageName =
+                interactorPackageName =
                     cursor.requireStringOrThrow(AppInteractionContract.COLUMN_AGENT_PACKAGE_NAME),
                 targetPackageName = targetPackageName,
                 interactionType =

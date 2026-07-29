@@ -43,10 +43,10 @@ import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DAS
 import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DASHBOARD_AGENT_TIMELINE_OPTION_INTERACTION_REPORTED__ACTION__SHOW_TWENTY_FOUR_HOURS_CLICKED
 import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DASHBOARD_AGENT_TIMELINE_VIEWED
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsUiState
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModel
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModelFactory
+import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModelFactory
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.EXTRA_SHOW_7_DAYS
 import com.android.permissioncontroller.permission.ui.handheld.SettingsWithLargeHeader
 import com.android.permissioncontroller.permission.utils.KotlinUtils
@@ -61,12 +61,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
-class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
-    private lateinit var agentPackageName: String
+class InteractorUsageDetailsFragment : SettingsWithLargeHeader() {
+    private lateinit var interactorPackageName: String
     private lateinit var user: UserHandle
     private var sessionId: Long by Delegates.notNull()
 
-    private lateinit var viewModel: AgentUsageDetailsViewModel
+    private lateinit var viewModel: InteractorUsageDetailsViewModel
 
     private lateinit var show7DaysMenuItem: MenuItem
     private lateinit var show24HoursMenuItem: MenuItem
@@ -78,8 +78,8 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
         if (argumentPackageName == null) {
             Log.e(
                 LOG_TAG,
-                "No agent package name was provided. This is mandatory" +
-                    " for creating AgentUsageDetailsFragment",
+                "No interactor package name was provided. This is mandatory" +
+                    " for creating InteractorUsageDetailsFragment",
             )
             requireActivity().finish()
             return
@@ -88,30 +88,34 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
         if (argumentUser == null) {
             Log.e(
                 LOG_TAG,
-                "No user id was provided. This is mandatory for creating AgentUsageDetailsFragment",
+                "No user id was provided. This is mandatory for creating InteractorUsageDetailsFragment",
             )
             requireActivity().finish()
             return
         }
 
-        agentPackageName = argumentPackageName
+        interactorPackageName = argumentPackageName
         user = argumentUser
         sessionId = arguments?.getLong(Constants.EXTRA_SESSION_ID)!!
         val factory =
-            AgentUsageDetailsViewModelFactory(requireActivity().application, agentPackageName, user)
-        viewModel = ViewModelProvider(this, factory)[AgentUsageDetailsViewModel::class.java]
+            InteractorUsageDetailsViewModelFactory(
+                requireActivity().application,
+                interactorPackageName,
+                user,
+            )
+        viewModel = ViewModelProvider(this, factory)[InteractorUsageDetailsViewModel::class.java]
         viewModel.updateShow7DaysToggle(arguments?.getBoolean(EXTRA_SHOW_7_DAYS) ?: false)
 
-        val agentLabel =
-            KotlinUtils.getPackageLabel(requireActivity().application, agentPackageName, user)
-        val title = resources.getString(R.string.agent_activity_timeline_title, agentLabel)
+        val interactorLabel =
+            KotlinUtils.getPackageLabel(requireActivity().application, interactorPackageName, user)
+        val title = resources.getString(R.string.agent_activity_timeline_title, interactorLabel)
         requireActivity().setTitle(title)
 
         requireActivity().actionBar?.setDisplayHomeAsUpEnabled(true)
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.agentUsageDetailsUiDataFlow
+                viewModel.interactorUsageDetailsUiDataFlow
                     .flowOn(Dispatchers.Default)
                     .collect(::onUiStateChanged)
             }
@@ -183,7 +187,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
             )
     }
 
-    private fun onUiStateChanged(uiState: AgentUsageDetailsUiState) {
+    private fun onUiStateChanged(uiState: InteractorUsageDetailsUiState) {
         if (preferenceScreen == null) {
             preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
             setPreferenceScreen(preferenceScreen)
@@ -191,25 +195,25 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
         preferenceScreen.removeAll()
 
         when (uiState) {
-            is AgentUsageDetailsUiState.Loading -> {
+            is InteractorUsageDetailsUiState.Loading -> {
                 setLoading(true, false)
             }
-            is AgentUsageDetailsUiState.Failure -> {
-                Log.e(LOG_TAG, "Failed to load agent activities", uiState.throwable)
+            is InteractorUsageDetailsUiState.Failure -> {
+                Log.e(LOG_TAG, "Failed to load interactor activities", uiState.throwable)
                 setLoading(false, true)
             }
-            is AgentUsageDetailsUiState.Success -> {
+            is InteractorUsageDetailsUiState.Success -> {
                 addTopIntro(preferenceScreen)
                 if (uiState.show7Days) {
-                    addAgentActivityPreferencesForPast7Days(
+                    addInteractorActivityPreferencesForPast7Days(
                         uiState.settingsPackageName,
-                        uiState.agentTimelineItems,
+                        uiState.interactorTimelineItems,
                         preferenceScreen,
                     )
                 } else {
-                    addAgentActivityPreferencesForPast24Hours(
+                    addInteractorActivityPreferencesForPast24Hours(
                         uiState.settingsPackageName,
-                        uiState.agentTimelineItems,
+                        uiState.interactorTimelineItems,
                         preferenceScreen,
                     )
                 }
@@ -219,17 +223,17 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                 PermissionControllerStatsLog.write(
                     PRIVACY_DASHBOARD_AGENT_TIMELINE_VIEWED,
                     sessionId,
-                    uiState.agentUid,
-                    uiState.agentPackageName,
+                    uiState.interactorUid,
+                    uiState.interactorPackageName,
                     uiState.show7Days,
                 )
             }
         }
     }
 
-    fun addAgentActivityPreferencesForPast24Hours(
+    fun addInteractorActivityPreferencesForPast24Hours(
         settingsAppPackageName: String,
-        agentTimelineItems: List<AgentTimelineItem>,
+        interactorTimelineItems: List<InteractorTimelineItem>,
         preferenceScreen: PreferenceScreen,
     ) {
         val last24Hours =
@@ -238,7 +242,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
         category.title = resources.getString(R.string.agent_activity_timeline_category_title_24h)
         preferenceScreen.addPreference(category)
 
-        if (agentTimelineItems.isEmpty()) {
+        if (interactorTimelineItems.isEmpty()) {
             category.addPreference(
                 Preference(requireContext()).apply {
                     title =
@@ -247,21 +251,21 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                 }
             )
         } else {
-            for (uiInfo: AgentTimelineItem in agentTimelineItems) {
+            for (uiInfo: InteractorTimelineItem in interactorTimelineItems) {
                 val accessTime = uiInfo.lastAccessTime
                 if (accessTime < last24Hours) {
                     continue
                 }
                 category.addPreference(
-                    createAgentActivityPreference(uiInfo, settingsAppPackageName)
+                    createInteractorActivityPreference(uiInfo, settingsAppPackageName)
                 )
             }
         }
     }
 
-    fun addAgentActivityPreferencesForPast7Days(
+    fun addInteractorActivityPreferencesForPast7Days(
         settingsAppPackageName: String,
-        agentTimelineItems: List<AgentTimelineItem>,
+        interactorTimelineItems: List<InteractorTimelineItem>,
         preferenceScreen: PreferenceScreen,
     ) {
         val midnightToday =
@@ -276,7 +280,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
         var previousAccessDate: Long? = null
         var category = PreferenceCategory(requireContext())
 
-        if (agentTimelineItems.isEmpty()) {
+        if (interactorTimelineItems.isEmpty()) {
             preferenceScreen.addPreference(category)
             category.title = resources.getString(R.string.agent_activity_timeline_category_title_7d)
             category.addPreference(
@@ -287,7 +291,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                 }
             )
         } else {
-            for (uiInfo: AgentTimelineItem in agentTimelineItems) {
+            for (uiInfo: InteractorTimelineItem in interactorTimelineItems) {
                 val accessTime = uiInfo.lastAccessTime
                 val accessDate =
                     ZonedDateTime.ofInstant(
@@ -317,14 +321,14 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                 }
 
                 category.addPreference(
-                    createAgentActivityPreference(uiInfo, settingsAppPackageName)
+                    createInteractorActivityPreference(uiInfo, settingsAppPackageName)
                 )
             }
         }
     }
 
-    fun createAgentActivityPreference(
-        uiInfo: AgentTimelineItem,
+    fun createInteractorActivityPreference(
+        uiInfo: InteractorTimelineItem,
         settingsAppPackageName: String,
     ): Preference =
         object : Preference(requireContext()) {
@@ -334,13 +338,13 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                     if (uiInfo.interactionUri != null) {
                         holder.findViewById(R.id.agent_activity_widget)!!.setOnClickListener { _ ->
                             val intent = Intent(Intent.ACTION_VIEW, uiInfo.interactionUri.toUri())
-                            intent.setPackage(uiInfo.agentPackageName)
+                            intent.setPackage(uiInfo.interactorPackageName)
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             PermissionControllerStatsLog.write(
                                 PRIVACY_DASHBOARD_AGENT_TIMELINE_INTERACTION_REPORTED,
                                 sessionId,
-                                uiInfo.agentUid,
-                                uiInfo.agentPackageName,
+                                uiInfo.interactorUid,
+                                uiInfo.interactorPackageName,
                                 uiInfo.targetPackageName,
                                 PRIVACY_DASHBOARD_AGENT_TIMELINE_INTERACTION_REPORTED__ACTION__VIEW,
                             )
@@ -393,7 +397,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
                         R.string.agent_activity_timeline_top_intro_title,
                         KotlinUtils.getPackageLabel(
                             requireActivity().application,
-                            agentPackageName,
+                            interactorPackageName,
                             user,
                         ),
                     )
@@ -411,7 +415,7 @@ class AgentUsageDetailsFragment : SettingsWithLargeHeader() {
     }
 
     companion object {
-        private val LOG_TAG = AgentUsageDetailsFragment::class.java.simpleName
+        private val LOG_TAG = InteractorUsageDetailsFragment::class.java.simpleName
 
         private const val MENU_SHOW_7_DAYS = Menu.FIRST + 4
         private const val MENU_SHOW_24_HOURS = Menu.FIRST + 5

@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -33,13 +33,13 @@ import org.junit.runner.RunWith
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
 class GetAccessRequestStateUseCaseTest {
     @Test
-    fun getAccessRequestStates_forAgent() = runTest {
+    fun getAccessRequestStates_forInteractor() = runTest {
         val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
         val useCase = GetAccessRequestStateUseCase(repository)
 
         assertThat(
                 useCase(
-                    TEST_AGENT_PACKAGE_NAME,
+                    TEST_INTERACTOR_PACKAGE_NAME,
                     listOf(
                         TEST_TARGET_PACKAGE_NAME,
                         TEST_TARGET_PACKAGE_NAME2,
@@ -53,7 +53,7 @@ class GetAccessRequestStateUseCaseTest {
 
         assertThat(
                 useCase(
-                    TEST_AGENT_PACKAGE_NAME2,
+                    TEST_INTERACTOR_PACKAGE_NAME2,
                     listOf(
                         TEST_TARGET_PACKAGE_NAME,
                         TEST_TARGET_PACKAGE_NAME2,
@@ -73,22 +73,22 @@ class GetAccessRequestStateUseCaseTest {
 
         assertThat(
                 useCase(
-                    listOf(TEST_AGENT_PACKAGE_NAME, TEST_AGENT_PACKAGE_NAME2),
+                    listOf(TEST_INTERACTOR_PACKAGE_NAME, TEST_INTERACTOR_PACKAGE_NAME2),
                     TEST_TARGET_PACKAGE_NAME,
                 )
             )
             .containsExactlyEntriesIn(
-                mapOf(TEST_AGENT_PACKAGE_NAME to true, TEST_AGENT_PACKAGE_NAME2 to false)
+                mapOf(TEST_INTERACTOR_PACKAGE_NAME to true, TEST_INTERACTOR_PACKAGE_NAME2 to false)
             )
 
         assertThat(
                 useCase(
-                    listOf(TEST_AGENT_PACKAGE_NAME, TEST_AGENT_PACKAGE_NAME2),
+                    listOf(TEST_INTERACTOR_PACKAGE_NAME, TEST_INTERACTOR_PACKAGE_NAME2),
                     TEST_TARGET_PACKAGE_NAME2,
                 )
             )
             .containsExactlyEntriesIn(
-                mapOf(TEST_AGENT_PACKAGE_NAME to false, TEST_AGENT_PACKAGE_NAME2 to true)
+                mapOf(TEST_INTERACTOR_PACKAGE_NAME to false, TEST_INTERACTOR_PACKAGE_NAME2 to true)
             )
     }
 
@@ -99,7 +99,7 @@ class GetAccessRequestStateUseCaseTest {
 
         assertThat(
                 useCase(
-                    listOf(TEST_AGENT_PACKAGE_NAME, TEST_AGENT_PACKAGE_NAME2),
+                    listOf(TEST_INTERACTOR_PACKAGE_NAME, TEST_INTERACTOR_PACKAGE_NAME2),
                     TEST_TARGET_PACKAGE_NAME3,
                 )
             )
@@ -107,17 +107,21 @@ class GetAccessRequestStateUseCaseTest {
     }
 
     companion object {
-        private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
-        private const val TEST_AGENT_PACKAGE_NAME2 = "test.agent.package2"
+        private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
+        private const val TEST_INTERACTOR_PACKAGE_NAME2 = "test.interactor.package2"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val TEST_TARGET_PACKAGE_NAME2 = "test.target.package2"
         private const val TEST_TARGET_PACKAGE_NAME3 = "test.target.package3"
         private val accessFlags =
             mapOf(
-                (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_GRANTED,
-                (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_DENIED,
-                (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_DENIED,
-                (TEST_AGENT_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_GRANTED,
+                (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
+                    ACCESS_FLAG_USER_GRANTED,
+                (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME2) to
+                    ACCESS_FLAG_USER_REVOKED,
+                (TEST_INTERACTOR_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME) to
+                    ACCESS_FLAG_USER_REVOKED,
+                (TEST_INTERACTOR_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME2) to
+                    ACCESS_FLAG_USER_GRANTED,
             )
     }
 }

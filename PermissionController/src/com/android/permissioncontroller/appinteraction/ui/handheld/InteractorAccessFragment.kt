@@ -15,24 +15,37 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
+import android.content.Intent
+import android.os.Bundle
 import androidx.preference.PreferenceFragmentCompat
 import com.android.permissioncontroller.common.ui.handheld.SettingsFragment
 
-/** Fragment for the app interaction agent list. */
-class AgentListFragment : SettingsFragment(), AgentListPreferenceFragment.Parent {
+/** Fragment for the app interaction interactor list. */
+class InteractorAccessFragment : SettingsFragment(), InteractorAccessPreferenceFragment.Parent {
+    private lateinit var interactorPackageName: String
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        interactorPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
+    }
+
     override fun onCreatePreferenceFragment(): PreferenceFragmentCompat {
-        return AgentListPreferenceFragment.newInstance()
+        return InteractorAccessPreferenceFragment.newInstance(interactorPackageName)
     }
 
     companion object {
         /**
          * Create a new instance of this fragment.
          *
+         * @param interactorPackageName interactor package to modify access for
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(): AgentListFragment {
-            return AgentListFragment()
+        fun newInstance(interactorPackageName: String): InteractorAccessFragment {
+            val arguments =
+                Bundle().apply { putString(Intent.EXTRA_PACKAGE_NAME, interactorPackageName) }
+            return InteractorAccessFragment().apply { setArguments(arguments) }
         }
     }
 }

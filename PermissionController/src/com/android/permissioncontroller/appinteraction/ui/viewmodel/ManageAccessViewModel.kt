@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 
 class ManageAccessViewModel(
     application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val targetPackageName: String,
     private val appInteractionRepository: AppInteractionRepository,
     private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
@@ -75,12 +75,13 @@ class ManageAccessViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val grantState = getAccessRequestStateUseCase(agentPackageName, targetPackageName)
+                val grantState =
+                    getAccessRequestStateUseCase(interactorPackageName, targetPackageName)
                 _uiStateFlow.value =
                     if (grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                         Stateful.Success(
                             ManageAccessUiState(
-                                agentPackageName,
+                                interactorPackageName,
                                 targetPackageName,
                                 grantState == APP_INTERACTION_UI_STATE_GRANTED,
                             )
@@ -99,14 +100,14 @@ class ManageAccessViewModel(
 
     fun updateAccessState(granted: Boolean) {
         coroutineScope.launch(dispatcher) {
-            updateAccessUseCase(agentPackageName, targetPackageName, granted)
+            updateAccessUseCase(interactorPackageName, targetPackageName, granted)
         }
     }
 }
 
 /** The data class for UI state of ManageAccess screen. */
 data class ManageAccessUiState(
-    val agentPackageName: String,
+    val interactorPackageName: String,
     val targetPackageName: String,
     val accessGranted: Boolean,
 )
@@ -114,7 +115,7 @@ data class ManageAccessUiState(
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
 class ManageAccessViewModelFactory(
     private val application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val targetPackageName: String,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
@@ -124,7 +125,7 @@ class ManageAccessViewModelFactory(
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return ManageAccessViewModel(
             application,
-            agentPackageName,
+            interactorPackageName,
             targetPackageName,
             appInteractionRepository,
             getAccessRequestStateUseCase,

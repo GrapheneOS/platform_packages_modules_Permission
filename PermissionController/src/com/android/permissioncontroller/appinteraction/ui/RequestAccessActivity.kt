@@ -36,18 +36,18 @@ class RequestAccessActivity : FragmentActivity() {
             return
         }
 
-        val agentPackageName = getCallingPackage()
+        val interactorPackageName = getCallingPackage()
         val targetPackageName = getIntent().getStringExtra(Intent.EXTRA_PACKAGE_NAME)
         if (
-            agentPackageName.isNullOrEmpty() ||
+            interactorPackageName.isNullOrEmpty() ||
                 targetPackageName.isNullOrEmpty() ||
-                !AppInteractionUtil.isValidAgent(agentPackageName, this) ||
+                !AppInteractionUtil.isValidInteractor(interactorPackageName, this) ||
                 !AppInteractionUtil.isValidTarget(targetPackageName, this)
         ) {
             Log.e(
                 LOG_TAG,
-                "Unknown/Invalid agent/target package. " +
-                    "Target package: $targetPackageName. Agent package: $agentPackageName.",
+                "Unknown/Invalid interactor/target package. " +
+                    "Target package: $targetPackageName. Interactor package: $interactorPackageName.",
             )
             setResultAndFinish(RESULT_CANCELED)
             return
@@ -55,7 +55,7 @@ class RequestAccessActivity : FragmentActivity() {
 
         // TODO: We should finish() the activity if the access is already granted.
 
-        val fragment = RequestAccessFragment.newInstance(agentPackageName, targetPackageName)
+        val fragment = RequestAccessFragment.newInstance(interactorPackageName, targetPackageName)
         supportFragmentManager.beginTransaction().add(fragment, null).commit()
     }
 

@@ -68,9 +68,9 @@ class TargetAccessViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val agentPackageNames = appInteractionRepository.getAgentPackageNames()
+                val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
                 val accessRequestStates =
-                    getAccessRequestStateUseCase(agentPackageNames, targetPackageName)
+                    getAccessRequestStateUseCase(interactorPackageNames, targetPackageName)
                 _uiStateFlow.value =
                     Stateful.Success(
                         createTargetAccessUiState(targetPackageName, accessRequestStates)
@@ -85,22 +85,22 @@ class TargetAccessViewModel(
         targetPackageName: String,
         accessRequestStates: Map<String, Boolean> = emptyMap(),
     ): TargetAccessUiState {
-        val allowedAgentPackageNames =
+        val allowedInteractorPackageNames =
             accessRequestStates.filter { (_, isAllowed) -> isAllowed }.keys.toList()
-        val notAllowedAgentPackageNames =
+        val notAllowedInteractorPackageNames =
             accessRequestStates.filter { (_, isAllowed) -> !isAllowed }.keys.toList()
         return TargetAccessUiState(
             targetPackageName,
-            allowedAgentPackageNames,
-            notAllowedAgentPackageNames,
+            allowedInteractorPackageNames,
+            notAllowedInteractorPackageNames,
         )
     }
 }
 
 data class TargetAccessUiState(
     val targetPackageName: String,
-    val allowedAgentPackageNames: List<String> = emptyList(),
-    val notAllowedAgentPackageNames: List<String> = emptyList(),
+    val allowedInteractorPackageNames: List<String> = emptyList(),
+    val notAllowedInteractorPackageNames: List<String> = emptyList(),
 )
 
 /** Factory for [TargetAccessViewModel]. */

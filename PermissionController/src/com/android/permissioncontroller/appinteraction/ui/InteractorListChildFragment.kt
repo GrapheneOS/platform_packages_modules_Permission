@@ -32,8 +32,8 @@ import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListViewModel
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListViewModelFactory
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListViewModelFactory
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Child fragment for the list of app function agents.
+ * Child fragment for the list of app function interactors.
  *
  * <p>
  * Must be added as a child fragment and its parent fragment must be a {@link
@@ -50,17 +50,17 @@ import kotlinx.coroutines.launch
  *
  * @param <PF> type of the parent fragment
  */
-class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
-    where PF : PreferenceFragmentCompat, PF : AgentListChildFragment.Parent {
-    private lateinit var viewModel: AgentListViewModel
+class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
+    where PF : PreferenceFragmentCompat, PF : InteractorListChildFragment.Parent {
+    private lateinit var viewModel: InteractorListViewModel
     private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
-    private lateinit var agentListComparator: Comparator<AppInteractionPackageInfo>
+    private lateinit var interactorListComparator: Comparator<AppInteractionPackageInfo>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val factory = AgentListViewModelFactory(requireActivity().application)
-        viewModel = ViewModelProvider(this, factory).get(AgentListViewModel::class.java)
+        val factory = InteractorListViewModelFactory(requireActivity().application)
+        viewModel = ViewModelProvider(this, factory).get(InteractorListViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
         getAppFunctionPackageInfoUseCase =
@@ -70,7 +70,7 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
             Collator.getInstance(
                 requireActivity().application.resources.configuration.getLocales().get(0)
             )
-        agentListComparator = compareBy(collator) { it.label }
+        interactorListComparator = compareBy(collator) { it.label }
 
         val preferenceFragment = requirePreferenceFragment()
         preferenceFragment.lifecycleScope.launch {
@@ -81,8 +81,8 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
-                                val agentPackageInfos =
-                                    uiState.value.agentPackageNames
+                                val interactorPackageInfos =
+                                    uiState.value.interactorPackageNames
                                         .map {
                                             getAppFunctionPackageInfoUseCase(
                                                 it,
@@ -90,8 +90,8 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
                                                 Process.myUserHandle(),
                                             )!!
                                         }
-                                        .sortedWith(agentListComparator)
-                                Stateful.Success(AgentListRichUiState(agentPackageInfos))
+                                        .sortedWith(interactorListComparator)
+                                Stateful.Success(InteractorListRichUiState(interactorPackageInfos))
                             }
                         }
                     }
@@ -101,7 +101,7 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         }
     }
 
-    private fun onUiStateChanged(uiState: Stateful<AgentListRichUiState>) {
+    private fun onUiStateChanged(uiState: Stateful<InteractorListRichUiState>) {
         val preferenceFragment = requirePreferenceFragment()
         val preferenceManager = preferenceFragment.preferenceManager
         var preferenceScreen = preferenceFragment.preferenceScreen
@@ -119,15 +119,15 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         when (uiState) {
             is Stateful.Loading -> {} // do nothing
             is Stateful.Failure -> {
-                Log.e(LOG_TAG, "Failed to load agent list", uiState.throwable)
+                Log.e(LOG_TAG, "Failed to load interactor list", uiState.throwable)
                 addEmptyStatePreference(preferenceScreen, oldPreferences)
             }
             is Stateful.Success -> {
-                val agents = uiState.value.agentPackageInfos
-                if (agents.isEmpty()) {
+                val interactors = uiState.value.interactorPackageInfos
+                if (interactors.isEmpty()) {
                     addEmptyStatePreference(preferenceScreen, oldPreferences)
                 } else {
-                    addAgentPreferences(preferenceScreen, agents, oldPreferences)
+                    addInteractorPreferences(preferenceScreen, interactors, oldPreferences)
                 }
             }
         }
@@ -176,29 +176,29 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         preferenceGroup.addPreference(preference)
     }
 
-    private fun addAgentPreferences(
+    private fun addInteractorPreferences(
         preferenceGroup: PreferenceGroup,
-        agents: List<AppInteractionPackageInfo>,
+        interactors: List<AppInteractionPackageInfo>,
         oldPreferences: Map<String, Preference>,
     ) {
         val preferenceFragment = requirePreferenceFragment()
-        for (agent in agents) {
+        for (interactor in interactors) {
             val preference =
-                oldPreferences[agent.packageName]
+                oldPreferences[interactor.packageName]
                     ?: preferenceFragment.createPreference().apply {
-                        key = agent.packageName
-                        title = agent.label
-                        icon = agent.icon
-                        onPreferenceClickListener = this@AgentListChildFragment
+                        key = interactor.packageName
+                        title = interactor.label
+                        icon = interactor.icon
+                        onPreferenceClickListener = this@InteractorListChildFragment
                     }
             preferenceGroup.addPreference(preference)
         }
     }
 
     override fun onPreferenceClick(preference: Preference): Boolean {
-        val agentPackageName = preference.key
+        val interactorPackageName = preference.key
         val context = requireContext()
-        val intent = AgentAccessActivity.createIntent(context, agentPackageName)
+        val intent = InteractorAccessActivity.createIntent(context, interactorPackageName)
         startActivity(intent)
         return true
     }
@@ -208,8 +208,8 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         return requireParentFragment() as PF
     }
 
-    data class AgentListRichUiState(
-        val agentPackageInfos: List<AppInteractionPackageInfo> = emptyList()
+    data class InteractorListRichUiState(
+        val interactorPackageInfos: List<AppInteractionPackageInfo> = emptyList()
     )
 
     /** Interface that the parent fragment must implement. */
@@ -220,7 +220,7 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         /** Creates a new empty state preference for the screen */
         fun createEmptyStatePreference(): Preference
 
-        /** Creates a new preference for an agent. */
+        /** Creates a new preference for an interactor. */
         fun createPreference(): Preference
 
         /**
@@ -231,17 +231,17 @@ class AgentListChildFragment<PF> : Fragment(), OnPreferenceClickListener
     }
 
     companion object {
-        private val LOG_TAG = AgentListChildFragment::class.java.simpleName
+        private val LOG_TAG = InteractorListChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
-            AgentListChildFragment::class.java.name + ".preference.INTRO"
+            InteractorListChildFragment::class.java.name + ".preference.INTRO"
         private val PREFERENCE_KEY_ZERO_STATE =
-            AgentListChildFragment::class.java.name + ".preference.ZERO_STATE"
+            InteractorListChildFragment::class.java.name + ".preference.ZERO_STATE"
 
         /**
-         * Create a new instance of AgentListChildFragment
+         * Create a new instance of InteractorListChildFragment
          *
-         * @return a new instance of AgentListChildFragment
+         * @return a new instance of InteractorListChildFragment
          */
-        fun newInstance(): AgentListChildFragment<*> = AgentListChildFragment<Nothing>()
+        fun newInstance(): InteractorListChildFragment<*> = InteractorListChildFragment<Nothing>()
     }
 }

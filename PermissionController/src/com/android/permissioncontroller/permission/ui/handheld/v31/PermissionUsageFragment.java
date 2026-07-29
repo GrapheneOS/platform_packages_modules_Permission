@@ -47,8 +47,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
-import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem;
-import com.android.permissioncontroller.appinteraction.ui.AgentUsageDetailsActivity;
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem;
+import com.android.permissioncontroller.appinteraction.ui.InteractorUsageDetailsActivity;
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity;
 import com.android.permissioncontroller.permission.ui.handheld.SettingsWithLargeHeader;
 import com.android.permissioncontroller.permission.ui.viewmodel.v31.PermissionUsageViewModel;
@@ -286,7 +286,8 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
                 permissionUsagesUiData.getPermissionGroupUsageCount();
         List<Map.Entry<String, Integer>> permissionGroupWithUsageCountsEntries =
                 new ArrayList(permissionGroupWithUsageCounts.entrySet());
-        List<AgentActivityItem> agentActivityItems = permissionUsagesUiData.getAgentUsages();
+        List<InteractorActivityItem> interactorActivityItems =
+                permissionUsagesUiData.getInteractorUsages();
         permissionGroupWithUsageCountsEntries.sort(Comparator.comparing(
                         (Map.Entry<String, Integer> permissionGroupWithUsageCount) ->
                                 PERMISSION_GROUP_ORDER.getOrDefault(
@@ -295,15 +296,16 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
                         mViewModel.getPermissionGroupLabel(
                                 permissionGroupWithUsageCount.getKey())));
         if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
-            agentActivityItems.sort(
+            interactorActivityItems.sort(
                     Comparator
-                            .comparing((AgentActivityItem agentActivityItem) ->
-                                            mViewModel.getAppFunctionAgentLabel(
+                            .comparing((InteractorActivityItem interactorActivityItem) ->
+                                            mViewModel.getAppFunctionInteractorLabel(
                                                     context,
-                                                    agentActivityItem.getAgentPackageName())
+                                                    interactorActivityItem
+                                                            .getInteractorPackageName())
                             )
-                            .thenComparingInt(agentActivityItem ->
-                                    agentActivityItem.getUserHandle().getIdentifier()
+                            .thenComparingInt(interactorActivityItem ->
+                                    interactorActivityItem.getUserHandle().getIdentifier()
                             ));
         }
 
@@ -326,21 +328,21 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
         mGraphic.setUsages(permissionGroupWithUsageCounts);
         mGraphic.setShowOtherCategory(mOtherExpanded);
 
-        // Add the preference category for agent activity
-        PreferenceCategory agentsCategory = null;
+        // Add the preference category for interactor activity
+        PreferenceCategory interactorsCategory = null;
         if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
-            agentsCategory = new PreferenceCategory(context);
-            agentsCategory.setTitle(R.string.permission_usage_agent_activity_title);
-            screen.addPreference(agentsCategory);
+            interactorsCategory = new PreferenceCategory(context);
+            interactorsCategory.setTitle(R.string.permission_usage_agent_activity_title);
+            screen.addPreference(interactorsCategory);
             write(PRIVACY_DASHBOARD_AGENT_ACTIVITY_VIEWED, mSessionId, show7Days);
         }
 
         addUiContent(
                 context,
                 permissionGroupWithUsageCountsEntries,
-                agentActivityItems,
+                interactorActivityItems,
                 permissionsCategory,
-                agentsCategory,
+                interactorsCategory,
                 showSystem,
                 show7Days
         );
@@ -349,16 +351,16 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
     /**
      * Add preferences for permission usages.
      *
-     * @param agentsCategory The PreferenceCategory for agents. If this is null, it indicates that
-     *                       the gating feature flag is disabled and we shouldn't attempt to add
-     *                       preferences to this category.
+     * @param interactorsCategory The PreferenceCategory for interactors. If this is null,
+     *                            it indicates that the gating feature flag is disabled and we
+     *                            shouldn't attempt to add preferences to this category.
      */
     private void addUiContent(
             Context context,
             List<Map.Entry<String, Integer>> permissionGroupWithUsageCountEntries,
-            List<AgentActivityItem> agentActivityItems,
+            List<InteractorActivityItem> interactorActivityItems,
             PreferenceCategory permissionsCategory,
-            PreferenceCategory agentsCategory,
+            PreferenceCategory interactorsCategory,
             boolean showSystem,
             boolean show7Days
     ) {
@@ -386,59 +388,60 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
         mExpandButton.setVisible(!mOtherExpanded);
         permissionsCategory.addPreference(mExpandButton);
 
-        if (agentsCategory != null) {
-            if (agentActivityItems.isEmpty()) {
-                Preference emptyAgentsPreference = new Preference(context);
-                emptyAgentsPreference.setTitle(R.string.empty_agent_activity_preference_title);
-                emptyAgentsPreference.setSelectable(false);
-                agentsCategory.addPreference(emptyAgentsPreference);
+        if (interactorsCategory != null) {
+            if (interactorActivityItems.isEmpty()) {
+                Preference emptyInteractorsPreference = new Preference(context);
+                emptyInteractorsPreference.setTitle(R.string.empty_agent_activity_preference_title);
+                emptyInteractorsPreference.setSelectable(false);
+                interactorsCategory.addPreference(emptyInteractorsPreference);
             } else {
-                for (int i = 0; i < agentActivityItems.size(); i++) {
-                    AgentActivityItem agentActivityItem = agentActivityItems.get(i);
-                    String agentPackageName = agentActivityItem.getAgentPackageName();
-                    int accessCount = show7Days ? agentActivityItem.getAccessCount7Days() :
-                            agentActivityItem.getAccessCount24Hours();
-                    UserHandle user = agentActivityItem.getUserHandle();
-                    Preference agentUsagePreference = new Preference(context);
-                    agentUsagePreference.setIcon(
+                for (int i = 0; i < interactorActivityItems.size(); i++) {
+                    InteractorActivityItem interactorActivityItem = interactorActivityItems.get(i);
+                    String interactorPackageName =
+                            interactorActivityItem.getInteractorPackageName();
+                    int accessCount = show7Days ? interactorActivityItem.getAccessCount7Days() :
+                            interactorActivityItem.getAccessCount24Hours();
+                    UserHandle user = interactorActivityItem.getUserHandle();
+                    Preference interactorUsagePreference = new Preference(context);
+                    interactorUsagePreference.setIcon(
                             KotlinUtils.INSTANCE.getBadgedPackageIcon(
                                     getActivity().getApplication(),
-                                    agentPackageName,
+                                    interactorPackageName,
                                     user
                             )
                     );
-                    agentUsagePreference.setTitle(
+                    interactorUsagePreference.setTitle(
                             KotlinUtils.INSTANCE.getPackageLabel(
                                     getActivity().getApplication(),
-                                    agentPackageName,
+                                    interactorPackageName,
                                     user
                             )
                     );
                     if (accessCount > 0) {
-                        agentUsagePreference.setSummary(StringUtils.getIcuPluralsString(
+                        interactorUsagePreference.setSummary(StringUtils.getIcuPluralsString(
                                 context,
                                 R.string.agent_usage_preference_label,
                                 accessCount
                         ));
                     } else if (show7Days) {
-                        agentUsagePreference.setSummary(
+                        interactorUsagePreference.setSummary(
                                 R.string.agent_activity_preference_summary_no_accesses_7d
                         );
                     } else {
-                        agentUsagePreference.setSummary(
+                        interactorUsagePreference.setSummary(
                                 R.string.agent_activity_preference_summary_no_accesses_24h
                         );
                     }
-                    agentUsagePreference.setOnPreferenceClickListener(preference -> {
-                        Intent intent = new Intent(context, AgentUsageDetailsActivity.class);
-                        intent.putExtra(Intent.EXTRA_PACKAGE_NAME, agentPackageName);
+                    interactorUsagePreference.setOnPreferenceClickListener(preference -> {
+                        Intent intent = new Intent(context, InteractorUsageDetailsActivity.class);
+                        intent.putExtra(Intent.EXTRA_PACKAGE_NAME, interactorPackageName);
                         intent.putExtra(Intent.EXTRA_USER, user);
                         intent.putExtra(ManagePermissionsActivity.EXTRA_SHOW_7_DAYS, show7Days);
                         intent.putExtra(ManagePermissionsActivity.EXTRA_SHOW_SYSTEM, showSystem);
                         context.startActivity(intent);
                         return true;
                     });
-                    agentsCategory.addPreference(agentUsagePreference);
+                    interactorsCategory.addPreference(interactorUsagePreference);
                 }
             }
         }

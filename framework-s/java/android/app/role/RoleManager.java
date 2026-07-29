@@ -293,9 +293,6 @@ public final class RoleManager {
     public static final String PERMISSION_MANAGE_ROLES_FROM_CONTROLLER =
             "com.android.permissioncontroller.permission.MANAGE_ROLES_FROM_CONTROLLER";
 
-    private static final String FLAG_SDK_DEPENDENCY_INSTALLER_DEPRECATION =
-            "android.content.pm.sdk_dependency_installer_deprecation";
-
     /**
      * The name of the system dependency installer role.
      *
@@ -305,7 +302,6 @@ public final class RoleManager {
      * @deprecated The automatic dependency installation feature is no longer supported.
      */
     @Deprecated
-    @FlaggedApi(FLAG_SDK_DEPENDENCY_INSTALLER_DEPRECATION)
     @SystemApi
     public static final String ROLE_SYSTEM_DEPENDENCY_INSTALLER =
             "android.app.role.SYSTEM_DEPENDENCY_INSTALLER";

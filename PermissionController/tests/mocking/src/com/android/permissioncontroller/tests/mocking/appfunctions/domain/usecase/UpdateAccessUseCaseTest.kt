@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
 
-import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_REVOKED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -39,34 +39,38 @@ class UpdateAccessUseCaseTest {
         val repository = FakeAppInteractionRepository()
         val useCase = UpdateAccessUseCase(repository)
         repository.updateAccessFlags(
-            TEST_AGENT_PACKAGE_NAME,
+            TEST_INTERACTOR_PACKAGE_NAME,
             TEST_TARGET_PACKAGE_NAME,
             FLAG_MASK,
-            ACCESS_FLAG_OTHER_DENIED,
+            ACCESS_FLAG_OTHER_REVOKED,
         )
 
-        useCase(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
         assertThat(
-                repository.getAccessFlags(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME) and
-                    FLAG_MASK
+                repository.getAccessFlags(
+                    TEST_INTERACTOR_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                ) and FLAG_MASK
             )
             .isEqualTo(ACCESS_FLAG_USER_GRANTED)
 
-        useCase(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
         assertThat(
-                repository.getAccessFlags(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME) and
-                    FLAG_MASK
+                repository.getAccessFlags(
+                    TEST_INTERACTOR_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                ) and FLAG_MASK
             )
-            .isEqualTo(ACCESS_FLAG_USER_DENIED)
+            .isEqualTo(ACCESS_FLAG_USER_REVOKED)
     }
 
     companion object {
-        private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
+        private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val FLAG_MASK =
             ACCESS_FLAG_USER_GRANTED or
-                ACCESS_FLAG_USER_DENIED or
+                ACCESS_FLAG_USER_REVOKED or
                 ACCESS_FLAG_OTHER_GRANTED or
-                ACCESS_FLAG_OTHER_DENIED
+                ACCESS_FLAG_OTHER_REVOKED
     }
 }

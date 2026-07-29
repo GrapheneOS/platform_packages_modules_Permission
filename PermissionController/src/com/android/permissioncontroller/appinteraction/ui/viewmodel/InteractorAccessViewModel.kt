@@ -34,9 +34,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class AgentAccessViewModel(
+class InteractorAccessViewModel(
     application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val appInteractionRepository: AppInteractionRepository,
     private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
     scope: CoroutineScope? = null,
@@ -48,8 +48,9 @@ class AgentAccessViewModel(
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
-    private val _uiStateFlow = MutableStateFlow<Stateful<AgentAccessUiState>>(Stateful.Loading())
-    val uiStateFlow: StateFlow<Stateful<AgentAccessUiState>> = _uiStateFlow
+    private val _uiStateFlow =
+        MutableStateFlow<Stateful<InteractorAccessUiState>>(Stateful.Loading())
+    val uiStateFlow: StateFlow<Stateful<InteractorAccessUiState>> = _uiStateFlow
 
     init {
         appInteractionRepository.addAccessChangedListener(
@@ -69,12 +70,14 @@ class AgentAccessViewModel(
         coroutineScope.launch(dispatcher) {
             try {
                 val targetPackageNames =
-                    appInteractionRepository.getTargetPackageNamesForAgent(agentPackageName)
+                    appInteractionRepository.getTargetPackageNamesForInteractor(
+                        interactorPackageName
+                    )
                 val accessRequestStates =
-                    getAccessRequestStateUseCase(agentPackageName, targetPackageNames)
+                    getAccessRequestStateUseCase(interactorPackageName, targetPackageNames)
                 _uiStateFlow.value =
                     Stateful.Success(
-                        createAgentAccessUiState(agentPackageName, accessRequestStates)
+                        createInteractorAccessUiState(interactorPackageName, accessRequestStates)
                     )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
@@ -82,40 +85,40 @@ class AgentAccessViewModel(
         }
     }
 
-    private fun createAgentAccessUiState(
-        agentPackageName: String,
+    private fun createInteractorAccessUiState(
+        interactorPackageName: String,
         accessRequestStates: Map<String, Boolean> = emptyMap(),
-    ): AgentAccessUiState {
+    ): InteractorAccessUiState {
         val allowedTargetPackageNames =
             accessRequestStates.filter { (_, isAllowed) -> isAllowed }.keys.toList()
         val notAllowedTargetPackageNames =
             accessRequestStates.filter { (_, isAllowed) -> !isAllowed }.keys.toList()
-        return AgentAccessUiState(
-            agentPackageName,
+        return InteractorAccessUiState(
+            interactorPackageName,
             allowedTargetPackageNames,
             notAllowedTargetPackageNames,
         )
     }
 }
 
-data class AgentAccessUiState(
-    val agentPackageName: String,
+data class InteractorAccessUiState(
+    val interactorPackageName: String,
     val allowedTargetPackageNames: List<String> = emptyList(),
     val notAllowedTargetPackageNames: List<String> = emptyList(),
 )
 
-/** Factory for [AgentAccessViewModel]. */
-class AgentAccessViewModelFactory(
+/** Factory for [InteractorAccessViewModel]. */
+class InteractorAccessViewModelFactory(
     private val application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
         val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
-        return AgentAccessViewModel(
+        return InteractorAccessViewModel(
             application,
-            agentPackageName,
+            interactorPackageName,
             appInteractionRepository,
             getAccessRequestStateUseCase,
         )

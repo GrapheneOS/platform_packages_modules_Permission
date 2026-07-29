@@ -27,10 +27,10 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageDetailsUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageDetailsUseCase.Companion.KEY_PAST_24_HOURS
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageDetailsUseCase.Companion.KEY_PAST_7_DAYS
+import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageDetailsUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageDetailsUseCase.Companion.KEY_PAST_24_HOURS
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageDetailsUseCase.Companion.KEY_PAST_7_DAYS
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import kotlin.String
@@ -44,13 +44,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
-/** The ViewModel for the agents timeline page. */
-class AgentUsageDetailsViewModel(
+/** The ViewModel for the interactors timeline page. */
+class InteractorUsageDetailsViewModel(
     app: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val user: UserHandle,
     private val packageRepository: PackageRepository,
-    private val getAppFunctionAgentUsageDetailsUseCase: GetAgentUsageDetailsUseCase,
+    private val getAppFunctionInteractorUsageDetailsUseCase: GetInteractorUsageDetailsUseCase,
     val state: SavedStateHandle = SavedStateHandle(emptyMap()),
     scope: CoroutineScope? = null,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -61,41 +61,44 @@ class AgentUsageDetailsViewModel(
 
     fun getShow7Days(): Boolean = show7DaysFlow.value
 
-    private val agentUsageDetailsStateFlow =
-        MutableStateFlow<Stateful<Map<String, List<AgentTimelineItem>>>>(Stateful.Loading())
+    private val interactorUsageDetailsStateFlow =
+        MutableStateFlow<Stateful<Map<String, List<InteractorTimelineItem>>>>(Stateful.Loading())
 
     init {
         coroutineScope.launch(defaultDispatcher) {
             try {
-                val agentUsageDetailsUseCase =
-                    getAppFunctionAgentUsageDetailsUseCase(
+                val interactorUsageDetailsUseCase =
+                    getAppFunctionInteractorUsageDetailsUseCase(
                         app.applicationContext,
-                        agentPackageName,
+                        interactorPackageName,
                         user,
                     )
-                agentUsageDetailsStateFlow.value = Stateful.Success(agentUsageDetailsUseCase)
+                interactorUsageDetailsStateFlow.value =
+                    Stateful.Success(interactorUsageDetailsUseCase)
             } catch (e: Exception) {
-                agentUsageDetailsStateFlow.value = Stateful.Failure(throwable = e)
+                interactorUsageDetailsStateFlow.value = Stateful.Failure(throwable = e)
             }
         }
     }
 
     @VisibleForTesting
-    val agentUsageDetailsUiDataFlow: Flow<AgentUsageDetailsUiState> by lazy {
-        combine(agentUsageDetailsStateFlow, show7DaysFlow) { agentUsageDetailsState, show7Days ->
-                buildAgentUsageDetailsUiState(agentUsageDetailsState, show7Days)
+    val interactorUsageDetailsUiDataFlow: Flow<InteractorUsageDetailsUiState> by lazy {
+        combine(interactorUsageDetailsStateFlow, show7DaysFlow) {
+                interactorUsageDetailsState,
+                show7Days ->
+                buildInteractorUsageDetailsUiState(interactorUsageDetailsState, show7Days)
             }
             .flowOn(defaultDispatcher)
     }
 
-    private fun buildAgentUsageDetailsUiState(
-        agentUsageDetailsState: Stateful<Map<String, List<AgentTimelineItem>>>,
+    private fun buildInteractorUsageDetailsUiState(
+        interactorUsageDetailsState: Stateful<Map<String, List<InteractorTimelineItem>>>,
         show7Days: Boolean,
-    ): AgentUsageDetailsUiState {
-        when (agentUsageDetailsState) {
-            is Stateful.Loading -> return AgentUsageDetailsUiState.Loading
+    ): InteractorUsageDetailsUiState {
+        when (interactorUsageDetailsState) {
+            is Stateful.Loading -> return InteractorUsageDetailsUiState.Loading
             is Stateful.Failure ->
-                return AgentUsageDetailsUiState.Failure(agentUsageDetailsState.throwable)
+                return InteractorUsageDetailsUiState.Failure(interactorUsageDetailsState.throwable)
             is Stateful.Success -> {
                 val show7DaysKey =
                     if (show7Days) {
@@ -103,11 +106,11 @@ class AgentUsageDetailsViewModel(
                     } else {
                         KEY_PAST_24_HOURS
                     }
-                val agentUsageDetails = agentUsageDetailsState.value[show7DaysKey]
-                val agentTimelineItems = agentUsageDetails ?: emptyList()
-                return AgentUsageDetailsUiState.Success(
-                    packageRepository.getPackageUid(agentPackageName, user),
-                    agentPackageName,
+                val interactorUsageDetails = interactorUsageDetailsState.value[show7DaysKey]
+                val agentTimelineItems = interactorUsageDetails ?: emptyList()
+                return InteractorUsageDetailsUiState.Success(
+                    packageRepository.getPackageUid(interactorPackageName, user),
+                    interactorPackageName,
                     getSettingsPackageName(user)!!,
                     agentTimelineItems,
                     show7Days,
@@ -135,34 +138,34 @@ class AgentUsageDetailsViewModel(
     }
 }
 
-sealed class AgentUsageDetailsUiState {
-    data object Loading : AgentUsageDetailsUiState()
+sealed class InteractorUsageDetailsUiState {
+    data object Loading : InteractorUsageDetailsUiState()
 
-    data class Failure(val throwable: Throwable) : AgentUsageDetailsUiState()
+    data class Failure(val throwable: Throwable) : InteractorUsageDetailsUiState()
 
     data class Success(
-        val agentUid: Int,
-        val agentPackageName: String,
+        val interactorUid: Int,
+        val interactorPackageName: String,
         val settingsPackageName: String,
-        val agentTimelineItems: List<AgentTimelineItem>,
+        val interactorTimelineItems: List<InteractorTimelineItem>,
         val show7Days: Boolean,
-    ) : AgentUsageDetailsUiState()
+    ) : InteractorUsageDetailsUiState()
 }
 
-/** Factory for [AgentUsageDetailsViewModel]. */
-class AgentUsageDetailsViewModelFactory(
+/** Factory for [InteractorUsageDetailsViewModel]. */
+class InteractorUsageDetailsViewModelFactory(
     val app: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val user: UserHandle,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val packageRepository = PackageRepository.getInstance(app)
         val appInteractionRepository = AppInteractionRepository.getInstance(app)
-        val useCase = GetAgentUsageDetailsUseCase(appInteractionRepository, packageRepository)
-        return AgentUsageDetailsViewModel(
+        val useCase = GetInteractorUsageDetailsUseCase(appInteractionRepository, packageRepository)
+        return InteractorUsageDetailsViewModel(
             app,
-            agentPackageName,
+            interactorPackageName,
             user,
             packageRepository,
             useCase,

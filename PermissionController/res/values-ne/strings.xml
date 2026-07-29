@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रिन तथा एपसम्बन्धी डेटा प्रयोग गर्नुहोस्"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"एसिस्टेन्टलाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> लाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"प्रोएक्टिभ एसिस्टेन्स"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"तपाईंको स्क्रिनमा भएको कन्टेन्ट, नोटिफिकेसन र एपहरूबाट प्राप्त जानकारीका आधारमा सही समयमा पर्सनलाइज गरिएका सुझावहरू प्राप्त गर्नुहोस्"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> बाट तपाईंको स्क्रिनमा भएको कन्टेन्ट, नोटिफिकेसन र एपहरूबाट प्राप्त जानकारीका आधारमा सही समयमा पर्सनलाइज गरिएका सुझावहरू प्राप्त गर्नुहोस्"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमति दिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमति नदिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"तपाईंले सटीक लोकेसन सेयर गर्ने विकल्प छनौट गर्दा &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई सटीक लोकेसन एक्सेस गर्ने अनुमति दिने हो?"</string>

@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
@@ -53,7 +53,7 @@ import org.mockito.quality.Strictness
 
 // TODO(b/424004217): Update this to the correct version code
 /**
- * These unit tests are for app function agent access implementation, the view model class is
+ * These unit tests are for app function interactor access implementation, the view model class is
  * [ManageAccessViewModel]
  */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
@@ -85,7 +85,7 @@ class ManageAccessViewModelTest {
 
         appInteractionRepository =
             FakeAppInteractionRepository(
-                agents = agentPackageNames,
+                interactors = interactorPackageNames,
                 targets = systemTargetPackageNames + targetPackageNames,
                 accessFlags = accessFlags,
             )
@@ -97,14 +97,14 @@ class ManageAccessViewModelTest {
     }
 
     @Test
-    fun expectedAgentAndTarget() = runTest {
-        val viewModel = getViewModel(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
+    fun expectedInteractorAndTarget() = runTest {
+        val viewModel = getViewModel(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
         val uiState = getManageAccessUiState(viewModel)
 
         assertTrue(uiState is Stateful.Success)
 
-        // Correct Agent label returned
-        assertThat(uiState.value!!.agentPackageName).isEqualTo(TEST_AGENT_PACKAGE_NAME)
+        // Correct Interactor label returned
+        assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
         // Correct Target label returned
         assertThat(uiState.value!!.targetPackageName).isEqualTo(TEST_TARGET_PACKAGE_NAME)
         // Correct expected access state
@@ -112,14 +112,15 @@ class ManageAccessViewModelTest {
     }
 
     @Test
-    fun expectedAgentAndTarget_deviceSettings() = runTest {
-        val viewModel = getViewModel(TEST_AGENT_PACKAGE_NAME, DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
+    fun expectedInteractorAndTarget_deviceSettings() = runTest {
+        val viewModel =
+            getViewModel(TEST_INTERACTOR_PACKAGE_NAME, DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
         val uiState = getManageAccessUiState(viewModel)
 
         assertTrue(uiState is Stateful.Success)
 
-        // Correct Agent label returned
-        assertThat(uiState.value!!.agentPackageName).isEqualTo(TEST_AGENT_PACKAGE_NAME)
+        // Correct Interactor label returned
+        assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
         // Correct Target label returned, for device settings it should be the package name.
         assertThat(uiState.value!!.targetPackageName).isEqualTo(DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
         // Correct expected access state
@@ -128,7 +129,7 @@ class ManageAccessViewModelTest {
 
     @Test
     fun updateAccessState() = runTest {
-        val viewModel = getViewModel(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
+        val viewModel = getViewModel(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
 
         viewModel.updateAccessState(false)
         assertThat(getManageAccessUiState(viewModel).value?.accessGranted ?: true).isFalse()
@@ -138,12 +139,12 @@ class ManageAccessViewModelTest {
     }
 
     private fun TestScope.getViewModel(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
     ): ManageAccessViewModel {
         return ManageAccessViewModel(
             application,
-            agentPackageName,
+            interactorPackageName,
             targetPackageName,
             appInteractionRepository,
             GetAccessRequestStateUseCase(appInteractionRepository),
@@ -166,18 +167,19 @@ class ManageAccessViewModelTest {
         const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
             "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
-        private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
+        private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val DEVICE_SETTINGS_TARGET_PACKAGE_NAME = "android"
 
-        private val agentPackageNames = listOf(TEST_AGENT_PACKAGE_NAME)
+        private val interactorPackageNames = listOf(TEST_INTERACTOR_PACKAGE_NAME)
         private val systemTargetPackageNames = listOf(DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
         private val targetPackageNames = listOf(TEST_TARGET_PACKAGE_NAME)
         private val accessFlags =
             mapOf(
-                (TEST_AGENT_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
-                    ACCESS_FLAG_USER_DENIED,
-                (TEST_AGENT_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_GRANTED,
+                (TEST_INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
+                    ACCESS_FLAG_USER_REVOKED,
+                (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
+                    ACCESS_FLAG_USER_GRANTED,
             )
     }
 }

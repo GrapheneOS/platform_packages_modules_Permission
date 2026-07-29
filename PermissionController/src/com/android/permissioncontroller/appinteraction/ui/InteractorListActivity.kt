@@ -16,16 +16,14 @@
 package com.android.permissioncontroller.appinteraction.ui
 
 import android.R
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
-import com.android.permissioncontroller.appinteraction.ui.handheld.AgentAccessFragment
+import com.android.permissioncontroller.appinteraction.ui.handheld.InteractorListFragment
 import com.android.permissioncontroller.common.ui.SettingsActivity
 
-/** Activity to manage app function agent access. */
-class AgentAccessActivity : SettingsActivity() {
+/** Activity for the app function interactor list. */
+class InteractorListActivity : SettingsActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -39,34 +37,13 @@ class AgentAccessActivity : SettingsActivity() {
             return
         }
 
-        val agentPackageName: String? = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
-        if (
-            agentPackageName.isNullOrEmpty() ||
-                !AppInteractionUtil.isValidAgent(agentPackageName, this)
-        ) {
-            Log.e(LOG_TAG, "Unknown/Invalid package: $agentPackageName")
-            finish()
-            return
-        }
-
         if (savedInstanceState == null) {
-            val fragment = AgentAccessFragment.newInstance(agentPackageName)
+            val fragment = InteractorListFragment.newInstance()
             supportFragmentManager.beginTransaction().add(R.id.content, fragment).commit()
         }
     }
 
     companion object {
-        private val LOG_TAG = AgentAccessActivity::class.java.simpleName
-
-        /**
-         * Create an intent for starting this activity.
-         *
-         * @param context the context to create the intent
-         * @param agentPackageName the package whose access will be managed by the activity
-         * @return an intent to start this activity
-         */
-        fun createIntent(context: Context, agentPackageName: String) =
-            Intent(context, AgentAccessActivity::class.java)
-                .putExtra(Intent.EXTRA_PACKAGE_NAME, agentPackageName)
+        private val LOG_TAG = InteractorListActivity::class.java.simpleName
     }
 }

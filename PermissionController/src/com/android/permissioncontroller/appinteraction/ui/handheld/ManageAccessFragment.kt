@@ -22,33 +22,40 @@ import com.android.permissioncontroller.common.ui.handheld.SettingsFragment
 
 /** Fragment for managing app interaction access. */
 class ManageAccessFragment : SettingsFragment(), ManageAccessPreferenceFragment.Parent {
-    private lateinit var agentPackageName: String
+    private lateinit var interactorPackageName: String
     private lateinit var targetPackageName: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val arguments = arguments!!
-        agentPackageName = arguments.getString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME)!!
+        interactorPackageName =
+            arguments.getString(ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME)!!
         targetPackageName = arguments.getString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME)!!
     }
 
     override fun onCreatePreferenceFragment(): PreferenceFragmentCompat =
-        ManageAccessPreferenceFragment.newInstance(agentPackageName, targetPackageName)
+        ManageAccessPreferenceFragment.newInstance(interactorPackageName, targetPackageName)
 
     companion object {
         /**
          * Create a new instance of this fragment.
          *
-         * @param agentPackageName agent package to modify access for
+         * @param interactorPackageName interactor package to modify access for
          * @param targetPackageName target package to modify access for
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(agentPackageName: String, targetPackageName: String): ManageAccessFragment {
+        fun newInstance(
+            interactorPackageName: String,
+            targetPackageName: String,
+        ): ManageAccessFragment {
             val arguments =
                 Bundle().apply {
-                    putString(ManageAccessActivity.EXTRA_AGENT_PACKAGE_NAME, agentPackageName)
+                    putString(
+                        ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME,
+                        interactorPackageName,
+                    )
                     putString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME, targetPackageName)
                 }
             return ManageAccessFragment().apply { setArguments(arguments) }

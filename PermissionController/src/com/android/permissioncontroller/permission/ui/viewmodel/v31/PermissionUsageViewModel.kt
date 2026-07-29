@@ -34,13 +34,13 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.NoOpAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetInteractorUsageUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.NoOpAppInteractionPackageInfoUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.NoOpInteractorUsageUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.permission.data.repository.v31.PermissionRepository
 import com.android.permissioncontroller.permission.domain.model.v31.PermissionGroupUsageModel
@@ -70,7 +70,7 @@ class PermissionUsageViewModel(
     val app: Application,
     private val permissionRepository: PermissionRepository,
     private val getPermissionUsageUseCase: GetPermissionGroupUsageUseCase,
-    private val getAppFunctionAgentUsageUseCase: GetAgentUsageUseCase,
+    private val getAppFunctionInteractorUsageUseCase: GetInteractorUsageUseCase,
     private val getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase,
     scope: CoroutineScope? = null,
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -90,28 +90,30 @@ class PermissionUsageViewModel(
             )
     }
 
-    private val agentUsageStateFlow =
-        MutableStateFlow<Stateful<List<AgentActivityItem>>>(Stateful.Loading())
+    private val interactorUsageStateFlow =
+        MutableStateFlow<Stateful<List<InteractorActivityItem>>>(Stateful.Loading())
 
-    private val agentUsageUiStateFlow: StateFlow<Stateful<List<AgentActivityItem>>> by lazy {
+    private val interactorUsageUiStateFlow:
+        StateFlow<Stateful<List<InteractorActivityItem>>> by lazy {
         coroutineScope.launch(defaultDispatcher) {
-            val agentUsageUseCase = getAppFunctionAgentUsageUseCase(app.applicationContext)
-            agentUsageStateFlow.value = Stateful.Success(agentUsageUseCase)
+            val interactorUsageUseCase =
+                getAppFunctionInteractorUsageUseCase(app.applicationContext)
+            interactorUsageStateFlow.value = Stateful.Success(interactorUsageUseCase)
         }
-        agentUsageStateFlow
+        interactorUsageStateFlow
     }
 
     @VisibleForTesting
     val permissionUsagesUiDataFlow: Flow<PermissionUsagesUiState> by lazy {
         combine(
                 permissionUsagesUiStateFlow,
-                agentUsageUiStateFlow,
+                interactorUsageUiStateFlow,
                 showSystemFlow,
                 show7DaysFlow,
-            ) { permGroupUsages, agentAccessCountState, showSystemApps, show7Days ->
+            ) { permGroupUsages, interactorAccessCountState, showSystemApps, show7Days ->
                 buildPermissionUsagesUiState(
                     permGroupUsages,
-                    agentAccessCountState,
+                    interactorAccessCountState,
                     showSystemApps,
                     show7Days,
                 )
@@ -137,15 +139,18 @@ class PermissionUsageViewModel(
     /** Builds a [PermissionUsagesUiState] containing all data necessary to render the UI. */
     private fun buildPermissionUsagesUiState(
         usages: PermissionGroupUsageModelWrapper,
-        agentUsages: Stateful<List<AgentActivityItem>>,
+        interactorUsages: Stateful<List<InteractorActivityItem>>,
         showSystemApps: Boolean,
         show7DaysData: Boolean,
     ): PermissionUsagesUiState {
-        if (usages is PermissionGroupUsageModelWrapper.Loading || agentUsages is Stateful.Loading) {
+        if (
+            usages is PermissionGroupUsageModelWrapper.Loading ||
+                interactorUsages is Stateful.Loading
+        ) {
             return PermissionUsagesUiState.Loading
         }
 
-        if (agentUsages is Stateful.Failure) {
+        if (interactorUsages is Stateful.Failure) {
             return PermissionUsagesUiState.Failure
         }
 
@@ -170,7 +175,7 @@ class PermissionUsageViewModel(
         return PermissionUsagesUiState.Success(
             permGroupOps.any { !it.isUserSensitive },
             permissionUsageCountMap,
-            agentUsages.value!!,
+            interactorUsages.value!!,
             showSystemApps,
             show7DaysData,
         )
@@ -209,7 +214,7 @@ class PermissionUsageViewModel(
     }
 
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
-    fun getAppFunctionAgentLabel(context: Context, packageName: String): String? {
+    fun getAppFunctionInteractorLabel(context: Context, packageName: String): String? {
         return runBlocking(coroutineScope.coroutineContext + Dispatchers.Default) {
             getAppFunctionPackageInfoUseCase(packageName, context, Process.myUserHandle())?.label
         }
@@ -229,7 +234,7 @@ sealed class PermissionUsagesUiState {
     data class Success(
         val containsSystemAppUsage: Boolean,
         val permissionGroupUsageCount: Map<String, Int>,
-        val agentUsages: List<AgentActivityItem>,
+        val interactorUsages: List<InteractorActivityItem>,
         val showSystem: Boolean,
         val show7Days: Boolean,
     ) : PermissionUsagesUiState()
@@ -245,13 +250,13 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
         val permissionRepository = PermissionRepository.getInstance(app)
         val permissionUsageUseCase = GetPermissionGroupUsageUseCase.create(app)
         @SuppressLint("NewApi")
-        val appFunctionAgentUsageUseCase =
+        val appFunctionInteractorUsageUseCase =
             if (AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(app.applicationContext)) {
                 val appInteractionRepository = AppInteractionRepository.getInstance(app)
                 val packageRepository = PackageRepository.getInstance(app)
-                GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+                GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
             } else {
-                NoOpAgentUsageUseCase()
+                NoOpInteractorUsageUseCase()
             }
         val appFunctionPackageInfoUseCase =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
@@ -264,7 +269,7 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
             app,
             permissionRepository,
             permissionUsageUseCase,
-            appFunctionAgentUsageUseCase,
+            appFunctionInteractorUsageUseCase,
             appFunctionPackageInfoUseCase,
             savedState = extras.createSavedStateHandle(),
         )

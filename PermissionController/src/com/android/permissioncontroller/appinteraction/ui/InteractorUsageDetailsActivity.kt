@@ -22,15 +22,15 @@ import android.os.UserHandle
 import android.util.Log
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
-import com.android.permissioncontroller.appinteraction.ui.handheld.AgentUsageDetailsWrapperFragment
+import com.android.permissioncontroller.appinteraction.ui.handheld.InteractorUsageDetailsWrapperFragment
 import com.android.permissioncontroller.common.ui.SettingsActivity
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.EXTRA_SHOW_7_DAYS
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.EXTRA_SHOW_SYSTEM
-import com.android.permissioncontroller.permission.ui.auto.dashboard.AutoAgentUsageDetailsFragment
+import com.android.permissioncontroller.permission.ui.auto.dashboard.AutoInteractorUsageDetailsFragment
 import kotlin.random.Random
 
-/** Activity for reviewing the timeline history of the agent */
-class AgentUsageDetailsActivity : SettingsActivity() {
+/** Activity for reviewing the timeline history of the interactor */
+class InteractorUsageDetailsActivity : SettingsActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -45,18 +45,18 @@ class AgentUsageDetailsActivity : SettingsActivity() {
         }
 
         if (savedInstanceState == null) {
-            val agentPackageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)!!
+            val interactorPackageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)!!
             val user = intent.getParcelableExtra(Intent.EXTRA_USER, UserHandle::class.java)!!
             val showSystem = intent.getBooleanExtra(EXTRA_SHOW_SYSTEM, false)
             val show7Days = intent.getBooleanExtra(EXTRA_SHOW_7_DAYS, false)
             val sessionId = Random.nextLong()
             val fragment =
                 if (DeviceUtils.isAuto(this)) {
-                    AutoAgentUsageDetailsFragment.newInstance(agentPackageName, user)
+                    AutoInteractorUsageDetailsFragment.newInstance(interactorPackageName, user)
                 } else {
-                    AgentUsageDetailsWrapperFragment.newInstance(
+                    InteractorUsageDetailsWrapperFragment.newInstance(
                         sessionId,
-                        agentPackageName,
+                        interactorPackageName,
                         user,
                         showSystem,
                         show7Days,
@@ -70,6 +70,6 @@ class AgentUsageDetailsActivity : SettingsActivity() {
     }
 
     companion object {
-        private val LOG_TAG = AgentUsageDetailsActivity::class.java.simpleName
+        private val LOG_TAG = InteractorUsageDetailsActivity::class.java.simpleName
     }
 }

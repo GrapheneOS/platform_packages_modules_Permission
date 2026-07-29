@@ -19,11 +19,11 @@ package com.android.permissioncontroller.appinteraction.domain.model.v31
 import android.graphics.drawable.Drawable
 
 /**
- * Model for an app interaction agent or target package.
+ * Model for an app interaction interactor or target package.
  *
- * @param packageName The package name of the app interaction agent.
- * @param label The label of the app interaction agent.
- * @param icon The icon of the app interaction agent.
+ * @param packageName The package name of the app interaction interactor.
+ * @param label The label of the app interaction interactor.
+ * @param icon The icon of the app interaction interactor.
  */
 data class AppInteractionPackageInfo(
     val packageName: String,

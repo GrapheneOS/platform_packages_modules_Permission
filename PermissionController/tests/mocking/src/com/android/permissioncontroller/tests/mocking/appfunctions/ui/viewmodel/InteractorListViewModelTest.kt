@@ -23,8 +23,8 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListUiState
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentListViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
@@ -46,13 +46,13 @@ import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 /**
- * These unit tests are for app function agent list implementation, the view model class is
- * [AgentListViewModel]
+ * These unit tests are for app function interactor list implementation, the view model class is
+ * [InteractorListViewModel]
  */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
-@RequiresFlagsEnabled(AgentListViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
+@RequiresFlagsEnabled(InteractorListViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 @RunWith(AndroidJUnit4::class)
-class AgentListViewModelTest {
+class InteractorListViewModelTest {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     @Mock private lateinit var application: PermissionControllerApplication
@@ -73,7 +73,8 @@ class AgentListViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
-        appInteractionRepository = FakeAppInteractionRepository(agents = agentPackageNames)
+        appInteractionRepository =
+            FakeAppInteractionRepository(interactors = interactorPackageNames)
     }
 
     @After
@@ -82,18 +83,19 @@ class AgentListViewModelTest {
     }
 
     @Test
-    fun allAgentsShown() = runTest {
-        val expectedAgents = agentPackageNames
+    fun allInteractorsShown() = runTest {
+        val expectedInteractors = interactorPackageNames
 
         val viewModel = getViewModel()
-        val uiState = getAgentListUiState(viewModel)
+        val uiState = getInteractorListUiState(viewModel)
 
         assertTrue(uiState is Stateful.Success)
-        assertThat(uiState.value!!.agentPackageNames).containsExactlyElementsIn(expectedAgents)
+        assertThat(uiState.value!!.interactorPackageNames)
+            .containsExactlyElementsIn(expectedInteractors)
     }
 
-    private fun TestScope.getViewModel(): AgentListViewModel {
-        return AgentListViewModel(
+    private fun TestScope.getViewModel(): InteractorListViewModel {
+        return InteractorListViewModel(
             application,
             appInteractionRepository,
             backgroundScope,
@@ -101,9 +103,9 @@ class AgentListViewModelTest {
         )
     }
 
-    private fun TestScope.getAgentListUiState(
-        viewModel: AgentListViewModel
-    ): Stateful<AgentListUiState> {
+    private fun TestScope.getInteractorListUiState(
+        viewModel: InteractorListViewModel
+    ): Stateful<InteractorListUiState> {
         val result by collectLastValue(viewModel.uiStateFlow)
         return result!!
     }
@@ -114,8 +116,9 @@ class AgentListViewModelTest {
         const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
             "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
-        private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
-        private const val TEST_AGENT_PACKAGE_NAME2 = "test.agent.package2"
-        private val agentPackageNames = listOf(TEST_AGENT_PACKAGE_NAME, TEST_AGENT_PACKAGE_NAME2)
+        private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
+        private const val TEST_INTERACTOR_PACKAGE_NAME2 = "test.interactor.package2"
+        private val interactorPackageNames =
+            listOf(TEST_INTERACTOR_PACKAGE_NAME, TEST_INTERACTOR_PACKAGE_NAME2)
     }
 }

@@ -16,14 +16,14 @@
 package com.android.permissioncontroller.appinteraction.domain.usecase.v31
 
 import android.content.Context
-import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
 
-/** A use case for getting the usage of agents. */
-interface GetAgentUsageUseCase {
+/** A use case for getting the usage of interactors. */
+interface GetInteractorUsageUseCase {
     /**
-     * Retrieves the usages for agents.
+     * Retrieves the usages for interactors.
      *
      * @param context The [Context] of the application.
      */
-    suspend operator fun invoke(context: Context): List<AgentActivityItem>
+    suspend operator fun invoke(context: Context): List<InteractorActivityItem>
 }

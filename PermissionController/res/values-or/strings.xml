@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ସ୍କ୍ରିନ ଏବଂ ଆପ ଡାଟା ବ୍ୟବହାର କରନ୍ତୁ"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବା ପାଇଁ ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବା ପାଇଁ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>କୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"ପ୍ରୋଆକ୍ଟିଭ ସହାୟତା"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"ଆପଣଙ୍କ ସ୍କ୍ରିନର ବିଷୟବସ୍ତୁ, ବିଜ୍ଞପ୍ତି ଏବଂ ଆପ୍ସରୁ ସୂଚନା ଆଧାରରେ ସଠିକ ସମୟରେ ପର୍ସନାଲାଇଜ୍ଡ ପରାମର୍ଶଗୁଡ଼ିକ ପାଆନ୍ତୁ"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"ଆପଣଙ୍କ ସ୍କ୍ରିନର ବିଷୟବସ୍ତୁ, ବିଜ୍ଞପ୍ତି ଏବଂ ଆପ୍ସରୁ ସୂଚନା ଆଧାରରେ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>ରୁ ସଠିକ ସମୟରେ ପର୍ସନାଲାଇଜ୍ଡ ପରାମର୍ଶଗୁଡ଼ିକ ପାଆନ୍ତୁ"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ଅନୁମତି ଦିଅନ୍ତୁ ନାହିଁ"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ଆପଣ ସଠିକ ଲୋକେସନକୁ ସେୟାର କରିବା ପାଇଁ ବାଛିଲେ ଏହାକୁ ଆକ୍ସେସ କରିବା ପାଇଁ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;କୁ ଅନୁମତି ଦେବେ?"</string>

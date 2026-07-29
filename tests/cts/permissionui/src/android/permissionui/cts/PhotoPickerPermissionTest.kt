@@ -187,15 +187,14 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
     @WithTestMedia(media = [TestMedia(type = MediaType.IMAGE)])
     fun testNonImplicitAutomaticallyShowsPickerWhenUserFixed() {
         installPackage(APP_APK_PATH_LATEST)
-        val intent = Intent(MediaStore.ACTION_USER_SELECT_IMAGES_FOR_APP).setType(MIME_TYPE_IMAGE)
         requestAppPermissions(READ_MEDIA_IMAGES) {
-            waitForTargetActivity(intent) { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
             photoPickerRule.confirmSelection()
         }
 
         requestAppPermissions(READ_MEDIA_IMAGES) {
-            waitForTargetActivity(intent) { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
             photoPickerRule.confirmSelection()
         }
@@ -361,7 +360,7 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
             READ_MEDIA_VISUAL_USER_SELECTED to true,
             waitForWindowTransition = false,
         ) {
-            doAndWaitForWindowTransition { click(By.res(SELECT_BUTTON)) }
+            waitForTargetActivity(PHOTO_PICKER_INTENT) { click(By.res(SELECT_BUTTON)) }
             photoPickerRule.selectItem(0)
             photoPickerRule.confirmSelection()
         }
@@ -459,6 +458,7 @@ class PhotoPickerPermissionTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        private const val MIME_TYPE_IMAGE = "image/*"
+        private val PHOTO_PICKER_INTENT =
+            Intent(MediaStore.ACTION_USER_SELECT_IMAGES_FOR_APP).setType("image/*")
     }
 }

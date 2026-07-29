@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"画面とアプリのデータの使用"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"画面で開いているアプリの情報やコンテンツへのアクセスをアシスタントに許可します"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"画面で開いているアプリの情報やコンテンツへのアクセスを <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> に許可します"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"プロアクティブ アシスト"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"画面上のコンテンツ、通知、アプリの情報に基づいてパーソナライズされた提案を適切なタイミングで受け取る"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"画面上のコンテンツ、通知、アプリの情報に基づいてパーソナライズされた <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> からの提案を適切なタイミングで受け取る"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"許可"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"許可しない"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"正確な位置情報を共有することを選択した場合に、&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; がその情報にアクセスすることを許可しますか？"</string>

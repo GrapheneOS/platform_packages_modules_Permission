@@ -774,12 +774,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Käytä näyttö- ja sovellusdataa"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Salli avustajalle pääsy näytöllä avoinna olevan sovelluksen tietoihin ja sisältöön"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Salli, että <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> saa pääsyn näytöllä avoinna olevan sovelluksen tietoihin ja sisältöön"</string>
-    <!-- no translation found for allow_personal_context_setting_title (316259611837929372) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (6781342701839080081) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (982610201968469502) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proaktiivinen avustus"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Saat personoituja ehdotuksia oikeaan aikaan näytön sisällön, ilmoitusten ja sovellusten tietojen perusteella"</string>
+    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> antaa personoituja ehdotuksia oikeaan aikaan näytön sisällön, ilmoitusten ja sovellusten tietojen perusteella"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Salli"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Älä salli"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Saako &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; pääsyn tarkkaan sijaintiin, kun päätät jakaa sen?"</string>

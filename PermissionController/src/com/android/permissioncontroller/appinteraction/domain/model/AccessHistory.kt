@@ -19,7 +19,7 @@ package com.android.permissioncontroller.appinteraction.domain.model
 /**
  * Model for App Interaction access history
  *
- * @param agentPackageName The package name of the agent app
+ * @param interactorPackageName The package name of the interactor app
  * @param targetPackageName The package name of the target app
  * @param interactionType The type of interaction that triggered the function call
  * @param customInteractionType The custom interaction type
@@ -27,7 +27,7 @@ package com.android.permissioncontroller.appinteraction.domain.model
  * @param accessTime The timestamp (in milliseconds) when the app interaction was accessed
  */
 data class AccessHistory(
-    val agentPackageName: String,
+    val interactorPackageName: String,
     val targetPackageName: String,
     val interactionType: Int?,
     val customInteractionType: String?,

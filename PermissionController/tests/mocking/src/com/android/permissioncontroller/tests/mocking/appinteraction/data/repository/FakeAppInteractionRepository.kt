@@ -16,8 +16,8 @@
 
 package com.android.permissioncontroller.tests.mocking.appinteraction.data.repository
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.app.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
@@ -29,7 +29,7 @@ import java.util.concurrent.Executor
 class FakeAppInteractionRepository(
     private val accessHistory: List<AccessHistory> = emptyList(),
     private val deviceAssistancePackageNames: List<String> = emptyList(),
-    private val agents: List<String> = emptyList(),
+    private val interactors: List<String> = emptyList(),
     private val targets: List<String> = emptyList(),
     accessFlags: Map<Pair<String, String>, Int> = mutableMapOf(),
 ) : AppInteractionRepository {
@@ -46,20 +46,23 @@ class FakeAppInteractionRepository(
         userHandle: UserHandle,
     ): List<AccessHistory> = accessHistory
 
-    override suspend fun getAgentPackageNames(): List<String> = agents
+    override suspend fun getInteractorPackageNames(): List<String> = interactors
 
-    override suspend fun getTargetPackageNamesForAgent(packageName: String): List<String> = targets
+    override suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String> =
+        targets
 
-    override suspend fun getAccessFlags(agentPackageName: String, targetPackageName: String): Int =
-        _accessFlags.getOrDefault(agentPackageName to targetPackageName, 0)
+    override suspend fun getAccessFlags(
+        interactorPackageName: String,
+        targetPackageName: String,
+    ): Int = _accessFlags.getOrDefault(interactorPackageName to targetPackageName, 0)
 
     override suspend fun updateAccessFlags(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         flagMask: Int,
         flags: Int,
     ) {
-        _accessFlags[agentPackageName to targetPackageName] = flagMask and flags
+        _accessFlags[interactorPackageName to targetPackageName] = flagMask and flags
         notifyListeners()
     }
 
@@ -79,6 +82,6 @@ class FakeAppInteractionRepository(
     }
 
     companion object {
-        private const val FLAG_MASK = ACCESS_FLAG_USER_GRANTED or ACCESS_FLAG_USER_DENIED
+        private const val FLAG_MASK = ACCESS_FLAG_USER_GRANTED or ACCESS_FLAG_USER_REVOKED
     }
 }
