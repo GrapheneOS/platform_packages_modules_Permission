@@ -17,6 +17,7 @@
 package com.android.role.controller.behavior.v37r2;
 
 import android.app.contentsafety.ContentSafetyManager;
+import android.app.contentsafety.flags.Flags;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.os.UserHandle;
@@ -58,6 +59,10 @@ public class ContentSafetyRoleBehavior implements RoleBehavior {
     @Override
     @Nullable
     public Boolean shouldAllowBypassingQualification(@NonNull Role role, @NonNull Context context) {
+        if (!Flags.contentRestrictionApi()) {
+            return false;
+        }
+
         ContentSafetyManager contentSafetyManager =
                 context.getSystemService(ContentSafetyManager.class);
         return contentSafetyManager.shouldAllowBypassingContentSafetyRoleQualification();
