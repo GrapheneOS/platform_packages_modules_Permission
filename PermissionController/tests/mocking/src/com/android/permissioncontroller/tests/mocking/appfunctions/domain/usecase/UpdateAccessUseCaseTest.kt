@@ -15,10 +15,10 @@
  */
 package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
 
-import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_REVOKED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -42,7 +42,7 @@ class UpdateAccessUseCaseTest {
             TEST_AGENT_PACKAGE_NAME,
             TEST_TARGET_PACKAGE_NAME,
             FLAG_MASK,
-            ACCESS_FLAG_OTHER_DENIED,
+            ACCESS_FLAG_OTHER_REVOKED,
         )
 
         useCase(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
@@ -57,7 +57,7 @@ class UpdateAccessUseCaseTest {
                 repository.getAccessFlags(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME) and
                     FLAG_MASK
             )
-            .isEqualTo(ACCESS_FLAG_USER_DENIED)
+            .isEqualTo(ACCESS_FLAG_USER_REVOKED)
     }
 
     companion object {
@@ -65,8 +65,8 @@ class UpdateAccessUseCaseTest {
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val FLAG_MASK =
             ACCESS_FLAG_USER_GRANTED or
-                ACCESS_FLAG_USER_DENIED or
+                ACCESS_FLAG_USER_REVOKED or
                 ACCESS_FLAG_OTHER_GRANTED or
-                ACCESS_FLAG_OTHER_DENIED
+                ACCESS_FLAG_OTHER_REVOKED
     }
 }

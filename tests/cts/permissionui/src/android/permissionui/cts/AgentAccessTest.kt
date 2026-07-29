@@ -17,7 +17,7 @@ package android.permissionui.cts
 
 import android.app.AppInteractionManager
 import android.app.AppInteractionManager.ACCESS_FLAG_MASK_ALL
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.app.AppInteractionManager.ACTION_MANAGE_INTERACTOR_ACCESS
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
@@ -69,7 +69,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
         installPackage(TARGET_APP_APK_PATH)
 
         setAppInteractionFlags(
-            ACCESS_FLAG_USER_DENIED,
+            ACCESS_FLAG_USER_REVOKED,
             AGENT_APP_PACKAGE_NAME,
             TARGET_APP_PACKAGE_NAME,
         )
@@ -79,7 +79,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
     fun cleanup() {
         if (::appInteractionManager.isInitialized) {
             setAppInteractionFlags(
-                ACCESS_FLAG_USER_DENIED,
+                ACCESS_FLAG_USER_REVOKED,
                 AGENT_APP_PACKAGE_NAME,
                 TARGET_APP_PACKAGE_NAME,
             )
@@ -153,7 +153,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
             // Install target and verify it's shown
             installPackage(TARGET_APP_APK_PATH)
             setAppInteractionFlags(
-                ACCESS_FLAG_USER_DENIED,
+                ACCESS_FLAG_USER_REVOKED,
                 AGENT_APP_PACKAGE_NAME,
                 TARGET_APP_PACKAGE_NAME,
             )

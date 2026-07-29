@@ -15,8 +15,8 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
-import android.app.AppInteractionManager.ACCESS_FLAG_USER_DENIED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
@@ -77,7 +77,7 @@ class GetAccessRequestStateUseCase(private val appInteractionRepository: AppInte
         if (accessFlag and ACCESS_FLAG_USER_GRANTED != 0) {
             return APP_INTERACTION_UI_STATE_GRANTED
         }
-        if (accessFlag and ACCESS_FLAG_USER_DENIED != 0) {
+        if (accessFlag and ACCESS_FLAG_USER_REVOKED != 0) {
             return APP_INTERACTION_UI_STATE_DENIED
         }
         return APP_INTERACTION_UI_STATE_UNREQUESTABLE
