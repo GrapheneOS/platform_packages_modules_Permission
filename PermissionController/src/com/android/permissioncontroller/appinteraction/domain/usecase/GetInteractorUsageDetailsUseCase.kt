@@ -21,7 +21,7 @@ import android.os.UserHandle
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
-import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
+import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import java.time.Instant
 import java.time.ZoneId
@@ -30,27 +30,27 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.max
 
 /**
- * This use case gets the agent usage details and returns the [AgentTimelineItem] in a map of its
- * past 24 hours usages and past 7 days usages of target packages. The returned list contains the
- * latest interaction history for each target package (for each day if KEY_PAST_7_DAYS) in
+ * This use case gets the interactor usage details and returns the [InteractorTimelineItem] in a map
+ * of its past 24 hours usages and past 7 days usages of target packages. The returned list contains
+ * the latest interaction history for each target package (for each day if KEY_PAST_7_DAYS) in
  * descending order of access time.
  *
- * @param appInteractionRepository The repository to use to get the agent usages
+ * @param appInteractionRepository The repository to use to get the interactor usages
  */
-class GetAgentUsageDetailsUseCase(
+class GetInteractorUsageDetailsUseCase(
     private val appInteractionRepository: AppInteractionRepository,
     private val packageRepository: PackageRepository,
 ) {
     suspend operator fun invoke(
         context: Context,
-        agentPackageName: String,
+        interactorPackageName: String,
         user: UserHandle,
-    ): Map<String, List<AgentTimelineItem>> {
+    ): Map<String, List<InteractorTimelineItem>> {
         if (!AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
             return emptyMap()
         }
 
-        val agentUid = packageRepository.getPackageUid(agentPackageName, user)
+        val interactorUid = packageRepository.getPackageUid(interactorPackageName, user)
         val accessHistories = appInteractionRepository.getAccessHistory(context, user)
         val deviceAssistancePackageNames =
             appInteractionRepository.getDeviceAssistancePackageNames(context).toSet()
@@ -59,25 +59,30 @@ class GetAgentUsageDetailsUseCase(
         val timeStamp7Days = max(now - TimeUnit.DAYS.toMillis(7), Instant.EPOCH.toEpochMilli())
         val zoneId = ZoneId.systemDefault()
         return accessHistories
-            .filter { it.agentPackageName == agentPackageName }
+            .filter { it.interactorPackageName == interactorPackageName }
             .sortedBy { it.accessTime }
             .fold(
                 mapOf(
-                    KEY_PAST_24_HOURS to mutableMapOf<String, AgentTimelineItem>(),
-                    KEY_PAST_7_DAYS to mutableMapOf<String, AgentTimelineItem>(),
+                    KEY_PAST_24_HOURS to mutableMapOf<String, InteractorTimelineItem>(),
+                    KEY_PAST_7_DAYS to mutableMapOf<String, InteractorTimelineItem>(),
                 )
             ) { map, accessHistory ->
                 val isDeviceAssistance =
                     accessHistory.targetPackageName in deviceAssistancePackageNames
-                val agentAccessKey =
+                val interactorAccessKey =
                     if (isDeviceAssistance) {
                         DEVICE_ASSISTANCE_TARGET_PACKAGE_NAME
                     } else {
                         accessHistory.targetPackageName
                     }
                 if (accessHistory.accessTime > timeStamp24Hours) {
-                    map[KEY_PAST_24_HOURS]!![agentAccessKey] =
-                        createAgentAccessInfo(agentUid, accessHistory, user, isDeviceAssistance)
+                    map[KEY_PAST_24_HOURS]!![interactorAccessKey] =
+                        createInteractorAccessInfo(
+                            interactorUid,
+                            accessHistory,
+                            user,
+                            isDeviceAssistance,
+                        )
                 }
                 if (accessHistory.accessTime > timeStamp7Days) {
                     val accessDate =
@@ -86,9 +91,14 @@ class GetAgentUsageDetailsUseCase(
                                 zoneId,
                             )
                             .toLocalDate()
-                    val agentAccessKeyByDate = "$agentAccessKey-$accessDate"
-                    map[KEY_PAST_7_DAYS]!![agentAccessKeyByDate] =
-                        createAgentAccessInfo(agentUid, accessHistory, user, isDeviceAssistance)
+                    val interactorAccessKeyByDate = "$interactorAccessKey-$accessDate"
+                    map[KEY_PAST_7_DAYS]!![interactorAccessKeyByDate] =
+                        createInteractorAccessInfo(
+                            interactorUid,
+                            accessHistory,
+                            user,
+                            isDeviceAssistance,
+                        )
                 }
                 map
             }
@@ -97,15 +107,15 @@ class GetAgentUsageDetailsUseCase(
             }
     }
 
-    private fun createAgentAccessInfo(
-        agentUid: Int,
+    private fun createInteractorAccessInfo(
+        interactorUid: Int,
         accessHistory: AccessHistory,
         user: UserHandle,
         isDeviceAssistance: Boolean,
-    ): AgentTimelineItem =
-        AgentTimelineItem(
-            agentUid,
-            accessHistory.agentPackageName,
+    ): InteractorTimelineItem =
+        InteractorTimelineItem(
+            interactorUid,
+            accessHistory.interactorPackageName,
             accessHistory.targetPackageName,
             user,
             accessHistory.accessTime,

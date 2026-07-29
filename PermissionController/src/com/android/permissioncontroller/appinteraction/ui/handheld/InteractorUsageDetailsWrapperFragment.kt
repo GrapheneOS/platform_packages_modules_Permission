@@ -24,8 +24,9 @@ import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.
 import com.android.permissioncontroller.permission.ui.ManagePermissionsActivity.EXTRA_SHOW_SYSTEM
 import com.android.permissioncontroller.permission.ui.handheld.PermissionsCollapsingToolbarBaseFragment
 
-class AgentUsageDetailsWrapperFragment : PermissionsCollapsingToolbarBaseFragment() {
-    override fun createPreferenceFragment(): PreferenceFragmentCompat = AgentUsageDetailsFragment()
+class InteractorUsageDetailsWrapperFragment : PermissionsCollapsingToolbarBaseFragment() {
+    override fun createPreferenceFragment(): PreferenceFragmentCompat =
+        InteractorUsageDetailsFragment()
 
     companion object {
         fun newInstance(
@@ -34,8 +35,8 @@ class AgentUsageDetailsWrapperFragment : PermissionsCollapsingToolbarBaseFragmen
             user: UserHandle,
             showSystem: Boolean,
             show7Days: Boolean,
-        ): AgentUsageDetailsWrapperFragment =
-            AgentUsageDetailsWrapperFragment().apply {
+        ): InteractorUsageDetailsWrapperFragment =
+            InteractorUsageDetailsWrapperFragment().apply {
                 arguments =
                     Bundle().apply {
                         putLong(EXTRA_SESSION_ID, sessionId)

@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 
 class RequestAccessViewModel(
     application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val targetPackageName: String,
     private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
     private val updateAccessUseCase: UpdateAccessUseCase,
@@ -56,13 +56,18 @@ class RequestAccessViewModel(
     init {
         coroutineScope.launch(dispatcher) {
             try {
-                val grantState = getAccessRequestStateUseCase(agentPackageName, targetPackageName)
+                val grantState =
+                    getAccessRequestStateUseCase(interactorPackageName, targetPackageName)
                 val isRequestable =
                     grantState != APP_INTERACTION_UI_STATE_GRANTED &&
                         grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE
                 _uiStateFlow.value =
                     Stateful.Success(
-                        RequestAccessUiState(agentPackageName, targetPackageName, isRequestable)
+                        RequestAccessUiState(
+                            interactorPackageName,
+                            targetPackageName,
+                            isRequestable,
+                        )
                     )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
@@ -72,14 +77,14 @@ class RequestAccessViewModel(
 
     fun grantAccess() {
         coroutineScope.launch(dispatcher) {
-            updateAccessUseCase(agentPackageName, targetPackageName, true)
+            updateAccessUseCase(interactorPackageName, targetPackageName, true)
         }
     }
 }
 
 /** The data class for UI state of RequestAppFunctionAccess dialog. */
 data class RequestAccessUiState(
-    val agentPackageName: String,
+    val interactorPackageName: String,
     val targetPackageName: String,
     val isRequestable: Boolean,
 )
@@ -87,7 +92,7 @@ data class RequestAccessUiState(
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
 class RequestAppFunctionAccessViewModelFactory(
     private val application: Application,
-    private val agentPackageName: String,
+    private val interactorPackageName: String,
     private val targetPackageName: String,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
@@ -97,7 +102,7 @@ class RequestAppFunctionAccessViewModelFactory(
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return RequestAccessViewModel(
             application,
-            agentPackageName,
+            interactorPackageName,
             targetPackageName,
             getAccessRequestStateUseCase,
             updateAccessUseCase,

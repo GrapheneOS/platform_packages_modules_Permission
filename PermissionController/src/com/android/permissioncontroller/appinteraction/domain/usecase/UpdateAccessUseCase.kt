@@ -22,18 +22,18 @@ import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
- * This use case updates access state for a specified agent and target packages.
+ * This use case updates access state for a specified interactor and target packages.
  *
- * @param appInteractionRepository The repository to use to get the app function agents.
+ * @param appInteractionRepository The repository to use to get the app function interactors.
  */
 class UpdateAccessUseCase(private val appInteractionRepository: AppInteractionRepository) {
     suspend operator fun invoke(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         isGranted: Boolean,
     ) {
         appInteractionRepository.updateAccessFlags(
-            agentPackageName,
+            interactorPackageName,
             targetPackageName,
             ACCESS_FLAG_USER_GRANTED or
                 ACCESS_FLAG_USER_REVOKED or

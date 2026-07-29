@@ -15,25 +15,34 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.preference.Preference
-import com.android.permissioncontroller.appinteraction.ui.AgentListChildFragment
+import com.android.permissioncontroller.appinteraction.ui.InteractorAccessChildFragment
+import com.android.settingslib.widget.IntroPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
-import com.android.settingslib.widget.TopIntroPreference
-import com.android.settingslib.widget.ZeroStatePreference
 
 /**
- * Handheld preference fragment for the list of app interaction agents.
+ * Handheld preference fragment for the management of app interaction interactors.
  *
  * Must be added as a child fragment and its parent fragment must implement [Parent].
  */
-class AgentListPreferenceFragment :
-    SettingsBasePreferenceFragment(), AgentListChildFragment.Parent {
+class InteractorAccessPreferenceFragment :
+    SettingsBasePreferenceFragment(), InteractorAccessChildFragment.Parent {
+    private lateinit var interactorPackageName: String
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        interactorPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         if (savedInstanceState == null) {
-            val fragment = AgentListChildFragment.newInstance()
+            val fragment = InteractorAccessChildFragment.newInstance(interactorPackageName)
             childFragmentManager.beginTransaction().add(fragment, null).commit()
         }
     }
@@ -42,10 +51,7 @@ class AgentListPreferenceFragment :
         // Preferences will be added by the child fragment later.
     }
 
-    override fun createHeaderPreference(): Preference = TopIntroPreference(requireContext())
-
-    override fun createEmptyStatePreference(): Preference =
-        ZeroStatePreference(requireContext()).apply { isPersistent = false }
+    override fun createHeaderPreference(): Preference = IntroPreference(requireContext())
 
     override fun createPreference(): Preference =
         Preference(requireContext()).apply { isPersistent = false }
@@ -71,11 +77,14 @@ class AgentListPreferenceFragment :
         /**
          * Create a new instance of this fragment.
          *
+         * @param interactorPackageName interactor package to modify access for
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(): AgentListPreferenceFragment {
-            return AgentListPreferenceFragment()
+        fun newInstance(interactorPackageName: String): InteractorAccessPreferenceFragment {
+            val arguments =
+                Bundle().apply { putString(Intent.EXTRA_PACKAGE_NAME, interactorPackageName) }
+            return InteractorAccessPreferenceFragment().apply { setArguments(arguments) }
         }
     }
 }

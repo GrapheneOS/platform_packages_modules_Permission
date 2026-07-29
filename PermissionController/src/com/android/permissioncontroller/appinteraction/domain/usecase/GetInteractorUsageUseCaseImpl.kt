@@ -20,25 +20,25 @@ import android.content.Context
 import android.os.Process
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetInteractorUsageUseCase
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 import kotlin.math.max
 
 /**
- * The use case gets the agent usages and returns a map of agent names to their
- * [AgentActivityItem]'s. The AccessCount contains the number of agent access to their target apps
- * in the past 24 hours and 7 days.
+ * The use case gets the interactor usages and returns a map of interactor names to their
+ * [InteractorActivityItem]'s. The AccessCount contains the number of interactor access to their
+ * target apps in the past 24 hours and 7 days.
  *
- * @param appFunctionRepository The repository to use to get the app function agents.
+ * @param appFunctionRepository The repository to use to get the app function interactors.
  */
-class GetAgentUsageUseCaseImpl(
+class GetInteractorUsageUseCaseImpl(
     private val appInteractionRepository: AppInteractionRepository,
     private val packageRepository: PackageRepository,
-) : GetAgentUsageUseCase {
-    override suspend operator fun invoke(context: Context): List<AgentActivityItem> {
+) : GetInteractorUsageUseCase {
+    override suspend operator fun invoke(context: Context): List<InteractorActivityItem> {
         if (!AppInteractionUtil.isPrivacyDashboardAgentActivityEnabled(context)) {
             return emptyList()
         }
@@ -58,16 +58,16 @@ class GetAgentUsageUseCaseImpl(
         val profiles = listOf(Process.myUserHandle())
         val deviceAssistancePackageNames =
             appInteractionRepository.getDeviceAssistancePackageNames(context).toSet()
-        val agentUsages = mutableListOf<AgentActivityItem>()
+        val interactorUsages = mutableListOf<InteractorActivityItem>()
 
         profiles.forEach { user ->
-            val agents =
-                packageRepository.getPackagesHoldingPermissions(AGENT_PERMISSIONS, user).filter {
-                    it !in HIDDEN_WHEN_NO_ACTIVITIES_PACKAGES
-                }
+            val interactors =
+                packageRepository
+                    .getPackagesHoldingPermissions(INTERACTOR_PERMISSIONS, user)
+                    .filter { it !in HIDDEN_WHEN_NO_ACTIVITIES_PACKAGES }
             val accessHistories = appInteractionRepository.getAccessHistory(context, user)
-            val userAgentUsages =
-                agents.associateWith { AgentActivityItem(it, user, 0, 0) }.toMutableMap()
+            val userInteractorUsages =
+                interactors.associateWith { InteractorActivityItem(it, user, 0, 0) }.toMutableMap()
 
             val now = System.currentTimeMillis()
             val timeStamp24Hours =
@@ -75,8 +75,8 @@ class GetAgentUsageUseCaseImpl(
             val timeStamp7Days = max(now - TimeUnit.DAYS.toMillis(7), Instant.EPOCH.toEpochMilli())
 
             accessHistories
-                .groupBy { it.agentPackageName }
-                .forEach { (agentPackageName, accessHistories) ->
+                .groupBy { it.interactorPackageName }
+                .forEach { (interactorPackageName, accessHistories) ->
                     val distinctAccessCount24Hours = mutableSetOf<String>()
                     val distinctAccessCount7Days = mutableSetOf<String>()
                     for (accessHistory in accessHistories) {
@@ -95,25 +95,25 @@ class GetAgentUsageUseCaseImpl(
                         }
                     }
 
-                    userAgentUsages[agentPackageName] =
-                        AgentActivityItem(
-                            agentPackageName,
+                    userInteractorUsages[interactorPackageName] =
+                        InteractorActivityItem(
+                            interactorPackageName,
                             user,
                             distinctAccessCount24Hours.size,
                             distinctAccessCount7Days.size,
                         )
                 }
 
-            agentUsages.addAll(userAgentUsages.values)
+            interactorUsages.addAll(userInteractorUsages.values)
         }
 
-        return agentUsages
+        return interactorUsages
     }
 
     companion object {
         private const val DEVICE_ASSISTANCE_TARGET_PACKAGE_NAME = "DEVICE_ASSISTANCE"
 
-        private val AGENT_PERMISSIONS =
+        private val INTERACTOR_PERMISSIONS =
             listOf(
                 Manifest.permission.EXECUTE_APP_FUNCTIONS,
                 // While this permission should be a @SystemApi, it is actually defined as a @hide

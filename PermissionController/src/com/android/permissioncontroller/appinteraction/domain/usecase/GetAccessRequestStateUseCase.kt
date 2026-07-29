@@ -20,55 +20,61 @@ import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 
 /**
- * This use case gets a map of access request states for a specified agent and target packages.
+ * This use case gets a map of access request states for a specified interactor and target packages.
  *
  * <p> Filters out [ACCESS_REQUEST_STATE_UNREQUESTABLE] and maps [ACCESS_REQUEST_STATE_GRANTED] and
  * [ACCESS_REQUEST_STATE_DENIED] to true and false respectively
  *
- * @param appInteractionRepository The repository to use to get the app function agents.
+ * @param appInteractionRepository The repository to use to get the app function interactors.
  */
 class GetAccessRequestStateUseCase(private val appInteractionRepository: AppInteractionRepository) {
     suspend operator fun invoke(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageNames: List<String>,
     ): Map<String, Boolean> {
-        val agentTargetAccessMap = mutableMapOf<String, Boolean>()
+        val interactorTargetAccessMap = mutableMapOf<String, Boolean>()
         for (targetPackageName in targetPackageNames) {
             val accessRequestState =
                 getAppInteractionUiState(
-                    appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+                    appInteractionRepository.getAccessFlags(
+                        interactorPackageName,
+                        targetPackageName,
+                    )
                 )
             if (accessRequestState == APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                 continue
             }
-            agentTargetAccessMap[targetPackageName] =
+            interactorTargetAccessMap[targetPackageName] =
                 accessRequestState == APP_INTERACTION_UI_STATE_GRANTED
         }
-        return agentTargetAccessMap
+        return interactorTargetAccessMap
     }
 
     suspend operator fun invoke(
-        agentPackageNames: List<String>,
+        interactorPackageNames: List<String>,
         targetPackageName: String,
     ): Map<String, Boolean> {
-        val agentTargetAccessMap = mutableMapOf<String, Boolean>()
-        for (agentPackageName in agentPackageNames) {
+        val interactorTargetAccessMap = mutableMapOf<String, Boolean>()
+        for (interactorPackageName in interactorPackageNames) {
             val accessRequestState =
                 getAppInteractionUiState(
-                    appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+                    appInteractionRepository.getAccessFlags(
+                        interactorPackageName,
+                        targetPackageName,
+                    )
                 )
             if (accessRequestState == APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
                 continue
             }
-            agentTargetAccessMap[agentPackageName] =
+            interactorTargetAccessMap[interactorPackageName] =
                 accessRequestState == APP_INTERACTION_UI_STATE_GRANTED
         }
-        return agentTargetAccessMap
+        return interactorTargetAccessMap
     }
 
-    suspend operator fun invoke(agentPackageName: String, targetPackageName: String): Int =
+    suspend operator fun invoke(interactorPackageName: String, targetPackageName: String): Int =
         getAppInteractionUiState(
-            appInteractionRepository.getAccessFlags(agentPackageName, targetPackageName)
+            appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
         )
 
     private fun getAppInteractionUiState(accessFlag: Int): Int {

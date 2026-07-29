@@ -158,8 +158,8 @@ class GetAppFunctionPackageInfoUseCaseTest {
         }
 
     companion object {
-        private const val TEST_PACKAGE_NAME = "test.agent.package"
-        private const val TEST_LABEL = "Test Agent"
+        private const val TEST_PACKAGE_NAME = "test.interactor.package"
+        private const val TEST_LABEL = "Test Interactor"
         private const val DEVICE_SETTINGS_PACKAGE_NAME = "android"
         private const val DEVICE_SETTINGS_LABEL = "Device Settings"
         private val packagesAndLabels = mapOf(TEST_PACKAGE_NAME to TEST_LABEL)

@@ -22,13 +22,15 @@ import android.os.Build
 import android.text.format.DateFormat
 import androidx.annotation.RequiresApi
 import com.android.car.ui.preference.CarUiPreference
-import com.android.permissioncontroller.appinteraction.domain.model.AgentTimelineItem
+import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
 import com.android.permissioncontroller.permission.utils.KotlinUtils
 
-/** Preference that displays an agent usage for an app. */
+/** Preference that displays an interactor usage for an app. */
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
-class AutoAgentHistoryPreference(context: Context, historyPreferenceData: AgentTimelineItem) :
-    CarUiPreference(context) {
+class AutoInteractorHistoryPreference(
+    context: Context,
+    historyPreferenceData: InteractorTimelineItem,
+) : CarUiPreference(context) {
 
     init {
         title =

@@ -32,21 +32,21 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-/** Tests the UI that displays the app function agents list. */
+/** Tests the UI that displays the app function interactors list. */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
-class AgentListTest : BaseUsePermissionTest() {
+class InteractorListTest : BaseUsePermissionTest() {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
-    // Uncomment this once the agent allowlist can be updated. Currently causing a failure due to
-    // DeviceConfigStateChangerRule being evaluated when required flags are disabled
+    // Uncomment this once the interactor allowlist can be updated. Currently causing a failure due
+    // to DeviceConfigStateChangerRule being evaluated when required flags are disabled
     /* @get:Rule
-    val setAgentAllowlistRule: DeviceConfigStateChangerRule =
+    val setInteractorAllowlistRule: DeviceConfigStateChangerRule =
         DeviceConfigStateChangerRule(
             context,
             "machine_learning",
-            "allowlisted_app_functions_agents",
-            "android.permissionui.cts.appfunctions.agent",
+            "allowlisted_app_functions_interactors",
+            "android.permissionui.cts.appfunctions.interactor",
         ) */
 
     @Before
@@ -57,8 +57,8 @@ class AgentListTest : BaseUsePermissionTest() {
     }
 
     @After
-    fun uninstallAgentApp() {
-        uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
+    fun uninstallInteractorApp() {
+        uninstallPackage(INTERACTOR_APP_PACKAGE_NAME, requireSuccess = false)
     }
 
     @Test
@@ -66,7 +66,7 @@ class AgentListTest : BaseUsePermissionTest() {
         startAppInteractionAgentListActivity()
 
         try {
-            findView(By.descContains(APP_INTERACTION_AGENT_LIST_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_INTERACTOR_LIST_TITLE), true)
         } finally {
             pressBack()
         }
@@ -77,50 +77,50 @@ class AgentListTest : BaseUsePermissionTest() {
         startAppInteractionAgentListActivity()
 
         try {
-            findView(By.textContains(APP_INTERACTION_AGENT_LIST_SUMMARY), true)
+            findView(By.textContains(APP_INTERACTION_INTERACTOR_LIST_SUMMARY), true)
         } finally {
             pressBack()
         }
     }
 
     @Test
-    fun startActivityWithIntent_dontShowInvalidAgent() {
+    fun startActivityWithIntent_dontShowInvalidInteractor() {
         startAppInteractionAgentListActivity()
 
         try {
-            findView(By.textContains(AGENT_APP_LABEL), false)
+            findView(By.textContains(INTERACTOR_APP_LABEL), false)
         } finally {
             pressBack()
         }
     }
 
     @Test
-    fun startActivityWithIntent_showAgent() {
-        installPackage(AGENT_APP_APK_PATH)
+    fun startActivityWithIntent_showInteractor() {
+        installPackage(INTERACTOR_APP_APK_PATH)
         startAppInteractionAgentListActivity()
 
         try {
-            findView(By.textContains(AGENT_APP_LABEL), true)
+            findView(By.textContains(INTERACTOR_APP_LABEL), true)
         } finally {
             pressBack()
         }
     }
 
     @Test
-    fun agentAppAddedAndRemoved_uiStateUpdated() {
+    fun interactorAppAddedAndRemoved_uiStateUpdated() {
         startAppInteractionAgentListActivity()
 
         try {
-            // Verify agent is not shown initially
-            findView(By.textContains(AGENT_APP_LABEL), false)
+            // Verify interactor is not shown initially
+            findView(By.textContains(INTERACTOR_APP_LABEL), false)
 
-            // Install agent and verify it's shown
-            installPackage(AGENT_APP_APK_PATH)
-            eventually { findView(By.textContains(AGENT_APP_LABEL), true) }
+            // Install interactor and verify it's shown
+            installPackage(INTERACTOR_APP_APK_PATH)
+            eventually { findView(By.textContains(INTERACTOR_APP_LABEL), true) }
 
-            // Uninstall agent and verify it's not shown
-            uninstallPackage(AGENT_APP_PACKAGE_NAME)
-            eventually { findView(By.textContains(AGENT_APP_LABEL), false) }
+            // Uninstall interactor and verify it's not shown
+            uninstallPackage(INTERACTOR_APP_PACKAGE_NAME)
+            eventually { findView(By.textContains(INTERACTOR_APP_LABEL), false) }
         } finally {
             pressBack()
         }
@@ -140,12 +140,12 @@ class AgentListTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
-        const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
-        const val AGENT_APP_LABEL = "CtsAgentApp"
+        const val INTERACTOR_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
+        const val INTERACTOR_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
+        const val INTERACTOR_APP_LABEL = "CtsAgentApp"
 
-        private const val APP_INTERACTION_AGENT_LIST_TITLE = "Agents"
-        private const val APP_INTERACTION_AGENT_LIST_SUMMARY =
+        private const val APP_INTERACTION_INTERACTOR_LIST_TITLE = "Agents"
+        private const val APP_INTERACTION_INTERACTOR_LIST_SUMMARY =
             "Manage access for agents on this device"
     }
 }

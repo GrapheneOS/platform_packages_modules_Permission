@@ -27,9 +27,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
-import com.android.permissioncontroller.appinteraction.domain.model.v31.AgentActivityItem
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageUseCaseImpl
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAgentUsageUseCase
+import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetInteractorUsageUseCase
 import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository
@@ -45,15 +45,15 @@ import org.mockito.Mock
 import org.mockito.Mockito.`when` as whenever
 import org.mockito.MockitoAnnotations
 
-/** Unit tests for [GetAgentUsageUseCaseImpl]. */
+/** Unit tests for [GetInteractorUsageUseCaseImpl]. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-class GetAgentUsageUseCaseTest {
+class GetInteractorUsageUseCaseTest {
     @get:Rule val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
     @Mock private lateinit var mockContext: Context
     @Mock private lateinit var packageManager: PackageManager
 
-    private lateinit var useCase: GetAgentUsageUseCase
+    private lateinit var useCase: GetInteractorUsageUseCase
 
     @Before
     fun setUp() {
@@ -68,7 +68,7 @@ class GetAgentUsageUseCaseTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun getAgentUsages_success() = runTest {
+    fun getInteractorUsages_success() = runTest {
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
             !isAutomotive() || Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -76,42 +76,42 @@ class GetAgentUsageUseCaseTest {
         val now = System.currentTimeMillis()
         val accessHistory =
             listOf(
-                // Agent 1: 1 access in last 24 hours, 2 in last 7 days
+                // Interactor 1: 1 access in last 24 hours, 2 in last 7 days
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.DAYS.toMillis(3),
                 ),
-                // Agent 2: 0 accesses in last 24 hours, 1 in last 7 days
+                // Interactor 2: 0 accesses in last 24 hours, 1 in last 7 days
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_2,
+                    interactorPackageName = INTERACTOR_NAME_2,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.DAYS.toMillis(3),
                 ),
-                // Agent 3: 0 accesses in last 24 hours, 0 in last 7 days
+                // Interactor 3: 0 accesses in last 24 hours, 0 in last 7 days
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_3,
+                    interactorPackageName = INTERACTOR_NAME_3,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.DAYS.toMillis(8),
                 ),
             )
 
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
         assertThat(result)
             .containsExactly(
-                AgentActivityItem(AGENT_NAME_1, USER_0, 1, 2),
-                AgentActivityItem(AGENT_NAME_2, USER_0, 0, 1),
-                AgentActivityItem(AGENT_NAME_3, USER_0, 0, 0),
+                InteractorActivityItem(INTERACTOR_NAME_1, USER_0, 1, 2),
+                InteractorActivityItem(INTERACTOR_NAME_2, USER_0, 0, 1),
+                InteractorActivityItem(INTERACTOR_NAME_3, USER_0, 0, 0),
             )
     }
 
@@ -120,7 +120,7 @@ class GetAgentUsageUseCaseTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun getAgentUsages_resultIsDistinct() = runTest {
+    fun getInteractorUsages_resultIsDistinct() = runTest {
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
             !isAutomotive() || Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -128,30 +128,30 @@ class GetAgentUsageUseCaseTest {
         val now = System.currentTimeMillis()
         val accessHistory =
             listOf(
-                // Agent 1: 2 accesses in last 24 hours, 2 in last 7 days
+                // Interactor 1: 2 accesses in last 24 hours, 2 in last 7 days
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.HOURS.toMillis(2),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.HOURS.toMillis(3),
                 ),
             )
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
-        assertThat(result).containsExactly(AgentActivityItem(AGENT_NAME_1, USER_0, 2, 2))
+        assertThat(result).containsExactly(InteractorActivityItem(INTERACTOR_NAME_1, USER_0, 2, 2))
     }
 
     @Test
@@ -159,7 +159,7 @@ class GetAgentUsageUseCaseTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun getAgentUsages_deviceAssistanceAccessesAreGrouped() = runTest {
+    fun getInteractorUsages_deviceAssistanceAccessesAreGrouped() = runTest {
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
             !isAutomotive() || Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -167,38 +167,39 @@ class GetAgentUsageUseCaseTest {
         val now = System.currentTimeMillis()
         val accessHistory =
             listOf(
-                // Agent 1: 1 normal app function access, 2 device assistance accesses in last 24
+                // Interactor 1: 1 normal app function access, 2 device assistance accesses in last
+                // 24
                 // hours
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.HOURS.toMillis(2),
                 ),
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_3,
                     accessTime = now - TimeUnit.HOURS.toMillis(3),
                 ),
             )
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val deviceAssistancePackageNames = listOf(TARGET_NAME_2, TARGET_NAME_3)
         val appInteractionRepository =
             FakeAppInteractionRepository(accessHistory, deviceAssistancePackageNames)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
-        assertThat(result).containsExactly(AgentActivityItem(AGENT_NAME_1, USER_0, 2, 2))
+        assertThat(result).containsExactly(InteractorActivityItem(INTERACTOR_NAME_1, USER_0, 2, 2))
     }
 
     @Test
     @RequiresFlagsDisabled(Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED)
-    fun getAgentUsages_flagOff_emptyResult() = runTest {
+    fun getInteractorUsages_flagOff_emptyResult() = runTest {
         assumeTrue(
             "Skipping: skip test if feature is enabled and on automotive",
             !isAutomotive() || !Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -206,17 +207,17 @@ class GetAgentUsageUseCaseTest {
         val now = System.currentTimeMillis()
         val accessHistory =
             listOf(
-                // Agent 1: 1 accesses in last 24 hours, 1 in last 7 days
+                // Interactor 1: 1 accesses in last 24 hours, 1 in last 7 days
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 )
             )
-        val agents = listOf(AGENT_NAME_1)
+        val interactors = listOf(INTERACTOR_NAME_1)
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
         assertThat(result).hasSize(0)
@@ -227,7 +228,7 @@ class GetAgentUsageUseCaseTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun getAgentUsages_shellAgentWithNoActivity_isExcluded() = runTest {
+    fun getInteractorUsages_shellInteractorWithNoActivity_isExcluded() = runTest {
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
             !isAutomotive() || Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -236,22 +237,23 @@ class GetAgentUsageUseCaseTest {
         val accessHistory =
             listOf(
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 )
             )
         // com.android.shell holds the permission but has no access history
-        val agents = listOf(AGENT_NAME_1, SHELL_PACKAGE_NAME)
+        val interactors = listOf(INTERACTOR_NAME_1, SHELL_PACKAGE_NAME)
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
 
-        // Verify that the normal agent is present, but the shell agent is excluded because it has
+        // Verify that the normal interactor is present, but the shell interactor is excluded
+        // because it has
         // no activity.
-        assertThat(result).containsExactly(AgentActivityItem(AGENT_NAME_1, USER_0, 1, 1))
+        assertThat(result).containsExactly(InteractorActivityItem(INTERACTOR_NAME_1, USER_0, 1, 1))
     }
 
     @Test
@@ -259,7 +261,7 @@ class GetAgentUsageUseCaseTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun getAgentUsages_shellAgentWithActivity_isIncluded() = runTest {
+    fun getInteractorUsages_shellInteractorWithActivity_isIncluded() = runTest {
         assumeTrue(
             "Skipping: Feature not supported on Auto when flag is disabled",
             !isAutomotive() || Flags.automotivePrivacyDashboardAgentActivityEnabled(),
@@ -268,38 +270,38 @@ class GetAgentUsageUseCaseTest {
         val accessHistory =
             listOf(
                 createAccessHistory(
-                    agentPackageName = AGENT_NAME_1,
+                    interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
                     accessTime = now - TimeUnit.HOURS.toMillis(1),
                 ),
                 // com.android.shell has access history
                 createAccessHistory(
-                    agentPackageName = SHELL_PACKAGE_NAME,
+                    interactorPackageName = SHELL_PACKAGE_NAME,
                     targetPackageName = TARGET_NAME_2,
                     accessTime = now - TimeUnit.HOURS.toMillis(2),
                 ),
             )
-        // Both agents hold the permission
-        val agents = listOf(AGENT_NAME_1, SHELL_PACKAGE_NAME)
+        // Both interactors hold the permission
+        val interactors = listOf(INTERACTOR_NAME_1, SHELL_PACKAGE_NAME)
         val appInteractionRepository = FakeAppInteractionRepository(accessHistory)
-        val packageRepository = FakePackageRepository(agents = agents)
-        useCase = GetAgentUsageUseCaseImpl(appInteractionRepository, packageRepository)
+        val packageRepository = FakePackageRepository(interactors = interactors)
+        useCase = GetInteractorUsageUseCaseImpl(appInteractionRepository, packageRepository)
 
         val result = useCase(mockContext)
 
-        // Verify that both agents are present in the result, including shell.
+        // Verify that both interactors are present in the result, including shell.
         assertThat(result)
             .containsExactly(
-                AgentActivityItem(AGENT_NAME_1, USER_0, 1, 1),
-                AgentActivityItem(SHELL_PACKAGE_NAME, USER_0, 1, 1),
+                InteractorActivityItem(INTERACTOR_NAME_1, USER_0, 1, 1),
+                InteractorActivityItem(SHELL_PACKAGE_NAME, USER_0, 1, 1),
             )
     }
 
     private fun createAccessHistory(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         accessTime: Long,
-    ) = AccessHistory(agentPackageName, targetPackageName, null, null, null, accessTime)
+    ) = AccessHistory(interactorPackageName, targetPackageName, null, null, null, accessTime)
 
     private fun isAutomotive(): Boolean {
         val testContext: Context = ApplicationProvider.getApplicationContext()
@@ -307,9 +309,9 @@ class GetAgentUsageUseCaseTest {
     }
 
     companion object {
-        const val AGENT_NAME_1 = "agent1"
-        const val AGENT_NAME_2 = "agent2"
-        const val AGENT_NAME_3 = "agent3"
+        const val INTERACTOR_NAME_1 = "interactor1"
+        const val INTERACTOR_NAME_2 = "interactor2"
+        const val INTERACTOR_NAME_3 = "interactor3"
         const val SHELL_PACKAGE_NAME = "com.android.shell"
         const val TARGET_NAME_1 = "target1"
         const val TARGET_NAME_2 = "target2"

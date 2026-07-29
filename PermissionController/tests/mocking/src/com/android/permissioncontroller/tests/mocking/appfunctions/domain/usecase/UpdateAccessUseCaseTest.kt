@@ -39,29 +39,33 @@ class UpdateAccessUseCaseTest {
         val repository = FakeAppInteractionRepository()
         val useCase = UpdateAccessUseCase(repository)
         repository.updateAccessFlags(
-            TEST_AGENT_PACKAGE_NAME,
+            TEST_INTERACTOR_PACKAGE_NAME,
             TEST_TARGET_PACKAGE_NAME,
             FLAG_MASK,
             ACCESS_FLAG_OTHER_REVOKED,
         )
 
-        useCase(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
         assertThat(
-                repository.getAccessFlags(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME) and
-                    FLAG_MASK
+                repository.getAccessFlags(
+                    TEST_INTERACTOR_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                ) and FLAG_MASK
             )
             .isEqualTo(ACCESS_FLAG_USER_GRANTED)
 
-        useCase(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
         assertThat(
-                repository.getAccessFlags(TEST_AGENT_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME) and
-                    FLAG_MASK
+                repository.getAccessFlags(
+                    TEST_INTERACTOR_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                ) and FLAG_MASK
             )
             .isEqualTo(ACCESS_FLAG_USER_REVOKED)
     }
 
     companion object {
-        private const val TEST_AGENT_PACKAGE_NAME = "test.agent.package"
+        private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val FLAG_MASK =
             ACCESS_FLAG_USER_GRANTED or

@@ -29,9 +29,9 @@ import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAgentUsageDetailsUseCase
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsUiState
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.AgentUsageDetailsViewModel
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetInteractorUsageDetailsUseCase
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModel
 import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
@@ -51,10 +51,10 @@ import org.mockito.Mock
 import org.mockito.Mockito.`when` as whenever
 import org.mockito.MockitoAnnotations
 
-/** Unit tests for [AgentUsageDetailsViewModel]. */
+/** Unit tests for [InteractorUsageDetailsViewModel]. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-class AgentUsageDetailsViewModelTest {
+class InteractorUsageDetailsViewModelTest {
     @get:Rule val checkFlagsRule: CheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
     @Mock private lateinit var application: PermissionControllerApplication
     @Mock private lateinit var context: Context
@@ -67,25 +67,25 @@ class AgentUsageDetailsViewModelTest {
     private val defaultAccessHistory =
         listOf(
             createAccessHistory(
-                AGENT_NAME_1,
+                INTERACTOR_NAME_1,
                 TARGET_NAME_1,
                 INTERACTION_URI_1,
                 now - TimeUnit.HOURS.toMillis(1),
             ),
             createAccessHistory(
-                AGENT_NAME_1,
+                INTERACTOR_NAME_1,
                 TARGET_NAME_2,
                 INTERACTION_URI_2,
                 now - TimeUnit.HOURS.toMillis(2),
             ),
             createAccessHistory(
-                AGENT_NAME_1,
+                INTERACTOR_NAME_1,
                 TARGET_NAME_3,
                 INTERACTION_URI_3,
                 now - TimeUnit.DAYS.toMillis(3),
             ),
             createAccessHistory(
-                AGENT_NAME_2,
+                INTERACTOR_NAME_2,
                 TARGET_NAME_1,
                 INTERACTION_URI_1,
                 now - TimeUnit.HOURS.toMillis(3),
@@ -108,14 +108,14 @@ class AgentUsageDetailsViewModelTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun verifyAgentUsagesDetailsAreShownForPast24Hours() = runTest {
+    fun verifyInteractorUsagesDetailsAreShownForPast24Hours() = runTest {
         assumeFalse(isTv() || isWatch())
         val viewModel =
             getViewModel(defaultAccessHistory, SavedStateHandle(mapOf("show7Days" to false)))
-        val uiState = getAgentUsageDetailsUiState(viewModel)
-        assertThat(uiState.agentPackageName).isEqualTo(AGENT_NAME_1)
+        val uiState = getInteractorUsageDetailsUiState(viewModel)
+        assertThat(uiState.interactorPackageName).isEqualTo(INTERACTOR_NAME_1)
         assertWithMessage("There should be 2 accesses in the past 24 hours")
-            .that(uiState.agentTimelineItems.size)
+            .that(uiState.interactorTimelineItems.size)
             .isEqualTo(2)
     }
 
@@ -124,46 +124,54 @@ class AgentUsageDetailsViewModelTest {
         Flags.FLAG_PRIVACY_DASHBOARD_AGENT_ACTIVITY_ENABLED,
         FLAG_ENABLE_APP_INTERACTION_API,
     )
-    fun verifyAgentUsagesDetailsAreShownForPast7Days() = runTest {
+    fun verifyInteractorUsagesDetailsAreShownForPast7Days() = runTest {
         assumeFalse(isTv() || isWatch())
         val viewModel =
             getViewModel(defaultAccessHistory, SavedStateHandle(mapOf("show7Days" to true)))
-        val uiState = getAgentUsageDetailsUiState(viewModel)
-        assertThat(uiState.agentPackageName).isEqualTo(AGENT_NAME_1)
+        val uiState = getInteractorUsageDetailsUiState(viewModel)
+        assertThat(uiState.interactorPackageName).isEqualTo(INTERACTOR_NAME_1)
         assertWithMessage("There should be 3 accesses in the past 7 days")
-            .that(uiState.agentTimelineItems.size)
+            .that(uiState.interactorTimelineItems.size)
             .isEqualTo(3)
     }
 
     private fun createAccessHistory(
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
         interactionUri: String,
         accessTime: Long,
-    ) = AccessHistory(agentPackageName, targetPackageName, null, null, interactionUri, accessTime)
+    ) =
+        AccessHistory(
+            interactorPackageName,
+            targetPackageName,
+            null,
+            null,
+            interactionUri,
+            accessTime,
+        )
 
-    private fun TestScope.getAgentUsageDetailsUiState(
-        viewModel: AgentUsageDetailsViewModel
-    ): AgentUsageDetailsUiState.Success {
-        val result by collectLastValue(viewModel.agentUsageDetailsUiDataFlow)
-        return result as AgentUsageDetailsUiState.Success
+    private fun TestScope.getInteractorUsageDetailsUiState(
+        viewModel: InteractorUsageDetailsViewModel
+    ): InteractorUsageDetailsUiState.Success {
+        val result by collectLastValue(viewModel.interactorUsageDetailsUiDataFlow)
+        return result as InteractorUsageDetailsUiState.Success
     }
 
     private fun TestScope.getViewModel(
         accessHistory: List<AccessHistory> = emptyList(),
         savedStateHandle: SavedStateHandle = SavedStateHandle(emptyMap()),
-    ): AgentUsageDetailsViewModel {
-        val getAppFunctionAgentUsageDetailsUseCase =
-            GetAgentUsageDetailsUseCase(
+    ): InteractorUsageDetailsViewModel {
+        val getAppFunctionInteractorUsageDetailsUseCase =
+            GetInteractorUsageDetailsUseCase(
                 FakeAppInteractionRepository(accessHistory),
                 FakePackageRepository(),
             )
-        return AgentUsageDetailsViewModel(
+        return InteractorUsageDetailsViewModel(
             application,
-            AGENT_NAME_1,
+            INTERACTOR_NAME_1,
             userHandle,
             FakePackageRepository(settingsPackageName = SETTINGS_APP_PACKAGE_NAME),
-            getAppFunctionAgentUsageDetailsUseCase,
+            getAppFunctionInteractorUsageDetailsUseCase,
             savedStateHandle,
             backgroundScope,
             StandardTestDispatcher(testScheduler),
@@ -180,8 +188,8 @@ class AgentUsageDetailsViewModelTest {
         instrumentationContext.packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
 
     companion object {
-        const val AGENT_NAME_1 = "agent1"
-        const val AGENT_NAME_2 = "agent2"
+        const val INTERACTOR_NAME_1 = "interactor1"
+        const val INTERACTOR_NAME_2 = "interactor2"
         const val TARGET_NAME_1 = "target1"
         const val TARGET_NAME_2 = "target2"
         const val TARGET_NAME_3 = "target3"

@@ -31,7 +31,7 @@ object AppInteractionUtil {
 
     @JvmStatic
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
-    fun isValidAgent(packageName: String, context: Context): Boolean =
+    fun isValidInteractor(packageName: String, context: Context): Boolean =
         Flags.appInteractionAccessControlEnabled() &&
             packageName in
                 context

@@ -37,22 +37,22 @@ import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 
-/** Tests the UI that displays the app function agents list. */
+/** Tests the UI that displays the app function interactors list. */
 @Ignore("b/539357676")
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
-class AgentAccessTest : BaseUsePermissionTest() {
+class InteractorAccessTest : BaseUsePermissionTest() {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
-    // Uncomment this once the agent allowlist can be updated. Currently causing a failure due to
-    // DeviceConfigStateChangerRule being evaluated when required flags are disabled
+    // Uncomment this once the interactor allowlist can be updated. Currently causing a failure due
+    // to DeviceConfigStateChangerRule being evaluated when required flags are disabled
     /* @get:Rule
-    val setAgentAllowlistRule: DeviceConfigStateChangerRule =
+    val setInteractorAllowlistRule: DeviceConfigStateChangerRule =
         DeviceConfigStateChangerRule(
             context,
             "machine_learning",
-            "allowlisted_app_functions_agents",
-            "android.permissionui.cts.appfunctions.agent",
+            "allowlisted_app_functions_interactors",
+            "android.permissionui.cts.appfunctions.interactor",
         ) */
 
     private lateinit var appInteractionManager: AppInteractionManager
@@ -65,12 +65,12 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
         appInteractionManager = context.getSystemService(AppInteractionManager::class.java)!!
 
-        installPackage(AGENT_APP_APK_PATH)
+        installPackage(INTERACTOR_APP_APK_PATH)
         installPackage(TARGET_APP_APK_PATH)
 
         setAppInteractionFlags(
             ACCESS_FLAG_USER_REVOKED,
-            AGENT_APP_PACKAGE_NAME,
+            INTERACTOR_APP_PACKAGE_NAME,
             TARGET_APP_PACKAGE_NAME,
         )
     }
@@ -80,12 +80,12 @@ class AgentAccessTest : BaseUsePermissionTest() {
         if (::appInteractionManager.isInitialized) {
             setAppInteractionFlags(
                 ACCESS_FLAG_USER_REVOKED,
-                AGENT_APP_PACKAGE_NAME,
+                INTERACTOR_APP_PACKAGE_NAME,
                 TARGET_APP_PACKAGE_NAME,
             )
         }
 
-        uninstallPackage(AGENT_APP_PACKAGE_NAME, requireSuccess = false)
+        uninstallPackage(INTERACTOR_APP_PACKAGE_NAME, requireSuccess = false)
         uninstallPackage(TARGET_APP_PACKAGE_NAME, requireSuccess = false)
     }
 
@@ -94,18 +94,18 @@ class AgentAccessTest : BaseUsePermissionTest() {
         startAppInteractionAgentAccessActivity()
 
         try {
-            findView(By.descContains(APP_INTERACTION_AGENT_ACCESS_TITLE), true)
+            findView(By.descContains(APP_INTERACTION_INTERACTOR_ACCESS_TITLE), true)
         } finally {
             pressBack()
         }
     }
 
     @Test
-    fun startActivityWithIntent_showAgentAppLabel() {
+    fun startActivityWithIntent_showInteractorAppLabel() {
         startAppInteractionAgentAccessActivity()
 
         try {
-            findView(By.textContains(AGENT_APP_LABEL), true)
+            findView(By.textContains(INTERACTOR_APP_LABEL), true)
         } finally {
             pressBack()
         }
@@ -116,7 +116,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
         startAppInteractionAgentAccessActivity()
 
         try {
-            findView(By.textContains(APP_INTERACTION_AGENT_ACCESS_SUMMARY), true)
+            findView(By.textContains(APP_INTERACTION_INTERACTOR_ACCESS_SUMMARY), true)
         } finally {
             pressBack()
         }
@@ -154,7 +154,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
             installPackage(TARGET_APP_APK_PATH)
             setAppInteractionFlags(
                 ACCESS_FLAG_USER_REVOKED,
-                AGENT_APP_PACKAGE_NAME,
+                INTERACTOR_APP_PACKAGE_NAME,
                 TARGET_APP_PACKAGE_NAME,
             )
             eventually { findView(By.textContains(TARGET_APP_LABEL), true) }
@@ -170,7 +170,7 @@ class AgentAccessTest : BaseUsePermissionTest() {
                 context.startActivity(
                     Intent(ACTION_MANAGE_INTERACTOR_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
-                        putExtra(Intent.EXTRA_PACKAGE_NAME, AGENT_APP_PACKAGE_NAME)
+                        putExtra(Intent.EXTRA_PACKAGE_NAME, INTERACTOR_APP_PACKAGE_NAME)
                     }
                 )
             }
@@ -179,11 +179,11 @@ class AgentAccessTest : BaseUsePermissionTest() {
 
     private fun setAppInteractionFlags(
         flags: Int,
-        agentPackageName: String,
+        interactorPackageName: String,
         targetPackageName: String,
     ) = callWithShellPermissionIdentity {
         appInteractionManager.updateAccessFlags(
-            agentPackageName,
+            interactorPackageName,
             targetPackageName,
             ACCESS_FLAG_MASK_ALL,
             flags,
@@ -191,15 +191,16 @@ class AgentAccessTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        private const val AGENT_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
+        private const val INTERACTOR_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
         private const val TARGET_APP_APK_PATH = "$APK_DIRECTORY/CtsTargetApp.apk"
-        private const val AGENT_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
+        private const val INTERACTOR_APP_PACKAGE_NAME =
+            "android.permissionui.cts.appfunctions.agent"
         private const val TARGET_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.target"
-        private const val AGENT_APP_LABEL = "CtsAgentApp"
+        private const val INTERACTOR_APP_LABEL = "CtsAgentApp"
         private const val TARGET_APP_LABEL = "CtsTargetApp"
 
-        private const val APP_INTERACTION_AGENT_ACCESS_TITLE = "App access"
-        private const val APP_INTERACTION_AGENT_ACCESS_SUMMARY =
+        private const val APP_INTERACTION_INTERACTOR_ACCESS_TITLE = "App access"
+        private const val APP_INTERACTION_INTERACTOR_ACCESS_SUMMARY =
             "Apps and settings this agent can access to get info and take actions for you"
 
         private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
