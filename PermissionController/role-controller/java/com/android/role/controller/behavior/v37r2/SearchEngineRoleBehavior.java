@@ -16,12 +16,16 @@
 
 package com.android.role.controller.behavior.v37r2;
 
+import static android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL;
+
+import android.annotation.SuppressLint;
 import android.app.SearchManager;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.pm.SignedPackage;
+import android.content.pm.SignedPackageWithMetadata;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.allowlist.AllowlistManager;
@@ -106,15 +110,15 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         }
 
         // Get allowlisted packages.
-        List<SignedPackage> allowlistedPackages = getAllowlistedPackages(filterPackageName,
-                userContext, user);
+        List<SignedPackageWithMetadata> allowlistedPackages = getAllowlistedPackages(
+                filterPackageName, userContext, user);
 
         // A qualified search provider needs to have a search box widget
         int allowlistedPackagesSize = allowlistedPackages.size();
         for (int i = 0; i < allowlistedPackagesSize; i++) {
-            SignedPackage signedPackage = allowlistedPackages.get(i);
-            String packageName = signedPackage.getPackageName();
-            if (hasSearchBoxWidget(packageName, user, context)) {
+            SignedPackageWithMetadata signedPackageWithMetadata = allowlistedPackages.get(i);
+            String packageName = signedPackageWithMetadata.getSignedPackage().getPackageName();
+            if (hasQualifyingAppWidget(packageName, user, context)) {
                 qualifyingPackages.add(packageName);
             }
         }
@@ -122,10 +126,12 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         return qualifyingPackages;
     }
 
+    @SuppressLint("NewApi")
     @NonNull
-    private List<SignedPackage> getAllowlistedPackages(@Nullable String filterPackage,
+    private List<SignedPackageWithMetadata> getAllowlistedPackages(@Nullable String filterPackage,
             @NonNull Context userContext, @NonNull UserHandle user) {
         Bundle requestData = new Bundle();
+        requestData.get(AllowlistManager.REQUEST_KEY_USER);
         requestData.putBoolean(AllowlistManager.REQUEST_KEY_INSTALLED_PACKAGES_ONLY, true);
         requestData.putParcelable(AllowlistManager.REQUEST_KEY_USER, user);
 
@@ -150,10 +156,11 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
                 return Collections.emptyList();
             }
             Bundle responseData = response.getData();
-            List<SignedPackage> allowedPackages = responseData.getParcelableArrayList(
-                    AllowlistManager.RESPONSE_KEY_ALLOWED_PACKAGES, SignedPackage.class);
+            List<SignedPackageWithMetadata> allowedPackages = responseData.getParcelableArrayList(
+                    AllowlistManager.RESPONSE_KEY_ALLOWED_PACKAGES_WITH_METADATA,
+                    SignedPackageWithMetadata.class);
             if (allowedPackages == null) {
-                Log.w(LOG_TAG, "Response is missing key ALLOWED_PACKAGES");
+                Log.w(LOG_TAG, "Response is missing key ALLOWED_PACKAGES_WITH_METADATA");
                 return Collections.emptyList();
             }
 
@@ -164,7 +171,9 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         }
     }
 
-    private boolean hasSearchBoxWidget(@NonNull String packageName, @NonNull UserHandle user,
+    // A package is qualified if it has a widget with category WIDGET_CATEGORY_SEARCHBOX or
+    // allow Launchers to add the widget directly without first asking the user
+    private boolean hasQualifyingAppWidget(@NonNull String packageName, @NonNull UserHandle user,
             @NonNull Context context) {
         AppWidgetManager appWidgetManager = context.getSystemService(AppWidgetManager.class);
         List<AppWidgetProviderInfo> providers =
@@ -173,6 +182,10 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         int providerSize = providers.size();
         for (int i = 0; i < providerSize; i++) {
             AppWidgetProviderInfo provider = providers.get(i);
+            if (provider.configure == null
+                    || (provider.widgetFeatures & WIDGET_FEATURE_CONFIGURATION_OPTIONAL) != 0) {
+                return true;
+            }
             if ((provider.widgetCategory & AppWidgetProviderInfo.WIDGET_CATEGORY_SEARCHBOX) != 0) {
                 return true;
             }

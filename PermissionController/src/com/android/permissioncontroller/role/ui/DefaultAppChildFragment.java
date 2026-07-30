@@ -633,9 +633,6 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceGroup.addPreference(preference);
     }
 
-
-
-
     private void addDescriptionPreference(@NonNull PreferenceScreen preferenceScreen,
             @NonNull ArrayMap<String, Preference> oldPreferences) {
         Preference preference = oldPreferences.get(PREFERENCE_KEY_DESCRIPTION);
