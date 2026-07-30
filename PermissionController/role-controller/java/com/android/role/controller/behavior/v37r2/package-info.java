@@ -14,5 +14,6 @@
  * limitations under the License.
  */
 
+// TODO: b/533427183. Use CINNAMON_BUN_2 for sdk version check once it becomes available.
 @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.CINNAMON_BUN)
 package com.android.role.controller.behavior.v37r2;

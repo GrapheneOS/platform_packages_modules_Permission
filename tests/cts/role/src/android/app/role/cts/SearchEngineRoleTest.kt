@@ -119,7 +119,7 @@ class SearchEngineRoleTest {
     @Test
     fun addRoleHolder_whenAllowlistedAndHasSearchBoxWidget_succeeds() {
         runShellCommandOrThrow(
-            "cmd allowlist add-packages ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
+            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
         )
         runShellCommandOrThrow(
             "cmd role add-role-holder --user $userId $SEARCH_ENGINE_ROLE $APP_PACKAGE_NAME"
@@ -136,7 +136,7 @@ class SearchEngineRoleTest {
     @Test
     fun addRoleHolder_whenAllowlistedButNoSearchBoxWidget_fails() {
         runShellCommandOrThrow(
-            "cmd allowlist add-packages ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $UNQUALIFIED_APP_PACKAGE_NAME"
+            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $UNQUALIFIED_APP_PACKAGE_NAME"
         )
 
         assertThrows(AssertionError::class.java) {
@@ -185,7 +185,7 @@ class SearchEngineRoleTest {
     @Test
     fun allowlistChanged_whenRoleHolderNotAllowlisted_revokesRoleHolder() {
         runShellCommandOrThrow(
-            "cmd allowlist add-packages ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
+            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
         )
         runShellCommandOrThrow(
             "cmd role add-role-holder --user $userId $SEARCH_ENGINE_ROLE $APP_PACKAGE_NAME"
