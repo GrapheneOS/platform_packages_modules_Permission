@@ -137,5 +137,15 @@
             line="98"
             column="35"/>
     </issue>
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.content.pm.SignedPackageWithMetadata#getSignedPackage`"
+        errorLine1="            String packageName = signedPackageWithMetadata.getSignedPackage().getPackageName();"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37r2/SearchEngineRoleBehavior.java"
+            line="120"
+            column="60"/>
+    </issue>
 
 </issues>
