@@ -14,11 +14,13 @@
  * limitations under the License.
  */
 
-package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
+package com.android.permissioncontroller.tests.mocking.appinteraction.domain.usecase
 
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Process
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
@@ -31,6 +33,7 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -39,11 +42,15 @@ import org.mockito.MockitoAnnotations
 import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
-// TODO(b/424004217): Update this to the correct version code
 /** Unit tests for [GetAppInteractionPackageInfoUseCaseImpl]. */
 @RunWith(AndroidJUnit4::class)
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
-class GetAppFunctionPackageInfoUseCaseTest {
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+@RequiresFlagsEnabled(
+    GetAppInteractionPackageInfoUseCaseTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED
+)
+class GetAppInteractionPackageInfoUseCaseTest {
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+
     @Mock private lateinit var application: PermissionControllerApplication
     @Mock private lateinit var packageIcon: Drawable
     @Mock private lateinit var deviceSettingsIcon: Drawable
@@ -80,7 +87,7 @@ class GetAppFunctionPackageInfoUseCaseTest {
     }
 
     @Test
-    fun getAppFunctionPackageInfo_returnsAppFunctionPackageInfo() = runTest {
+    fun getAppInteractionPackageInfo_returnsAppInteractionPackageInfo() = runTest {
         val expectedPackageInfo =
             AppInteractionPackageInfo(TEST_PACKAGE_NAME, TEST_LABEL, packageIcon)
         val useCase =
@@ -95,7 +102,7 @@ class GetAppFunctionPackageInfoUseCaseTest {
     }
 
     @Test
-    fun getAppFunctionPackageInfo_returnsDeviceSettingsPackageInfo() = runTest {
+    fun getAppInteractionPackageInfo_returnsDeviceSettingsPackageInfo() = runTest {
         val expectedPackageInfo =
             AppInteractionPackageInfo(
                 DEVICE_SETTINGS_PACKAGE_NAME,
@@ -116,7 +123,7 @@ class GetAppFunctionPackageInfoUseCaseTest {
     }
 
     @Test
-    fun getAppFunctionPackageInfo_getSettingsPackageNameNull_returnsDeviceSettingsPackageInfo() =
+    fun getAppInteractionPackageInfo_getSettingsPackageNameNull_returnsDeviceSettingsPackageInfo() =
         runTest {
             val expectedPackageInfo =
                 AppInteractionPackageInfo(
@@ -137,7 +144,7 @@ class GetAppFunctionPackageInfoUseCaseTest {
         }
 
     @Test
-    fun getAppFunctionPackageInfo_getSettingsPackageIconNull_returnsDeviceSettingsPackageInfo() =
+    fun getAppInteractionPackageInfo_getSettingsPackageIconNull_returnsDeviceSettingsPackageInfo() =
         runTest {
             val expectedPackageInfo =
                 AppInteractionPackageInfo(
@@ -158,6 +165,10 @@ class GetAppFunctionPackageInfoUseCaseTest {
         }
 
     companion object {
+        // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
+        // package prepended to the flag string
+        const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
         private const val TEST_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_LABEL = "Test Interactor"
         private const val DEVICE_SETTINGS_PACKAGE_NAME = "android"

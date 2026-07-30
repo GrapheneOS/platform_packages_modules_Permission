@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
+package com.android.permissioncontroller.tests.mocking.appinteraction.ui.viewmodel
 
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
@@ -51,12 +51,11 @@ import org.mockito.MockitoAnnotations
 import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
-// TODO(b/424004217): Update this to the correct version code
 /**
- * These unit tests are for app function interactor access implementation, the view model class is
- * [ManageAccessViewModel]
+ * These unit tests are for app interaction interactor access implementation, the view model class
+ * is [ManageAccessViewModel]
  */
-@SdkSuppress(minSdkVersion = Build.VERSION_CODES.BAKLAVA)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(ManageAccessViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 @RunWith(AndroidJUnit4::class)
 class ManageAccessViewModelTest {
