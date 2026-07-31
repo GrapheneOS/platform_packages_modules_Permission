@@ -24,7 +24,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
 import kotlinx.coroutines.CoroutineDispatcher
@@ -38,7 +40,7 @@ class TargetAccessViewModel(
     application: Application,
     private val targetPackageName: String,
     private val appInteractionRepository: AppInteractionRepository,
-    private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
+    private val getAccessStateUseCase: GetAccessStateUseCase,
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AndroidViewModel(application) {
@@ -69,12 +71,9 @@ class TargetAccessViewModel(
         coroutineScope.launch(dispatcher) {
             try {
                 val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
-                val accessRequestStates =
-                    getAccessRequestStateUseCase(interactorPackageNames, targetPackageName)
+                val accessStates = getAccessStateUseCase(interactorPackageNames, targetPackageName)
                 _uiStateFlow.value =
-                    Stateful.Success(
-                        createTargetAccessUiState(targetPackageName, accessRequestStates)
-                    )
+                    Stateful.Success(createTargetAccessUiState(targetPackageName, accessStates))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -83,12 +82,18 @@ class TargetAccessViewModel(
 
     private fun createTargetAccessUiState(
         targetPackageName: String,
-        accessRequestStates: Map<String, Boolean> = emptyMap(),
+        accessStates: Map<String, Int> = emptyMap(),
     ): TargetAccessUiState {
         val allowedInteractorPackageNames =
-            accessRequestStates.filter { (_, isAllowed) -> isAllowed }.keys.toList()
+            accessStates
+                .filter { (_, accessState) -> accessState == ACCESS_STATE_ALLOWED }
+                .keys
+                .toList()
         val notAllowedInteractorPackageNames =
-            accessRequestStates.filter { (_, isAllowed) -> !isAllowed }.keys.toList()
+            accessStates
+                .filter { (_, accessState) -> accessState == ACCESS_STATE_NOT_ALLOWED }
+                .keys
+                .toList()
         return TargetAccessUiState(
             targetPackageName,
             allowedInteractorPackageNames,
@@ -111,12 +116,12 @@ class TargetAccessViewModelFactory(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
+        val getAccessStateUseCase = GetAccessStateUseCase(appInteractionRepository)
         return TargetAccessViewModel(
             application,
             targetPackageName,
             appInteractionRepository,
-            getAccessRequestStateUseCase,
+            getAccessStateUseCase,
         )
             as T
     }

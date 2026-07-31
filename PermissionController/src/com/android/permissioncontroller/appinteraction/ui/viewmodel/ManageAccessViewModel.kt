@@ -27,9 +27,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_GRANTED
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_UNREQUESTABLE
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
@@ -45,7 +44,7 @@ class ManageAccessViewModel(
     private val interactorPackageName: String,
     private val targetPackageName: String,
     private val appInteractionRepository: AppInteractionRepository,
-    private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
+    private val getAccessStateUseCase: GetAccessStateUseCase,
     private val updateAccessUseCase: UpdateAccessUseCase,
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -75,23 +74,15 @@ class ManageAccessViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val grantState =
-                    getAccessRequestStateUseCase(interactorPackageName, targetPackageName)
+                val accessState = getAccessStateUseCase(interactorPackageName, targetPackageName)
                 _uiStateFlow.value =
-                    if (grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE) {
-                        Stateful.Success(
-                            ManageAccessUiState(
-                                interactorPackageName,
-                                targetPackageName,
-                                grantState == APP_INTERACTION_UI_STATE_GRANTED,
-                            )
+                    Stateful.Success(
+                        ManageAccessUiState(
+                            interactorPackageName,
+                            targetPackageName,
+                            accessState == ACCESS_STATE_ALLOWED,
                         )
-                    } else {
-                        Stateful.Failure(
-                            throwable =
-                                IllegalArgumentException("APP_INTERACTION_UI_STATE_UNREQUESTABLE")
-                        )
-                    }
+                    )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -121,7 +112,7 @@ class ManageAccessViewModelFactory(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
+        val getAccessRequestStateUseCase = GetAccessStateUseCase(appInteractionRepository)
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return ManageAccessViewModel(
             application,
