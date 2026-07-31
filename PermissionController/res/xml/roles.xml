@@ -1012,6 +1012,9 @@
             <permission name="android.permission.MANAGE_MUSIC_RECOGNITION" />
             <permission name="android.permission.OBSERVE_SENSOR_PRIVACY" />
             <permission name="android.permission.READ_PHONE_STATE" minSdkVersion="33" />
+            <permission
+                name="android.permission.ACCESS_COMPANION_MESSAGE_PCC"
+                featureFlag="android.companion.Flags.extendTrustedRoles" />
         </permissions>
     </role>
 
