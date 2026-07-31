@@ -663,7 +663,7 @@
     <string name="safety_center_view_recent_location_access" msgid="3524391299490678243">"دیدن استفاده اخیر از مکان"</string>
     <string name="privacy_controls_title" msgid="7605929972256835199">"کنترل‌های حریم خصوصی"</string>
     <string name="camera_toggle_title" msgid="1251201397431837666">"دسترسی به دوربین"</string>
-    <string name="mic_toggle_title" msgid="2649991093496110162">"دسترسی به میکروفون"</string>
+    <string name="mic_toggle_title" msgid="2649991093496110162">"دسترسی میکروفون"</string>
     <string name="perm_toggle_description" msgid="7801326363741451379">"برای برنامه‌ها و سرویس‌ها"</string>
     <string name="mic_toggle_description" msgid="9163104307990677157">"برای برنامه‌ها و سرویس‌ها. اگر این تنظیم خاموش باشد، ممکن است وقتی که با شماره تلفنی اضطراری تماس می‌گیرید داده‌های میکروفون همچنان هم‌رسانی شود."</string>
     <string name="location_settings_subtitle" msgid="2328360561197430695">"برنامه‌ها و سرویس‌هایی را که به مکان دسترسی دارند ببینید"</string>
