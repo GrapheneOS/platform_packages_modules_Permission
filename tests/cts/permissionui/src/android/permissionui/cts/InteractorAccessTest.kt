@@ -37,7 +37,7 @@ import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 
-/** Tests the UI that displays the app function interactors list. */
+/** Tests the UI that displays the app interaction interactors list. */
 @Ignore("b/539357676")
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)

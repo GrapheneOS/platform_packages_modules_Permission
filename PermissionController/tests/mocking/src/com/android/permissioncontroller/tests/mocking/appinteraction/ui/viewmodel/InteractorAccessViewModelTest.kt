@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
+package com.android.permissioncontroller.tests.mocking.appinteraction.ui.viewmodel
 
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
@@ -27,8 +27,8 @@ import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.TargetAccessUiState
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.TargetAccessViewModel
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessUiState
+import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
@@ -54,13 +54,13 @@ import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 /**
- * These unit tests are for app function interactor access implementation, the view model class is
- * [TargetAccessViewModel]
+ * These unit tests are for app interaction interactor access implementation, the view model class
+ * is [InteractorAccessViewModel]
  */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
-@RequiresFlagsEnabled(TargetAccessViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
+@RequiresFlagsEnabled(InteractorAccessViewModelTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 @RunWith(AndroidJUnit4::class)
-class TargetAccessViewModelTest {
+class InteractorAccessViewModelTest {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     @Mock private lateinit var application: PermissionControllerApplication
@@ -99,8 +99,8 @@ class TargetAccessViewModelTest {
     }
 
     @Test
-    fun validTargetShown_emptyInteractors() = runTest {
-        val testTarget = TEST_TARGET_PACKAGE_NAME
+    fun validInteractorShown_emptyTargets() = runTest {
+        val testInteractor = TEST_INTERACTOR_PACKAGE_NAME
 
         // Set appInteractionRepository with no accessFlags defined
         appInteractionRepository =
@@ -109,88 +109,92 @@ class TargetAccessViewModelTest {
                 targets = targetPackageNames,
             )
 
-        val viewModel = getViewModel(testTarget)
-        val uiState = getTargetAccessUiState(viewModel)
+        val viewModel = getViewModel(testInteractor)
+        val uiState = getInteractorAccessUiState(viewModel)
 
         assertTrue(uiState is Stateful.Success)
-        // Correct Target returned
-        assertThat(uiState.value!!.targetPackageName).isEqualTo(testTarget)
+        // Correct Interactor returned
+        assertThat(uiState.value!!.interactorPackageName).isEqualTo(testInteractor)
 
-        // Correct Interactors returned
-        assertThat(uiState.value!!.allowedInteractorPackageNames).isEmpty()
-        assertThat(uiState.value!!.notAllowedInteractorPackageNames).isEmpty()
+        // Correct Targets returned
+        assertThat(uiState.value!!.allowedTargetPackageNames).isEmpty()
+        assertThat(uiState.value!!.notAllowedTargetPackageNames).isEmpty()
     }
 
     @Test
-    fun validTargetShown_expectedAppInteractors() = runTest {
-        val testTarget = TEST_TARGET_PACKAGE_NAME
+    fun validInteractorShown_expectedTargets() = runTest {
+        val testInteractor = TEST_INTERACTOR_PACKAGE_NAME
         val expectedAccessStates =
             accessFlags
-                .filter { it.key.second == testTarget }
+                .filter { it.key.first == testInteractor }
                 .filter {
                     it.value == ACCESS_FLAG_USER_GRANTED || it.value == ACCESS_FLAG_USER_REVOKED
                 }
                 .mapValues { it.value == ACCESS_FLAG_USER_GRANTED }
-        val expectedAllowedInteractors =
-            interactorPackageNames
-                .filter { expectedAccessStates.containsKey(it to testTarget) }
-                .filter { expectedAccessStates[it to testTarget] == true }
-        val expectedDeniedInteractors =
-            interactorPackageNames
-                .filter { expectedAccessStates.containsKey(it to testTarget) }
-                .filter { expectedAccessStates[it to testTarget] == false }
+        val expectedAllowedTargets =
+            targetPackageNames
+                .filter { expectedAccessStates.containsKey(testInteractor to it) }
+                .filter { expectedAccessStates[testInteractor to it] == true }
+        val expectedDeniedTargets =
+            targetPackageNames
+                .filter { expectedAccessStates.containsKey(testInteractor to it) }
+                .filter { expectedAccessStates[testInteractor to it] == false }
 
-        val viewModel = getViewModel(testTarget)
-        val uiState = getTargetAccessUiState(viewModel)
+        val viewModel = getViewModel(testInteractor)
+        val uiState = getInteractorAccessUiState(viewModel)
 
         assertTrue(uiState is Stateful.Success)
-        // Correct Target returned
-        assertThat(uiState.value!!.targetPackageName).isEqualTo(testTarget)
+        // Correct Interactor returned
+        assertThat(uiState.value!!.interactorPackageName).isEqualTo(testInteractor)
 
         // Correct Targets returned
-        assertThat(uiState.value!!.allowedInteractorPackageNames)
-            .containsExactlyElementsIn(expectedAllowedInteractors)
-        assertThat(uiState.value!!.notAllowedInteractorPackageNames)
-            .containsExactlyElementsIn(expectedDeniedInteractors)
+        assertThat(uiState.value!!.allowedTargetPackageNames)
+            .containsExactlyElementsIn(expectedAllowedTargets)
+        assertThat(uiState.value!!.notAllowedTargetPackageNames)
+            .containsExactlyElementsIn(expectedDeniedTargets)
     }
 
     @Test
     fun onAccessStateUpdated() = runTest {
-        val testInteractor = TEST_INTERACTOR_PACKAGE_NAME
-        val viewModel = getViewModel(TEST_TARGET_PACKAGE_NAME)
+        val testTarget = TEST_TARGET_PACKAGE_NAME
+        val viewModel = getViewModel(TEST_INTERACTOR_PACKAGE_NAME)
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
 
-        updateAccessUseCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
+        updateAccessUseCase(
+            TEST_INTERACTOR_PACKAGE_NAME,
+            DEVICE_SETTINGS_TARGET_PACKAGE_NAME,
+            false,
+        )
         assertThat(
-                getTargetAccessUiState(viewModel).value!!.allowedInteractorPackageNames.filter {
-                    it == testInteractor
+                getInteractorAccessUiState(viewModel).value!!.allowedTargetPackageNames.filter {
+                    it == testTarget
+                }
+            )
+            .contains(testTarget)
+        assertThat(
+                getInteractorAccessUiState(viewModel).value!!.notAllowedTargetPackageNames.filter {
+                    it == testTarget
                 }
             )
             .isEmpty()
-        assertThat(
-                getTargetAccessUiState(viewModel).value!!.notAllowedInteractorPackageNames.filter {
-                    it == testInteractor
-                }
-            )
-            .contains(testInteractor)
 
-        updateAccessUseCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
+        updateAccessUseCase(TEST_INTERACTOR_PACKAGE_NAME, DEVICE_SETTINGS_TARGET_PACKAGE_NAME, true)
         assertThat(
-                getTargetAccessUiState(viewModel).value!!.allowedInteractorPackageNames.filter {
-                    it == testInteractor
+                getInteractorAccessUiState(viewModel).value!!.allowedTargetPackageNames.filter {
+                    it == testTarget
                 }
             )
-            .contains(testInteractor)
+            .contains(testTarget)
         assertThat(
-                getTargetAccessUiState(viewModel).value!!.notAllowedInteractorPackageNames.filter {
-                    it == testInteractor
+                getInteractorAccessUiState(viewModel).value!!.notAllowedTargetPackageNames.filter {
+                    it == testTarget
                 }
             )
             .isEmpty()
     }
 
-    private fun TestScope.getViewModel(interactorPackageName: String): TargetAccessViewModel {
-        return TargetAccessViewModel(
+    private fun TestScope.getViewModel(interactorPackageName: String): InteractorAccessViewModel {
+        return InteractorAccessViewModel(
             application,
             interactorPackageName,
             appInteractionRepository,
@@ -200,9 +204,9 @@ class TargetAccessViewModelTest {
         )
     }
 
-    private fun TestScope.getTargetAccessUiState(
-        viewModel: TargetAccessViewModel
-    ): Stateful<TargetAccessUiState> {
+    private fun TestScope.getInteractorAccessUiState(
+        viewModel: InteractorAccessViewModel
+    ): Stateful<InteractorAccessUiState> {
         val result by collectLastValue(viewModel.uiStateFlow)
         return result!!
     }
@@ -215,28 +219,35 @@ class TargetAccessViewModelTest {
 
         private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_INTERACTOR_PACKAGE_NAME2 = "test.interactor.package2"
-        private const val TEST_INTERACTOR_PACKAGE_NAME3 = "test.interactor.package3"
+        private const val DEVICE_SETTINGS_TARGET_PACKAGE_NAME = "android"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val TEST_TARGET_PACKAGE_NAME2 = "test.target.package2"
+        private const val TEST_TARGET_PACKAGE_NAME3 = "test.target.package3"
         private val interactorPackageNames =
+            listOf(TEST_INTERACTOR_PACKAGE_NAME, TEST_INTERACTOR_PACKAGE_NAME2)
+        private val targetPackageNames =
             listOf(
-                TEST_INTERACTOR_PACKAGE_NAME,
-                TEST_INTERACTOR_PACKAGE_NAME2,
-                TEST_INTERACTOR_PACKAGE_NAME3,
+                DEVICE_SETTINGS_TARGET_PACKAGE_NAME,
+                TEST_TARGET_PACKAGE_NAME,
+                TEST_TARGET_PACKAGE_NAME2,
+                TEST_TARGET_PACKAGE_NAME3,
             )
-        private val targetPackageNames = listOf(TEST_TARGET_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME2)
         private val accessFlags =
             mapOf(
+                (TEST_INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
+                    ACCESS_FLAG_USER_GRANTED,
                 (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
                     ACCESS_FLAG_USER_GRANTED,
                 (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME2) to
+                    ACCESS_FLAG_USER_REVOKED,
+                (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME3) to 0, // invalid
+                (TEST_INTERACTOR_PACKAGE_NAME2 to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
                     ACCESS_FLAG_USER_GRANTED,
                 (TEST_INTERACTOR_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME) to
                     ACCESS_FLAG_USER_REVOKED,
                 (TEST_INTERACTOR_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME2) to
-                    ACCESS_FLAG_USER_REVOKED,
-                (TEST_INTERACTOR_PACKAGE_NAME3 to TEST_TARGET_PACKAGE_NAME) to 0, // invalid
-                (TEST_INTERACTOR_PACKAGE_NAME3 to TEST_TARGET_PACKAGE_NAME2) to 0, // invalid
+                    ACCESS_FLAG_USER_GRANTED,
+                (TEST_INTERACTOR_PACKAGE_NAME2 to TEST_TARGET_PACKAGE_NAME3) to 0, // invalid
             )
     }
 }

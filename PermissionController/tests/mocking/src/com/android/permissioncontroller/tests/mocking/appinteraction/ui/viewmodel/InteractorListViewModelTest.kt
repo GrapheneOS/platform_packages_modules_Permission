@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
+package com.android.permissioncontroller.tests.mocking.appinteraction.ui.viewmodel
 
 import android.os.Build
 import android.platform.test.annotations.RequiresFlagsEnabled
@@ -46,7 +46,7 @@ import org.mockito.MockitoSession
 import org.mockito.quality.Strictness
 
 /**
- * These unit tests are for app function interactor list implementation, the view model class is
+ * These unit tests are for app interaction interactor list implementation, the view model class is
  * [InteractorListViewModel]
  */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)

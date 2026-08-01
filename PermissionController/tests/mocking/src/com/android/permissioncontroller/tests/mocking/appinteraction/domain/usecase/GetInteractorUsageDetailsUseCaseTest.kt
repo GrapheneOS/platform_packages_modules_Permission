@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.permissioncontroller.tests.mocking.appfunctions.domain.usecase
+package com.android.permissioncontroller.tests.mocking.appinteraction.domain.usecase
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -309,8 +309,8 @@ class GetInteractorUsageDetailsUseCaseTest {
 
         val accessHistory =
             listOf(
-                // Interactor 1: 1 normal app function access, 2 device assistance accesses in last
-                // 24 hours
+                // Interactor 1: 1 normal app interaction access, 2 device assistance accesses in
+                // last 24 hours
                 createAccessHistory(
                     interactorPackageName = INTERACTOR_NAME_1,
                     targetPackageName = TARGET_NAME_1,
