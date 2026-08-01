@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.permissioncontroller.tests.mocking.appfunctions.ui.viewmodel
+package com.android.permissioncontroller.tests.mocking.appinteraction.ui.viewmodel
 
 import android.content.Context
 import android.content.pm.PackageManager

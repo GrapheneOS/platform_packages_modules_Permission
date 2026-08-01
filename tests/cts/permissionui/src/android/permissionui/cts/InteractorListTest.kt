@@ -32,7 +32,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-/** Tests the UI that displays the app function interactors list. */
+/** Tests the UI that displays the app interaction interactors list. */
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 class InteractorListTest : BaseUsePermissionTest() {
