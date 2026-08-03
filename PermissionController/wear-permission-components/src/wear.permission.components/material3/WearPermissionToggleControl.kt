@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -66,34 +68,36 @@ fun WearPermissionToggleControl(
     enabled: Boolean = true,
     style: WearPermissionToggleControlStyle = WearPermissionToggleControlStyle.Default,
 ) {
-    if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
-        ToggleChip(
-            toggleControl = toggleControl,
-            label = label,
-            labelMaxLine = labelMaxLines,
-            checked = checked,
-            onCheckedChanged = onCheckedChanged,
-            modifier = modifier,
-            icon = iconBuilder?.iconResource,
-            secondaryLabel = secondaryLabel,
-            secondaryLabelMaxLine = secondaryLabelMaxLines,
-            enabled = enabled,
-            colors = style.material2ToggleControlColors(),
-        )
-    } else {
-        WearPermissionToggleControlInternal(
-            label = label,
-            toggleControl = toggleControl,
-            checked = checked,
-            onCheckedChanged = onCheckedChanged,
-            modifier = modifier,
-            iconBuilder = iconBuilder,
-            labelMaxLines = labelMaxLines,
-            secondaryLabel = secondaryLabel,
-            secondaryLabelMaxLines = secondaryLabelMaxLines,
-            enabled = enabled,
-            style = style,
-        )
+    CompositionLocalProvider(LocalHapticFeedback provides style.hapticFeedback()) {
+        if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
+            ToggleChip(
+                toggleControl = toggleControl,
+                label = label,
+                labelMaxLine = labelMaxLines,
+                checked = checked,
+                onCheckedChanged = onCheckedChanged,
+                modifier = modifier,
+                icon = iconBuilder?.iconResource,
+                secondaryLabel = secondaryLabel,
+                secondaryLabelMaxLine = secondaryLabelMaxLines,
+                enabled = enabled,
+                colors = style.material2ToggleControlColors(),
+            )
+        } else {
+            WearPermissionToggleControlInternal(
+                label = label,
+                toggleControl = toggleControl,
+                checked = checked,
+                onCheckedChanged = onCheckedChanged,
+                modifier = modifier,
+                iconBuilder = iconBuilder,
+                labelMaxLines = labelMaxLines,
+                secondaryLabel = secondaryLabel,
+                secondaryLabelMaxLines = secondaryLabelMaxLines,
+                enabled = enabled,
+                style = style,
+            )
+        }
     }
 }
 
