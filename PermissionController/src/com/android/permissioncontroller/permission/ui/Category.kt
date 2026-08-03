@@ -26,6 +26,6 @@ enum class Category(val categoryName: String) {
     ALLOWED_FOR_COMPATIBILITY("allowed_for_compatibility"),
     ASK("ask"),
     DENIED("denied"),
-    STORAGE_FOOTER("storage_footer_category"),
+    SPECIAL_APP_ACCESS_FOOTER("special_app_access_footer_category"),
     FOOTER("footer"),
 }
