@@ -47,7 +47,6 @@ import android.safetycenter.config.SafetySourcesGroup.SAFETY_SOURCES_GROUP_TYPE_
 import androidx.annotation.RequiresApi
 import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permission.service.BaseSearchIndexablesProvider
 import com.android.permissioncontroller.safetycenter.SafetyCenterConstants.PERSONAL_PROFILE_SUFFIX
 import com.android.permissioncontroller.safetycenter.SafetyCenterConstants.PRIVATE_PROFILE_SUFFIX
@@ -355,8 +354,7 @@ class SafetyCenterSearchIndexablesProvider : BaseSearchIndexablesProvider() {
     /** Whether to adapt Safety Center features for the new Safety Center UI in Settings */
     private fun isSettingsUiRedirectionSupported(): Boolean {
         // This is a mainline flag which effect we want to limit to new SDKs.
-        return Flags.supportNewSafetyCenterUiInSettings() &&
-            Build.VERSION.SDK_INT > Build.VERSION_CODES.BAKLAVA
+        return Build.VERSION.SDK_INT > Build.VERSION_CODES.BAKLAVA
     }
 
     private fun isSafetyCenterUiServedFromPermissionController(): Boolean {
