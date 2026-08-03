@@ -25,7 +25,7 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.APP_
 import static com.android.permissioncontroller.hibernation.HibernationPolicyKt.isHibernationEnabled;
 import static com.android.permissioncontroller.permission.ui.Category.ALLOWED_FOR_COMPATIBILITY;
 import static com.android.permissioncontroller.permission.ui.Category.FOOTER;
-import static com.android.permissioncontroller.permission.ui.Category.SPECIAL_APP_ACCESS_FOOTER;
+import static com.android.permissioncontroller.permission.ui.Category.STORAGE_FOOTER;
 import static com.android.permissioncontroller.permission.ui.handheld.UtilsKt.pressBack;
 
 import static java.util.concurrent.TimeUnit.DAYS;
@@ -376,8 +376,8 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
 
         findPreference(ALLOWED_FOR_COMPATIBILITY.getCategoryName()).setVisible(false);
 
-        // Hide special app access footer category
-        findPreference(SPECIAL_APP_ACCESS_FOOTER.getCategoryName()).setVisible(false);
+        // Hide storage footer category
+        findPreference(STORAGE_FOOTER.getCategoryName()).setVisible(false);
 
         // Hide footer category initially
         findPreference(FOOTER.getCategoryName()).setVisible(false);
