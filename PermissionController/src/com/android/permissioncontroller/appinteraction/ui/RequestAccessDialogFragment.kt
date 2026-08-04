@@ -31,6 +31,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAccessViewModel
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAccessViewModelFactory
+import com.android.permissioncontroller.appinteraction.util.AppInteractionManagerCompat
 
 /** Dialog fragment that presents consent UI for a single target package. */
 @RequiresFlag(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
@@ -118,7 +119,7 @@ class RequestAccessDialogFragment : DialogFragment() {
         super.onCancel(dialog)
 
         (requireParentFragment() as RequestAccessFragment).onTargetConsentResult(
-            RequestAccessFragment.RESULT_SKIPPED
+            AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
         )
     }
 
