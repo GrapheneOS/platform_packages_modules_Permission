@@ -38,7 +38,7 @@
         android:title="@string/denied_header" />
 
     <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
-        android:key="special_app_access_footer_category" />
+        android:key="storage_footer_category" />
 
     <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
         android:key="footer" android:order="999"/>
