@@ -29,14 +29,18 @@ import android.Manifest;
 import android.app.ActionBar;
 import android.content.Context;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
@@ -63,6 +67,7 @@ import kotlin.Unit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Map;
 
 /** The main page for the privacy dashboard. */
@@ -337,15 +342,45 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
             write(PRIVACY_DASHBOARD_AGENT_ACTIVITY_VIEWED, mSessionId, show7Days);
         }
 
+        // Add the preference category for Private Compute Core (PCC)
+        PreferenceCategory pccCategory = null;
+        if (isPccDashboardAvailable()) {
+            pccCategory = new PreferenceCategory(context);
+            pccCategory.setTitle(R.string.permission_usage_pcc_title);
+            screen.addPreference(pccCategory);
+        }
+
         addUiContent(
                 context,
                 permissionGroupWithUsageCountsEntries,
                 interactorActivityItems,
                 permissionsCategory,
                 interactorsCategory,
+                pccCategory,
                 showSystem,
                 show7Days
         );
+    }
+
+    /**
+     * Checks if the Private Compute Core (PCC) Audit Log dashboard is available
+     * on the device.
+     * <p>
+     * Returns true if the feature flags are enabled and the Settings app handles
+     * the intent to display the PCC Audit Log dashboard.
+     */
+    private boolean isPccDashboardAvailable() {
+        if (!android.app.privatecompute.flags.Flags.enablePccAuditabilityUpdates()
+                || !com.android.permissioncontroller.flags.Flags
+                        .privacyDashboardPccActivityEnabled()) {
+            return false;
+        }
+        String settingsPackageName = KotlinUtils.INSTANCE.getSettingsPackageName(
+                getActivity().getPackageManager());
+        String targetPackageName = KotlinUtils.INSTANCE.getPackageNameForIntent(
+                getActivity().getPackageManager(),
+                Settings.ACTION_PRIVATE_COMPUTE_CORE_AUDIT_LOG_DASHBOARD);
+        return Objects.equals(targetPackageName, settingsPackageName);
     }
 
     /**
@@ -356,11 +391,12 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
      *                            shouldn't attempt to add preferences to this category.
      */
     private void addUiContent(
-            Context context,
-            List<Map.Entry<String, Integer>> permissionGroupWithUsageCountEntries,
-            List<InteractorActivityItem> interactorActivityItems,
-            PreferenceCategory permissionsCategory,
-            PreferenceCategory interactorsCategory,
+            @NonNull Context context,
+            @NonNull List<Map.Entry<String, Integer>> permissionGroupWithUsageCountEntries,
+            @NonNull List<InteractorActivityItem> interactorActivityItems,
+            @NonNull PreferenceCategory permissionsCategory,
+            @Nullable PreferenceCategory interactorsCategory,
+            @Nullable PreferenceCategory pccCategory,
             boolean showSystem,
             boolean show7Days
     ) {
@@ -444,6 +480,23 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
                     interactorsCategory.addPreference(interactorUsagePreference);
                 }
             }
+        }
+
+        if (pccCategory != null) {
+            Preference pccDashboardPreference = new Preference(context);
+            pccDashboardPreference.setTitle(R.string.permission_usage_pcc_dashboard_title);
+            pccDashboardPreference.setSummary(R.string.permission_usage_pcc_dashboard_summary);
+            pccDashboardPreference.setOnPreferenceClickListener(
+                    preference -> {
+                        if (android.app.privatecompute.flags.Flags
+                                .enablePccAuditabilityUpdates()) {
+                            Intent intent = new Intent(
+                                    Settings.ACTION_PRIVATE_COMPUTE_CORE_AUDIT_LOG_DASHBOARD);
+                            context.startActivity(intent);
+                        }
+                        return true;
+                    });
+            pccCategory.addPreference(pccDashboardPreference);
         }
 
         setLoading(false, true);

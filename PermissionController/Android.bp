@@ -149,6 +149,7 @@ android_library {
         "lottie",
         "safety-label",
         "role-controller",
+        "android.app.privatecompute.flags-aconfig-java-export",
         "android.location.flags-aconfig-java-export",
         "android.permission.flags-aconfig-java-export",
         "android.service.personalcontext.flags-aconfig-java-export",
