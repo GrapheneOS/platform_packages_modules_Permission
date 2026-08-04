@@ -1653,9 +1653,6 @@
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
             <permission
-                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
-                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
-            <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission
