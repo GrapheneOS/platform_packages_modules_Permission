@@ -20,6 +20,7 @@ import android.app.AppInteractionManager
 import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
+import android.text.Html
 import android.view.LayoutInflater
 import android.widget.Button
 import android.widget.ImageView
@@ -30,6 +31,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAccessViewModel
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAccessViewModelFactory
+import com.android.permissioncontroller.appinteraction.util.AppInteractionManagerCompat
 
 /** Dialog fragment that presents consent UI for a single target package. */
 @RequiresFlag(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
@@ -63,37 +65,43 @@ class RequestAccessDialogFragment : DialogFragment() {
             LayoutInflater.from(activity)
                 .inflate(R.layout.request_app_interaction_access_dialog, null)
 
-        val interactorIconView = view.requireViewById<ImageView>(R.id.agent_icon)
+        val interactorIconView = view.requireViewById<ImageView>(R.id.interactor_icon)
         val targetIconView = view.requireViewById<ImageView>(R.id.target_icon)
         val titleView = view.requireViewById<TextView>(R.id.title)
         val descriptionView = view.requireViewById<TextView>(R.id.description)
-        val allowButton = view.requireViewById<Button>(R.id.allow_button)
+        val alwaysAllowButton = view.requireViewById<Button>(R.id.always_allow_button)
+        val onlyThisTimeButton = view.requireViewById<Button>(R.id.only_this_time_button)
         val dontAllowButton = view.requireViewById<Button>(R.id.dont_allow_button)
 
         val uiState = viewModel.uiState!!
         val interactorPackageInfo = uiState.interactorPackageInfo
         val targetPackageInfo = uiState.targetPackageInfo
 
+        val interactorLabel = Html.escapeHtml(interactorPackageInfo.label)
+        val targetLabel = Html.escapeHtml(targetPackageInfo.label)
         val title =
             getString(
                 R.string.request_app_interaction_access_dialog_title,
-                interactorPackageInfo.label,
-                targetPackageInfo.label,
+                interactorLabel,
+                targetLabel,
             )
         val message =
             getString(
                 R.string.request_app_interaction_access_dialog_description,
-                interactorPackageInfo.label,
-                targetPackageInfo.label,
+                interactorLabel,
+                targetLabel,
             )
 
         interactorIconView.setImageDrawable(interactorPackageInfo.icon)
         targetIconView.setImageDrawable(targetPackageInfo.icon)
-        titleView.text = title
-        descriptionView.text = message
+        titleView.text = Html.fromHtml(title, Html.FROM_HTML_MODE_LEGACY)
+        descriptionView.text = Html.fromHtml(message, Html.FROM_HTML_MODE_LEGACY)
 
-        allowButton.setOnClickListener {
+        alwaysAllowButton.setOnClickListener {
             onConsentResult(AppInteractionManager.REQUEST_ACCESS_RESULT_ALLOWED)
+        }
+        onlyThisTimeButton.setOnClickListener {
+            onConsentResult(AppInteractionManager.REQUEST_ACCESS_RESULT_ONE_TIME)
         }
         dontAllowButton.setOnClickListener {
             onConsentResult(AppInteractionManager.REQUEST_ACCESS_RESULT_DENIED)
@@ -111,7 +119,7 @@ class RequestAccessDialogFragment : DialogFragment() {
         super.onCancel(dialog)
 
         (requireParentFragment() as RequestAccessFragment).onTargetConsentResult(
-            RequestAccessFragment.RESULT_SKIPPED
+            AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
         )
     }
 

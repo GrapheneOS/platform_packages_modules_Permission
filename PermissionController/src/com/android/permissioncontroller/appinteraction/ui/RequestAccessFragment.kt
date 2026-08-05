@@ -22,6 +22,7 @@ import android.os.Bundle
 import android.os.RemoteCallback
 import androidx.annotation.RequiresFlag
 import androidx.fragment.app.Fragment
+import com.android.permissioncontroller.appinteraction.util.AppInteractionManagerCompat
 
 /** Headless fragment to manage multi-target access request dialogs. */
 @RequiresFlag(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
@@ -43,7 +44,9 @@ class RequestAccessFragment : Fragment() {
             arguments.getParcelable(EXTRA_REMOTE_CALLBACK, RemoteCallback::class.java)!!
         results =
             savedInstanceState?.getIntArray(KEY_ACCESS_RESULTS)
-                ?: IntArray(targetPackageNames.size) { RESULT_SKIPPED }
+                ?: IntArray(targetPackageNames.size) {
+                    AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
+                }
         currentTargetIndex = savedInstanceState?.getInt(KEY_CURRENT_TARGET_INDEX) ?: 0
 
         if (savedInstanceState == null) {
@@ -63,7 +66,7 @@ class RequestAccessFragment : Fragment() {
         currentTargetIndex++
         val isCanceled =
             targetAccessResult == AppInteractionManager.REQUEST_ACCESS_RESULT_DENIED ||
-                targetAccessResult == RESULT_SKIPPED
+                targetAccessResult == AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
         when {
             isCanceled -> finishFlow(Activity.RESULT_CANCELED)
             currentTargetIndex >= targetPackageNames.size -> finishFlow(Activity.RESULT_OK)
@@ -111,8 +114,6 @@ class RequestAccessFragment : Fragment() {
             "${RequestAccessFragment::class.java.name}.key.ACCESS_RESULTS"
         private val KEY_CURRENT_TARGET_INDEX =
             "${RequestAccessFragment::class.java.name}.key.CURRENT_TARGET_INDEX"
-
-        internal const val RESULT_SKIPPED = 3
 
         fun newInstance(
             interactorPackageName: String,
