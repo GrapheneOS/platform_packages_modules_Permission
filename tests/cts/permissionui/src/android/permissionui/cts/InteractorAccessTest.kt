@@ -179,9 +179,10 @@ class InteractorAccessTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        private const val APP_INTERACTION_INTERACTOR_ACCESS_TITLE = "App access"
+        private const val APP_INTERACTION_INTERACTOR_ACCESS_TITLE = "Automation"
         private const val APP_INTERACTION_INTERACTOR_ACCESS_SUMMARY =
-            "Apps and settings this agent can access to get info and take actions for you"
+            "To help you complete tasks, CtsAgentApp can connect to, see, and interact with the" +
+                " screen content of apps you\u2019ve allowed"
 
         private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
     }

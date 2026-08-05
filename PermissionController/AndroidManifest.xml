@@ -607,7 +607,7 @@
         <activity android:name="com.android.permissioncontroller.appinteraction.ui.InteractorAccessActivity"
             android:enabled="@bool/is_at_least_v37"
             android:exported="true"
-            android:label="@string/app_interaction_agent_access_title"
+            android:label="@string/app_interaction_interactor_access_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
             <intent-filter android:priority="1">
                 <action android:name="android.app.action.MANAGE_INTERACTOR_ACCESS" />

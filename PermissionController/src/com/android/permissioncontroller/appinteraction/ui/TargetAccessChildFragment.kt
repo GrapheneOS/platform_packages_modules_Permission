@@ -276,7 +276,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
                     key = PREFERENCE_KEY_NOT_ALLOWED_CATEGORY
-                    setTitle(R.string.app_interaction_access_denied_header)
+                    setTitle(R.string.app_interaction_access_not_allowed_header)
                 }
         preferenceScreen.addPreference(preferenceCategory)
 

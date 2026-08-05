@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
@@ -90,20 +91,22 @@ class InteractorAccessViewModel(
         interactorPackageName: String,
         accessStates: Map<String, Int> = emptyMap(),
     ): InteractorAccessUiState {
-        val allowedTargetPackageNames =
-            accessStates
-                .filter { (_, accessState) -> accessState == ACCESS_STATE_ALLOWED }
-                .keys
-                .toList()
-        val notAllowedTargetPackageNames =
-            accessStates
-                .filter { (_, accessState) -> accessState == ACCESS_STATE_NOT_ALLOWED }
-                .keys
-                .toList()
+        val allowedTargets = mutableListOf<String>()
+        val askEveryTimeTargets = mutableListOf<String>()
+        val notAllowedTargets = mutableListOf<String>()
+        accessStates.forEach { (targetPackageName, accessState) ->
+            when (accessState) {
+                ACCESS_STATE_ALLOWED -> allowedTargets.add(targetPackageName)
+                ACCESS_STATE_ASK_EVERY_TIME -> askEveryTimeTargets.add(targetPackageName)
+                ACCESS_STATE_NOT_ALLOWED -> notAllowedTargets.add(targetPackageName)
+            }
+        }
+
         return InteractorAccessUiState(
             interactorPackageName,
-            allowedTargetPackageNames,
-            notAllowedTargetPackageNames,
+            allowedTargets,
+            askEveryTimeTargets,
+            notAllowedTargets,
         )
     }
 }
@@ -111,6 +114,7 @@ class InteractorAccessViewModel(
 data class InteractorAccessUiState(
     val interactorPackageName: String,
     val allowedTargetPackageNames: List<String> = emptyList(),
+    val askEveryTimeTargetPackageNames: List<String> = emptyList(),
     val notAllowedTargetPackageNames: List<String> = emptyList(),
 )
 
