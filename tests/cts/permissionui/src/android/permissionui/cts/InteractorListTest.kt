@@ -20,6 +20,11 @@ import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
 import android.permission.flags.Flags
+import android.permissionui.cts.AppInteractionTestUtils.INTERACTOR_APP_APK_PATH
+import android.permissionui.cts.AppInteractionTestUtils.INTERACTOR_APP_LABEL
+import android.permissionui.cts.AppInteractionTestUtils.INTERACTOR_APP_PACKAGE_NAME
+import android.permissionui.cts.AppInteractionTestUtils.TARGET_APP_APK_PATH
+import android.permissionui.cts.AppInteractionTestUtils.TARGET_APP_PACKAGE_NAME
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.filters.SdkSuppress
@@ -38,27 +43,27 @@ import org.junit.Test
 class InteractorListTest : BaseUsePermissionTest() {
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
-    // Uncomment this once the interactor allowlist can be updated. Currently causing a failure due
-    // to DeviceConfigStateChangerRule being evaluated when required flags are disabled
-    /* @get:Rule
-    val setInteractorAllowlistRule: DeviceConfigStateChangerRule =
-        DeviceConfigStateChangerRule(
-            context,
-            "machine_learning",
-            "allowlisted_app_functions_interactors",
-            "android.permissionui.cts.appfunctions.interactor",
-        ) */
-
     @Before
     fun setup() {
         assumeFalse(isAutomotive)
         assumeFalse(isTv)
         assumeFalse(isWatch)
+
+        installPackage(INTERACTOR_APP_APK_PATH)
+        installPackage(TARGET_APP_APK_PATH)
+
+        AppInteractionTestUtils.allowlistAppInteraction(
+            context,
+            INTERACTOR_APP_PACKAGE_NAME,
+            TARGET_APP_PACKAGE_NAME,
+        )
     }
 
     @After
     fun uninstallInteractorApp() {
+        AppInteractionTestUtils.clearAppInteractionAllowlist()
         uninstallPackage(INTERACTOR_APP_PACKAGE_NAME, requireSuccess = false)
+        uninstallPackage(TARGET_APP_PACKAGE_NAME, requireSuccess = false)
     }
 
     @Test
@@ -85,6 +90,7 @@ class InteractorListTest : BaseUsePermissionTest() {
 
     @Test
     fun startActivityWithIntent_dontShowInvalidInteractor() {
+        AppInteractionTestUtils.clearAppInteractionAllowlist()
         startAppInteractionAgentListActivity()
 
         try {
@@ -108,6 +114,7 @@ class InteractorListTest : BaseUsePermissionTest() {
 
     @Test
     fun interactorAppAddedAndRemoved_uiStateUpdated() {
+        uninstallPackage(INTERACTOR_APP_PACKAGE_NAME)
         startAppInteractionAgentListActivity()
 
         try {
@@ -116,6 +123,7 @@ class InteractorListTest : BaseUsePermissionTest() {
 
             // Install interactor and verify it's shown
             installPackage(INTERACTOR_APP_APK_PATH)
+
             eventually { findView(By.textContains(INTERACTOR_APP_LABEL), true) }
 
             // Uninstall interactor and verify it's not shown
@@ -140,10 +148,6 @@ class InteractorListTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        const val INTERACTOR_APP_APK_PATH = "$APK_DIRECTORY/CtsAgentApp.apk"
-        const val INTERACTOR_APP_PACKAGE_NAME = "android.permissionui.cts.appfunctions.agent"
-        const val INTERACTOR_APP_LABEL = "CtsAgentApp"
-
         private const val APP_INTERACTION_INTERACTOR_LIST_TITLE = "Agents"
         private const val APP_INTERACTION_INTERACTOR_LIST_SUMMARY =
             "Manage access for agents on this device"
