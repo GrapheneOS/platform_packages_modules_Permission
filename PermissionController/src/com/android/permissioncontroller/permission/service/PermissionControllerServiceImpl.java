@@ -54,8 +54,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import com.android.modules.utils.build.SdkLevel;
+import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.PermissionControllerProto.PermissionControllerDumpProto;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
+import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository;
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase;
 import com.android.permissioncontroller.ecm.EnhancedConfirmationStatsLogUtils;
 import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.model.AppPermissionGroup;
@@ -439,6 +444,29 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
         mServiceModel.onGetAppPermissions(packageName, (groupUiInfos) -> {
             List<RuntimePermissionPresentationInfo> permissions = new ArrayList<>();
 
+            if (SdkLevel.isAtLeastC()
+                    && android.permission.flags.Flags.appInteractionAccessControlEnabled()
+                    && DeviceUtils.isHandheld(this)) {
+                AppInteractionRepository repository =
+                        AppInteractionRepository.Companion.getInstance(getApplication());
+                Map<String, Integer> interactors = repository.getTargetAccessFlags(packageName);
+
+                if (interactors != null) {
+                    boolean hasGrantedAutomation = false;
+                    for (Integer flags : interactors.values()) {
+                        if (GetAccessStateUseCase.getAccessState(flags)
+                                == GetAccessStateUseCase.ACCESS_STATE_ALLOWED) {
+                            hasGrantedAutomation = true;
+                            break;
+                        }
+                    }
+                    CharSequence automationLabel =
+                            getString(R.string.app_interaction_automation_permission_title);
+                    permissions.add(new RuntimePermissionPresentationInfo(
+                            automationLabel, hasGrantedAutomation, true));
+                }
+            }
+
             for (Pair<String, AppPermGroupUiInfo> groupNameAndUiInfo : groupUiInfos) {
                 String groupName = groupNameAndUiInfo.getFirst();
                 AppPermGroupUiInfo uiInfo = groupNameAndUiInfo.getSecond();
@@ -453,6 +481,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
                                 isPlatform);
                 permissions.add(permission);
             }
+
             callback.accept(permissions);
         });
     }

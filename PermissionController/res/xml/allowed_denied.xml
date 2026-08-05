@@ -18,6 +18,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
+        android:key="automation"
+        android:title="@string/app_interaction_automation_permission_title" />
+
+    <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
         android:key="allowed"
         android:title="@string/allowed_header" />
 

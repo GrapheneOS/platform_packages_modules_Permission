@@ -15,6 +15,7 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
+import android.annotation.SuppressLint
 import android.app.AppInteractionManager.ACCESS_FLAG_COMPAT_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_ONE_TIME
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
@@ -53,17 +54,6 @@ class GetAccessStateUseCase(private val appInteractionRepository: AppInteraction
             appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
         )
 
-    private fun getAccessState(accessFlag: Int): Int =
-        when {
-            accessFlag and ACCESS_FLAG_OTHER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
-            accessFlag and ACCESS_FLAG_OTHER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
-            accessFlag and ACCESS_FLAG_USER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
-            accessFlag and ACCESS_FLAG_USER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
-            accessFlag and ACCESS_FLAG_MASK_DEFAULT_GRANTED != 0 -> ACCESS_STATE_ALLOWED
-            accessFlag and ACCESS_FLAG_ONE_TIME != 0 -> ACCESS_STATE_ASK_EVERY_TIME
-            else -> ACCESS_STATE_NOT_ALLOWED
-        }
-
     companion object {
         const val ACCESS_STATE_ALLOWED = 0
         const val ACCESS_STATE_ASK_EVERY_TIME = 1
@@ -71,5 +61,18 @@ class GetAccessStateUseCase(private val appInteractionRepository: AppInteraction
 
         private const val ACCESS_FLAG_MASK_DEFAULT_GRANTED =
             ACCESS_FLAG_UPGRADE_GRANTED or ACCESS_FLAG_COMPAT_GRANTED
+
+        @JvmStatic
+        @SuppressLint("FlaggedApi")
+        fun getAccessState(accessFlag: Int): Int =
+            when {
+                accessFlag and ACCESS_FLAG_OTHER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
+                accessFlag and ACCESS_FLAG_OTHER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
+                accessFlag and ACCESS_FLAG_USER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
+                accessFlag and ACCESS_FLAG_USER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
+                accessFlag and ACCESS_FLAG_MASK_DEFAULT_GRANTED != 0 -> ACCESS_STATE_ALLOWED
+                accessFlag and ACCESS_FLAG_ONE_TIME != 0 -> ACCESS_STATE_ASK_EVERY_TIME
+                else -> ACCESS_STATE_NOT_ALLOWED
+            }
     }
 }

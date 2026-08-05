@@ -21,6 +21,7 @@ package com.android.permissioncontroller.permission.ui
  * preferences in the allowed_denied.xml file.
  */
 enum class Category(val categoryName: String) {
+    AUTOMATION("automation"),
     ALLOWED("allowed"),
     ALLOWED_FOREGROUND("allowed_foreground"),
     ALLOWED_FOR_COMPATIBILITY("allowed_for_compatibility"),

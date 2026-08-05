@@ -16,6 +16,7 @@
 
 package com.android.permissioncontroller.appinteraction.data.repository
 
+import android.annotation.SuppressLint
 import android.app.AppInteractionContract
 import android.app.AppInteractionManager
 import android.app.Application
@@ -54,6 +55,9 @@ interface AppInteractionRepository {
 
     /** Returns a list of all targets for a given interactor package. */
     suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String>
+
+    /** Returns a map of all interactors and their access flags for a given target package. */
+    fun getTargetAccessFlags(packageName: String): Map<String, Int>?
 
     /**
      * Returns the access flags for the given interactor and target package name. See
@@ -140,6 +144,10 @@ class AppInteractionRepositoryImpl(
             appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()
                 ?: emptyList()
         }
+
+    @SuppressLint("NewApi", "FlaggedApi")
+    override fun getTargetAccessFlags(packageName: String): Map<String, Int>? =
+        appInteractionManager?.getTargetAccessFlags(packageName)
 
     override suspend fun getAccessFlags(
         interactorPackageName: String,
