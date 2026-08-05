@@ -107,7 +107,6 @@ class RequestAccessFragment : DialogFragment() {
                                         targetPackageInfo.label,
                                         interactorPackageInfo.icon,
                                         targetPackageInfo.icon,
-                                        uiState.value.isRequestable,
                                     )
                                 )
                             }
@@ -179,13 +178,12 @@ class RequestAccessFragment : DialogFragment() {
         activity.finish()
     }
 
-    /** The data class for UI state of RequestAppFunctionAccess dialog. */
+    /** The data class for UI state of App Interaction dialog. */
     data class RequestAccessRichUiState(
         val interactorLabel: String,
         val targetLabel: String,
         val interactorIcon: Drawable?,
         val targetIcon: Drawable?,
-        val isRequestable: Boolean,
     )
 
     companion object {

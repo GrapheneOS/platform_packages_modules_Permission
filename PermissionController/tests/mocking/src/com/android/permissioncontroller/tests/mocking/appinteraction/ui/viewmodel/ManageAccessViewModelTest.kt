@@ -25,7 +25,7 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.ManageAccessUiState
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.ManageAccessViewModel
@@ -146,7 +146,7 @@ class ManageAccessViewModelTest {
             interactorPackageName,
             targetPackageName,
             appInteractionRepository,
-            GetAccessRequestStateUseCase(appInteractionRepository),
+            GetAccessStateUseCase(appInteractionRepository),
             UpdateAccessUseCase(appInteractionRepository),
             backgroundScope,
             StandardTestDispatcher(testScheduler),
