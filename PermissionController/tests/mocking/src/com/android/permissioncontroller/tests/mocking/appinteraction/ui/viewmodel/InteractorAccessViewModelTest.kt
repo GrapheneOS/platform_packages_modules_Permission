@@ -25,7 +25,7 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessUiState
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModel
@@ -99,7 +99,7 @@ class InteractorAccessViewModelTest {
     }
 
     @Test
-    fun validInteractorShown_emptyTargets() = runTest {
+    fun validInteractorShown_invalidFlagTargetsAreRevoked() = runTest {
         val testInteractor = TEST_INTERACTOR_PACKAGE_NAME
 
         // Set appInteractionRepository with no accessFlags defined
@@ -118,7 +118,15 @@ class InteractorAccessViewModelTest {
 
         // Correct Targets returned
         assertThat(uiState.value!!.allowedTargetPackageNames).isEmpty()
-        assertThat(uiState.value!!.notAllowedTargetPackageNames).isEmpty()
+        assertThat(uiState.value!!.notAllowedTargetPackageNames)
+            .containsExactlyElementsIn(
+                listOf(
+                    DEVICE_SETTINGS_TARGET_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME2,
+                    TEST_TARGET_PACKAGE_NAME3,
+                )
+            )
     }
 
     @Test
@@ -127,9 +135,6 @@ class InteractorAccessViewModelTest {
         val expectedAccessStates =
             accessFlags
                 .filter { it.key.first == testInteractor }
-                .filter {
-                    it.value == ACCESS_FLAG_USER_GRANTED || it.value == ACCESS_FLAG_USER_REVOKED
-                }
                 .mapValues { it.value == ACCESS_FLAG_USER_GRANTED }
         val expectedAllowedTargets =
             targetPackageNames
@@ -198,7 +203,7 @@ class InteractorAccessViewModelTest {
             application,
             interactorPackageName,
             appInteractionRepository,
-            GetAccessRequestStateUseCase(appInteractionRepository),
+            GetAccessStateUseCase(appInteractionRepository),
             backgroundScope,
             StandardTestDispatcher(testScheduler),
         )

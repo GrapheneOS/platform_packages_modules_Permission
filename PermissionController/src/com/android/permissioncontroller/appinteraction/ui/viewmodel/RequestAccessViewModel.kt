@@ -26,9 +26,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_GRANTED
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessRequestStateUseCase.Companion.APP_INTERACTION_UI_STATE_UNREQUESTABLE
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import kotlinx.coroutines.CoroutineDispatcher
@@ -42,7 +39,6 @@ class RequestAccessViewModel(
     application: Application,
     private val interactorPackageName: String,
     private val targetPackageName: String,
-    private val getAccessRequestStateUseCase: GetAccessRequestStateUseCase,
     private val updateAccessUseCase: UpdateAccessUseCase,
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -56,19 +52,8 @@ class RequestAccessViewModel(
     init {
         coroutineScope.launch(dispatcher) {
             try {
-                val grantState =
-                    getAccessRequestStateUseCase(interactorPackageName, targetPackageName)
-                val isRequestable =
-                    grantState != APP_INTERACTION_UI_STATE_GRANTED &&
-                        grantState != APP_INTERACTION_UI_STATE_UNREQUESTABLE
                 _uiStateFlow.value =
-                    Stateful.Success(
-                        RequestAccessUiState(
-                            interactorPackageName,
-                            targetPackageName,
-                            isRequestable,
-                        )
-                    )
+                    Stateful.Success(RequestAccessUiState(interactorPackageName, targetPackageName))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -82,12 +67,8 @@ class RequestAccessViewModel(
     }
 }
 
-/** The data class for UI state of RequestAppFunctionAccess dialog. */
-data class RequestAccessUiState(
-    val interactorPackageName: String,
-    val targetPackageName: String,
-    val isRequestable: Boolean,
-)
+/** The data class for UI state of App Interaction dialog. */
+data class RequestAccessUiState(val interactorPackageName: String, val targetPackageName: String)
 
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
 class RequestAppFunctionAccessViewModelFactory(
@@ -98,13 +79,11 @@ class RequestAppFunctionAccessViewModelFactory(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessRequestStateUseCase(appInteractionRepository)
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return RequestAccessViewModel(
             application,
             interactorPackageName,
             targetPackageName,
-            getAccessRequestStateUseCase,
             updateAccessUseCase,
         )
             as T

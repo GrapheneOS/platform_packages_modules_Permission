@@ -16,13 +16,13 @@
 
 package com.android.permissioncontroller.role.ui;
 
+import android.annotation.SuppressLint;
 import android.app.AppOpsManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.os.UserHandle;
-import android.annotation.SuppressLint;
 import android.service.personalcontext.Flags;
 import android.service.personalcontext.PersonalContextManager;
 import android.service.personalcontext.UnderstanderSettings;
@@ -49,7 +49,7 @@ public class AssistantRoleLiveData extends RoleLiveData
     @Nullable
     private final PersonalContextManager mPersonalContextManager;
     @Nullable
-    private final PersonalContextManager.UnderstanderCallback mUnderstanderCallback;
+    private final Runnable mUnderstanderCallback;
     @Nullable
     private final UnderstanderSettings mUnderstanderSettings;
 
@@ -61,12 +61,7 @@ public class AssistantRoleLiveData extends RoleLiveData
                 // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
                 && BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1) {
             mPersonalContextManager = context.getSystemService(PersonalContextManager.class);
-            mUnderstanderCallback = new PersonalContextManager.UnderstanderCallback() {
-                @Override
-                public void onEnabledUnderstandersChanged() {
-                    loadValue();
-                }
-            };
+            mUnderstanderCallback = this::loadValue;
             mUnderstanderSettings = new UnderstanderSettings(UserUtils.getUserContext(context,
                     user));
         } else {
