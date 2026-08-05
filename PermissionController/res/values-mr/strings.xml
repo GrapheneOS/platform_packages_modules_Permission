@@ -129,6 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"गोपनीयता डॅशबोर्ड"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"अ‍ॅप परवानग्या"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI असिस्टंट अ‍ॅक्टिव्हिटी"</string>
+    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"कोणतेही AI असिस्टंट इंस्टॉल केलेले नाहीत"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"मागील २४ तासांत कोणतेही अ‍ॅक्सेस नाहीत"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"मागील ७ दिवसांत कोणतेही अ‍ॅक्सेस नाहीत"</string>

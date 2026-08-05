@@ -129,6 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"داشبورد حریم خصوصی"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"اجازه‌های برنامه"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"فعالیت دستیار هوشواره‌ای"</string>
+    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"هیچ دستیار هوشواره‌ای نصب نشده است"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"در ۲۴ ساعت گذشته دسترسی نداشته است"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"دسترسی در ۷ روز گذشته وجود ندارد"</string>
@@ -496,7 +502,7 @@
     <string name="incident_report_dialog_text" msgid="1819244417678973362">"<xliff:g id="APP_NAME_0">%1$s</xliff:g> درخواست بارگذاری گزارش اشکالی را دارد که در <xliff:g id="DATE">%2$s</xliff:g> ساعت <xliff:g id="TIME">%3$s</xliff:g> در این دستگاه پیش آمده است. گزارش‌های اشکال شامل اطلاعات شخصی درباره دستگاه شما است یا اطلاعاتی که توسط برنامه‌ها گزارش شده است، برای مثال، نام‌های کاربری، داده‌های مکان، شناسه‌های دستگاه و اطلاعات شبکه. گزارش‌های اشکال را فقط با افراد و برنامه‌هایی هم‌رسانی کنید که به آن‌ها در این‌باره اعتماد دارید.\n\nبه <xliff:g id="APP_NAME_1">%4$s</xliff:g> اجازه بارگذاری گزارش اشکال داده شود؟"</string>
     <string name="incident_report_error_dialog_text" msgid="4189647113387092272">"هنگام پردازش گزارش اشکال برای <xliff:g id="APP_NAME">%1$s</xliff:g> خطایی رخ داد. بنابراین هم‌رسانی داده‌های اشکال‌زدایی دقیق رد شد. از وقفه پیش‌آمده پوزش می‌طلبیم."</string>
     <string name="incident_report_dialog_allow_label" msgid="2970242967721155239">"اجازه دادن"</string>
-    <string name="incident_report_dialog_deny_label" msgid="3535314290677579383">"نپذیرفتن"</string>
+    <string name="incident_report_dialog_deny_label" msgid="3535314290677579383">"رد کردن"</string>
     <string name="adjust_user_sensitive_title" msgid="4196724451314280527">"تنظیمات پیشرفته"</string>
     <string name="menu_adjust_user_sensitive" msgid="6497923610654425780">"تنظیمات پیشرفته"</string>
     <string name="adjust_user_sensitive_globally_title" msgid="8649190949066029174">"نمایش استفادهٔ برنامه سیستم"</string>
