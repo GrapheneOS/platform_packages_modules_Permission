@@ -18,73 +18,68 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.os.Build
+import android.os.Process
 import androidx.annotation.RequiresApi
-import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
-import com.android.permissioncontroller.common.model.Stateful
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
+import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
+import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
+import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 
+/** ViewModel for RequestAccessFragment that loads package info (label and icon). */
 class RequestAccessViewModel(
     application: Application,
-    private val interactorPackageName: String,
-    private val targetPackageName: String,
-    private val updateAccessUseCase: UpdateAccessUseCase,
-    scope: CoroutineScope? = null,
-    val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    interactorPackageName: String,
+    targetPackageName: String,
+    getAppInteractionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase,
 ) : AndroidViewModel(application) {
-    private val coroutineScope = scope ?: viewModelScope
+    val uiState: RequestAccessUiState? by lazy {
+        val interactorPackageInfo =
+            getAppInteractionPackageInfoUseCase(
+                interactorPackageName,
+                getApplication(),
+                Process.myUserHandle(),
+            )
+        val targetPackageInfo =
+            getAppInteractionPackageInfoUseCase(
+                targetPackageName,
+                getApplication(),
+                Process.myUserHandle(),
+            )
 
-    @VisibleForTesting
-    private val _uiStateFlow = MutableStateFlow<Stateful<RequestAccessUiState>>(Stateful.Loading())
-    val uiStateFlow: StateFlow<Stateful<RequestAccessUiState>> = _uiStateFlow
-
-    init {
-        coroutineScope.launch(dispatcher) {
-            try {
-                _uiStateFlow.value =
-                    Stateful.Success(RequestAccessUiState(interactorPackageName, targetPackageName))
-            } catch (e: Exception) {
-                _uiStateFlow.value = Stateful.Failure(throwable = e)
-            }
-        }
-    }
-
-    fun grantAccess() {
-        coroutineScope.launch(dispatcher) {
-            updateAccessUseCase(interactorPackageName, targetPackageName, true)
+        if (interactorPackageInfo != null && targetPackageInfo != null) {
+            RequestAccessUiState(interactorPackageInfo, targetPackageInfo)
+        } else {
+            null
         }
     }
 }
 
-/** The data class for UI state of App Interaction dialog. */
-data class RequestAccessUiState(val interactorPackageName: String, val targetPackageName: String)
+/** The data class for UI state of RequestAppFunctionAccess dialog. */
+data class RequestAccessUiState(
+    val interactorPackageInfo: AppInteractionPackageInfo,
+    val targetPackageInfo: AppInteractionPackageInfo,
+)
 
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
-class RequestAppFunctionAccessViewModelFactory(
+class RequestAccessViewModelFactory(
     private val application: Application,
     private val interactorPackageName: String,
     private val targetPackageName: String,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
+        val packageRepository = PackageRepository.createInstance(application)
+        val getAppInteractionPackageInfoUseCase =
+            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
         return RequestAccessViewModel(
             application,
             interactorPackageName,
             targetPackageName,
-            updateAccessUseCase,
+            getAppInteractionPackageInfoUseCase,
         )
             as T
     }

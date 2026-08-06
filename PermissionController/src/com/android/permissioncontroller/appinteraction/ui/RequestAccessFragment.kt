@@ -17,192 +17,116 @@
 package com.android.permissioncontroller.appinteraction.ui
 
 import android.app.Activity
-import android.app.Dialog
-import android.content.DialogInterface
-import android.graphics.drawable.Drawable
+import android.app.AppInteractionManager
 import android.os.Bundle
-import android.os.Process
-import android.view.LayoutInflater
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.fragment.app.DialogFragment
-import androidx.lifecycle.Lifecycle.State
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import com.android.permissioncontroller.R
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
-import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAccessViewModel
-import com.android.permissioncontroller.appinteraction.ui.viewmodel.RequestAppFunctionAccessViewModelFactory
-import com.android.permissioncontroller.common.model.Stateful
-import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
+import android.os.RemoteCallback
+import androidx.annotation.RequiresFlag
+import androidx.fragment.app.Fragment
+import com.android.permissioncontroller.appinteraction.util.AppInteractionManagerCompat
 
-class RequestAccessFragment : DialogFragment() {
+/** Headless fragment to manage multi-target access request dialogs. */
+@RequiresFlag(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
+class RequestAccessFragment : Fragment() {
     private lateinit var interactorPackageName: String
-    private lateinit var targetPackageName: String
-
-    private lateinit var viewModel: RequestAccessViewModel
-    private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
-
-    private lateinit var interactorIconView: ImageView
-    private lateinit var targetIconView: ImageView
-    private lateinit var titleTextView: TextView
-    private lateinit var messageTextView: TextView
-    private lateinit var positiveButton: Button
-    private lateinit var negativeButton: Button
+    private lateinit var targetPackageNames: Array<String>
+    private lateinit var remoteCallback: RemoteCallback
+    private lateinit var results: IntArray
+    private var currentTargetIndex = 0
+    private var remoteCallbackSent = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val arguments = arguments!!
-        interactorPackageName = arguments.getString(INTERACTOR_PACKAGE_NAME)!!
-        targetPackageName = arguments.getString(TARGET_PACKAGE_NAME)!!
-    }
+        val arguments = requireArguments()
+        interactorPackageName = arguments.getString(EXTRA_INTERACTOR_PACKAGE_NAME)!!
+        targetPackageNames = arguments.getStringArray(EXTRA_TARGET_PACKAGE_NAMES)!!
+        remoteCallback =
+            arguments.getParcelable(EXTRA_REMOTE_CALLBACK, RemoteCallback::class.java)!!
+        results =
+            savedInstanceState?.getIntArray(KEY_ACCESS_RESULTS)
+                ?: IntArray(targetPackageNames.size) {
+                    AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
+                }
+        currentTargetIndex = savedInstanceState?.getInt(KEY_CURRENT_TARGET_INDEX) ?: 0
 
-    override fun onStart() {
-        super.onStart()
-
-        val factory =
-            RequestAppFunctionAccessViewModelFactory(
-                requireActivity().getApplication(),
-                interactorPackageName,
-                targetPackageName,
-            )
-
-        viewModel = ViewModelProvider(this, factory).get(RequestAccessViewModel::class.java)
-
-        val packageRepository = PackageRepository.createInstance(requireContext())
-        getAppFunctionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
-
-        lifecycleScope.launch {
-            lifecycle.repeatOnLifecycle(State.STARTED) {
-                viewModel.uiStateFlow
-                    .map { uiState ->
-                        when (uiState) {
-                            is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
-                            is Stateful.Loading -> Stateful.Loading()
-                            is Stateful.Success -> {
-                                val interactorPackageInfo =
-                                    getAppFunctionPackageInfoUseCase(
-                                        uiState.value.interactorPackageName,
-                                        requireContext(),
-                                        Process.myUserHandle(),
-                                    )!!
-                                val targetPackageInfo =
-                                    getAppFunctionPackageInfoUseCase(
-                                        uiState.value.targetPackageName,
-                                        requireContext(),
-                                        Process.myUserHandle(),
-                                    )!!
-                                Stateful.Success(
-                                    RequestAccessRichUiState(
-                                        interactorPackageInfo.label,
-                                        targetPackageInfo.label,
-                                        interactorPackageInfo.icon,
-                                        targetPackageInfo.icon,
-                                    )
-                                )
-                            }
-                        }
-                    }
-                    .flowOn(Dispatchers.Default)
-                    .collect(::onUiStateChanged)
-            }
+        if (savedInstanceState == null) {
+            showNextDialog()
         }
     }
 
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val activity = requireActivity()
-        val view =
-            LayoutInflater.from(activity)
-                .inflate(R.layout.request_app_interaction_access_dialog, null)
-                .apply {
-                    interactorIconView = requireViewById<ImageView>(R.id.agent_icon)
-                    targetIconView = requireViewById<ImageView>(R.id.target_icon)
-                    titleTextView = requireViewById<TextView>(R.id.title)
-                    messageTextView = requireViewById<TextView>(R.id.description)
-                    positiveButton = requireViewById<Button>(R.id.allow_button)
-                    negativeButton = requireViewById<Button>(R.id.dont_allow_button)
-                }
-        positiveButton.apply { setOnClickListener { onAppFunctionGrant() } }
-        negativeButton.apply { setOnClickListener { dialog!!.cancel() } }
-        return Dialog(activity).apply { setContentView(view) }
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        outState.putIntArray(KEY_ACCESS_RESULTS, results)
+        outState.putInt(KEY_CURRENT_TARGET_INDEX, currentTargetIndex)
     }
 
-    private fun onUiStateChanged(uiState: Stateful<RequestAccessRichUiState>) {
-        if (uiState is Stateful.Loading || uiState is Stateful.Failure) {
-            // TODO: We should show a loading indicator in the dialog when in loading state
+    fun onTargetConsentResult(targetAccessResult: Int) {
+        results[currentTargetIndex] = targetAccessResult
+        currentTargetIndex++
+        val isCanceled =
+            targetAccessResult == AppInteractionManager.REQUEST_ACCESS_RESULT_DENIED ||
+                targetAccessResult == AppInteractionManagerCompat.REQUEST_ACCESS_RESULT_SKIPPED
+        when {
+            isCanceled -> finishFlow(Activity.RESULT_CANCELED)
+            currentTargetIndex >= targetPackageNames.size -> finishFlow(Activity.RESULT_OK)
+            else -> showNextDialog()
+        }
+    }
+
+    private fun showNextDialog() {
+        if (currentTargetIndex < targetPackageNames.size) {
+            val targetPackageName = targetPackageNames[currentTargetIndex]
+            val dialogFragment =
+                RequestAccessDialogFragment.newInstance(interactorPackageName, targetPackageName)
+            dialogFragment.show(childFragmentManager, null)
+        }
+    }
+
+    private fun finishFlow(resultCode: Int) {
+        sendRemoteCallbackResult()
+        (requireActivity() as RequestAccessActivity).setResultAndFinish(resultCode)
+    }
+
+    private fun sendRemoteCallbackResult() {
+        if (!::remoteCallback.isInitialized || remoteCallbackSent) {
             return
         }
-
-        val uiData = uiState.value!!
-        val title =
-            getString(
-                R.string.request_app_interaction_access_dialog_title,
-                uiData.interactorLabel,
-                uiData.targetLabel,
-            )
-        val message =
-            getString(
-                R.string.request_app_interaction_access_dialog_description,
-                uiData.interactorLabel,
-                uiData.targetLabel,
-            )
-
-        interactorIconView.setImageDrawable(uiData.interactorIcon)
-        targetIconView.setImageDrawable(uiData.targetIcon)
-        titleTextView.text = title
-        messageTextView.text = message
+        remoteCallbackSent = true
+        val bundle =
+            Bundle().apply {
+                putIntArray(
+                    AppInteractionManager.EXTRA_REQUEST_APP_INTERACTION_ACCESS_RESULT,
+                    results,
+                )
+            }
+        remoteCallback.sendResult(bundle)
     }
-
-    fun onAppFunctionGrant() {
-        viewModel.grantAccess()
-        setResultAndFinish(Activity.RESULT_OK)
-    }
-
-    override fun onCancel(dialog: DialogInterface) {
-        super.onCancel(dialog)
-        setResultAndFinish(Activity.RESULT_CANCELED)
-    }
-
-    private fun setResultAndFinish(resultCode: Int) {
-        val activity = requireActivity()
-        activity.setResult(resultCode)
-        activity.finish()
-    }
-
-    /** The data class for UI state of App Interaction dialog. */
-    data class RequestAccessRichUiState(
-        val interactorLabel: String,
-        val targetLabel: String,
-        val interactorIcon: Drawable?,
-        val targetIcon: Drawable?,
-    )
 
     companion object {
-        private const val INTERACTOR_PACKAGE_NAME = "INTERACTOR_PACKAGE_NAME"
-        private const val TARGET_PACKAGE_NAME = "TARGET_PACKAGE_NAME"
+        private val EXTRA_INTERACTOR_PACKAGE_NAME =
+            "${RequestAccessFragment::class.java.name}.extra.INTERACTOR_PACKAGE_NAME"
+        private val EXTRA_TARGET_PACKAGE_NAMES =
+            "${RequestAccessFragment::class.java.name}.extra.TARGET_PACKAGE_NAMES"
+        private val EXTRA_REMOTE_CALLBACK =
+            "${RequestAccessFragment::class.java.name}.extra.REMOTE_CALLBACK"
+        private val KEY_ACCESS_RESULTS =
+            "${RequestAccessFragment::class.java.name}.key.ACCESS_RESULTS"
+        private val KEY_CURRENT_TARGET_INDEX =
+            "${RequestAccessFragment::class.java.name}.key.CURRENT_TARGET_INDEX"
 
         fun newInstance(
             interactorPackageName: String,
-            targetPackageName: String,
-        ): RequestAccessFragment {
-            val fragment =
-                RequestAccessFragment().apply {
-                    arguments =
-                        Bundle().apply {
-                            putString(INTERACTOR_PACKAGE_NAME, interactorPackageName)
-                            putString(TARGET_PACKAGE_NAME, targetPackageName)
-                        }
-                }
-            return fragment
-        }
+            targetPackageNames: Array<String>,
+            remoteCallback: RemoteCallback,
+        ): RequestAccessFragment =
+            RequestAccessFragment().apply {
+                arguments =
+                    Bundle().apply {
+                        putString(EXTRA_INTERACTOR_PACKAGE_NAME, interactorPackageName)
+                        putStringArray(EXTRA_TARGET_PACKAGE_NAMES, targetPackageNames)
+                        putParcelable(EXTRA_REMOTE_CALLBACK, remoteCallback)
+                    }
+            }
     }
 }

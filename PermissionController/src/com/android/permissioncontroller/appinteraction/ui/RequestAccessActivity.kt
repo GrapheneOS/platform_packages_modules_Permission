@@ -16,12 +16,17 @@
 
 package com.android.permissioncontroller.appinteraction.ui
 
+import android.app.AppInteractionManager
 import android.content.Intent
 import android.os.Bundle
+import android.os.RemoteCallback
 import android.util.Log
+import androidx.annotation.RequiresFlag
 import androidx.fragment.app.FragmentActivity
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 
+/** Activity to request App Interaction access for an interactor package over target packages. */
+@RequiresFlag(android.permission.flags.Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
 class RequestAccessActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,37 +34,42 @@ class RequestAccessActivity : FragmentActivity() {
         if (!AppInteractionUtil.isAppInteractionUiEnabled(this)) {
             Log.w(
                 LOG_TAG,
-                "App Function isn't enabled: Either the platform is not supported " +
+                "App interaction isn't enabled: Either the platform is not supported " +
                     "or the UI flag FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED isn't enabled.",
             )
             setResultAndFinish(RESULT_CANCELED)
             return
         }
 
-        val interactorPackageName = getCallingPackage()
-        val targetPackageName = getIntent().getStringExtra(Intent.EXTRA_PACKAGE_NAME)
+        val interactorPackageName =
+            intent.getStringExtra(AppInteractionManager.EXTRA_INTERACTOR_PACKAGE_NAME)
+        val targetPackageNames =
+            intent.getStringArrayExtra(AppInteractionManager.EXTRA_TARGET_PACKAGE_NAMES)
+        val remoteCallback =
+            intent.getParcelableExtra(Intent.EXTRA_REMOTE_CALLBACK, RemoteCallback::class.java)
+
         if (
-            interactorPackageName.isNullOrEmpty() ||
-                targetPackageName.isNullOrEmpty() ||
-                !AppInteractionUtil.isValidInteractor(interactorPackageName, this) ||
-                !AppInteractionUtil.isValidTarget(targetPackageName, this)
+            interactorPackageName == null ||
+                targetPackageNames.isNullOrEmpty() ||
+                remoteCallback == null
         ) {
-            Log.e(
-                LOG_TAG,
-                "Unknown/Invalid interactor/target package. " +
-                    "Target package: $targetPackageName. Interactor package: $interactorPackageName.",
-            )
+            Log.e(LOG_TAG, "Null interactor, targets, or remote callback.")
             setResultAndFinish(RESULT_CANCELED)
             return
         }
 
-        // TODO: We should finish() the activity if the access is already granted.
-
-        val fragment = RequestAccessFragment.newInstance(interactorPackageName, targetPackageName)
-        supportFragmentManager.beginTransaction().add(fragment, null).commit()
+        if (savedInstanceState == null) {
+            val fragment =
+                RequestAccessFragment.newInstance(
+                    interactorPackageName,
+                    targetPackageNames,
+                    remoteCallback,
+                )
+            supportFragmentManager.beginTransaction().add(android.R.id.content, fragment).commit()
+        }
     }
 
-    private fun setResultAndFinish(resultCode: Int) {
+    fun setResultAndFinish(resultCode: Int) {
         setResult(resultCode)
         finish()
     }

@@ -342,6 +342,7 @@
                   android:excludeFromRecents="true"
                   android:exported="true"
                   android:launchMode="singleTop"
+                  android:permission="android.permission.MANAGE_APP_INTERACTION_ACCESS"
                   android:enabled="@bool/is_at_least_v37">
             <intent-filter android:priority="1">
                 <action android:name="android.app.action.REQUEST_APP_INTERACTION_ACCESS" />
