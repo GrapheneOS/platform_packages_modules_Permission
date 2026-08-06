@@ -2039,7 +2039,7 @@
         defaultHolders="config_systemDependencyInstaller"
         exclusive="true"
         exclusivity="user"
-        featureFlag="android.content.pm.Flags.sdkDependencyInstaller"
+        minSdkVersion="36"
         static="true"
         systemOnly="true"
         visible="false">
