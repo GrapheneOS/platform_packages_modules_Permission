@@ -57,10 +57,10 @@ import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FreezeRotationRule
+import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.runShellCommand
 import com.android.compatibility.common.util.SystemUtil.runShellCommandOrThrow
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
-import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.UiAutomatorUtils2
 import com.android.compatibility.common.util.UserHelper
 import com.android.modules.utils.build.SdkLevel
@@ -73,8 +73,8 @@ import java.util.regex.Pattern
 import org.junit.After
 import org.junit.Assert
 import org.junit.Assert.assertEquals
-import org.junit.Assert.fail
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -319,8 +319,8 @@ abstract class BasePermissionTest {
     }
 
     /**
-     * WARNING: This method adopts and drops shell permission identity.
-     * Do not call this while holding shell permissions.
+     * WARNING: This method adopts and drops shell permission identity. Do not call this while
+     * holding shell permissions.
      */
     protected fun uninstallPackage(packageName: String, requireSuccess: Boolean = true) {
         val isInstalled = callWithShellPermissionIdentity {
@@ -329,7 +329,7 @@ abstract class BasePermissionTest {
                     packageName,
                     PackageManager.MATCH_DIRECT_BOOT_AWARE or
                         PackageManager.MATCH_DIRECT_BOOT_UNAWARE or
-                        PackageManager.MATCH_KNOWN_PACKAGES
+                        PackageManager.MATCH_KNOWN_PACKAGES,
                 )
                 true
             } catch (e: PackageManager.NameNotFoundException) {
@@ -419,14 +419,19 @@ abstract class BasePermissionTest {
     }
 
     protected fun findView(selector: BySelector, timeoutMs: Long, expected: Boolean) {
-        val exception =
-            try {
-                waitFindObject(selector, timeoutMs)
-                null
-            } catch (e: Exception) {
-                e
-            }
-        Assert.assertTrue("Expected to find view: $expected", (exception == null) == expected)
+        if (expected) {
+            val exception =
+                try {
+                    waitFindObject(selector, timeoutMs)
+                    null
+                } catch (e: Exception) {
+                    e
+                }
+            Assert.assertTrue("Expected to find view: true", exception == null)
+        } else {
+            val found = uiDevice.wait(Until.hasObject(selector), timeoutMs) ?: false
+            Assert.assertFalse("Expected not to find view: $selector", found)
+        }
     }
 
     protected fun findView(selector: BySelector, expected: Boolean) {
