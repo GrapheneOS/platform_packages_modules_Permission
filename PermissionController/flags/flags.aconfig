@@ -37,3 +37,17 @@ flag {
     description: "Flag to enable showing Private Compute Core (PCC) audit logs in privacy dashboard"
     bug: "507469257"
 }
+
+flag {
+    name: "enable_coarse_fine_location_accuracy_toggle_for_aaos"
+    namespace: "permissions"
+    description: "Feature flag to enable the location accuracy toggle switch in AAOS App Permission Settings"
+    bug: "531859319"
+}
+
+flag {
+    name: "enable_coarse_fine_location_prompt_for_aaos"
+    namespace: "permissions"
+    description: "Feature flag to update coarse/fine runtime location prompt dialogs on AAOS"
+    bug: "346369736"
+}

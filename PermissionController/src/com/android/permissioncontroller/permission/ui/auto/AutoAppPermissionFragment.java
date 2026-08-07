@@ -61,9 +61,9 @@ import androidx.preference.TwoStatePreference;
 
 import com.android.car.ui.AlertDialogBuilder;
 import com.android.modules.utils.build.SdkLevel;
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment;
+import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.ui.GrantPermissionsViewHandler;
 import com.android.permissioncontroller.permission.ui.model.AppPermissionViewModel;
 import com.android.permissioncontroller.permission.ui.model.AppPermissionViewModel.ChangeRequest;
@@ -219,10 +219,7 @@ public class AutoAppPermissionFragment extends AutoSettingsFrameFragment
         mDenyPermissionPreference.setTitle(R.string.app_permission_button_deny);
         permissionSelector.addPreference(mDenyPermissionPreference);
 
-
-        Log.i(LOG_TAG, "enableCoarseFineLocationPromptForAaos flag set to: "
-                + Flags.enableCoarseFineLocationPromptForAaos());
-        if (Flags.enableCoarseFineLocationPromptForAaos()) {
+        if (Flags.enableCoarseFineLocationAccuracyToggleForAaos()) {
             mToggleFineLocationPreference = new SelectedSwitchPermissionPreference(
                     requireContext());
             mToggleFineLocationPreference.setTitle(R.string.app_permission_location_accuracy);
@@ -323,7 +320,7 @@ public class AutoAppPermissionFragment extends AutoSettingsFrameFragment
             }
         }
 
-        if (Flags.enableCoarseFineLocationPromptForAaos()) {
+        if (Flags.enableCoarseFineLocationAccuracyToggleForAaos()) {
             mViewModel.getButtonStateLiveData().observe(this, buttonState -> {
                 AppPermissionViewModel.ButtonState locationAccuracyState = buttonState.get(
                         AppPermissionViewModel.ButtonType.LOCATION_ACCURACY);

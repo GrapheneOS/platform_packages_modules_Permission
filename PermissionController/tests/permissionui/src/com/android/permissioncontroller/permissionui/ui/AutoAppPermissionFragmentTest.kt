@@ -30,11 +30,10 @@ import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
-import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObject
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitFindObjectOrNull
 import com.android.compatibility.common.util.UiAutomatorUtils2.waitUntilObjectGone
 import com.android.modules.utils.build.SdkLevel
-import com.android.permission.flags.Flags
+import com.android.permissioncontroller.flags.Flags
 import com.android.permissioncontroller.permissionui.wakeUpScreen
 import junit.framework.Assert.assertFalse
 import junit.framework.Assert.assertNotNull
@@ -89,10 +88,11 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
                 }
             )
         }
+        uiDevice.waitForIdle()
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenSwitchViewOffCoarseLocationGranted() {
         // Pre: Assert switch view exists and fine location granted
         // Test: Find and toggle switch view
@@ -105,13 +105,13 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
         assertTrue(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_FINE_LOCATION))
 
         // turn off switch view and confirm functionality
-        waitFindObject(By.text(SWITCH_VIEW)).click()
+        click(By.text(SWITCH_VIEW))
         assertFalse(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_FINE_LOCATION))
         assertTrue(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_COARSE_LOCATION))
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenSwitchViewOnFineLocationGranted() {
         // Pre: Assert switch view exists and fine location not granted
         // Test: Find and toggle switch view
@@ -125,13 +125,13 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
         assertFalse(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_FINE_LOCATION))
 
         // turn on switch view and confirm functionality
-        waitFindObject(By.text(SWITCH_VIEW)).click()
+        click(By.text(SWITCH_VIEW))
         assertTrue(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_FINE_LOCATION))
         assertTrue(PermissionUtils.isPermissionGranted(USER_PKG_V2, ACCESS_COARSE_LOCATION))
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenLocationPermissionsDeniedSwitchViewGone() {
         // Pre: Assert switch view visible
         // Test: Click "Don't Allow"
@@ -143,12 +143,12 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
         assertNotNull(waitFindObjectOrNull(By.text(SWITCH_VIEW)))
 
         // turn off location permissions and confirm functionality
-        waitFindObject(By.text(DONT_ALLOW)).click()
-        assertNull(waitFindObjectOrNull(By.text(SWITCH_VIEW)))
+        click(By.text(DONT_ALLOW))
+        waitUntilObjectGone(By.text(SWITCH_VIEW))
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenLocationPermissionsGrantedSwitchViewVisible() {
         // Test: Click "Allow always"
         // Post-Condition: Assert switch view is visible
@@ -158,22 +158,22 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
         startManagePermissionAppsActivity()
 
         // confirm switch view doesn't exist
-        assertNull(waitFindObjectOrNull(By.text(SWITCH_VIEW)))
+        waitUntilObjectGone(By.text(SWITCH_VIEW))
 
         // allow location permissions and confirm functionality
-        waitFindObject(By.text(ALLOW_ONLY)).click()
+        click(By.text(ALLOW_ONLY))
         assertNotNull(waitFindObjectOrNull(By.text(SWITCH_VIEW)))
     }
 
     @Test
-    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsEnabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenFlaggedTurnedOnSwitchViewVisible() {
         startManagePermissionAppsActivity()
         assertNotNull(waitFindObjectOrNull(By.text(SWITCH_VIEW)))
     }
 
     @Test
-    @RequiresFlagsDisabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_PROMPT_FOR_AAOS)
+    @RequiresFlagsDisabled(Flags.FLAG_ENABLE_COARSE_FINE_LOCATION_ACCURACY_TOGGLE_FOR_AAOS)
     fun whenFlaggedTurnedOffSwitchViewNotVisible() {
         startManagePermissionAppsActivity()
         waitUntilObjectGone(By.text(SWITCH_VIEW))
@@ -183,5 +183,7 @@ class AutoAppPermissionFragmentTest : BasePermissionUiTest() {
     @After
     fun uninstallTestApp() {
         uninstallTestApps()
+        uiDevice.pressBack()
+        uiDevice.pressHome()
     }
 }
