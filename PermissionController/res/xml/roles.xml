@@ -1405,6 +1405,8 @@
                 featureFlag="android.companion.virtualdevice.flags.Flags.notificationsForDeviceStreaming" />
             <permission name="android.permission.MANAGE_DISPLAYS"
                 featureFlag="com.android.window.flags.Flags.manageDisplaysRolePermission" />
+            <permission name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT"
+                featureFlag="android.permission.flags.Flags.grantSecureVideoOutputToNearbyStreaming" />
         </permissions>
     </role>
 
