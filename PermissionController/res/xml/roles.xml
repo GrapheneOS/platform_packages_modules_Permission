@@ -1405,6 +1405,8 @@
                 featureFlag="android.companion.virtualdevice.flags.Flags.notificationsForDeviceStreaming" />
             <permission name="android.permission.MANAGE_DISPLAYS"
                 featureFlag="com.android.window.flags.Flags.manageDisplaysRolePermission" />
+            <permission name="android.permission.CAPTURE_SECURE_VIDEO_OUTPUT"
+                featureFlag="android.permission.flags.Flags.grantSecureVideoOutputToNearbyStreaming" />
         </permissions>
     </role>
 
@@ -1655,6 +1657,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
