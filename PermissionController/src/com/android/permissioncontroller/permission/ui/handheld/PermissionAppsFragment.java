@@ -30,6 +30,7 @@ import android.Manifest;
 import android.app.ActionBar;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -76,6 +77,7 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 
 /**
@@ -102,7 +104,6 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
     private static final String FOOTER_TEXT_DELIMITER = "\n\n";
 
     private static final String PRIVACY_CONTROLS_ACTION = "android.settings.PRIVACY_CONTROLS";
-    public static final String ACTION_MANAGE_CONTACTS = "android.settings.MANAGE_CONTACTS";
 
     /**
      * Create a bundle with the arguments needed by this fragment
@@ -348,6 +349,17 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
         preferenceCategory.addPreference(preference);
     }
 
+    private boolean isManageContactsAvailable() {
+        if (!Flags.manageContactsPermissionEnabled()) {
+            return false;
+        }
+        PackageManager packageManager = getPreferenceManager().getContext().getPackageManager();
+        String targetPackage = KotlinUtils.INSTANCE.getPackageNameForIntent(
+                packageManager, Settings.ACTION_MANAGE_CONTACTS);
+        String settingsPackage = KotlinUtils.INSTANCE.getSettingsPackageName(packageManager);
+        return Objects.equals(targetPackage, settingsPackage);
+    }
+
     private void addContactsFooterManageContacts() {
         PreferenceScreen screen = getPreferenceScreen();
         Context context = screen.getPreferenceManager().getContext();
@@ -365,7 +377,7 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
                 android.R.attr.colorControlNormal));
         preference.setLearnMoreText(getString(R.string.contacts_footer_hyperlink_text));
         preference.setLearnMoreAction(
-                v -> context.startActivity(new Intent(ACTION_MANAGE_CONTACTS)));
+                v -> context.startActivity(new Intent(Settings.ACTION_MANAGE_CONTACTS)));
 
         preferenceCategory.addPreference(preference);
     }
@@ -589,8 +601,8 @@ public final class PermissionAppsFragment extends SettingsWithLargeHeader implem
 
         if (SdkLevel.isAtLeastT() && Manifest.permission_group.STORAGE.equals(mPermGroupName)) {
             addStorageFooterSeeAllFilesAccess();
-        } else if (Flags.manageContactsPermissionEnabled()
-                && Manifest.permission_group.CONTACTS.equals(mPermGroupName)) {
+        } else if (Manifest.permission_group.CONTACTS.equals(mPermGroupName)
+                && isManageContactsAvailable()) {
             addContactsFooterManageContacts();
         } else {
             // Hide special app access footer category
