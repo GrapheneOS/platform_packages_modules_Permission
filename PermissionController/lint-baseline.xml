@@ -910,4 +910,70 @@
             column="42"/>
     </issue>
 
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#getInteractorPackageNames`"
+        errorLine1="        withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }"
+        errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="136"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#getInteractorAccessFlags`"
+        errorLine1="            appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="140"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#getAccessFlags`"
+        errorLine1="            appInteractionManager?.getAccessFlags(interactorPackageName, targetPackageName) ?: 0"
+        errorLine2="                                   ~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="150"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#updateAccessFlags`"
+        errorLine1="            appInteractionManager?.updateAccessFlags("
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="160"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#addAccessChangedListener`"
+        errorLine1="        appInteractionManager?.addAccessChangedListener(executor, listener)"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="173"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 37.2 (current min is 37): `android.app.AppInteractionManager#removeAccessChangedListener`"
+        errorLine1="        appInteractionManager?.removeAccessChangedListener(listener)"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/src/com/android/permissioncontroller/appinteraction/data/repository/AppInteractionRepository.kt"
+            line="177"
+            column="32"/>
+    </issue>
+
 </issues>
