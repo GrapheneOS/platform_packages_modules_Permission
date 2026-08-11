@@ -18,6 +18,7 @@ package com.android.permissioncontroller.appinteraction.ui
 import android.R
 import android.content.Intent
 import android.os.Bundle
+import android.os.Process
 import android.util.Log
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.ui.handheld.TargetAccessFragment
@@ -38,7 +39,7 @@ class TargetAccessActivity : SettingsActivity() {
             return
         }
 
-        val targetPackageName: String? = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
+        val targetPackageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
         if (
             targetPackageName.isNullOrEmpty() ||
                 !AppInteractionUtil.isValidTarget(targetPackageName, this)
@@ -48,8 +49,10 @@ class TargetAccessActivity : SettingsActivity() {
             return
         }
 
+        val user = Process.myUserHandle()
+
         if (savedInstanceState == null) {
-            val fragment = TargetAccessFragment.newInstance(targetPackageName)
+            val fragment = TargetAccessFragment.newInstance(targetPackageName, user)
             supportFragmentManager.beginTransaction().add(R.id.content, fragment).commit()
         }
     }

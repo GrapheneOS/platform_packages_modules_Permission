@@ -17,21 +17,24 @@ package com.android.permissioncontroller.appinteraction.ui.handheld
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.UserHandle
 import androidx.preference.PreferenceFragmentCompat
 import com.android.permissioncontroller.common.ui.handheld.SettingsFragment
 
 /** Fragment for the app interaction interactor list. */
 class TargetAccessFragment : SettingsFragment(), TargetAccessPreferenceFragment.Parent {
     private lateinit var targetPackageName: String
+    private lateinit var user: UserHandle
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         targetPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
+        user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
     }
 
     override fun onCreatePreferenceFragment(): PreferenceFragmentCompat {
-        return TargetAccessPreferenceFragment.newInstance(targetPackageName)
+        return TargetAccessPreferenceFragment.newInstance(targetPackageName, user)
     }
 
     companion object {
@@ -42,9 +45,12 @@ class TargetAccessFragment : SettingsFragment(), TargetAccessPreferenceFragment.
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(targetPackageName: String): TargetAccessFragment {
+        fun newInstance(targetPackageName: String, user: UserHandle): TargetAccessFragment {
             val arguments =
-                Bundle().apply { putString(Intent.EXTRA_PACKAGE_NAME, targetPackageName) }
+                Bundle().apply {
+                    putString(Intent.EXTRA_PACKAGE_NAME, targetPackageName)
+                    putParcelable(Intent.EXTRA_USER, user)
+                }
             return TargetAccessFragment().apply { setArguments(arguments) }
         }
     }

@@ -17,6 +17,9 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
+import android.app.role.OnRoleHoldersChangedListener
+import android.app.role.RoleManager
+import android.os.UserHandle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
@@ -24,9 +27,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
 import kotlinx.coroutines.CoroutineDispatcher
@@ -39,7 +41,9 @@ import kotlinx.coroutines.launch
 class TargetAccessViewModel(
     application: Application,
     private val targetPackageName: String,
+    private val user: UserHandle,
     private val appInteractionRepository: AppInteractionRepository,
+    private val defaultAssistantRepository: DefaultAssistantRepository,
     private val getAccessStateUseCase: GetAccessStateUseCase,
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -47,6 +51,11 @@ class TargetAccessViewModel(
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
+    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
+        if (roleName == RoleManager.ROLE_ASSISTANT) {
+            refresh()
+        }
+    }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
@@ -58,22 +67,35 @@ class TargetAccessViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
+        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+            ContextCompat.getMainExecutor(application.applicationContext),
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.register()
         refresh()
     }
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
+        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.unregister()
     }
 
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
+                val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
+                val interactorPackageNames =
+                    appInteractionRepository.getInteractorPackageNamesForTarget(targetPackageName)
                 val accessStates = getAccessStateUseCase(interactorPackageNames, targetPackageName)
                 _uiStateFlow.value =
-                    Stateful.Success(createTargetAccessUiState(targetPackageName, accessStates))
+                    Stateful.Success(
+                        createTargetAccessUiState(targetPackageName, defaultAssistant, accessStates)
+                    )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -82,45 +104,43 @@ class TargetAccessViewModel(
 
     private fun createTargetAccessUiState(
         targetPackageName: String,
+        defaultAssistant: String?,
         accessStates: Map<String, Int> = emptyMap(),
     ): TargetAccessUiState {
-        val allowedInteractorPackageNames =
-            accessStates
-                .filter { (_, accessState) -> accessState == ACCESS_STATE_ALLOWED }
-                .keys
-                .toList()
-        val notAllowedInteractorPackageNames =
-            accessStates
-                .filter { (_, accessState) -> accessState == ACCESS_STATE_NOT_ALLOWED }
-                .keys
-                .toList()
+        val defaultInteractorPackageNames = accessStates.filterKeys { it == defaultAssistant }
+        val nonDefaultInteractorPackageNames = accessStates.filterKeys { it != defaultAssistant }
+
         return TargetAccessUiState(
             targetPackageName,
-            allowedInteractorPackageNames,
-            notAllowedInteractorPackageNames,
+            defaultInteractorPackageNames,
+            nonDefaultInteractorPackageNames,
         )
     }
 }
 
 data class TargetAccessUiState(
     val targetPackageName: String,
-    val allowedInteractorPackageNames: List<String> = emptyList(),
-    val notAllowedInteractorPackageNames: List<String> = emptyList(),
+    val defaultInteractorPackageNames: Map<String, Int> = emptyMap(),
+    val nonDefaultInteractorPackageNames: Map<String, Int> = emptyMap(),
 )
 
 /** Factory for [TargetAccessViewModel]. */
 class TargetAccessViewModelFactory(
     private val application: Application,
     private val targetPackageName: String,
+    private val user: UserHandle,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val defaultAssistantRepository = DefaultAssistantRepository.getInstance(application)
         val getAccessStateUseCase = GetAccessStateUseCase(appInteractionRepository)
         return TargetAccessViewModel(
             application,
             targetPackageName,
+            user,
             appInteractionRepository,
+            defaultAssistantRepository,
             getAccessStateUseCase,
         )
             as T

@@ -275,9 +275,9 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         categoryKey: String,
         categoryTitleResId: Int,
         oldPreferences: Map<String, Preference>,
-        categoryHasZeroState: Boolean,
+        hasZeroState: Boolean,
     ) {
-        if (targets.isEmpty() && !categoryHasZeroState) {
+        if (targets.isEmpty() && !hasZeroState) {
             return
         }
 
@@ -293,7 +293,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                 oldPreferences[PREFERENCE_KEY_ZERO_STATE]
                     ?: requirePreferenceFragment().createPreference().apply {
                         key = PREFERENCE_KEY_ZERO_STATE
-                        setTitle(R.string.app_interaction_target_access_none_allowed_title)
+                        setTitle(R.string.app_interaction_no_apps_allowed_title)
                     }
             preferenceCategory.addPreference(preference)
         } else {
