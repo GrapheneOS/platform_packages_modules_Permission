@@ -23,6 +23,7 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.PERM
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__ADDITIONAL_PERMISSIONS_CLICKED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__STANDARD_PERMISSION_GROUP_CLICKED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__UNUSED_APPS_LEARN_MORE_CLICKED;
+import static com.android.permissioncontroller.PermissionControllerStatsLog.PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__AUTOMATION_CLICKED;
 import static com.android.permissioncontroller.permission.ui.handheld.UtilsKt.pressBack;
 
 import android.app.AppInteractionManager;
@@ -214,9 +215,16 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
                 Intent intent = new Intent(
                         AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS);
                 intent.setPackage(requireContext().getPackageName());
-                // TODO(b/540007754): Add telemetry for APP_INTERACTION_ACCESS_CLICKED once
-                // defined in atoms.proto
                 automationPreference.setIntent(intent);
+                automationPreference.setOnPreferenceClickListener(preference -> {
+                    PermissionControllerStatsLog.write(
+                            PERMISSION_MANAGER_PAGE_INTERACTION,
+                            mSessionId,
+                            PERMISSION_MANAGER_PAGE_INTERACTION__ACTION__AUTOMATION_CLICKED,
+                            null
+                    );
+                    return false;
+                });
                 screen.addPreference(automationPreference);
             }
 
