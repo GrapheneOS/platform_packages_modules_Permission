@@ -2215,9 +2215,9 @@
     <string name="app_interaction_agent_list_empty_summary" description="Title when there are no agent apps available for app interaction agent list">Install an agent app on your device to enable this feature</string>
 
     <!-- Title for App Interaction Agent Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_agent_access_title" description="Title for App Interaction Agent List Settings page">App access</string>
+    <string name="app_interaction_interactor_access_title" description="Title for Automation Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent Access Settings page. [CHAR LIMIT=130] -->
-    <string name="app_interaction_agent_access_summary" description="The summary of the App Interaction Agent Access Settings, which describes the page contents">Apps and settings this agent can access to get info and take actions for you</string>
+    <string name="app_interaction_interactor_access_summary" description="The summary of the Automation Agent Access Settings, which describes the page contents">To help you complete tasks, <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> can connect to, see, and interact with the screen content of apps you\u2019ve allowed</string>
     <!-- Label when there are no apps available for app interaction target list [CHAR LIMIT=30] -->
     <string name="app_interaction_agent_access_app_targets_empty_title" description="Label when there are no target apps available for app interaction agent access">No apps are available for <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> access</string>
     <!-- Category title for system apps list section of Agent Access Settings page [CHAR LIMIT=30] -->
@@ -2232,16 +2232,16 @@
 
     <!-- Header for allowed app interaction agent access of target [CHAR LIMIT=40] -->
     <string name="app_interaction_access_allowed_header">Allowed</string>
-    <!-- Header for denied app interaction agent access of target [CHAR LIMIT=40] -->
-    <string name="app_interaction_access_denied_header">Not allowed</string>
+    <!-- Header for ask every time app interaction agent access of target [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_ask_every_time_header">Ask every time</string>
+    <!-- Header for not allowed app interaction agent access of target [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_not_allowed_header">Not allowed</string>
     <!-- Label when there are no allowed agent-app access associations [CHAR LIMIT=70] -->
     <string name="app_interaction_agent_access_none_allowed_title">No agent accesses allowed</string>
     <!-- Label when there are no denied agent-app access associations [CHAR LIMIT=70] -->
     <string name="app_interaction_agent_access_none_denied_title">No agent accesses denied</string>
-    <!-- Label when there are no allowed agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_interaction_target_access_none_allowed_title">No app accesses allowed</string>
-    <!-- Label when there are no denied agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_interaction_target_access_none_denied_title">No app accesses denied</string>
+    <!-- Label when no target-app access association is marked as allowed [CHAR LIMIT=70] -->
+    <string name="app_interaction_target_access_none_allowed_title">No apps allowed</string>
 
     <!-- Default Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_manage_access_default_title">Access to app</string>
@@ -2256,6 +2256,18 @@
 
     <!-- Device settings target title [CHAR LIMIT=30] -->
     <string name="app_interaction_device_settings_target_title" description="Target app title used for Device Settings">Device Settings</string>
+    <!-- Title for the Automation global settings page [CHAR LIMIT=60] -->
+    <string name="app_interaction_automation_permission_title" description="Title for the Automation global settings page">Automation</string>
+
+    <!-- Subtitle explaining how many digital assistants are currently allowed [CHAR LIMIT=60] -->
+    <string name="app_interaction_automation_permission_subtitle" description="Subtitle explaining how many digital assistants are currently allowed">
+        {count, plural,
+            =0    {0 digital assistants allowed}
+            =1    {1 digital assistant allowed}
+            other {# digital assistants allowed}
+        }
+    </string>
+
     <!-- END APP INTERACTION SETTINGS -->
 
     <!-- START REQUEST APP INTERACTION DIALOG -->

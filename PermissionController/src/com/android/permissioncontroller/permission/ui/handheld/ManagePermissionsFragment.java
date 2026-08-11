@@ -146,12 +146,24 @@ abstract class ManagePermissionsFragment extends PermissionsFrameFragment
             preference.setSummary(summary);
         }
 
+        addExtraSortedPreferences(screen);
+
         KotlinUtils.INSTANCE.sortPreferenceGroup(screen, (Preference lhs, Preference rhs) ->
                 mCollator.compare(lhs.getTitle().toString(), rhs.getTitle().toString()),
                 false
         );
 
         return screen;
+    }
+
+    /**
+     * Optional hook for subclasses to add additional preferences that should be sorted
+     * alphabetically along with the standard permission groups.
+     *
+     * @param screen The preference screen to add preferences to
+     */
+    protected void addExtraSortedPreferences(PreferenceScreen screen) {
+        // No-op by default
     }
 
     /**

@@ -18,14 +18,19 @@ package android.permission.cts
 
 import android.Manifest
 import android.app.AppOpsManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Process
+import android.os.SystemProperties
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -198,7 +203,63 @@ class PrivateComputeCoreOnlyTest {
         )
     }
 
+    @Test
+    @RequiresFlagsEnabled(android.os.binder.flags.Flags.FLAG_INVALIDATE_PERMISSION_CACHE_FIX)
+    fun testPccOnly_nativePermissionCachesInvalidateCorrectly() {
+        // 1. Install with usesPermissionFlags limiting to PCC.
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.DUMP)
+
+        // DUMP falls into MODE_IGNORED because access is from non-PCC UID.
+        var dumpResult = getDumpFromTestApp()
+        val isPermissionDenied =
+            dumpResult.contains("Permission Denial") ||
+                dumpResult.contains("android.permission.DUMP")
+        assertTrue(
+            "Native cache should deny dump when usesPermissionFlag restricts appOp to PCC",
+            isPermissionDenied,
+        )
+
+        // 2. Update to remove usesPermissionFlags, enabling access outside PCC.
+        // This triggers a permission state change, bumping system_server cache_key.package_info.dd
+        PermissionUtils.install(APK_WITHOUT_PCC_FLAG)
+
+        // AppOp should transition to ALLOWED and dump should be possible.
+        dumpResult = getDumpFromTestApp()
+        val isStillDenied =
+            dumpResult.contains("Permission Denial") ||
+                dumpResult.contains("android.permission.DUMP")
+        assertFalse("Native cache failed to invalidate after PCC flag update", isStillDenied)
+    }
+
+    private fun getDumpFromTestApp(): String {
+        val intent = Intent()
+        intent.setClassName(APP_PKG, "$APP_PKG.NativeDumpProxyReceiver")
+
+        var result = ""
+        val latch = CountDownLatch(1)
+        context.sendOrderedBroadcast(
+            intent,
+            null,
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    result = getResultData() ?: ""
+                    latch.countDown()
+                }
+            },
+            null,
+            0,
+            null,
+            null,
+        )
+
+        latch.await(TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        return result
+    }
+
     companion object {
+        private val TIMEOUT_MS =
+            5000L * SystemProperties.getInt("ro.hw_timeout_multiplier", /* default= */ 1)
         private const val APP_PKG = "android.permission.cts.appthatrequestpermission"
         private const val TMP_DIR = "/data/local/tmp/cts-permission/"
 

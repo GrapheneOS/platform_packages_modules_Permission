@@ -21,6 +21,7 @@ import android.graphics.drawable.Drawable
 import android.icu.text.Collator
 import android.os.Bundle
 import android.os.Process
+import android.os.UserHandle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State
@@ -59,8 +60,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
     private lateinit var interactorPackageName: String
 
     private lateinit var viewModel: InteractorAccessViewModel
-    private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
-    private lateinit var targetListComparator: Comparator<AppInteractionPackageInfo>
+    private lateinit var getAppInteractionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,14 +72,21 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         viewModel = ViewModelProvider(this, factory).get(InteractorAccessViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
-        getAppFunctionPackageInfoUseCase =
+        getAppInteractionPackageInfoUseCase =
             GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
 
         val collator =
             Collator.getInstance(
                 requireActivity().application.resources.configuration.getLocales().get(0)
             )
-        targetListComparator = compareBy(collator) { it.label }
+        fun getSortedPackageInfos(
+            context: Context,
+            userHandle: UserHandle,
+            targetPackageNames: List<String>,
+        ) =
+            targetPackageNames
+                .mapNotNull { getAppInteractionPackageInfoUseCase(it, context, userHandle) }
+                .sortedWith(compareBy(collator) { it.label })
 
         val preferenceFragment = requirePreferenceFragment()
         preferenceFragment.lifecycleScope.launch {
@@ -90,36 +97,38 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
+                                val context = requireContext()
+                                val userHandle = Process.myUserHandle()
+
                                 val interactorPackageInfo =
-                                    getAppFunctionPackageInfoUseCase(
+                                    getAppInteractionPackageInfoUseCase(
                                         uiState.value.interactorPackageName,
-                                        requireContext(),
-                                        Process.myUserHandle(),
+                                        context,
+                                        userHandle,
                                     )!!
                                 val allowedTargets =
-                                    uiState.value.allowedTargetPackageNames
-                                        .map {
-                                            getAppFunctionPackageInfoUseCase(
-                                                it,
-                                                requireContext(),
-                                                Process.myUserHandle(),
-                                            )!!
-                                        }
-                                        .sortedWith(targetListComparator)
+                                    getSortedPackageInfos(
+                                        context,
+                                        userHandle,
+                                        uiState.value.allowedTargetPackageNames,
+                                    )
+                                val askEveryTimeTargets =
+                                    getSortedPackageInfos(
+                                        context,
+                                        userHandle,
+                                        uiState.value.askEveryTimeTargetPackageNames,
+                                    )
                                 val notAllowedTargets =
-                                    uiState.value.notAllowedTargetPackageNames
-                                        .map {
-                                            getAppFunctionPackageInfoUseCase(
-                                                it,
-                                                requireContext(),
-                                                Process.myUserHandle(),
-                                            )!!
-                                        }
-                                        .sortedWith(targetListComparator)
+                                    getSortedPackageInfos(
+                                        context,
+                                        userHandle,
+                                        uiState.value.notAllowedTargetPackageNames,
+                                    )
                                 Stateful.Success(
                                     InteractorAccessRichUiState(
                                         interactorPackageInfo,
                                         allowedTargets,
+                                        askEveryTimeTargets,
                                         notAllowedTargets,
                                     )
                                 )
@@ -145,22 +154,26 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         var preferenceScreen = preferenceFragment.preferenceScreen
         val context = preferenceManager.context
         val oldPreferences = mutableMapOf<String, Preference>()
-
-        var oldAllowedTargetPreferenceCategory: PreferenceCategory? = null
-        var oldNotAllowedTargetPreferenceCategory: PreferenceCategory? = null
-        val oldAppTargetPreferences = mutableMapOf<String, Preference>()
+        val oldTargetPreferences = mutableMapOf<String, Preference>()
+        var oldAllowedTargetCategory: PreferenceCategory? = null
+        var oldAskEveryTimeTargetCategory: PreferenceCategory? = null
+        var oldNotAllowedTargetCategory: PreferenceCategory? = null
 
         if (preferenceScreen == null) {
             preferenceScreen = preferenceManager.createPreferenceScreen(context)
             preferenceFragment.preferenceScreen = preferenceScreen
         } else {
-            oldAllowedTargetPreferenceCategory =
+            oldAllowedTargetCategory =
                 preferenceScreen.findPreference(PREFERENCE_KEY_ALLOWED_CATEGORY)
-            clearPreferenceCategory(oldAllowedTargetPreferenceCategory, oldAppTargetPreferences)
+            clearPreferenceCategory(oldAllowedTargetCategory, oldTargetPreferences)
 
-            oldNotAllowedTargetPreferenceCategory =
+            oldAskEveryTimeTargetCategory =
+                preferenceScreen.findPreference(PREFERENCE_KEY_ASK_EVERY_TIME_CATEGORY)
+            clearPreferenceCategory(oldAskEveryTimeTargetCategory, oldTargetPreferences)
+
+            oldNotAllowedTargetCategory =
                 preferenceScreen.findPreference(PREFERENCE_KEY_NOT_ALLOWED_CATEGORY)
-            clearPreferenceCategory(oldNotAllowedTargetPreferenceCategory, oldAppTargetPreferences)
+            clearPreferenceCategory(oldNotAllowedTargetCategory, oldTargetPreferences)
 
             clearPreferences(preferenceScreen, oldPreferences)
         }
@@ -168,22 +181,39 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val interactorLabel = uiState.value?.interactor?.label ?: interactorPackageName
         val interactorIcon = uiState.value?.interactor?.icon
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
+        val askEveryTimeTargets = uiState.value?.askEveryTimeTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
-        addAllowedTargetsPreferenceCategory(
-            oldAllowedTargetPreferenceCategory,
-            preferenceScreen,
+        addTargetPreferenceCategory(
+            context,
             allowedTargets,
-            oldAppTargetPreferences,
-            context,
-        )
-        addNotAllowedTargetsPreferenceCategory(
-            oldNotAllowedTargetPreferenceCategory,
             preferenceScreen,
-            notAllowedTargets,
-            oldAppTargetPreferences,
+            oldAllowedTargetCategory,
+            PREFERENCE_KEY_ALLOWED_CATEGORY,
+            R.string.app_interaction_access_allowed_header,
+            oldTargetPreferences,
+            true,
+        )
+        addTargetPreferenceCategory(
             context,
+            askEveryTimeTargets,
+            preferenceScreen,
+            oldAskEveryTimeTargetCategory,
+            PREFERENCE_KEY_ASK_EVERY_TIME_CATEGORY,
+            R.string.app_interaction_access_ask_every_time_header,
+            oldTargetPreferences,
+            false,
+        )
+        addTargetPreferenceCategory(
+            context,
+            notAllowedTargets,
+            preferenceScreen,
+            oldNotAllowedTargetCategory,
+            PREFERENCE_KEY_NOT_ALLOWED_CATEGORY,
+            R.string.app_interaction_access_not_allowed_header,
+            oldTargetPreferences,
+            false,
         )
 
         preferenceFragment.onPreferenceScreenChanged()
@@ -223,7 +253,11 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
             oldPreferences[PREFERENCE_KEY_INTRO]
                 ?: requirePreferenceFragment().createHeaderPreference().apply {
                     key = PREFERENCE_KEY_INTRO
-                    setSummary(R.string.app_interaction_agent_access_summary)
+                    summary =
+                        getString(
+                            R.string.app_interaction_interactor_access_summary,
+                            interactorLabel,
+                        )
                 }
         // Old preference might need to be updated
         preference.apply {
@@ -233,73 +267,38 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         preferenceGroup.addPreference(preference)
     }
 
-    private fun addAllowedTargetsPreferenceCategory(
-        oldPreferenceCategory: PreferenceCategory?,
-        preferenceScreen: PreferenceScreen,
-        targets: List<AppInteractionPackageInfo>,
-        oldPreferences: Map<String, Preference>,
+    private fun addTargetPreferenceCategory(
         context: Context,
+        targets: List<AppInteractionPackageInfo>,
+        preferenceScreen: PreferenceScreen,
+        oldPreferenceCategory: PreferenceCategory?,
+        categoryKey: String,
+        categoryTitleResId: Int,
+        oldPreferences: Map<String, Preference>,
+        categoryHasZeroState: Boolean,
     ) {
+        if (targets.isEmpty() && !categoryHasZeroState) {
+            return
+        }
+
         val preferenceCategory =
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
-                    key = PREFERENCE_KEY_ALLOWED_CATEGORY
-                    setTitle(R.string.app_interaction_access_allowed_header)
+                    key = categoryKey
+                    setTitle(categoryTitleResId)
                 }
         preferenceScreen.addPreference(preferenceCategory)
-
         if (targets.isEmpty()) {
-            addEmptyStatePreference(
-                preferenceCategory,
-                PREFERENCE_KEY_ZERO_STATE_ALLOWED,
-                R.string.app_interaction_target_access_none_allowed_title,
-                oldPreferences,
-            )
+            val preference =
+                oldPreferences[PREFERENCE_KEY_ZERO_STATE]
+                    ?: requirePreferenceFragment().createPreference().apply {
+                        key = PREFERENCE_KEY_ZERO_STATE
+                        setTitle(R.string.app_interaction_target_access_none_allowed_title)
+                    }
+            preferenceCategory.addPreference(preference)
         } else {
             addTargetPreferences(preferenceCategory, targets, oldPreferences)
         }
-    }
-
-    private fun addNotAllowedTargetsPreferenceCategory(
-        oldPreferenceCategory: PreferenceCategory?,
-        preferenceScreen: PreferenceScreen,
-        targets: List<AppInteractionPackageInfo>,
-        oldPreferences: Map<String, Preference>,
-        context: Context,
-    ) {
-        val preferenceCategory =
-            oldPreferenceCategory
-                ?: PreferenceCategory(context).apply {
-                    key = PREFERENCE_KEY_NOT_ALLOWED_CATEGORY
-                    setTitle(R.string.app_interaction_access_denied_header)
-                }
-        preferenceScreen.addPreference(preferenceCategory)
-
-        if (targets.isEmpty()) {
-            addEmptyStatePreference(
-                preferenceCategory,
-                PREFERENCE_KEY_ZERO_STATE_NOT_ALLOWED,
-                R.string.app_interaction_target_access_none_denied_title,
-                oldPreferences,
-            )
-        } else {
-            addTargetPreferences(preferenceCategory, targets, oldPreferences)
-        }
-    }
-
-    private fun addEmptyStatePreference(
-        preferenceGroup: PreferenceGroup,
-        preferenceKey: String,
-        titleResId: Int,
-        oldPreferences: Map<String, Preference>,
-    ) {
-        val preference =
-            oldPreferences[preferenceKey]
-                ?: requirePreferenceFragment().createPreference().apply {
-                    key = preferenceKey
-                    setTitle(titleResId)
-                }
-        preferenceGroup.addPreference(preference)
     }
 
     private fun addTargetPreferences(
@@ -344,6 +343,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
     data class InteractorAccessRichUiState(
         val interactor: AppInteractionPackageInfo,
         val allowedTargets: List<AppInteractionPackageInfo> = emptyList(),
+        val askEveryTimeTargets: List<AppInteractionPackageInfo> = emptyList(),
         val notAllowedTargets: List<AppInteractionPackageInfo> = emptyList(),
     )
 
@@ -368,12 +368,12 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
             InteractorAccessChildFragment::class.java.name + ".preference.INTRO"
         private val PREFERENCE_KEY_ALLOWED_CATEGORY =
             InteractorAccessChildFragment::class.java.name + ".preference.ALLOWED_CATEGORY"
+        private val PREFERENCE_KEY_ASK_EVERY_TIME_CATEGORY =
+            InteractorAccessChildFragment::class.java.name + ".preference.ASK_EVERY_TIME_CATEGORY"
         private val PREFERENCE_KEY_NOT_ALLOWED_CATEGORY =
             InteractorAccessChildFragment::class.java.name + ".preference.NOT_ALLOWED_CATEGORY"
-        private val PREFERENCE_KEY_ZERO_STATE_ALLOWED =
-            InteractorAccessChildFragment::class.java.name + ".preference.ZERO_STATE_ALLOWED"
-        private val PREFERENCE_KEY_ZERO_STATE_NOT_ALLOWED =
-            InteractorAccessChildFragment::class.java.name + ".preference.ZERO_STATE_NOT_ALLOWED"
+        private val PREFERENCE_KEY_ZERO_STATE =
+            InteractorAccessChildFragment::class.java.name + ".preference.ZERO_STATE"
 
         /**
          * Create a new instance of InteractorAccessChildFragment
