@@ -19,6 +19,7 @@ package com.android.permissioncontroller.common.ui.handheld;
 import android.app.ActionBar;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.permission.flags.Flags;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -138,6 +139,14 @@ public abstract class SettingsFragment extends CollapsingToolbarBaseFragment {
             default:
                 return super.onOptionsItemSelected(item);
         }
+    }
+
+    @Override
+    protected final boolean useCollapsingToolbar() {
+        // TODO(b/512330919): Replace with checking CINNAMON_BUN_2 after SDK finalization.
+        return !Flags.appInteractionAccessControlEnabled()
+                || getResources().getBoolean(
+                        R.bool.config_useCollapsingToolbarInDefaultAppSettings);
     }
 
     /**

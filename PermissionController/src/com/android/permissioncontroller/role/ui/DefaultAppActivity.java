@@ -18,16 +18,20 @@ package com.android.permissioncontroller.role.ui;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
+import android.permission.flags.Flags;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StyleRes;
 import androidx.fragment.app.Fragment;
 
 import com.android.permissioncontroller.DeviceUtils;
+import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.common.ui.SettingsActivity;
 import com.android.permissioncontroller.role.ui.auto.AutoDefaultAppFragment;
 import com.android.permissioncontroller.role.ui.handheld.HandheldDefaultAppFragment;
@@ -101,6 +105,19 @@ public class DefaultAppActivity extends SettingsActivity {
             getSupportFragmentManager().beginTransaction()
                     .add(android.R.id.content, fragment)
                     .commit();
+        }
+    }
+
+    // We may call setTheme() manually, so we need to re-apply the theme overlay whenever that
+    // happens.
+    @Override
+    protected void onApplyThemeResource(@NonNull Resources.Theme theme, @StyleRes int resid,
+            boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+
+        // TODO(b/512330919): Replace with checking CINNAMON_BUN_2 after SDK finalization.
+        if (Flags.appInteractionAccessControlEnabled() && DeviceUtils.isHandheld(this)) {
+            getTheme().applyStyle(R.style.ThemeOverlay_DefaultAppSettings, true);
         }
     }
 }
