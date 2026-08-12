@@ -1360,6 +1360,9 @@
     <!-- Label for the button to set an application as the default application [CHAR LIMIT=20] -->
     <string name="request_role_set_as_default">Set as default</string>
 
+    <!-- Label for the negative button in a role request dialog [CHAR LIMIT=20] -->
+    <string name="request_search_engine_role_not_now">Not now</string>
+
     <!-- Message telling the user that a phone call is currently using the microphone [CHAR LIMIT=none] -->
     <string name="phone_call_uses_microphone">Microphone is used in &lt;b>phone call&lt;/b></string>
     <!-- Message telling the user that a phone call is currently using the microphone and the camera [CHAR LIMIT=none] -->
@@ -2276,8 +2279,8 @@
     <string name="request_app_interaction_access_dialog_title">Allow &lt;b&gt;<xliff:g id="interactor_app_name" example="Example AI Agent App">%1$s</xliff:g>&lt;/b&gt; to automate &lt;b&gt;<xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g>&lt;/b&gt;?</string>
     <!-- Label for the description of request app interaction access dialog [CHAR LIMIT=20]-->
     <string name="request_app_interaction_access_dialog_description"><xliff:g id="interactor_app_name" example="Example AI Agent App">%1$s</xliff:g> will be able to use <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> data, and see and interact with it\u2019s screen content to help you complete tasks, even when <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> is in the background</string>
-    <!-- Label for the always allow button for request app interaction dialog. [CHAR LIMIT=15]  -->
-    <string name="request_app_interaction_access_dialog_button_always_allow">Always allow</string>
+    <!-- Label for the allow button for request app interaction dialog. [CHAR LIMIT=15]  -->
+    <string name="request_app_interaction_access_dialog_button_allow">Allow</string>
     <!-- Label for the only this time button for request app interaction dialog. [CHAR LIMIT=15]  -->
     <string name="request_app_interaction_access_dialog_button_only_this_time">Only this time</string>
     <!-- Label for the don't allow button for request app interaction dialog. [CHAR LIMIT=15]  -->

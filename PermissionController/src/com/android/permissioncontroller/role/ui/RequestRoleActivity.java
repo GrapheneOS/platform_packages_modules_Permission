@@ -18,6 +18,7 @@ package com.android.permissioncontroller.role.ui;
 
 import static com.android.permissioncontroller.Constants.EXTRA_IS_ECM_IN_APP;
 
+import android.annotation.SuppressLint;
 import android.app.role.RoleManager;
 import android.content.Context;
 import android.content.Intent;
@@ -34,12 +35,14 @@ import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 
 import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.permission.utils.CollectionUtils;
 import com.android.permissioncontroller.role.model.UserDeniedManager;
+import com.android.permissioncontroller.role.ui.v37r2.RequestSearchEngineRoleFragment;
 import com.android.permissioncontroller.role.ui.wear.WearRequestRoleFragment;
 import com.android.permissioncontroller.role.utils.PackageUtils;
 import com.android.role.controller.model.Role;
@@ -208,8 +211,12 @@ public class RequestRoleActivity extends FragmentActivity {
                         .add(android.R.id.content, fragment)
                         .commit();
             } else {
-                RequestRoleFragment fragment = RequestRoleFragment.newInstance(mRoleName,
-                        mPackageName);
+                DialogFragment fragment;
+                if (Objects.equals(mRoleName, RoleManager.ROLE_SEARCH_ENGINE)) {
+                    fragment = createRequestSearchEngineRoleFragment();
+                } else {
+                    fragment = RequestRoleFragment.newInstance(mRoleName, mPackageName);
+                }
                 getSupportFragmentManager().beginTransaction()
                         .add(fragment, null)
                         .commit();
@@ -219,6 +226,12 @@ public class RequestRoleActivity extends FragmentActivity {
             // onEnterAnimationComplete() is not called. So we need to set it manually.
             mEnterAnimationCompleted = true;
         }
+    }
+
+    @SuppressLint("NewApi")
+    @NonNull
+    private DialogFragment createRequestSearchEngineRoleFragment() {
+        return RequestSearchEngineRoleFragment.newInstance(mPackageName);
     }
 
     /**

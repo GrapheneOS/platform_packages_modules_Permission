@@ -17,10 +17,12 @@
 package com.android.permissioncontroller.role.ui.handheld;
 
 import android.os.Bundle;
+import android.permission.flags.Flags;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.role.ui.DefaultAppListChildFragment;
 import com.android.permissioncontroller.role.ui.RolePreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
@@ -58,6 +60,14 @@ public class HandheldDefaultAppListPreferenceFragment extends SettingsBasePrefer
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
         // Preferences will be added by the child fragment later.
+    }
+
+    @Override
+    protected final boolean isPreferenceSpacingEnabled() {
+        // TODO(b/512330919): Replace with checking CINNAMON_BUN_2 after SDK finalization.
+        return !Flags.appInteractionAccessControlEnabled()
+                || getResources().getBoolean(
+                        R.bool.config_usePreferenceSpacingInDefaultAppSettings);
     }
 
     @NonNull

@@ -23,4 +23,6 @@
     </style>
 
     <style name="GrantPermissions" parent="Base.V37_2.GrantPermissions" />
+
+    <style name="ThemeOverlay.DefaultAppSettings" parent="" />
 </resources>
