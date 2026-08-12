@@ -38,8 +38,8 @@ import com.android.car.ui.AlertDialogBuilder;
 import com.android.car.ui.recyclerview.CarUiContentListItem;
 import com.android.car.ui.recyclerview.CarUiListItem;
 import com.android.car.ui.recyclerview.CarUiListItemAdapter;
-import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.flags.Flags;
 import com.android.permissioncontroller.permission.ui.GrantPermissionsViewHandler;
 
 import java.util.ArrayList;
