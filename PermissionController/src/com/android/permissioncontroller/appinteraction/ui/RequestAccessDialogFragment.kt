@@ -69,7 +69,7 @@ class RequestAccessDialogFragment : DialogFragment() {
         val targetIconView = view.requireViewById<ImageView>(R.id.target_icon)
         val titleView = view.requireViewById<TextView>(R.id.title)
         val descriptionView = view.requireViewById<TextView>(R.id.description)
-        val alwaysAllowButton = view.requireViewById<Button>(R.id.always_allow_button)
+        val allowButton = view.requireViewById<Button>(R.id.allow_button)
         val onlyThisTimeButton = view.requireViewById<Button>(R.id.only_this_time_button)
         val dontAllowButton = view.requireViewById<Button>(R.id.dont_allow_button)
 
@@ -97,7 +97,7 @@ class RequestAccessDialogFragment : DialogFragment() {
         titleView.text = Html.fromHtml(title, Html.FROM_HTML_MODE_LEGACY)
         descriptionView.text = Html.fromHtml(message, Html.FROM_HTML_MODE_LEGACY)
 
-        alwaysAllowButton.setOnClickListener {
+        allowButton.setOnClickListener {
             onConsentResult(AppInteractionManager.REQUEST_ACCESS_RESULT_ALLOWED)
         }
         onlyThisTimeButton.setOnClickListener {

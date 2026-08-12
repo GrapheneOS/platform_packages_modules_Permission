@@ -40,9 +40,9 @@
             android:text="@string/request_app_interaction_access_dialog_description"
             style="@style/RequestAppInteractionAccessDialogDescription" />
         <Button
-            android:id="@+id/always_allow_button"
-            android:text="@string/request_app_interaction_access_dialog_button_always_allow"
-            style="@style/RequestAppInteractionAccessDialogAlwaysAllowButton" />
+            android:id="@+id/allow_button"
+            android:text="@string/request_app_interaction_access_dialog_button_allow"
+            style="@style/RequestAppInteractionAccessDialogAllowButton" />
         <Button
             android:id="@+id/only_this_time_button"
             android:text="@string/request_app_interaction_access_dialog_button_only_this_time"

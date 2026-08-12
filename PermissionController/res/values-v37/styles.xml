@@ -96,7 +96,7 @@
         <item name="android:textColor">@color/settingslib_materialColorOnPrimary</item>
     </style>
 
-    <style name="RequestAppInteractionAccessDialogAlwaysAllowButton"
+    <style name="RequestAppInteractionAccessDialogAllowButton"
            parent="@style/RequestAppInteractionAccessDialogButton"/>
 
     <style name="RequestAppInteractionAccessDialogOnlyThisTimeButton"
