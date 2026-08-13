@@ -138,4 +138,98 @@ class GetAllowedInteractorsCountUseCaseTest {
 
         job.cancel()
     }
+
+    @Test
+    fun targetCount_givenNoInteractorsForTarget_emitsZero() = runTest {
+        val fakeRepository =
+            FakeAppInteractionRepository(interactors = emptyList(), targets = listOf("com.target"))
+        val useCase =
+            GetAllowedInteractorsCountUseCase(
+                repository = fakeRepository,
+                getAccessStateUseCase = GetAccessStateUseCase(fakeRepository),
+                dispatcher = dispatcher,
+            )
+
+        val result = useCase("com.target").first()
+        assertThat(result).isEqualTo(0)
+    }
+
+    @Test
+    fun targetCount_givenNotATarget_emitsNull() = runTest {
+        val fakeRepository =
+            FakeAppInteractionRepository(interactors = emptyList(), targets = emptyList())
+        val useCase =
+            GetAllowedInteractorsCountUseCase(
+                repository = fakeRepository,
+                getAccessStateUseCase = GetAccessStateUseCase(fakeRepository),
+                dispatcher = dispatcher,
+            )
+
+        val result = useCase("com.target").first()
+        assertThat(result).isNull()
+    }
+
+    @Test
+    fun targetCount_givenMixedStatesForTarget_emitsCorrectCount() = runTest {
+        val target = "com.target"
+        val interactorA = "com.interactor.a"
+        val interactorB = "com.interactor.b"
+
+        val fakeRepository =
+            FakeAppInteractionRepository(
+                interactors = listOf(interactorA, interactorB),
+                targets = listOf(target),
+                accessFlags =
+                    mapOf(
+                        (interactorA to target) to AppInteractionManager.ACCESS_FLAG_USER_GRANTED,
+                        (interactorB to target) to AppInteractionManager.ACCESS_FLAG_USER_REVOKED,
+                    ),
+            )
+
+        val useCase =
+            GetAllowedInteractorsCountUseCase(
+                repository = fakeRepository,
+                getAccessStateUseCase = GetAccessStateUseCase(fakeRepository),
+                dispatcher = dispatcher,
+            )
+
+        val result = useCase(target).first()
+        assertThat(result).isEqualTo(1)
+    }
+
+    @Test
+    fun targetCount_reactsToBackendChanges_emitsUpdatedCount() = runTest {
+        val target = "com.target"
+        val interactorA = "com.interactor.a"
+
+        val fakeRepository =
+            FakeAppInteractionRepository(
+                interactors = listOf(interactorA),
+                targets = listOf(target),
+                accessFlags = mapOf((interactorA to target) to 0),
+            )
+        val useCase =
+            GetAllowedInteractorsCountUseCase(
+                repository = fakeRepository,
+                getAccessStateUseCase = GetAccessStateUseCase(fakeRepository),
+                dispatcher = dispatcher,
+            )
+
+        val emittedValues = mutableListOf<Int?>()
+        val job = launch(dispatcher) { useCase(target).collect { emittedValues.add(it) } }
+
+        assertThat(emittedValues).containsExactly(0)
+
+        fakeRepository.updateAccessFlags(
+            interactorPackageName = interactorA,
+            targetPackageName = target,
+            flagMask = AppInteractionManager.ACCESS_FLAG_USER_GRANTED,
+            flags = AppInteractionManager.ACCESS_FLAG_USER_GRANTED,
+        )
+
+        runCurrent()
+        assertThat(emittedValues).containsExactly(0, 1).inOrder()
+
+        job.cancel()
+    }
 }

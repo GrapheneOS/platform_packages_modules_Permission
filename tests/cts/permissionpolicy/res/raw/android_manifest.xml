@@ -4219,6 +4219,15 @@
     <permission android:name="android.permission.MANAGE_DEVICE_POLICY_FUN"
                 android:protectionLevel="internal|role" />
 
+    <!-- Allows an application to set policy related to first-use hints.
+        <p>Protection level: internal|role
+        <p>Intended for use by the DEVICE_POLICY_MANAGEMENT role only.
+        @FlaggedApi(android.app.admin.flags.Flags.FLAG_POLICY_STREAMLINING_FIRST_USE_HINTS)
+    -->
+    <permission android:name="android.permission.MANAGE_DEVICE_POLICY_FIRST_USE_HINTS"
+                android:protectionLevel="internal|role"
+                android:featureFlag="android.app.admin.flags.policy_streamlining_first_use_hints" />
+
     <!-- Allows an application to set policy related to airplane mode.
         <p>{@link Manifest.permission#MANAGE_DEVICE_POLICY_ACROSS_USERS} is required to call
         APIs protected by this permission on users different to the calling user.
@@ -10713,6 +10722,17 @@
     <permission android:name="android.permission.BIND_CONTENT_CAPTURE_PROCESSING_CONFIGURATION_PROVIDER"
           android:protectionLevel="internal"
           android:featureFlag="android.view.contentcapture.flags.enable_content_capture_processing_service" />
+
+    <!-- @FlaggedApi(android.security.Flags.FLAG_ENABLE_CROSS_DEVICE_UNLOCK)
+        Allows an application to manage cross device trust service.
+        <p>Not for use by third-party applications.
+        <p>Protection level: signature
+        @hide
+    -->
+    <permission
+        android:name="android.permission.MANAGE_CROSS_DEVICE_TRUST"
+        android:protectionLevel="signature"
+        android:featureFlag="android.security.enable_cross_device_unlock" />
 
     <!-- Attribution for Geofencing service. -->
     <attribution android:tag="GeofencingService" android:label="@string/geofencing_service"/>

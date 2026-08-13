@@ -1658,9 +1658,6 @@
                 name="android.permission.MANAGE_DEVICE_POLICY_DEVELOPER_OPTIONS"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningDeveloperOptions" />
             <permission
-                name="android.permission.MANAGE_DEVICE_POLICY_DEVICE_SECURITY_LOGGING"
-                featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
-            <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_USER_SECURITY_LOGGING"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningSecurityLoggingEnabled" />
             <permission
@@ -1672,6 +1669,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_TASK_CONTINUITY_HANDOFF"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningTaskContinuityHandoff" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_FIRST_USE_HINTS"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningFirstUseHints" />
         </permissions>
     </role>
 

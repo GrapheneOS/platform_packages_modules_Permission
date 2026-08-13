@@ -25,17 +25,18 @@ filegroup {
         "java/**/*.aidl",
     ],
     path: "java",
+    visibility: [
+        // To help detect AIDL stub calls -> API impls call in xTS tests.
+        "//cts/tools/shell-api-extractor",
+        "//packages/modules/Permission:__subpackages__",
+    ],
 }
 
 filegroup {
     name: "safetycenter-config-api-sources",
     srcs: ["java/android/safetycenter/config/*.java"],
     path: "java",
-    visibility: [
-        // To help detect AIDL stub calls -> API impls call in xTS tests.
-        "//cts/tools/shell-api-extractor",
-        "//packages/modules/Permission/SafetyCenter/ConfigLintChecker",
-    ],
+    visibility: ["//packages/modules/Permission/SafetyCenter/ConfigLintChecker"],
 }
 
 filegroup {

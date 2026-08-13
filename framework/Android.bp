@@ -25,6 +25,12 @@ filegroup {
         "java/**/*.aidl",
     ],
     path: "java",
+    visibility: [
+        // To help detect AIDL stub calls -> API impls call in xTS tests.
+        "//cts/tools/shell-api-extractor",
+        "//frameworks/base/apex/permission:__subpackages__",
+        "//packages/modules/Permission:__subpackages__",
+    ],
 }
 
 java_sdk_library {
@@ -33,8 +39,6 @@ java_sdk_library {
 
     // Restrict access to implementation library.
     impl_library_visibility: [
-        // To help detect AIDL stub calls -> API impls call in xTS tests.
-        "//cts/tools/shell-api-extractor",
         "//frameworks/base/apex/permission:__subpackages__",
         "//packages/modules/Permission:__subpackages__",
     ],
