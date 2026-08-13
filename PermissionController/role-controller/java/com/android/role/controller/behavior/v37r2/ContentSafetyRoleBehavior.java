@@ -17,7 +17,6 @@
 package com.android.role.controller.behavior.v37r2;
 
 import android.app.contentsafety.ContentSafetyManager;
-import android.app.contentsafety.flags.Flags;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.os.UserHandle;
@@ -25,6 +24,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresFlag;
 
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
@@ -38,6 +38,7 @@ import java.util.List;
 /**
  * Class for behavior of the content safety role.
  */
+@RequiresFlag(android.permission.flags.Flags.FLAG_CONTENT_RESTRICTION_ROLE_ENABLED)
 public class ContentSafetyRoleBehavior implements RoleBehavior {
 
     private static final String LOG_TAG = ContentSafetyRoleBehavior.class.getSimpleName();
@@ -59,10 +60,6 @@ public class ContentSafetyRoleBehavior implements RoleBehavior {
     @Override
     @Nullable
     public Boolean shouldAllowBypassingQualification(@NonNull Role role, @NonNull Context context) {
-        if (!Flags.contentRestrictionApi()) {
-            return false;
-        }
-
         ContentSafetyManager contentSafetyManager =
                 context.getSystemService(ContentSafetyManager.class);
         return contentSafetyManager.shouldAllowBypassingContentSafetyRoleQualification();
