@@ -37,6 +37,19 @@ class GetAllowedInteractorsCountUseCase(
 ) {
     /** Returns a Flow emitting the allowed count. */
     operator fun invoke(): Flow<Int> =
+        getAccessChangeTriggerFlow()
+            .map { calculateAllowedInteractorsCount() }
+            .distinctUntilChanged()
+            .flowOn(dispatcher)
+
+    /** Returns a Flow emitting the allowed count for a specific target app. */
+    operator fun invoke(targetPackageName: String): Flow<Int?> =
+        getAccessChangeTriggerFlow()
+            .map { calculateAllowedInteractorsCount(targetPackageName) }
+            .distinctUntilChanged()
+            .flowOn(dispatcher)
+
+    private fun getAccessChangeTriggerFlow(): Flow<Unit> =
         callbackFlow {
                 val listener = OnAppInteractionAccessChangedListener { trySend(Unit) }
                 repository.addAccessChangedListener(Dispatchers.Default.asExecutor(), listener)
@@ -44,9 +57,6 @@ class GetAllowedInteractorsCountUseCase(
                 awaitClose { repository.removeAccessChangedListener(listener) }
             }
             .conflate()
-            .map { calculateAllowedInteractorsCount() }
-            .distinctUntilChanged()
-            .flowOn(dispatcher)
 
     private suspend fun calculateAllowedInteractorsCount(): Int {
         val interactors = repository.getInteractorPackageNames()
@@ -54,6 +64,13 @@ class GetAllowedInteractorsCountUseCase(
             val targets = repository.getTargetPackageNamesForInteractor(interactor)
             val states = getAccessStateUseCase(interactor, targets)
             states.containsValue(GetAccessStateUseCase.ACCESS_STATE_ALLOWED)
+        }
+    }
+
+    private fun calculateAllowedInteractorsCount(targetPackageName: String): Int? {
+        val targetFlags = repository.getTargetAccessFlags(targetPackageName) ?: return null
+        return targetFlags.values.count {
+            GetAccessStateUseCase.getAccessState(it) == GetAccessStateUseCase.ACCESS_STATE_ALLOWED
         }
     }
 }

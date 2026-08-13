@@ -28,8 +28,11 @@ import android.os.Bundle
 import android.os.UserHandle
 import android.util.Log
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.asLiveData
 import androidx.navigation.fragment.findNavController
 import com.android.modules.utils.build.SdkLevel
 import com.android.permission.flags.Flags
@@ -40,6 +43,8 @@ import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISS
 import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISSION_GROUPS_FRAGMENT_AUTO_REVOKE_ACTION__ACTION__SWITCH_DISABLED
 import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISSION_GROUPS_FRAGMENT_AUTO_REVOKE_ACTION__ACTION__SWITCH_ENABLED
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAllowedInteractorsCountUseCase
 import com.android.permissioncontroller.hibernation.isHibernationEnabled
 import com.android.permissioncontroller.permission.data.AppPermGroupUiInfoLiveData
 import com.android.permissioncontroller.permission.data.FullStoragePermissionAppsLiveData
@@ -62,6 +67,7 @@ import com.android.permissioncontroller.permission.utils.v35.MultiDeviceUtils
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 import kotlin.math.max
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
@@ -85,6 +91,19 @@ class AppPermissionGroupsViewModel(
     }
 
     val app = PermissionControllerApplication.get()!!
+
+    val targetAllowedInteractorsCountLiveData: LiveData<Int?> =
+        if (
+            SdkLevel.isAtLeastC() &&
+                android.permission.flags.Flags.appInteractionAccessControlEnabled()
+        ) {
+            val repository = AppInteractionRepository.getInstance(app)
+            GetAllowedInteractorsCountUseCase(repository)
+                .invoke(packageName)
+                .asLiveData(Dispatchers.IO)
+        } else {
+            MutableLiveData(null)
+        }
 
     enum class PermSubtitle(val value: Int) {
         NONE(0),

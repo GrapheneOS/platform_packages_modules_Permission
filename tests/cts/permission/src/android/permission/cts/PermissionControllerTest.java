@@ -51,11 +51,14 @@ import android.content.Context;
 import android.content.pm.PermissionGroupInfo;
 import android.permission.PermissionControllerManager;
 import android.permission.RuntimePermissionPresentationInfo;
+import android.permission.flags.Flags;
 import android.platform.test.annotations.AppModeFull;
 
 import androidx.annotation.NonNull;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.runner.AndroidJUnit4;
+
+import com.android.modules.utils.build.SdkLevel;
 
 import org.junit.After;
 import org.junit.AfterClass;
@@ -68,6 +71,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -200,6 +204,12 @@ public class PermissionControllerTest {
             // PermissionInfo should be included in exactly one of existing (possibly) standard
             // or nonstandard permission groups
             if (permissionInfo.isStandard()) {
+                // This test is testing actual runtime permissions, but PermissionControllerService
+                // injects " Automation" permission for UI rendering. We drop it here.
+                if (SdkLevel.isAtLeastC() && Flags.appInteractionAccessControlEnabled()
+                        && Objects.equals("Automation", permissionGroupLabel.toString())) {
+                    continue;
+                }
                 assertThat(maybeStandardPermissionLabels).contains(permissionGroupLabel);
             } else {
                 assertThat(nonStandardPermissionLabels).contains(permissionGroupLabel);
