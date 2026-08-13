@@ -17,9 +17,11 @@
 package com.android.permissioncontroller.role.ui.wear
 
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
 import android.os.Process
+import android.os.UserHandle
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.role.UserPackage
@@ -85,6 +87,13 @@ class WearRequestRoleHelper(
         return applicationItems
             .map { applicationItem ->
                 val userPackage = UserPackage.from(applicationItem.applicationInfo)
+                val user = UserHandle.getUserHandleForUid(applicationItem.applicationInfo.uid)
+                val restrictionIntent =
+                    role.getApplicationRestrictionIntentAsUser(
+                        applicationItem.applicationInfo,
+                        user,
+                        context,
+                    )
                 RequestRolePreference(
                     userPackage = userPackage,
                     label = Utils.getAppLabel(applicationItem.applicationInfo, context),
@@ -103,6 +112,7 @@ class WearRequestRoleHelper(
                             applicationItem.isHolderApplication
                         },
                     isHolder = applicationItem.isHolderApplication,
+                    restrictionIntent = restrictionIntent,
                 )
             }
             .toList()
@@ -140,5 +150,6 @@ class WearRequestRoleHelper(
         val enabled: Boolean,
         val userPackage: UserPackage?,
         val isHolder: Boolean,
+        val restrictionIntent: Intent? = null,
     )
 }

@@ -152,7 +152,11 @@ internal fun WearRequestRoleContent(
                     enabled = enabled && pref.enabled,
                     checked = pref.checked,
                     onCheckedChanged = { checked ->
-                        onCheckedChanged(checked, pref.userPackage, pref.isHolder)
+                        if (pref.restrictionIntent != null) {
+                            helper.context.startActivity(pref.restrictionIntent)
+                        } else {
+                            onCheckedChanged(checked, pref.userPackage, pref.isHolder)
+                        }
                     },
                     toggleControl = WearPermissionToggleControlType.Radio,
                 )
