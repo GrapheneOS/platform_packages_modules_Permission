@@ -16,6 +16,7 @@
 package com.android.permissioncontroller.appinteraction.ui
 
 import android.R
+import android.app.AppInteractionManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -39,7 +40,8 @@ class InteractorAccessActivity : SettingsActivity() {
             return
         }
 
-        val interactorPackageName: String? = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
+        val interactorPackageName: String? =
+            intent.getStringExtra(AppInteractionManager.EXTRA_INTERACTOR_PACKAGE_NAME)
         if (
             interactorPackageName.isNullOrEmpty() ||
                 !AppInteractionUtil.isValidInteractor(interactorPackageName, this)
@@ -67,6 +69,9 @@ class InteractorAccessActivity : SettingsActivity() {
          */
         fun createIntent(context: Context, interactorPackageName: String) =
             Intent(context, InteractorAccessActivity::class.java)
-                .putExtra(Intent.EXTRA_PACKAGE_NAME, interactorPackageName)
+                .putExtra(
+                    AppInteractionManager.EXTRA_INTERACTOR_PACKAGE_NAME,
+                    interactorPackageName,
+                )
     }
 }

@@ -16,7 +16,7 @@
 package com.android.permissioncontroller.appinteraction.ui
 
 import android.R
-import android.content.Intent
+import android.app.AppInteractionManager
 import android.os.Bundle
 import android.os.Process
 import android.util.Log
@@ -39,7 +39,8 @@ class TargetAccessActivity : SettingsActivity() {
             return
         }
 
-        val targetPackageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
+        val targetPackageName: String? =
+            intent.getStringExtra(AppInteractionManager.EXTRA_TARGET_PACKAGE_NAME)
         if (
             targetPackageName.isNullOrEmpty() ||
                 !AppInteractionUtil.isValidTarget(targetPackageName, this)
