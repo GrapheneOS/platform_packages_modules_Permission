@@ -1672,6 +1672,9 @@
             <permission
                 name="android.permission.MANAGE_DEVICE_POLICY_TASK_CONTINUITY_HANDOFF"
                 featureFlag="android.app.admin.flags.Flags.policyStreamliningTaskContinuityHandoff" />
+            <permission
+                name="android.permission.MANAGE_DEVICE_POLICY_FIRST_USE_HINTS"
+                featureFlag="android.app.admin.flags.Flags.policyStreamliningFirstUseHints" />
         </permissions>
     </role>
 
