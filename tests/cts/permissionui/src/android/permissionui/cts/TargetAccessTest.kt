@@ -21,6 +21,7 @@ import android.app.AppInteractionManager.ACTION_MANAGE_TARGET_ACCESS
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.os.Build
+import android.os.Process
 import android.permission.flags.Flags
 import android.permissionui.cts.AppInteractionTestUtils.INTERACTOR_APP_APK_PATH
 import android.permissionui.cts.AppInteractionTestUtils.INTERACTOR_APP_LABEL
@@ -42,7 +43,7 @@ import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 
-/** Tests the UI that displays the app interaction interactors list. */
+/** Tests the UI that displays the app interaction target access. */
 @Ignore("b/539357676")
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
 @RequiresFlagsEnabled(Flags.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED)
@@ -116,6 +117,17 @@ class TargetAccessTest : BaseUsePermissionTest() {
     }
 
     @Test
+    fun startActivityWithIntent_showFooter() {
+        startAppInteractionTargetAccessActivity()
+
+        try {
+            findView(By.textContains(APP_INTERACTION_TARGET_ACCESS_FOOTER), true)
+        } finally {
+            pressBack()
+        }
+    }
+
+    @Test
     fun clickInteractorApp_startsManageAccess() {
         startAppInteractionTargetAccessActivity()
 
@@ -159,6 +171,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
                     Intent(ACTION_MANAGE_TARGET_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
                         putExtra(Intent.EXTRA_PACKAGE_NAME, TARGET_APP_PACKAGE_NAME)
+                        putExtra(Intent.EXTRA_USER, Process.myUserHandle())
                     }
                 )
             }
@@ -179,9 +192,11 @@ class TargetAccessTest : BaseUsePermissionTest() {
     }
 
     companion object {
-        private const val APP_INTERACTION_TARGET_ACCESS_TITLE = "Agent access"
+        private const val APP_INTERACTION_TARGET_ACCESS_TITLE = "Automation"
         private const val APP_INTERACTION_TARGET_ACCESS_SUMMARY =
-            "Agents that can access info and take actions for you in this app"
+            "Assistant apps can interact with CtsTargetApp\u2019s screen content to help you complete tasks"
+        private const val APP_INTERACTION_TARGET_ACCESS_FOOTER =
+            "Some types of automation may be restricted to your default digital assistant."
 
         private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
     }
