@@ -16,7 +16,6 @@
 
 package com.android.permissioncontroller.appinteraction.data.repository
 
-import android.annotation.SuppressLint
 import android.app.AppInteractionContract
 import android.app.AppInteractionManager
 import android.app.Application
@@ -59,13 +58,7 @@ interface AppInteractionRepository {
      * Returns target access flags for an interactor. See
      * [AppInteractionManager#getInteractorAccessFlags] for more details.
      */
-    suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int>
-
-    /** Returns a list of all targets for a given interactor package. */
-    suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String>
-
-    /** Returns a list of all interactors for a given target package. */
-    suspend fun getInteractorPackageNamesForTarget(packageName: String): List<String>
+    suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int>?
 
     /** Returns a map of all interactors and their access flags for a given target package. */
     fun getTargetAccessFlags(packageName: String): Map<String, Int>?
@@ -151,24 +144,10 @@ class AppInteractionRepositoryImpl(
         withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }
 
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
-    override suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int> =
-        withContext(dispatcher) {
-            appInteractionManager?.getInteractorAccessFlags(packageName) ?: emptyMap()
-        }
-
-    override suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String> =
-        withContext(dispatcher) {
-            appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()
-                ?: emptyList()
-        }
+    override suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int>? =
+        withContext(dispatcher) { appInteractionManager?.getInteractorAccessFlags(packageName) }
 
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
-    override suspend fun getInteractorPackageNamesForTarget(packageName: String): List<String> =
-        withContext(dispatcher) {
-            appInteractionManager?.getTargetAccessFlags(packageName)?.keys?.toList() ?: emptyList()
-        }
-
-    @SuppressLint("NewApi", "FlaggedApi")
     override fun getTargetAccessFlags(packageName: String): Map<String, Int>? =
         appInteractionManager?.getTargetAccessFlags(packageName)
 

@@ -31,30 +31,22 @@ import com.android.permissioncontroller.appinteraction.data.repository.AppIntera
  * @param appInteractionRepository The repository to use to get the interactors.
  */
 class GetAccessStateUseCase(private val appInteractionRepository: AppInteractionRepository) {
-    suspend operator fun invoke(
-        interactorPackageName: String,
-        targetPackageNames: List<String>,
-    ): Map<String, Int> = targetPackageNames.associateWith { targetPackageName ->
-        getAccessState(
-            appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
-        )
-    }
-
-    suspend operator fun invoke(
-        interactorPackageNames: List<String>,
-        targetPackageName: String,
-    ): Map<String, Int> = interactorPackageNames.associateWith { interactorPackageName ->
-        getAccessState(
-            appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
-        )
-    }
-
     suspend operator fun invoke(interactorPackageName: String, targetPackageName: String): Int =
         getAccessState(
             appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
         )
 
-    operator fun invoke(accessFlag: Int): Int = getAccessState(accessFlag)
+    suspend fun forInteractor(interactorPackageName: String): Map<String, Int> {
+        val accessFlags: Map<String, Int>? =
+            appInteractionRepository.getInteractorAccessFlags(interactorPackageName)
+        return accessFlags?.mapValues { getAccessState(it.value) } ?: emptyMap()
+    }
+
+    suspend fun forTarget(targetPackageName: String): Map<String, Int> {
+        val accessFlags: Map<String, Int>? =
+            appInteractionRepository.getTargetAccessFlags(targetPackageName)
+        return accessFlags?.mapValues { getAccessState(it.value) } ?: emptyMap()
+    }
 
     companion object {
         const val ACCESS_STATE_ALLOWED = 0

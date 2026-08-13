@@ -61,13 +61,12 @@ class GetAllowedInteractorsCountUseCase(
     private suspend fun calculateAllowedInteractorsCount(): Int {
         val interactors = repository.getInteractorPackageNames()
         return interactors.count { interactor ->
-            val targets = repository.getTargetPackageNamesForInteractor(interactor)
-            val states = getAccessStateUseCase(interactor, targets)
-            states.containsValue(GetAccessStateUseCase.ACCESS_STATE_ALLOWED)
+            val accessStates = getAccessStateUseCase.forInteractor(interactor)
+            accessStates.containsValue(GetAccessStateUseCase.ACCESS_STATE_ALLOWED)
         }
     }
 
-    private fun calculateAllowedInteractorsCount(targetPackageName: String): Int? {
+    private suspend fun calculateAllowedInteractorsCount(targetPackageName: String): Int? {
         val targetFlags = repository.getTargetAccessFlags(targetPackageName) ?: return null
         return targetFlags.values.count {
             GetAccessStateUseCase.getAccessState(it) == GetAccessStateUseCase.ACCESS_STATE_ALLOWED
