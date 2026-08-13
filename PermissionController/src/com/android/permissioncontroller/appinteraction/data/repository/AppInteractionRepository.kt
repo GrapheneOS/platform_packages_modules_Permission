@@ -36,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** The data repository layer for app interaction data. See also [AppInteractionContract]. */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 interface AppInteractionRepository {
     /**
      * Returns the access history Uri from the App Interaction table for the user in the context.
@@ -52,27 +53,32 @@ interface AppInteractionRepository {
      * Returns a list of all valid interactors. See
      * [AppInteractionManager#getInteractorPackageNames] for more details.
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     suspend fun getInteractorPackageNames(): List<String>
 
     /**
      * Returns target access flags for an interactor. See
      * [AppInteractionManager#getInteractorAccessFlags] for more details.
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int>?
 
     /** Returns a map of all interactors and their access flags for a given target package. */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun getTargetAccessFlags(packageName: String): Map<String, Int>?
 
     /**
      * Returns the access flags for the given interactor and target package name. See
      * [AppInteractionManager#getAccessFlags] for more details.
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     suspend fun getAccessFlags(interactorPackageName: String, targetPackageName: String): Int
 
     /**
      * Updates the access flags for the given interactor and target package name. See
      * [AppInteractionManager#updateAccessFlags] for more details.
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     suspend fun updateAccessFlags(
         interactorPackageName: String,
         targetPackageName: String,
@@ -87,6 +93,7 @@ interface AppInteractionRepository {
      * @param executor The executor to run the listener callbacks on
      * @param listener The listener to add
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun addAccessChangedListener(
         executor: Executor,
         listener: OnAppInteractionAccessChangedListener,
@@ -98,6 +105,7 @@ interface AppInteractionRepository {
      *
      * @param listener The listener to remove
      */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun removeAccessChangedListener(listener: OnAppInteractionAccessChangedListener)
 
     companion object {
@@ -115,6 +123,7 @@ interface AppInteractionRepository {
 }
 
 /** Implementation of [AppInteractionRepository]. */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class AppInteractionRepositoryImpl(
     application: Application,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -140,6 +149,7 @@ class AppInteractionRepositoryImpl(
             null
         }
 
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override suspend fun getInteractorPackageNames(): List<String> =
         withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }
 
@@ -151,6 +161,7 @@ class AppInteractionRepositoryImpl(
     override fun getTargetAccessFlags(packageName: String): Map<String, Int>? =
         appInteractionManager?.getTargetAccessFlags(packageName)
 
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override suspend fun getAccessFlags(
         interactorPackageName: String,
         targetPackageName: String,
@@ -160,6 +171,7 @@ class AppInteractionRepositoryImpl(
             appInteractionManager?.getAccessFlags(interactorPackageName, targetPackageName) ?: 0
         }
 
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override suspend fun updateAccessFlags(
         interactorPackageName: String,
         targetPackageName: String,
@@ -176,6 +188,7 @@ class AppInteractionRepositoryImpl(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override fun addAccessChangedListener(
         executor: Executor,
         listener: OnAppInteractionAccessChangedListener,
@@ -183,6 +196,7 @@ class AppInteractionRepositoryImpl(
         appInteractionManager?.addAccessChangedListener(executor, listener)
     }
 
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override fun removeAccessChangedListener(listener: OnAppInteractionAccessChangedListener) {
         appInteractionManager?.removeAccessChangedListener(listener)
     }

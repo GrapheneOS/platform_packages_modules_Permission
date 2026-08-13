@@ -17,7 +17,9 @@ package com.android.permissioncontroller.appinteraction.domain.usecase
 
 import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.os.Process
+import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.InteractorActivityItem
@@ -34,6 +36,7 @@ import kotlin.math.max
  *
  * @param appFunctionRepository The repository to use to get the app function interactors.
  */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class GetInteractorUsageUseCaseImpl(
     private val appInteractionRepository: AppInteractionRepository,
     private val packageRepository: PackageRepository,

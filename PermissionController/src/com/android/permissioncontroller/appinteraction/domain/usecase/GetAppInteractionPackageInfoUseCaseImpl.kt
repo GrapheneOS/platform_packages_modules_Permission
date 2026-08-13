@@ -17,7 +17,9 @@
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
 import android.content.Context
+import android.os.Build
 import android.os.UserHandle
+import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
@@ -31,6 +33,7 @@ import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
  *
  * @param packageRepository The repository to use to get the package labels and icons.
  */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class GetAppInteractionPackageInfoUseCaseImpl(private val packageRepository: PackageRepository) :
     GetAppInteractionPackageInfoUseCase {
     override operator fun invoke(
