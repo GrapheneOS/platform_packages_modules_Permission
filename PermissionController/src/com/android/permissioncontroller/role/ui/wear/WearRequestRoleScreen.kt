@@ -19,19 +19,13 @@ package com.android.permissioncontroller.role.ui.wear
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.role.UserPackage
-import com.android.permissioncontroller.role.ui.ManageRoleHolderStateLiveData
-import com.android.permissioncontroller.role.ui.RoleApplicationItem
 import com.android.permissioncontroller.wear.permission.components.ScrollableScreen
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButton
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButtonStyle
@@ -45,90 +39,47 @@ import com.android.permissioncontroller.wear.permission.components.theme.Resourc
 import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 @Composable
-fun WearRequestRoleScreen(
-    helper: WearRequestRoleHelper,
-    onSetAsDefault: (Boolean, UserPackage?) -> Unit,
-    onCanceled: () -> Unit,
-) {
-    val roleLiveData = helper.viewModel.liveData.observeAsState(emptyList())
-    val manageRoleHolderState =
-        helper.viewModel.manageRoleHolderStateLiveData.observeAsState(
-            ManageRoleHolderStateLiveData.STATE_WORKING
-        )
-    val dontAskAgain = helper.wearViewModel.dontAskAgain.observeAsState(false)
-    val selectedPackage = helper.wearViewModel.selectedPackage.observeAsState(null)
-    var isLoading by remember { mutableStateOf(true) }
-
-    if (isLoading && roleLiveData.value.isNotEmpty()) {
-        helper.initializeHolderPackage(roleLiveData.value)
-        helper.initializeSelectedPackage()
-    }
-
-    val onCheckedChanged: (Boolean, UserPackage?, Boolean) -> Unit =
-        { checked, userPackage, isHolder ->
-            if (checked) {
-                helper.wearViewModel.selectedPackage.value = userPackage
-                helper.wearViewModel.isHolderChecked = isHolder
-            }
-        }
-
-    val onDontAskAgainCheckedChanged: (Boolean) -> Unit = { checked ->
-        helper.wearViewModel.dontAskAgain.value = checked
-        if (checked) {
-            helper.initializeSelectedPackage()
-        }
-    }
+fun WearRequestRoleScreen(helper: WearRequestRoleHelper) {
     WearRequestRoleContent(
-        ResourceHelper.materialUIVersionInApp,
-        isLoading,
-        helper,
-        roleLiveData.value,
-        manageRoleHolderState.value == ManageRoleHolderStateLiveData.STATE_IDLE,
-        dontAskAgain.value,
-        selectedPackage.value,
-        onCheckedChanged,
-        onDontAskAgainCheckedChanged,
-        onSetAsDefault,
-        onCanceled,
+        materialUIVersion = ResourceHelper.materialUIVersionInApp,
+        uiState = helper.uiState,
+        onCheckedChanged = helper::onCheckedChanged,
+        onDontAskAgainCheckedChanged = helper::onDontAskAgainCheckedChanged,
+        onSetAsDefault = helper::onSetAsDefault,
+        onCanceled = helper::onCanceled,
+        onRestrictionIntentClick = helper::onRestrictionIntentClick,
     )
-
-    if (isLoading && roleLiveData.value.isNotEmpty()) {
-        isLoading = false
-    }
 }
 
 @Composable
-internal fun WearRequestRoleContent(
+private fun WearRequestRoleContent(
     materialUIVersion: WearPermissionMaterialUIVersion,
-    isLoading: Boolean,
-    helper: WearRequestRoleHelper,
-    applicationItems: List<RoleApplicationItem>,
-    enabled: Boolean,
-    dontAskAgain: Boolean,
-    selectedPackage: UserPackage?,
-    onCheckedChanged: (Boolean, UserPackage?, Boolean) -> Unit,
+    uiState: WearRequestRoleHelper.RequestRoleUiState,
+    onCheckedChanged: (Boolean, UserPackage?) -> Unit,
     onDontAskAgainCheckedChanged: (Boolean) -> Unit,
-    onSetAsDefault: (Boolean, UserPackage?) -> Unit,
+    onSetAsDefault: (Boolean) -> Unit,
     onCanceled: () -> Unit,
+    onRestrictionIntentClick: (android.content.Intent) -> Unit,
 ) {
     ScrollableScreen(
         materialUIVersion = materialUIVersion,
-        imageBuilder = WearPermissionIconBuilder.builder(helper.getIcon()),
-        title = helper.getTitle(),
+        imageBuilder = remember(uiState.icon) { WearPermissionIconBuilder.builder(uiState.icon) },
+        title = uiState.title,
         showTimeText = false,
-        isLoading = isLoading,
+        isLoading = uiState.isLoading,
     ) {
-        helper.getNonePreference(applicationItems, selectedPackage)?.let { pref ->
+        uiState.nonePreference?.let { pref ->
             item {
                 WearPermissionToggleControl(
                     materialUIVersion = materialUIVersion,
                     label = pref.label,
-                    iconBuilder = pref.icon?.let { WearPermissionIconBuilder.builder(it) },
-                    enabled = enabled && pref.enabled,
+                    iconBuilder =
+                        remember(pref.icon) {
+                            pref.icon?.let { WearPermissionIconBuilder.builder(it) }
+                        },
+                    enabled = uiState.enabled && pref.enabled,
                     checked = pref.checked,
-                    onCheckedChanged = { checked ->
-                        onCheckedChanged(checked, pref.userPackage, pref.isHolder)
-                    },
+                    onCheckedChanged = { checked -> onCheckedChanged(checked, pref.userPackage) },
                     toggleControl = WearPermissionToggleControlType.Radio,
                     labelMaxLines = Integer.MAX_VALUE,
                 )
@@ -143,19 +94,22 @@ internal fun WearRequestRoleContent(
             }
         }
 
-        for (pref in helper.getPreferences(applicationItems, selectedPackage)) {
+        for (pref in uiState.preferences) {
             item {
                 WearPermissionToggleControl(
                     materialUIVersion = materialUIVersion,
                     label = pref.label,
-                    iconBuilder = pref.icon?.let { WearPermissionIconBuilder.builder(it) },
-                    enabled = enabled && pref.enabled,
+                    iconBuilder =
+                        remember(pref.icon) {
+                            pref.icon?.let { WearPermissionIconBuilder.builder(it) }
+                        },
+                    enabled = uiState.enabled && pref.enabled,
                     checked = pref.checked,
                     onCheckedChanged = { checked ->
                         if (pref.restrictionIntent != null) {
-                            helper.context.startActivity(pref.restrictionIntent)
+                            onRestrictionIntentClick(pref.restrictionIntent)
                         } else {
-                            onCheckedChanged(checked, pref.userPackage, pref.isHolder)
+                            onCheckedChanged(checked, pref.userPackage)
                         }
                     },
                     toggleControl = WearPermissionToggleControlType.Radio,
@@ -171,12 +125,12 @@ internal fun WearRequestRoleContent(
             }
         }
 
-        if (helper.showDontAskButton()) {
+        if (uiState.showDontAsk) {
             item {
                 WearPermissionToggleControl(
                     materialUIVersion = materialUIVersion,
-                    checked = dontAskAgain,
-                    enabled = enabled,
+                    checked = uiState.dontAskAgain,
+                    enabled = uiState.enabled,
                     onCheckedChanged = { checked -> run { onDontAskAgainCheckedChanged(checked) } },
                     label = stringResource(R.string.request_role_dont_ask_again),
                     toggleControl = WearPermissionToggleControlType.Checkbox,
@@ -194,8 +148,8 @@ internal fun WearRequestRoleContent(
                 materialUIVersion = materialUIVersion,
                 label = stringResource(R.string.request_role_set_as_default),
                 style = WearPermissionButtonStyle.Primary,
-                enabled = helper.shouldSetAsDefaultEnabled(enabled),
-                onClick = { onSetAsDefault(dontAskAgain, selectedPackage) },
+                enabled = uiState.isSetAsDefaultEnabled,
+                onClick = { onSetAsDefault(uiState.dontAskAgain) },
                 modifier = Modifier.testTag("android:id/button1"),
             )
         }
@@ -203,7 +157,7 @@ internal fun WearRequestRoleContent(
             WearPermissionButton(
                 materialUIVersion = materialUIVersion,
                 label = stringResource(R.string.cancel),
-                enabled = enabled,
+                enabled = uiState.enabled,
                 onClick = { onCanceled() },
                 modifier = Modifier.testTag("android:id/button2"),
             )

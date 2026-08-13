@@ -111,17 +111,6 @@ class WearRequestRoleFragment : Fragment() {
 
         savedInstanceState?.let { wearViewModel.onRestoreInstanceState(it) }
 
-        helper =
-            WearRequestRoleHelper(
-                context,
-                appInfo,
-                role,
-                roleName,
-                packageName,
-                viewModel,
-                wearViewModel,
-            )
-
         val onSetAsDefault: (Boolean, UserPackage?) -> Unit = { dontAskAgain, selectedUserPackage ->
             run {
                 if (dontAskAgain) {
@@ -150,9 +139,21 @@ class WearRequestRoleFragment : Fragment() {
             setDeniedOnceAndFinish()
         }
 
-        return ComposeView(context).apply {
-            setContent { WearRequestRoleScreen(helper, onSetAsDefault, onCanceled) }
-        }
+        helper =
+            WearRequestRoleHelper(
+                context,
+                viewLifecycleOwner,
+                appInfo,
+                role,
+                roleName,
+                packageName,
+                viewModel,
+                wearViewModel,
+                onSetAsDefault,
+                onCanceled,
+            )
+
+        return ComposeView(context).apply { setContent { WearRequestRoleScreen(helper) } }
     }
 
     private fun onManageRoleHolderStateChanged(state: Int) {
