@@ -117,6 +117,7 @@
             line="41"
             column="35"/>
     </issue>
+
     <issue
         id="NewApi"
         message="Call requires API level 37.2 (current min is 37): `android.app.SearchManager#isSearchEngineRoleAvailable`"
@@ -127,6 +128,7 @@
             line="71"
             column="34"/>
     </issue>
+
     <issue
         id="NewApi"
         message="Call requires API level 37.2 (current min is 37): `android.app.SearchManager#getUserSetupSearchEngineRoleHolder`"
@@ -137,6 +139,7 @@
             line="98"
             column="35"/>
     </issue>
+
     <issue
         id="NewApi"
         message="Call requires API level 37.2 (current min is 37): `android.content.pm.SignedPackageWithMetadata#getSignedPackage`"
@@ -146,6 +149,39 @@
             file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37r2/SearchEngineRoleBehavior.java"
             line="120"
             column="60"/>
+    </issue>
+
+    <issue
+        id="FlaggedApi"
+        message="Field `ACTION_PROVISION_MULTIUSER_MANAGED_DEVICE` is a flagged API and should be inside an `if (Flags.multiUserManagementDeviceProvisioning())` check (or annotate the surrounding method `isPackageQualifiedAsUser` with `@RequiresFlag(Flags.FLAG_MULTI_USER_MANAGEMENT_DEVICE_PROVISIONING) to transfer requirement to caller`)"
+        errorLine1="                DevicePolicyManager.ACTION_PROVISION_MULTIUSER_MANAGED_DEVICE, packageName)"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v38/DeviceControllerRoleBehavior.java"
+            line="75"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="FlaggedApi"
+        message="Field `ROLE_DEVICE_CONTROLLER` is a flagged API and should be inside an `if (Flags.deviceControllerRoleApiEnabled())` check (or annotate the surrounding method `isPackageQualifiedAsUser` with `@RequiresFlag(Flags.FLAG_DEVICE_CONTROLLER_ROLE_API_ENABLED) to transfer requirement to caller`)"
+        errorLine1="            userRoleManager.getRoleHolders(RoleManager.ROLE_DEVICE_CONTROLLER);"
+        errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v38/DeviceControllerRoleBehavior.java"
+            line="58"
+            column="56"/>
+    </issue>
+
+    <issue
+        id="FlaggedApi"
+        message="Field `config_watchFacePermissions` is a flagged API and should be inside an `if (Flags.activeWatchFaceRoleEnabled())` check (or annotate the surrounding method `getNonAndroidPermissions` with `@RequiresFlag(Flags.FLAG_ACTIVE_WATCH_FACE_ROLE_ENABLED) to transfer requirement to caller`)"
+        errorLine1="               android.R.array.config_watchFacePermissions);"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="packages/modules/Permission/PermissionController/role-controller/java/com/android/role/controller/behavior/v37/WatchFaceRoleBehavior.java"
+            line="61"
+            column="32"/>
     </issue>
 
 </issues>
