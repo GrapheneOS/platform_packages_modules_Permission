@@ -248,7 +248,7 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
                     key = categoryKey
-                    if (interactors.isEmpty()) {
+                    if (!interactors.isEmpty()) {
                         setTitle(categoryTitleResId)
                     }
                 }

@@ -273,7 +273,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
                     key = categoryKey
-                    if (interactors.isEmpty()) {
+                    if (!interactors.isEmpty()) {
                         setTitle(categoryTitleResId)
                     }
                 }
