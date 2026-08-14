@@ -48,6 +48,9 @@ class FakeAppInteractionRepository(
 
     override suspend fun getInteractorPackageNames(): List<String> = interactors
 
+    override suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int> =
+        _accessFlags.filterKeys { it.first == packageName }.mapKeys { it.key.second }
+
     override suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String> =
         targets
 

@@ -54,6 +54,8 @@ class GetAccessStateUseCase(private val appInteractionRepository: AppInteraction
             appInteractionRepository.getAccessFlags(interactorPackageName, targetPackageName)
         )
 
+    operator fun invoke(accessFlag: Int): Int = getAccessState(accessFlag)
+
     companion object {
         const val ACCESS_STATE_ALLOWED = 0
         const val ACCESS_STATE_ASK_EVERY_TIME = 1

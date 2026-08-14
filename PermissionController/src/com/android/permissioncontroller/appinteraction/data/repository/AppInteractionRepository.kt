@@ -55,6 +55,12 @@ interface AppInteractionRepository {
      */
     suspend fun getInteractorPackageNames(): List<String>
 
+    /**
+     * Returns target access flags for an interactor. See
+     * [AppInteractionManager#getInteractorAccessFlags] for more details.
+     */
+    suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int>
+
     /** Returns a list of all targets for a given interactor package. */
     suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String>
 
@@ -145,6 +151,11 @@ class AppInteractionRepositoryImpl(
         withContext(dispatcher) { appInteractionManager?.interactorPackageNames ?: emptyList() }
 
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
+    override suspend fun getInteractorAccessFlags(packageName: String): Map<String, Int> =
+        withContext(dispatcher) {
+            appInteractionManager?.getInteractorAccessFlags(packageName) ?: emptyMap()
+        }
+
     override suspend fun getTargetPackageNamesForInteractor(packageName: String): List<String> =
         withContext(dispatcher) {
             appInteractionManager?.getInteractorAccessFlags(packageName)?.keys?.toList()

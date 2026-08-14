@@ -2209,13 +2209,16 @@
     <string name="app_interaction_access_settings_summary" description="The summary of the entry for App Interaction Access Settings, which describes the page contents">Agents that can access info or take actions in apps</string>
 
     <!-- Title for App Interaction Agent List Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_agent_list_title" description="Title for App Interaction Agent List Settings page">Agents</string>
+    <string name="app_interaction_interactor_list_title" description="Title for App Interaction Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent List Settings page. [CHAR LIMIT=130] -->
-    <string name="app_interaction_agent_list_summary" description="The summary of the App Interaction Agent list Settings, which describes the page contents">Manage access for agents on this device</string>
-    <!-- Title when there are no agent apps available for app interaction agent list [CHAR LIMIT=50] -->
-    <string name="app_interaction_agent_list_empty_title" description="Title when there are no agent apps available for app interaction agent list">No agent apps available</string>
-    <!-- Summary when there are no agent apps available for app interaction agent list [CHAR LIMIT=130] -->
-    <string name="app_interaction_agent_list_empty_summary" description="Title when there are no agent apps available for app interaction agent list">Install an agent app on your device to enable this feature</string>
+    <string name="app_interaction_interactor_list_summary" description="The summary of the App Interaction Agent list Settings, which describes the page contents">Digital assistant apps can interact with apps you allow to help you complete tasks</string>
+    <!-- Summary of the agent entry in Agent List Settings page [CHAR LIMIT=50] -->
+    <string name="app_interaction_interactor_list_interactor_summary" description="Summary of the agent entry in Agent List Settings page">
+        {count, plural,
+            =1    {1 app allowed}
+            other {# apps allowed}
+        }
+    </string>
 
     <!-- Title for App Interaction Agent Access Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_interactor_access_title" description="Title for Automation Agent List Settings page">Automation</string>

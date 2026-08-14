@@ -15,9 +15,11 @@
  */
 package com.android.permissioncontroller.appinteraction.ui
 
+import android.content.Context
+import android.content.Intent
 import android.icu.text.Collator
 import android.os.Bundle
-import android.os.Process
+import android.os.UserHandle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State
@@ -26,8 +28,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceClickListener
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceScreen
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
@@ -35,6 +39,7 @@ import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetApp
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListViewModel
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorListViewModelFactory
 import com.android.permissioncontroller.common.model.Stateful
+import com.android.permissioncontroller.permission.utils.StringUtils
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
@@ -52,14 +57,16 @@ import kotlinx.coroutines.launch
  */
 class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
     where PF : PreferenceFragmentCompat, PF : InteractorListChildFragment.Parent {
+    private lateinit var user: UserHandle
     private lateinit var viewModel: InteractorListViewModel
     private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
-    private lateinit var interactorListComparator: Comparator<AppInteractionPackageInfo>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val factory = InteractorListViewModelFactory(requireActivity().application)
+        user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
+
+        val factory = InteractorListViewModelFactory(requireActivity().application, user)
         viewModel = ViewModelProvider(this, factory).get(InteractorListViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
@@ -70,7 +77,21 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
             Collator.getInstance(
                 requireActivity().application.resources.configuration.getLocales().get(0)
             )
-        interactorListComparator = compareBy(collator) { it.label }
+        fun getSortedPackageInfos(context: Context, interactorPackageNames: Map<String, Int>) =
+            interactorPackageNames
+                .mapNotNull { (packageName, allowedCount) ->
+                    getAppFunctionPackageInfoUseCase(packageName, context, user)?.let { packageInfo
+                        ->
+                        packageInfo to allowedCount
+                    }
+                }
+                .sortedWith(
+                    compareByDescending<Pair<AppInteractionPackageInfo, Int>> { (_, allowedCount) ->
+                            allowedCount
+                        }
+                        .thenBy(collator) { (packageInfo, _) -> packageInfo.label }
+                )
+                .toMap()
 
         val preferenceFragment = requirePreferenceFragment()
         preferenceFragment.lifecycleScope.launch {
@@ -81,17 +102,23 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
                             is Stateful.Failure -> Stateful.Failure(throwable = uiState.throwable)
                             is Stateful.Loading -> Stateful.Loading()
                             is Stateful.Success -> {
-                                val interactorPackageInfos =
-                                    uiState.value.interactorPackageNames
-                                        .map {
-                                            getAppFunctionPackageInfoUseCase(
-                                                it,
-                                                requireContext(),
-                                                Process.myUserHandle(),
-                                            )!!
-                                        }
-                                        .sortedWith(interactorListComparator)
-                                Stateful.Success(InteractorListRichUiState(interactorPackageInfos))
+                                val context = requireContext()
+                                val defaultInteractors =
+                                    getSortedPackageInfos(
+                                        context,
+                                        uiState.value.defaultInteractorsAllowedTargetCount,
+                                    )
+                                val nonDefaultInteractors =
+                                    getSortedPackageInfos(
+                                        context,
+                                        uiState.value.nonDefaultInteractorsAllowedTargetCount,
+                                    )
+                                Stateful.Success(
+                                    InteractorListRichUiState(
+                                        defaultInteractors,
+                                        nonDefaultInteractors,
+                                    )
+                                )
                             }
                         }
                     }
@@ -102,37 +129,79 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
     }
 
     private fun onUiStateChanged(uiState: Stateful<InteractorListRichUiState>) {
+        if (uiState is Stateful.Loading) {
+            // do nothing
+            return
+        } else if (uiState is Stateful.Failure) {
+            Log.e(LOG_TAG, "Failed to load interactor list", uiState.throwable)
+        }
+
         val preferenceFragment = requirePreferenceFragment()
         val preferenceManager = preferenceFragment.preferenceManager
         var preferenceScreen = preferenceFragment.preferenceScreen
         val context = preferenceManager.context
         val oldPreferences = mutableMapOf<String, Preference>()
+        val oldInteractorsPreferences = mutableMapOf<String, Preference>()
+        var oldDefaultInteractorsCategory: PreferenceCategory? = null
+        var oldNonDefaultInteractorsCategory: PreferenceCategory? = null
+
         if (preferenceScreen == null) {
             preferenceScreen = preferenceManager.createPreferenceScreen(context)
             preferenceFragment.preferenceScreen = preferenceScreen
         } else {
+            oldDefaultInteractorsCategory =
+                preferenceScreen.findPreference(PREFERENCE_KEY_DEFAULT_INTERACTOR_CATEGORY)
+            clearPreferenceCategory(oldDefaultInteractorsCategory, oldInteractorsPreferences)
+
+            oldNonDefaultInteractorsCategory =
+                preferenceScreen.findPreference(PREFERENCE_KEY_NON_DEFAULT_INTERACTOR_CATEGORY)
+            clearPreferenceCategory(oldNonDefaultInteractorsCategory, oldInteractorsPreferences)
+
             clearPreferences(preferenceScreen, oldPreferences)
         }
 
-        addHeaderPreference(preferenceScreen, oldPreferences)
+        val defaultInteractors = uiState.value?.defaultInteractors ?: emptyMap()
+        val nonDefaultInteractors = uiState.value?.nonDefaultInteractors ?: emptyMap()
 
-        when (uiState) {
-            is Stateful.Loading -> {} // do nothing
-            is Stateful.Failure -> {
-                Log.e(LOG_TAG, "Failed to load interactor list", uiState.throwable)
-                addEmptyStatePreference(preferenceScreen, oldPreferences)
-            }
-            is Stateful.Success -> {
-                val interactors = uiState.value.interactorPackageInfos
-                if (interactors.isEmpty()) {
-                    addEmptyStatePreference(preferenceScreen, oldPreferences)
-                } else {
-                    addInteractorPreferences(preferenceScreen, interactors, oldPreferences)
-                }
-            }
-        }
+        addHeaderPreference(preferenceScreen, oldPreferences)
+        addInteractorsPreferenceCategory(
+            oldDefaultInteractorsCategory,
+            PREFERENCE_KEY_DEFAULT_INTERACTOR_CATEGORY,
+            R.string.app_interaction_access_default_interactors_header,
+            preferenceScreen,
+            defaultInteractors,
+            false,
+            oldInteractorsPreferences,
+            context,
+        )
+        addInteractorsPreferenceCategory(
+            oldNonDefaultInteractorsCategory,
+            PREFERENCE_KEY_NON_DEFAULT_INTERACTOR_CATEGORY,
+            if (defaultInteractors.isEmpty()) {
+                R.string.app_interaction_access_interactors_header
+            } else {
+                R.string.app_interaction_access_non_default_interactors_header
+            },
+            preferenceScreen,
+            nonDefaultInteractors,
+            defaultInteractors.isEmpty(),
+            oldInteractorsPreferences,
+            context,
+        )
 
         preferenceFragment.onPreferenceScreenChanged()
+    }
+
+    private fun clearPreferenceCategory(
+        preferenceCategory: PreferenceCategory?,
+        oldPreferences: MutableMap<String, Preference>,
+    ) {
+        if (preferenceCategory == null) {
+            return
+        }
+        clearPreferences(preferenceCategory, oldPreferences)
+        preferenceCategory.parent?.removePreference(preferenceCategory)
+        preferenceCategory.order = Preference.DEFAULT_ORDER
     }
 
     private fun clearPreferences(
@@ -156,41 +225,70 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
             oldPreferences[PREFERENCE_KEY_INTRO]
                 ?: preferenceFragment.createHeaderPreference().apply {
                     key = PREFERENCE_KEY_INTRO
-                    setTitle(R.string.app_interaction_agent_list_summary)
+                    title = getString(R.string.app_interaction_interactor_list_summary)
                 }
         preferenceGroup.addPreference(preference)
     }
 
-    private fun addEmptyStatePreference(
-        preferenceGroup: PreferenceGroup,
+    private fun addInteractorsPreferenceCategory(
+        oldPreferenceCategory: PreferenceCategory?,
+        categoryKey: String,
+        categoryTitleResId: Int,
+        preferenceScreen: PreferenceScreen,
+        interactors: Map<AppInteractionPackageInfo, Int>,
+        hasZeroState: Boolean,
         oldPreferences: Map<String, Preference>,
+        context: Context,
     ) {
-        val preferenceFragment = requirePreferenceFragment()
-        val preference =
-            oldPreferences[PREFERENCE_KEY_ZERO_STATE]
-                ?: preferenceFragment.createEmptyStatePreference().apply {
-                    key = PREFERENCE_KEY_ZERO_STATE
-                    setTitle(R.string.app_interaction_agent_list_empty_title)
-                    setSummary(R.string.app_interaction_agent_list_empty_summary)
+        if (interactors.isEmpty() && !hasZeroState) {
+            return
+        }
+
+        val preferenceCategory =
+            oldPreferenceCategory
+                ?: PreferenceCategory(context).apply {
+                    key = categoryKey
+                    if (interactors.isEmpty()) {
+                        setTitle(categoryTitleResId)
+                    }
                 }
-        preferenceGroup.addPreference(preference)
+        preferenceScreen.addPreference(preferenceCategory)
+        if (interactors.isEmpty()) {
+            val preference =
+                oldPreferences[PREFERENCE_KEY_ZERO_STATE]
+                    ?: requirePreferenceFragment().createPreference().apply {
+                        key = PREFERENCE_KEY_ZERO_STATE
+                        setTitle(R.string.app_interaction_no_apps_allowed_title)
+                    }
+            preferenceCategory.addPreference(preference)
+        } else {
+            addInteractorsPreference(preferenceCategory, interactors, oldPreferences)
+        }
     }
 
-    private fun addInteractorPreferences(
+    private fun addInteractorsPreference(
         preferenceGroup: PreferenceGroup,
-        interactors: List<AppInteractionPackageInfo>,
+        interactors: Map<AppInteractionPackageInfo, Int>,
         oldPreferences: Map<String, Preference>,
     ) {
         val preferenceFragment = requirePreferenceFragment()
         for (interactor in interactors) {
             val preference =
-                oldPreferences[interactor.packageName]
+                oldPreferences[interactor.key.packageName]
                     ?: preferenceFragment.createPreference().apply {
-                        key = interactor.packageName
-                        title = interactor.label
-                        icon = interactor.icon
+                        key = interactor.key.packageName
                         onPreferenceClickListener = this@InteractorListChildFragment
+                        summary =
+                            StringUtils.getIcuPluralsString(
+                                requireContext(),
+                                R.string.app_interaction_interactor_list_interactor_summary,
+                                interactor.value,
+                            )
                     }
+            preference.apply {
+                title = interactor.key.label
+                icon = interactor.key.icon
+            }
             preferenceGroup.addPreference(preference)
         }
     }
@@ -209,7 +307,8 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
     }
 
     data class InteractorListRichUiState(
-        val interactorPackageInfos: List<AppInteractionPackageInfo> = emptyList()
+        val defaultInteractors: Map<AppInteractionPackageInfo, Int> = emptyMap(),
+        val nonDefaultInteractors: Map<AppInteractionPackageInfo, Int> = emptyMap(),
     )
 
     /** Interface that the parent fragment must implement. */
@@ -234,6 +333,11 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         private val LOG_TAG = InteractorListChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
             InteractorListChildFragment::class.java.name + ".preference.INTRO"
+        private val PREFERENCE_KEY_DEFAULT_INTERACTOR_CATEGORY =
+            InteractorListChildFragment::class.java.name + ".preference.DEFAULT_INTERACTOR_CATEGORY"
+        private val PREFERENCE_KEY_NON_DEFAULT_INTERACTOR_CATEGORY =
+            InteractorListChildFragment::class.java.name +
+                ".preference.NON_DEFAULT_INTERACTOR_CATEGORY"
         private val PREFERENCE_KEY_ZERO_STATE =
             InteractorListChildFragment::class.java.name + ".preference.ZERO_STATE"
 
@@ -242,6 +346,9 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
          *
          * @return a new instance of InteractorListChildFragment
          */
-        fun newInstance(): InteractorListChildFragment<*> = InteractorListChildFragment<Nothing>()
+        fun newInstance(user: UserHandle): InteractorListChildFragment<*> {
+            val arguments = Bundle().apply { putParcelable(Intent.EXTRA_USER, user) }
+            return InteractorListChildFragment<Nothing>().apply { setArguments(arguments) }
+        }
     }
 }

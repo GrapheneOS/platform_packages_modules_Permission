@@ -15,7 +15,9 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
+import android.content.Intent
 import android.os.Bundle
+import android.os.UserHandle
 import android.view.View
 import androidx.preference.Preference
 import com.android.permissioncontroller.appinteraction.ui.InteractorListChildFragment
@@ -30,10 +32,18 @@ import com.android.settingslib.widget.ZeroStatePreference
  */
 class InteractorListPreferenceFragment :
     SettingsBasePreferenceFragment(), InteractorListChildFragment.Parent {
+    private lateinit var user: UserHandle
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         if (savedInstanceState == null) {
-            val fragment = InteractorListChildFragment.newInstance()
+            val fragment = InteractorListChildFragment.newInstance(user)
             childFragmentManager.beginTransaction().add(fragment, null).commit()
         }
     }
@@ -74,8 +84,9 @@ class InteractorListPreferenceFragment :
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(): InteractorListPreferenceFragment {
-            return InteractorListPreferenceFragment()
+        fun newInstance(user: UserHandle): InteractorListPreferenceFragment {
+            val arguments = Bundle().apply { putParcelable(Intent.EXTRA_USER, user) }
+            return InteractorListPreferenceFragment().apply { setArguments(arguments) }
         }
     }
 }
