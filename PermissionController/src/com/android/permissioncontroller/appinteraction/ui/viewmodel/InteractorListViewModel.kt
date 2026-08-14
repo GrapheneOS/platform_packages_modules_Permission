@@ -16,12 +16,20 @@
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
+import android.app.OnAppInteractionAccessChangedListener
+import android.app.role.OnRoleHoldersChangedListener
+import android.app.role.RoleManager
+import android.os.UserHandle
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
 import kotlinx.coroutines.CoroutineDispatcher
@@ -33,12 +41,21 @@ import kotlinx.coroutines.launch
 
 class InteractorListViewModel(
     application: Application,
+    private val user: UserHandle,
     private val appInteractionRepository: AppInteractionRepository,
+    private val defaultAssistantRepository: DefaultAssistantRepository,
+    private val getAccessStateUseCase: GetAccessStateUseCase,
     scope: CoroutineScope? = null,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AndroidViewModel(application) {
     private val coroutineScope = scope ?: viewModelScope
 
+    private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
+    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
+        if (roleName == RoleManager.ROLE_ASSISTANT) {
+            refresh()
+        }
+    }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
@@ -46,34 +63,88 @@ class InteractorListViewModel(
     val uiStateFlow: StateFlow<Stateful<InteractorListUiState>> = _uiStateFlow
 
     init {
+        appInteractionRepository.addAccessChangedListener(
+            ContextCompat.getMainExecutor(application.applicationContext),
+            accessChangedListener,
+        )
+        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+            ContextCompat.getMainExecutor(application.applicationContext),
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.register()
         refresh()
     }
 
     override fun onCleared() {
+        appInteractionRepository.removeAccessChangedListener(accessChangedListener)
+        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.unregister()
     }
 
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
+                val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
-                _uiStateFlow.value = Stateful.Success(InteractorListUiState(interactorPackageNames))
+                val allowedTargetCount =
+                    interactorPackageNames.associateWith { interactorPackageName ->
+                        appInteractionRepository
+                            .getInteractorAccessFlags(interactorPackageName)
+                            .values
+                            .count { flag -> getAccessStateUseCase(flag) == ACCESS_STATE_ALLOWED }
+                    }
+                _uiStateFlow.value =
+                    Stateful.Success(createUiState(defaultAssistant, allowedTargetCount))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
         }
     }
+
+    private fun createUiState(
+        defaultAssistant: String?,
+        allowedTargetCount: Map<String, Int>,
+    ): InteractorListUiState {
+        val defaultInteractorsAllowedTargetCount = allowedTargetCount.filterKeys {
+            it == defaultAssistant
+        }
+        val nonDefaultInteractorsAllowedTargetCount = allowedTargetCount.filterKeys {
+            it != defaultAssistant
+        }
+
+        return InteractorListUiState(
+            defaultInteractorsAllowedTargetCount,
+            nonDefaultInteractorsAllowedTargetCount,
+        )
+    }
 }
 
-data class InteractorListUiState(val interactorPackageNames: List<String> = emptyList())
+data class InteractorListUiState(
+    val defaultInteractorsAllowedTargetCount: Map<String, Int> = emptyMap(),
+    val nonDefaultInteractorsAllowedTargetCount: Map<String, Int> = emptyMap(),
+)
 
 /** Factory for [InteractorListViewModel]. */
-class InteractorListViewModelFactory(private val application: Application) :
-    ViewModelProvider.Factory {
+class InteractorListViewModelFactory(
+    private val application: Application,
+    private val user: UserHandle,
+) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        return InteractorListViewModel(application, appInteractionRepository) as T
+        val defaultAssistantRepository = DefaultAssistantRepository.getInstance(application)
+        val getAccessStateUseCase = GetAccessStateUseCase(appInteractionRepository)
+        return InteractorListViewModel(
+            application,
+            user,
+            appInteractionRepository,
+            defaultAssistantRepository,
+            getAccessStateUseCase,
+        )
+            as T
     }
 }

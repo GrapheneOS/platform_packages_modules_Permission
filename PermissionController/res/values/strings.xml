@@ -2209,13 +2209,16 @@
     <string name="app_interaction_access_settings_summary" description="The summary of the entry for App Interaction Access Settings, which describes the page contents">Agents that can access info or take actions in apps</string>
 
     <!-- Title for App Interaction Agent List Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_agent_list_title" description="Title for App Interaction Agent List Settings page">Agents</string>
+    <string name="app_interaction_interactor_list_title" description="Title for App Interaction Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent List Settings page. [CHAR LIMIT=130] -->
-    <string name="app_interaction_agent_list_summary" description="The summary of the App Interaction Agent list Settings, which describes the page contents">Manage access for agents on this device</string>
-    <!-- Title when there are no agent apps available for app interaction agent list [CHAR LIMIT=50] -->
-    <string name="app_interaction_agent_list_empty_title" description="Title when there are no agent apps available for app interaction agent list">No agent apps available</string>
-    <!-- Summary when there are no agent apps available for app interaction agent list [CHAR LIMIT=130] -->
-    <string name="app_interaction_agent_list_empty_summary" description="Title when there are no agent apps available for app interaction agent list">Install an agent app on your device to enable this feature</string>
+    <string name="app_interaction_interactor_list_summary" description="The summary of the App Interaction Agent list Settings, which describes the page contents">Digital assistant apps can interact with apps you allow to help you complete tasks</string>
+    <!-- Summary of the agent entry in Agent List Settings page [CHAR LIMIT=50] -->
+    <string name="app_interaction_interactor_list_interactor_summary" description="Summary of the agent entry in Agent List Settings page">
+        {count, plural,
+            =1    {1 app allowed}
+            other {# apps allowed}
+        }
+    </string>
 
     <!-- Title for App Interaction Agent Access Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_interactor_access_title" description="Title for Automation Agent List Settings page">Automation</string>
@@ -2229,9 +2232,11 @@
     <string name="app_interaction_agent_access_app_targets_category_title" description="Category title for target apps list section of Agent Access Settings page">Apps</string>
 
     <!-- Title for App Interaction Target Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_target_access_title">Agent access</string>
+    <string name="app_interaction_target_access_title">Automation</string>
     <!-- Summary for App Interaction Target Access Settings page. [CHAR LIMIT=130] -->
-    <string name="app_interaction_target_access_summary" description="The summary of the App Interaction Target Access Settings, which describes the page contents">Agents that can access info and take actions for you in this app</string>
+    <string name="app_interaction_target_access_summary" description="The summary of the App Interaction Target Access Settings, which describes the page contents">Assistant apps can interact with <xliff:g id="app_name" example="Example Target App">%1$s</xliff:g>\u2019s screen content to help you complete tasks</string>
+    <!-- Footer for App Interaction Target Access Settings page. [CHAR LIMIT=130] -->
+    <string name="app_interaction_target_access_footer_title">Some types of automation may be restricted to your default digital assistant.</string>
 
     <!-- Header for allowed app interaction agent access of target [CHAR LIMIT=40] -->
     <string name="app_interaction_access_allowed_header">Allowed</string>
@@ -2239,12 +2244,14 @@
     <string name="app_interaction_access_ask_every_time_header">Ask every time</string>
     <!-- Header for not allowed app interaction agent access of target [CHAR LIMIT=40] -->
     <string name="app_interaction_access_not_allowed_header">Not allowed</string>
-    <!-- Label when there are no allowed agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_interaction_agent_access_none_allowed_title">No agent accesses allowed</string>
-    <!-- Label when there are no denied agent-app access associations [CHAR LIMIT=70] -->
-    <string name="app_interaction_agent_access_none_denied_title">No agent accesses denied</string>
-    <!-- Label when no target-app access association is marked as allowed [CHAR LIMIT=70] -->
-    <string name="app_interaction_target_access_none_allowed_title">No apps allowed</string>
+    <!-- Header for default digital assistants of a target app [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_default_interactors_header">Default digital assistant</string>
+    <!-- Header for other digital assistants of a target app [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_non_default_interactors_header">Other digital assistants</string>
+    <!-- Header for digital assistants of a target app [CHAR LIMIT=40] -->
+    <string name="app_interaction_access_interactors_header">Digital assistants</string>
+    <!-- Label when no app interaction access is marked as allowed [CHAR LIMIT=70] -->
+    <string name="app_interaction_no_apps_allowed_title">No apps allowed</string>
 
     <!-- Default Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_manage_access_default_title">Access to app</string>

@@ -78,16 +78,14 @@ class InteractorAccessViewModel(
                     )
                 val accessStates = getAccessStateUseCase(interactorPackageName, targetPackageNames)
                 _uiStateFlow.value =
-                    Stateful.Success(
-                        createInteractorAccessUiState(interactorPackageName, accessStates)
-                    )
+                    Stateful.Success(createUiState(interactorPackageName, accessStates))
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
         }
     }
 
-    private fun createInteractorAccessUiState(
+    private fun createUiState(
         interactorPackageName: String,
         accessStates: Map<String, Int> = emptyMap(),
     ): InteractorAccessUiState {

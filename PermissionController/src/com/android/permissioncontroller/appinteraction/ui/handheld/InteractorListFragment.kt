@@ -15,13 +15,24 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
+import android.content.Intent
+import android.os.Bundle
+import android.os.UserHandle
 import androidx.preference.PreferenceFragmentCompat
 import com.android.permissioncontroller.common.ui.handheld.SettingsFragment
 
 /** Fragment for the app interaction interactor list. */
 class InteractorListFragment : SettingsFragment(), InteractorListPreferenceFragment.Parent {
+    private lateinit var user: UserHandle
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
+    }
+
     override fun onCreatePreferenceFragment(): PreferenceFragmentCompat {
-        return InteractorListPreferenceFragment.newInstance()
+        return InteractorListPreferenceFragment.newInstance(user)
     }
 
     companion object {
@@ -31,8 +42,9 @@ class InteractorListFragment : SettingsFragment(), InteractorListPreferenceFragm
          * @return a new instance of this fragment
          */
         @JvmStatic
-        fun newInstance(): InteractorListFragment {
-            return InteractorListFragment()
+        fun newInstance(user: UserHandle): InteractorListFragment {
+            val arguments = Bundle().apply { putParcelable(Intent.EXTRA_USER, user) }
+            return InteractorListFragment().apply { setArguments(arguments) }
         }
     }
 }

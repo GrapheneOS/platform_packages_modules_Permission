@@ -17,6 +17,7 @@ package com.android.permissioncontroller.appinteraction.ui
 
 import android.R
 import android.os.Bundle
+import android.os.Process
 import android.util.Log
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.ui.handheld.InteractorListFragment
@@ -37,8 +38,10 @@ class InteractorListActivity : SettingsActivity() {
             return
         }
 
+        val user = Process.myUserHandle()
+
         if (savedInstanceState == null) {
-            val fragment = InteractorListFragment.newInstance()
+            val fragment = InteractorListFragment.newInstance(user)
             supportFragmentManager.beginTransaction().add(R.id.content, fragment).commit()
         }
     }
