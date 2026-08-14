@@ -128,12 +128,14 @@ class GetAccessStateUseCaseTest {
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_GRANTED,
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME2) to ACCESS_FLAG_USER_REVOKED,
             )
-        val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
+        val repository =
+            FakeAppInteractionRepository(
+                interactors = listOf(INTERACTOR_PACKAGE_NAME),
+                accessFlags = accessFlags,
+            )
         val useCase = GetAccessStateUseCase(repository)
 
-        assertThat(
-                useCase(INTERACTOR_PACKAGE_NAME, listOf(TARGET_PACKAGE_NAME, TARGET_PACKAGE_NAME2))
-            )
+        assertThat(useCase.forInteractor(INTERACTOR_PACKAGE_NAME))
             .containsExactlyEntriesIn(
                 mapOf(
                     TARGET_PACKAGE_NAME to ACCESS_STATE_ALLOWED,
@@ -149,15 +151,14 @@ class GetAccessStateUseCaseTest {
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_REVOKED,
                 (INTERACTOR_PACKAGE_NAME2 to TARGET_PACKAGE_NAME) to ACCESS_FLAG_USER_GRANTED,
             )
-        val repository = FakeAppInteractionRepository(accessFlags = accessFlags)
+        val repository =
+            FakeAppInteractionRepository(
+                targets = listOf(TARGET_PACKAGE_NAME),
+                accessFlags = accessFlags,
+            )
         val useCase = GetAccessStateUseCase(repository)
 
-        assertThat(
-                useCase(
-                    listOf(INTERACTOR_PACKAGE_NAME, INTERACTOR_PACKAGE_NAME2),
-                    TARGET_PACKAGE_NAME,
-                )
-            )
+        assertThat(useCase.forTarget(TARGET_PACKAGE_NAME))
             .containsExactlyEntriesIn(
                 mapOf(
                     INTERACTOR_PACKAGE_NAME to ACCESS_STATE_NOT_ALLOWED,

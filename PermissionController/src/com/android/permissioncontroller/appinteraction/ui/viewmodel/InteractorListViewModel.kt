@@ -92,10 +92,9 @@ class InteractorListViewModel(
                 val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
                 val allowedTargetCount =
                     interactorPackageNames.associateWith { interactorPackageName ->
-                        appInteractionRepository
-                            .getInteractorAccessFlags(interactorPackageName)
-                            .values
-                            .count { flag -> getAccessStateUseCase(flag) == ACCESS_STATE_ALLOWED }
+                        getAccessStateUseCase.forInteractor(interactorPackageName).values.count {
+                            it == ACCESS_STATE_ALLOWED
+                        }
                     }
                 _uiStateFlow.value =
                     Stateful.Success(createUiState(defaultAssistant, allowedTargetCount))

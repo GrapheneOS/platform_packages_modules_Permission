@@ -72,11 +72,7 @@ class InteractorAccessViewModel(
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val targetPackageNames =
-                    appInteractionRepository.getTargetPackageNamesForInteractor(
-                        interactorPackageName
-                    )
-                val accessStates = getAccessStateUseCase(interactorPackageName, targetPackageNames)
+                val accessStates = getAccessStateUseCase.forInteractor(interactorPackageName)
                 _uiStateFlow.value =
                     Stateful.Success(createUiState(interactorPackageName, accessStates))
             } catch (e: Exception) {
