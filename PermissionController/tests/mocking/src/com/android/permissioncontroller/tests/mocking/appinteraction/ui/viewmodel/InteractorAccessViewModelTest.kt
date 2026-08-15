@@ -171,7 +171,13 @@ class InteractorAccessViewModelTest {
     }
 
     private fun TestScope.getUiState(accessFlags: Int): Stateful<InteractorAccessUiState> {
-        val accessFlags = mapOf((INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to accessFlags)
+        val accessFlags =
+            mapOf(
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to accessFlags,
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME2) to 0,
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME3) to 0,
+                (INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to 0,
+            )
         appInteractionRepository =
             FakeAppInteractionRepository(
                 interactors = interactorPackageNames,
@@ -186,8 +192,11 @@ class InteractorAccessViewModelTest {
     fun testInteractorAccess_successfullyCategorizeDeviceSettings() = runTest {
         val accessFlags =
             mapOf(
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to 0,
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME2) to 0,
+                (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME3) to 0,
                 (INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
-                    ACCESS_FLAG_USER_GRANTED
+                    ACCESS_FLAG_USER_GRANTED,
             )
         appInteractionRepository =
             FakeAppInteractionRepository(
@@ -216,6 +225,7 @@ class InteractorAccessViewModelTest {
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to ACCESS_FLAG_OTHER_GRANTED,
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME2) to ACCESS_FLAG_ONE_TIME,
                 (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME3) to ACCESS_FLAG_USER_REVOKED,
+                (INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to 0,
             )
         appInteractionRepository =
             FakeAppInteractionRepository(

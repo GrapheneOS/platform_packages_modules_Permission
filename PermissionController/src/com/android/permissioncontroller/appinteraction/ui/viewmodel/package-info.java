@@ -14,5 +14,5 @@
  * limitations under the License.
  */
 
-@androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.CINNAMON_BUN)
+@androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
 package com.android.permissioncontroller.appinteraction.ui.viewmodel;

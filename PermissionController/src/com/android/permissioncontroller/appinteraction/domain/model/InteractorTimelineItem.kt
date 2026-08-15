@@ -16,7 +16,9 @@
 
 package com.android.permissioncontroller.appinteraction.domain.model
 
+import android.os.Build
 import android.os.UserHandle
+import androidx.annotation.RequiresApi
 
 /**
  * Data class for the interactor access entries on the interactor timeline dashboard
@@ -29,6 +31,7 @@ import android.os.UserHandle
  * @param interactionUri A URI linking to the original interaction context
  * @param isDeviceAssistanceAccess Whether the target app is a device assistance
  */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 data class InteractorTimelineItem(
     val interactorUid: Int,
     val interactorPackageName: String,

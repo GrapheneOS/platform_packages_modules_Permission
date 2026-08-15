@@ -89,9 +89,7 @@ class TargetAccessViewModel(
         coroutineScope.launch(dispatcher) {
             try {
                 val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
-                val interactorPackageNames =
-                    appInteractionRepository.getInteractorPackageNamesForTarget(targetPackageName)
-                val accessStates = getAccessStateUseCase(interactorPackageNames, targetPackageName)
+                val accessStates = getAccessStateUseCase.forTarget(targetPackageName)
                 _uiStateFlow.value =
                     Stateful.Success(
                         createUiState(targetPackageName, defaultAssistant, accessStates)

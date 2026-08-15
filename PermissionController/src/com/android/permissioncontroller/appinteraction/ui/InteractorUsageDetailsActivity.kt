@@ -17,9 +17,11 @@
 package com.android.permissioncontroller.appinteraction.ui
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
 import android.util.Log
+import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.DeviceUtils
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.ui.handheld.InteractorUsageDetailsWrapperFragment
@@ -30,6 +32,7 @@ import com.android.permissioncontroller.permission.ui.auto.dashboard.AutoInterac
 import kotlin.random.Random
 
 /** Activity for reviewing the timeline history of the interactor */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class InteractorUsageDetailsActivity : SettingsActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

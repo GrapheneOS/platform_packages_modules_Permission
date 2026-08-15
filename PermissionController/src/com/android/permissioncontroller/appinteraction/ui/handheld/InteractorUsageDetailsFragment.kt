@@ -16,6 +16,7 @@
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
 import android.text.format.DateFormat
@@ -24,6 +25,7 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
+import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
@@ -61,6 +63,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class InteractorUsageDetailsFragment : SettingsWithLargeHeader() {
     private lateinit var interactorPackageName: String
     private lateinit var user: UserHandle

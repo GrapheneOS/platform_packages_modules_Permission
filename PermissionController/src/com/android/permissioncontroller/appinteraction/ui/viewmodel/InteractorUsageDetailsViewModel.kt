@@ -17,7 +17,9 @@
 package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
+import android.os.Build
 import android.os.UserHandle
+import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -45,6 +47,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
 /** The ViewModel for the interactors timeline page. */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class InteractorUsageDetailsViewModel(
     app: Application,
     private val interactorPackageName: String,
@@ -138,6 +141,7 @@ class InteractorUsageDetailsViewModel(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 sealed class InteractorUsageDetailsUiState {
     data object Loading : InteractorUsageDetailsUiState()
 
@@ -153,6 +157,7 @@ sealed class InteractorUsageDetailsUiState {
 }
 
 /** Factory for [InteractorUsageDetailsViewModel]. */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class InteractorUsageDetailsViewModelFactory(
     val app: Application,
     private val interactorPackageName: String,

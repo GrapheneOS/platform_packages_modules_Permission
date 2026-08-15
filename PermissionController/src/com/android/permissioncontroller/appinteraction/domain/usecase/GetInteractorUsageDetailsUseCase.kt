@@ -17,7 +17,9 @@
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
 import android.content.Context
+import android.os.Build
 import android.os.UserHandle
+import androidx.annotation.RequiresApi
 import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
@@ -37,6 +39,7 @@ import kotlin.math.max
  *
  * @param appInteractionRepository The repository to use to get the interactor usages
  */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 class GetInteractorUsageDetailsUseCase(
     private val appInteractionRepository: AppInteractionRepository,
     private val packageRepository: PackageRepository,

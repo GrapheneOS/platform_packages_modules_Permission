@@ -16,6 +16,9 @@
 
 package com.android.permissioncontroller.appinteraction.domain.model
 
+import android.os.Build
+import androidx.annotation.RequiresApi
+
 /**
  * Model for App Interaction access history
  *
@@ -26,6 +29,7 @@ package com.android.permissioncontroller.appinteraction.domain.model
  * @param interactionUri A URI linking to the original interaction context
  * @param accessTime The timestamp (in milliseconds) when the app interaction was accessed
  */
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
 data class AccessHistory(
     val interactorPackageName: String,
     val targetPackageName: String,
