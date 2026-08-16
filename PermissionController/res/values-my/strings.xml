@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ကိုယ်ရေးဒေတာ ဒက်ရှ်ဘုတ်"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"အက်ပ်ခွင့်ပြုချက်များ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI လက်ထောက် လုပ်ဆောင်ချက်"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"ဒေတာမှတ်တမ်းတင်ခြင်း"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Compute Core ဒေတာအထွက်"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI လက်ထောက် ထည့်သွင်းမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ပြီးခဲ့သော ၂၄ နာရီအတွင်း သုံးမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ပြီးခဲ့သော ၇ ရက်အတွင်း သုံးမထားပါ"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"ခွင့်ပြုမထားသည်များ"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> ရှိ <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"ဖိုင်အားလုံးသုံးနိုင်သည့် နောက်ထပ်အက်ပ်များ ကြည့်ရန်"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"အဆက်အသွယ်များ စီမံနိုင်သည့် နောက်ထပ်အက်ပ်များ ကြည့်ရန်"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်ရန် ခွင့်ပြုပါ&lt;/b&gt;&lt;br&gt;&lt;br&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်နိုင်ရန် ၎င်းကို သင့်အိမ်သုံးကွန်ရက် သုံးခွင့်ပြုပြီး ဤကွန်ရက်ရှိ စက်များနှင့်သာ ချိတ်ဆက်ခွင့်ပြုနိုင်သည်။&lt;br&gt;&lt;br&gt;အနီးတစ်ဝိုက်ရှိ စက်အားလုံးကို ရှာဖွေပြီး ချိတ်ဆက်ရန် အက်ပ်အား ခွင့်မပြုပါက ၎င်းသည် ဘလူးတုသ်နှင့် အခြားနည်းပညာများသုံး၍ စက်များနှင့် ချိတ်ဆက်၍မရပါ။"</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်ရန် ခွင့်ပြုထားသည်&lt;/b&gt;&lt;br&gt;&lt;br&gt;အက်ပ် ဆက်လက်လုပ်ဆောင်နိုင်ရန် ၎င်းကို သင့်ဒေသတွင်းကွန်ရက် သုံးခွင့်ပြုပြီး ဤကွန်ရက်ရှိ စက်များနှင့်သာ ချိတ်ဆက်ခွင့်ပြုနိုင်သည်။&lt;br&gt;&lt;br&gt;အနီးတစ်ဝိုက်ရှိ စက်အားလုံးကို ရှာဖွေပြီး ချိတ်ဆက်ရန် အက်ပ်အား ခွင့်မပြုပါက ၎င်းသည် ဘလူးတုသ်နှင့် အခြားနည်းပညာများသုံး၍ စက်များနှင့် ချိတ်ဆက်၍မရပါ။"</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 ရက်}other{# ရက်}}"</string>
@@ -450,6 +448,8 @@
     <string name="request_role_current_default" msgid="738722892438247184">"လက်ရှိ မူရင်း"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ထပ်မမေးပါနှင့်"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"မူရင်း သတ်မှတ်ရန်"</string>
+    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
+    <skip />
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ဖုန်းခေါ်ဆိုမှု&lt;/b&gt;တွင် မိုက်ခရိုဖုန်းကို အသုံးပြုသည်"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;ဗီဒီယိုခေါ်ဆိုမှုl&lt;/b&gt;တွင် ကင်မရာနှင့် မိုက်ခရိုဖုန်းကို အသုံးပြုသည်"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;ဗီဒီယိုခေါ်ဆိုမှု&lt;/b&gt;တွင် ကင်မရာကို အသုံးပြုသည်"</string>
@@ -746,33 +746,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ထပ်စမ်းကြည့်မလား။"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"အေးဂျင့်များ"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"အက်ပ်များတွင် အချက်အလက်သုံးနိုင် (သို့) လုပ်ဆောင်နိုင်သော အေးဂျင့်များ"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"အေးဂျင့်များ"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"ဤစက်တွင် အေးဂျင့်များအတွက် သုံးခွင့်စီမံနိုင်သည်"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"အေးဂျင့်အက်ပ်များကို မရနိုင်ပါ"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"ဤအင်္ဂါရပ်ကိုဖွင့်ရန် သင့်စက်တွင် အေးဂျင့်အက်ပ် ထည့်သွင်းပါ"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"အက်ပ်သုံးခွင့်"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"အချက်အလက်ရယူရန်နှင့် သင့်အတွက် လုပ်ဆောင်ပေးရန် ဤအေးဂျင့်က သုံးနိုင်သော အက်ပ်နှင့် ဆက်တင်များ"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"အလိုအလျောက်စနစ်"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် <xliff:g id="APP_NAME">%1$s</xliff:g> သည် သင်ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်အကြောင်းအရာနှင့် ချိတ်ဆက်နိုင်၊ ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> သုံးခွင့်အတွက် အက်ပ်များကို မရနိုင်ပါ"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"စနစ်"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"အက်ပ်များ"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"အေးဂျင့်သုံးခွင့်"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"ဤအက်ပ်တွင် အချက်အလက်သုံးနိုင်ပြီး သင့်အတွက် လုပ်ဆောင်ပေးနိုင်သော အေးဂျင့်များ"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ခွင့်ပြုထားသည်"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"ခွင့်ပြုမထားပါ"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"အေးဂျင့်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"အေးဂျင့်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"အက်ပ်သုံးခွင့်များ ခွင့်ပြုမထားပါ"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"အက်ပ်သုံးခွင့်များ ငြင်းပယ်မထားပါ"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"အကြိမ်တိုင်း မေးရန်"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"ခွင့်ပြုမထားပါ"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"အက်ပ်သုံးခွင့်"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> သုံးခွင့်"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ၏ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> သုံးခွင့်"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"ခွင့်ပြုရန်"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"ခွင့်မပြုပါ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"စက်ဆက်တင်များ"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> အတွက် အေးဂျင့်ဖြစ်ခွင့်ပြုမလား"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"ဤအေးဂျင့်က အချက်အလက်ရယူရန်၊ သင့်အတွက်လုပ်ဆောင်ပေးရန် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ကို သုံးနိုင်မည်"</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"ခွင့်ပြုရန်"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"ခွင့်မပြုပါ"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"အလိုအလျောက်စနစ်"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{ဒစ်ဂျစ်တယ်အထောက်အကူ ၀ ခုကို ခွင့်ပြုထားသည်}=1{ဒစ်ဂျစ်တယ်အထောက်အကူ ၁ ခုကို ခွင့်ပြုထားသည်}other{ဒစ်ဂျစ်တယ်အထောက်အကူ # ခုကို ခွင့်ပြုထားသည်}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; အား အလိုအလျောက်လုပ်ခွင့်ပြုမလား"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> သည် လုပ်ဆောင်စရာ ပြီးမြောက်ရန် <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ဒေတာ သုံးနိုင်မည်ဖြစ်ပြီး နောက်ခံတွင် <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ရှိနေချိန်၌ပင် စခရင်ပါ အကြောင်းအရာများကို မြင်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်မည်"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"ဤတစ်ကြိမ်သာ"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ခွင့်မပြုပါ"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ကို စခရင်နှင့် အက်ပ်ဒေတာ သုံးခွင့်ပြုမလား"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ဤအထောက်အကူသည် သင့်စခရင်တွင် ဖွင့်ထားသော အက်ပ်မှ အချက်အလက်နှင့် အကြောင်းအရာကို ဝင်ရောက်ကြည့်ရှုနိုင်မည်"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ခွင့်ပြုရန်"</string>

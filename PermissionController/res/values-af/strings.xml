@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privaatheidkontroleskerm"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptoestemmings"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"KI-assistentaktiwiteit"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Datalogaantekening"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Data wat Private Compute Core verlaat"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Geen KI-assistente geïnstalleer nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Geen toegang die afgelope 24 uur nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Geen toegang die laaste 7 dae nie"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Nie toegelaat nie"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> op <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Sien meer apps wat toegang tot alle lêers het"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Sien meer apps wat kontakte kan bestuur"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Laat toe om app aan die gang hou&lt;/b&gt;&lt;br&gt;&lt;br&gt;’n App kan toegelaat word om toegang tot jou plaaslike netwerk te kry en net met toestelle op hierdie netwerk te koppel om aan die gang te bly.&lt;br&gt;&lt;br&gt;Die app kan nie met Bluetooth en ander tegnologieë aan toestelle koppel nie, tensy jy dit toelaat om alle toestelle in die omtrek te vind en daaraan te koppel."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Kan app aan die gang hou&lt;/b&gt;&lt;br&gt;&lt;br&gt;’n App kan toegelaat word om toegang tot jou plaaslike netwerk te kry en net met toestelle op hierdie netwerk te koppel om aan die gang te bly.&lt;br&gt;&lt;br&gt;Die app kan nie met Bluetooth en ander tegnologieë aan toestelle koppel nie, tensy jy dit toelaat om alle toestelle in die omtrek te vind en daaraan te koppel."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 dag}other{# dae}}"</string>
@@ -450,6 +448,8 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Huidige verstek"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Moenie weer vra nie"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Stel as verstek"</string>
+    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
+    <skip />
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofoon word gebruik in &lt;b&gt;foonoproep&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kamera en mikrofoon word gebruik in &lt;b&gt;video-oproep&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kamera word gebruik in &lt;b&gt;video-oproep&lt;/b&gt;"</string>
@@ -746,33 +746,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Herprobeer?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agente"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agente wat in apps toegang tot inligting kan kry of handelinge kan uitvoer"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agente"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Bestuur toegang vir agente op hierdie toestel"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Geen agentapps beskikbaar nie"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Installeer ’n agentapp op jou toestel om hierdie kenmerk te aktiveer"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Apptoegang"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Apps en instellings waartoe hierdie agent toegang kan kry om inligting te kry en handelinge vir jou uit te voer"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Outomatisering"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"Om jou te help om take te voltooi, kan <xliff:g id="APP_NAME">%1$s</xliff:g> aan die skerminhoud van apps wat jy toegelaat het, koppel, dit sien en daarmee interaksie hê"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Geen apps is beskikbaar vir <xliff:g id="APP_NAME">%1$s</xliff:g>-toegang nie"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Stelsel"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Agenttoegang"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agente wat in hierdie app toegang tot inligting kan kry en handelinge vir jou kan uitvoer"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Toegelaat"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Nie toegelaat nie"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Geen agenttoegang toegelaat nie"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Geen agenttoegang geweier nie"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Geen apptoegang toegelaat nie"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Geen apptoegang geweier nie"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vra elke keer"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Nie toegelaat nie"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Toegang tot app"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Toegang tot <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-toegang tot <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Laat toe"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Moenie toelaat nie"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Toestelinstellings"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Laat <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> toe om ’n agent vir <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> te wees?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Hierdie agent sal toegang tot <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> kan kry om inligting te kry en handelinge vir jou uit te voer"</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Laat toe"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Moenie toelaat nie"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Outomatisering"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 digitale assistente word toegelaat}=1{1 digitale assistent word toegelaat}other{# digitale assistente word toegelaat}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Laat &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toe om &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;? te outomatiseer"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> sal <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-data kan gebruik, die skerminhoud daarvan kan sien en daarmee interaksie kan hê om jou te help om take te voltooi, selfs wanneer <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> op die agtergrond is"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Net hierdie keer"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Moenie toelaat nie"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Gee &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toestemming om skerm- en appdata te gebruik?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Hierdie assistent sal toegang kan kry tot inligting en inhoud uit die app wat op jou skerm oop is"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Laat toe"</string>
