@@ -23,7 +23,6 @@ import android.content.Intent
 import android.content.Intent.ACTION_BOOT_COMPLETED
 import android.content.pm.PackageManager
 import android.os.Build
-import android.permission.flags.Flags
 import android.provider.DeviceConfig
 import android.safetycenter.SafetyCenterManager
 import android.safetycenter.SafetyCenterManager.ACTION_REFRESH_SAFETY_SOURCES
@@ -40,8 +39,6 @@ import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.privacysources.WorkPolicyInfo.Companion.WORK_POLICY_INFO_SOURCE_ID
 import com.android.permissioncontroller.privacysources.v34.AppDataSharingUpdatesPrivacySource
 import com.android.permissioncontroller.privacysources.v34.AppDataSharingUpdatesPrivacySource.Companion.APP_DATA_SHARING_UPDATES_SOURCE_ID
-import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource
-import com.android.permissioncontroller.privacysources.v37.AppInteractionAccessPrivacySource.Companion.APP_INTERACTION_ACCESS_SOURCE_ID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.Default
@@ -60,10 +57,6 @@ private fun createMapOfSourceIdsToSources(context: Context): Map<String, Privacy
 
     if (SdkLevel.isAtLeastU()) {
         sourceMap[APP_DATA_SHARING_UPDATES_SOURCE_ID] = AppDataSharingUpdatesPrivacySource()
-    }
-
-    if (SdkLevel.isAtLeastB() && Flags.appInteractionAccessControlEnabled()) {
-        sourceMap[APP_INTERACTION_ACCESS_SOURCE_ID] = AppInteractionAccessPrivacySource()
     }
 
     return sourceMap

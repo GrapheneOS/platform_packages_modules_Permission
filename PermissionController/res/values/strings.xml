@@ -2199,15 +2199,6 @@
 
     <!-- START APP Interaction SETTINGS-->
 
-    <!-- Title for App Interaction Access Settings page entry point from Safety Center. Clicking on the
-     entry will navigate to App Interaction Access Settings page, which displays apps which implement
-     App Interaction agents. [CHAR LIMIT=70] -->
-    <string name="app_interaction_access_settings_title" description="The title of the entry for App Interaction Access Settings">Agents</string>
-    <!-- Summary for App Interaction Access Settings page entry point in Safety Center. Clicking on the
-     entry will navigate to App Interaction Access Settings page, which displays apps which implement
-     App Interaction agents. [CHAR LIMIT=130] -->
-    <string name="app_interaction_access_settings_summary" description="The summary of the entry for App Interaction Access Settings, which describes the page contents">Agents that can access info or take actions in apps</string>
-
     <!-- Title for App Interaction Agent List Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_interactor_list_title" description="Title for App Interaction Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent List Settings page. [CHAR LIMIT=130] -->

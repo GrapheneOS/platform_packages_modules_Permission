@@ -117,15 +117,6 @@
                 refreshOnPageOpenAllowed="false"
                 title="@com.android.safetycenter.resources:string/health_connect_title"
                 searchTerms="@com.android.safetycenter.resources:string/health_connect_search_terms"/>
-            <!-- Optional -->
-            <dynamic-safety-source
-                id="AndroidAppFunctionAccess"
-                packageName="com.android.permissioncontroller"
-                profile="primary_profile_only"
-                initialDisplayState="hidden"
-                refreshOnPageOpenAllowed="false"
-                title="@com.android.safetycenter.resources:string/app_interaction_access_settings_title"
-                maxSeverityLevel="0"/>
             <dynamic-safety-source
                 id="AndroidPrivacyAppDataSharingUpdates"
                 packageName="com.android.permissioncontroller"
