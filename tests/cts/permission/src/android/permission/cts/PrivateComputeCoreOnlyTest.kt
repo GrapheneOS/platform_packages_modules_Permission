@@ -29,6 +29,7 @@ import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.After
@@ -79,6 +80,42 @@ class PrivateComputeCoreOnlyTest {
             "AppOp should be MODE_IGNORED when privateComputeCoreOnly is used outside PCC",
             AppOpsManager.MODE_IGNORED,
             opMode,
+        )
+    }
+
+    @Test
+    fun testPccOnly_permissionFlagsSurviveUpdatePermissionFlags() {
+        PermissionUtils.install(APK_WITH_PCC_FLAG)
+        PermissionUtils.grantPermission(APP_PKG, Manifest.permission.BLUETOOTH_SCAN)
+
+        val uid = packageManager.getPackageUid(APP_PKG, 0)
+
+        assertEquals(
+            "Initial permission should be DENIED outside PCC",
+            PackageManager.PERMISSION_DENIED,
+            packageManager.checkPermission(Manifest.permission.BLUETOOTH_SCAN, APP_PKG),
+        )
+
+        runWithShellPermissionIdentity {
+            packageManager.updatePermissionFlags(
+                Manifest.permission.BLUETOOTH_SCAN,
+                APP_PKG,
+                PackageManager.FLAG_PERMISSION_USER_SET,
+                PackageManager.FLAG_PERMISSION_USER_SET,
+                Process.myUserHandle(),
+            )
+        }
+
+        assertEquals(
+            "Permission should remain DENIED after updatePermissionFlags (PRIVATE_COMPUTE_CORE_ONLY flag preserved)",
+            PackageManager.PERMISSION_DENIED,
+            packageManager.checkPermission(Manifest.permission.BLUETOOTH_SCAN, APP_PKG),
+        )
+
+        assertEquals(
+            "AppOp should remain MODE_IGNORED after updatePermissionFlags",
+            AppOpsManager.MODE_IGNORED,
+            appOpsManager.checkOpRawNoThrow(OPSTR_BLUETOOTH_SCAN, uid, APP_PKG, null),
         )
     }
 
