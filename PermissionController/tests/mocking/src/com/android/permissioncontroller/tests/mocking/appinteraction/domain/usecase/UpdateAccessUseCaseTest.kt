@@ -15,6 +15,7 @@
  */
 package com.android.permissioncontroller.tests.mocking.appinteraction.domain.usecase
 
+import android.app.AppInteractionManager.ACCESS_FLAG_ONE_TIME
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_REVOKED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
@@ -24,6 +25,9 @@ import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.google.common.truth.Truth.assertThat
@@ -50,7 +54,7 @@ class UpdateAccessUseCaseTest {
             ACCESS_FLAG_OTHER_REVOKED,
         )
 
-        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, true)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, ACCESS_STATE_ALLOWED)
         assertThat(
                 repository.getAccessFlags(
                     TEST_INTERACTOR_PACKAGE_NAME,
@@ -59,7 +63,7 @@ class UpdateAccessUseCaseTest {
             )
             .isEqualTo(ACCESS_FLAG_USER_GRANTED)
 
-        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, false)
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, ACCESS_STATE_NOT_ALLOWED)
         assertThat(
                 repository.getAccessFlags(
                     TEST_INTERACTOR_PACKAGE_NAME,
@@ -67,6 +71,15 @@ class UpdateAccessUseCaseTest {
                 ) and FLAG_MASK
             )
             .isEqualTo(ACCESS_FLAG_USER_REVOKED)
+
+        useCase(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME, ACCESS_STATE_ASK_EVERY_TIME)
+        assertThat(
+                repository.getAccessFlags(
+                    TEST_INTERACTOR_PACKAGE_NAME,
+                    TEST_TARGET_PACKAGE_NAME,
+                ) and FLAG_MASK
+            )
+            .isEqualTo(ACCESS_FLAG_USER_REVOKED or ACCESS_FLAG_ONE_TIME)
     }
 
     companion object {
@@ -80,6 +93,7 @@ class UpdateAccessUseCaseTest {
             ACCESS_FLAG_USER_GRANTED or
                 ACCESS_FLAG_USER_REVOKED or
                 ACCESS_FLAG_OTHER_GRANTED or
-                ACCESS_FLAG_OTHER_REVOKED
+                ACCESS_FLAG_OTHER_REVOKED or
+                ACCESS_FLAG_ONE_TIME
     }
 }

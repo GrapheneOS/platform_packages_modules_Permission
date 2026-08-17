@@ -58,15 +58,21 @@ class GetAccessStateUseCase(private val appInteractionRepository: AppInteraction
 
         @JvmStatic
         @SuppressLint("FlaggedApi")
-        fun getAccessState(accessFlag: Int): Int =
-            when {
-                accessFlag and ACCESS_FLAG_OTHER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
-                accessFlag and ACCESS_FLAG_OTHER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
-                accessFlag and ACCESS_FLAG_USER_GRANTED != 0 -> ACCESS_STATE_ALLOWED
-                accessFlag and ACCESS_FLAG_USER_REVOKED != 0 -> ACCESS_STATE_NOT_ALLOWED
-                accessFlag and ACCESS_FLAG_MASK_DEFAULT_GRANTED != 0 -> ACCESS_STATE_ALLOWED
+        fun getAccessState(accessFlag: Int): Int {
+            val isGranted =
+                when {
+                    accessFlag and ACCESS_FLAG_OTHER_GRANTED != 0 -> true
+                    accessFlag and ACCESS_FLAG_OTHER_REVOKED != 0 -> false
+                    accessFlag and ACCESS_FLAG_USER_GRANTED != 0 -> true
+                    accessFlag and ACCESS_FLAG_USER_REVOKED != 0 -> false
+                    accessFlag and ACCESS_FLAG_MASK_DEFAULT_GRANTED != 0 -> true
+                    else -> false
+                }
+            return when {
+                isGranted -> ACCESS_STATE_ALLOWED
                 accessFlag and ACCESS_FLAG_ONE_TIME != 0 -> ACCESS_STATE_ASK_EVERY_TIME
                 else -> ACCESS_STATE_NOT_ALLOWED
             }
+        }
     }
 }
