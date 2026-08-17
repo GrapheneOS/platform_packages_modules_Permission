@@ -46,6 +46,9 @@ public class DefaultAppActivity extends SettingsActivity {
 
     private static final String LOG_TAG = DefaultAppActivity.class.getSimpleName();
 
+    public static final String EXTRA_REQUESTING_PACKAGE_NAME =
+            DefaultAppActivity.class.getName() + ".extra.REQUESTING_PACKAGE_NAME";
+
     /**
      * Create an intent for starting this activity.
      *
@@ -58,9 +61,29 @@ public class DefaultAppActivity extends SettingsActivity {
     @NonNull
     public static Intent createIntent(@NonNull String roleName, @NonNull UserHandle user,
             @NonNull Context context) {
-        return new Intent(context, DefaultAppActivity.class)
+        return createIntent(roleName, user, null, context);
+    }
+
+    /**
+     * Create an intent for starting this activity.
+     *
+     * @param roleName the name of the role for the default app
+     * @param user the user for the default app
+     * @param requestingPackageName the package name of the application requesting the role
+     * @param context the context to create the intent
+     *
+     * @return an intent to start this activity
+     */
+    @NonNull
+    public static Intent createIntent(@NonNull String roleName, @NonNull UserHandle user,
+            @Nullable String requestingPackageName, @NonNull Context context) {
+        Intent intent = new Intent(context, DefaultAppActivity.class)
                 .putExtra(Intent.EXTRA_ROLE_NAME, roleName)
                 .putExtra(Intent.EXTRA_USER, user);
+        if (requestingPackageName != null) {
+            intent.putExtra(EXTRA_REQUESTING_PACKAGE_NAME, requestingPackageName);
+        }
+        return intent;
     }
 
     @Override
@@ -74,6 +97,7 @@ public class DefaultAppActivity extends SettingsActivity {
         if (user == null) {
             user = Process.myUserHandle();
         }
+        String requestingPackageName = intent.getStringExtra(EXTRA_REQUESTING_PACKAGE_NAME);
 
         Role role = Roles.get(this).get(roleName);
         if (role == null) {
@@ -96,11 +120,13 @@ public class DefaultAppActivity extends SettingsActivity {
         if (savedInstanceState == null) {
             Fragment fragment;
             if (DeviceUtils.isAuto(this)) {
-                fragment = AutoDefaultAppFragment.newInstance(roleName, user);
+                fragment = AutoDefaultAppFragment.newInstance(roleName, user,
+                        requestingPackageName);
             } else if (DeviceUtils.isWear(this)) {
                 fragment = WearDefaultAppFragment.Companion.newInstance(roleName, user);
             } else {
-                fragment = HandheldDefaultAppFragment.newInstance(roleName, user);
+                fragment = HandheldDefaultAppFragment.newInstance(roleName, user,
+                        requestingPackageName);
             }
             getSupportFragmentManager().beginTransaction()
                     .add(android.R.id.content, fragment)

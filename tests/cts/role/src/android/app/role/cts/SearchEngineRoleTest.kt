@@ -16,8 +16,11 @@
 
 package android.app.role.cts
 
+import android.app.Activity
 import android.app.SearchManager
 import android.app.role.RoleManager
+import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.UserHandle
@@ -26,19 +29,26 @@ import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import android.util.Pair
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.rule.ActivityTestRule
+import androidx.test.uiautomator.By
 import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.annotations.RequireFeature
 import com.android.bedstead.harrier.annotations.RequireNotWatch
+import com.android.compatibility.common.util.DisableAnimationRule
+import com.android.compatibility.common.util.FreezeRotationRule
 import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.compatibility.common.util.SystemUtil.runShellCommand
 import com.android.compatibility.common.util.SystemUtil.runShellCommandOrThrow
 import com.android.compatibility.common.util.SystemUtil.runWithShellPermissionIdentity
+import com.android.compatibility.common.util.UiAutomatorUtils2
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Assert.assertThrows
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Rule
@@ -64,10 +74,15 @@ class SearchEngineRoleTest {
     private var originalRoleAvailable = false
 
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+    @get:Rule val disableAnimationRule = DisableAnimationRule()
+    @get:Rule val freezeRotationRule = FreezeRotationRule()
+    @get:Rule val activityRule = ActivityTestRule(WaitForResultActivity::class.java)
 
     @Before
     fun setUp() {
+        assumeTrue(RoleManagerUtil.isCddCompliantScreenSize())
         installApps()
+        wakeUpScreen()
 
         searchManager = context.getSystemService(SearchManager::class.java)!!
         runWithShellPermissionIdentity {
@@ -85,6 +100,8 @@ class SearchEngineRoleTest {
 
     @After
     fun tearDown() {
+        pressBack()
+        clearPackageData(APP_PACKAGE_NAME)
         runWithShellPermissionIdentity {
             searchManager.isSearchEngineRoleAvailable = originalRoleAvailable
             searchManager.userSetupSearchEngineRoleHolder = originalSetupSearchEngine
@@ -121,26 +138,18 @@ class SearchEngineRoleTest {
 
     @Test
     fun addRoleHolder_whenAllowlistedAndHasSearchBoxWidget_succeeds() {
-        runShellCommandOrThrow(
-            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
-        )
+        allowlistApp(APP_PACKAGE_NAME)
+
         runShellCommandOrThrow(
             "cmd role add-role-holder --user $userId $SEARCH_ENGINE_ROLE $APP_PACKAGE_NAME"
         )
 
-        eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
-            }
-            assertThat(holders).containsExactly(APP_PACKAGE_NAME)
-        }
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
     }
 
     @Test
     fun addRoleHolder_whenAllowlistedButNoSearchBoxWidget_fails() {
-        runShellCommandOrThrow(
-            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $UNQUALIFIED_APP_PACKAGE_NAME"
-        )
+        allowlistApp(UNQUALIFIED_APP_PACKAGE_NAME)
 
         assertThrows(AssertionError::class.java) {
             runShellCommandOrThrow(
@@ -155,12 +164,7 @@ class SearchEngineRoleTest {
             searchManager.userSetupSearchEngineRoleHolder = UNQUALIFIED_APP_PACKAGE_NAME
         }
 
-        eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
-            }
-            assertThat(holders).containsExactly(UNQUALIFIED_APP_PACKAGE_NAME)
-        }
+        assertRoleHolder(SEARCH_ENGINE_ROLE, UNQUALIFIED_APP_PACKAGE_NAME, true)
     }
 
     @Test
@@ -168,47 +172,133 @@ class SearchEngineRoleTest {
         runWithShellPermissionIdentity {
             searchManager.userSetupSearchEngineRoleHolder = APP_PACKAGE_NAME
         }
-        eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
-            }
-            assertThat(holders).containsExactly(APP_PACKAGE_NAME)
-        }
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
 
         runWithShellPermissionIdentity { searchManager.isSearchEngineRoleAvailable = false }
-        eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
-            }
-            assertThat(holders).isEmpty()
-        }
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, false)
     }
 
     @Ignore("b/537147402")
     @Test
     fun allowlistChanged_whenRoleHolderNotAllowlisted_revokesRoleHolder() {
-        runShellCommandOrThrow(
-            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $APP_PACKAGE_NAME"
-        )
+        allowlistApp(APP_PACKAGE_NAME)
+
         runShellCommandOrThrow(
             "cmd role add-role-holder --user $userId $SEARCH_ENGINE_ROLE $APP_PACKAGE_NAME"
         )
-        eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
-            }
-            assertThat(holders).containsExactly(APP_PACKAGE_NAME)
-        }
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
 
         runShellCommandOrThrow(
             "cmd allowlist clear-shell-allowlist ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE}"
         )
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, false)
+    }
+
+    @Test
+    fun requestRole_clickNotNow_returnsResultCanceled() {
+        allowlistApp(APP_PACKAGE_NAME)
+
+        requestRole()
+        UiAutomatorUtils2.waitFindObject(NEGATIVE_BUTTON_SELECTOR).click()
+        val result = waitForResult()
+
+        assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, false)
+    }
+
+    @Test
+    fun requestRole_goToSettingsAndSelectApp_returnsResultOk() {
+        allowlistApp(APP_PACKAGE_NAME)
+
+        requestRole()
+        UiAutomatorUtils2.waitFindObject(POSITIVE_BUTTON_SELECTOR).click()
+
+        UiAutomatorUtils2.waitFindObject(APP_LABEL_SELECTOR).click()
+        pressBack()
+
+        val result = waitForResult()
+        assertThat(result.first).isEqualTo(Activity.RESULT_OK)
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
+    }
+
+    @Test
+    fun requestRole_goToSettingsAndPressBack_returnsResultCanceled() {
+        allowlistApp(APP_PACKAGE_NAME)
+
+        requestRole()
+        UiAutomatorUtils2.waitFindObject(POSITIVE_BUTTON_SELECTOR).click()
+
+        // In Settings, press back without selecting the requesting app
+        pressBack()
+
+        val result = waitForResult()
+        assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, false)
+    }
+
+    @Test
+    fun requestRole_denyWithDontAskAgain_deniedAutomaticallyNextTime() {
+        allowlistApp(APP_PACKAGE_NAME)
+
+        requestRole()
+        UiAutomatorUtils2.waitFindObject(NEGATIVE_BUTTON_SELECTOR).click()
+        waitForResult()
+
+        requestRole()
+        UiAutomatorUtils2.waitFindObject(DONT_ASK_AGAIN_TOGGLE_SELECTOR).click()
+        UiAutomatorUtils2.waitFindObject(NEGATIVE_BUTTON_SELECTOR).click()
+        val result = waitForResult()
+        assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
+
+        requestRole()
+        val autoDeniedResult = waitForResult()
+        assertThat(autoDeniedResult.first).isEqualTo(Activity.RESULT_CANCELED)
+    }
+
+    private fun allowlistApp(packageName: String) {
+        runShellCommandOrThrow(
+            "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $packageName"
+        )
+    }
+
+    private fun assertRoleHolder(
+        roleName: String,
+        packageName: String,
+        shouldBeRoleHolder: Boolean,
+    ) {
         eventually {
-            val holders = callWithShellPermissionIdentity {
-                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
+            val holders = callWithShellPermissionIdentity { roleManager.getRoleHolders(roleName) }
+            if (shouldBeRoleHolder) {
+                assertThat(holders).contains(packageName)
+            } else {
+                assertThat(holders).doesNotContain(packageName)
             }
-            assertThat(holders).isEmpty()
         }
+    }
+
+    private fun requestRole(roleName: String = SEARCH_ENGINE_ROLE) {
+        val intent =
+            Intent()
+                .setComponent(ComponentName(APP_PACKAGE_NAME, APP_REQUEST_ROLE_ACTIVITY_NAME))
+                .putExtra(Intent.EXTRA_ROLE_NAME, roleName)
+        activityRule.activity.startActivityToWaitForResult(intent)
+    }
+
+    private fun waitForResult(): Pair<Int?, Intent?> {
+        return activityRule.activity.waitForActivityResult(TIMEOUT_MILLIS)
+    }
+
+    private fun pressBack() {
+        UiAutomatorUtils2.getUiDevice().pressBack()
+        UiAutomatorUtils2.getUiDevice().waitForIdle()
+    }
+
+    private fun wakeUpScreen() {
+        runShellCommand("input keyevent KEYCODE_WAKEUP")
+    }
+
+    private fun clearPackageData(packageName: String) {
+        runShellCommand("pm clear --user $userId $packageName")
     }
 
     private fun installApps() {
@@ -232,11 +322,20 @@ class SearchEngineRoleTest {
     }
 
     companion object {
+        private const val TIMEOUT_MILLIS = 15_000L
         private const val UNQUALIFIED_APP_APK_PATH =
             "/data/local/tmp/cts-role/CtsRoleTestAppClone.apk"
         private const val UNQUALIFIED_APP_PACKAGE_NAME = "android.app.role.cts.appClone"
         private const val APP_APK_PATH = "/data/local/tmp/cts-role/CtsRoleTestApp.apk"
         private const val APP_PACKAGE_NAME = "android.app.role.cts.app"
+        private const val APP_LABEL = "CtsRoleTestApp"
+        private const val APP_REQUEST_ROLE_ACTIVITY_NAME = "$APP_PACKAGE_NAME.RequestRoleActivity"
         private const val SEARCH_ENGINE_ROLE = RoleManager.ROLE_SEARCH_ENGINE
+
+        private val POSITIVE_BUTTON_SELECTOR = By.res("android:id/button1")
+        private val NEGATIVE_BUTTON_SELECTOR = By.res("android:id/button2")
+        private val DONT_ASK_AGAIN_TOGGLE_SELECTOR =
+            By.res("com.android.permissioncontroller:id/dont_ask_again")
+        private val APP_LABEL_SELECTOR = By.text(APP_LABEL)
     }
 }

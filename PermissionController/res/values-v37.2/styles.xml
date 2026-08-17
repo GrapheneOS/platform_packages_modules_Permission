@@ -27,12 +27,12 @@
 
     <style name="RequestSearchRoleIllustration">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">110dp</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginStart">?android:dialogPreferredPadding</item>
         <item name="android:layout_marginEnd">?android:dialogPreferredPadding</item>
         <item name="android:layout_marginTop">14dp</item>
         <item name="android:layout_marginBottom">8dp</item>
-        <item name="android:scaleType">fitXY</item>
+        <item name="android:adjustViewBounds">true</item>
         <item name="android:src">@drawable/search_engine_role_request_illustration</item>
     </style>
 

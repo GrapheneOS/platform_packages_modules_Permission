@@ -27,6 +27,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.common.ui.handheld.SettingsFragment;
+import com.android.permissioncontroller.role.ui.DefaultAppActivity;
 
 /**
  * Handheld fragment for a default app.
@@ -38,6 +39,8 @@ public class HandheldDefaultAppFragment extends SettingsFragment
     private String mRoleName;
     @NonNull
     private UserHandle mUser;
+    @Nullable
+    private String mRequestingPackageName;
 
     /**
      * Create a new instance of this fragment.
@@ -50,10 +53,29 @@ public class HandheldDefaultAppFragment extends SettingsFragment
     @NonNull
     public static HandheldDefaultAppFragment newInstance(@NonNull String roleName,
             @NonNull UserHandle user) {
+        return newInstance(roleName, user, null);
+    }
+
+    /**
+     * Create a new instance of this fragment.
+     *
+     * @param roleName the name of the role for the default app
+     * @param user the user for the default app
+     * @param requestingPackageName the package name of the application requesting the role
+     *
+     * @return a new instance of this fragment
+     */
+    @NonNull
+    public static HandheldDefaultAppFragment newInstance(@NonNull String roleName,
+            @NonNull UserHandle user, @Nullable String requestingPackageName) {
         HandheldDefaultAppFragment fragment = new HandheldDefaultAppFragment();
         Bundle arguments = new Bundle();
         arguments.putString(Intent.EXTRA_ROLE_NAME, roleName);
         arguments.putParcelable(Intent.EXTRA_USER, user);
+        if (requestingPackageName != null) {
+            arguments.putString(DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME,
+                    requestingPackageName);
+        }
         fragment.setArguments(arguments);
         return fragment;
     }
@@ -65,12 +87,15 @@ public class HandheldDefaultAppFragment extends SettingsFragment
         Bundle arguments = getArguments();
         mRoleName = arguments.getString(Intent.EXTRA_ROLE_NAME);
         mUser = arguments.getParcelable(Intent.EXTRA_USER);
+        mRequestingPackageName = arguments.getString(
+                DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME);
     }
 
     @NonNull
     @Override
     protected PreferenceFragmentCompat onCreatePreferenceFragment() {
-        return HandheldDefaultAppPreferenceFragment.newInstance(mRoleName, mUser);
+        return HandheldDefaultAppPreferenceFragment.newInstance(mRoleName, mUser,
+                mRequestingPackageName);
     }
 
     @Override
