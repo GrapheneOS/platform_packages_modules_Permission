@@ -18,6 +18,7 @@ package android.app.role.cts
 
 import android.app.SearchManager
 import android.app.role.RoleManager
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.UserHandle
 import android.os.allowlist.AllowlistManager
@@ -28,6 +29,7 @@ import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import com.android.bedstead.harrier.BedsteadJUnit4
+import com.android.bedstead.harrier.annotations.RequireFeature
 import com.android.bedstead.harrier.annotations.RequireNotWatch
 import com.android.compatibility.common.util.SystemUtil.callWithShellPermissionIdentity
 import com.android.compatibility.common.util.SystemUtil.eventually
@@ -47,6 +49,7 @@ import org.junit.runner.RunWith
 @RunWith(BedsteadJUnit4::class)
 @AppModeFull(reason = "Instant apps cannot access RoleManager")
 @RequireNotWatch(reason = "Search engine role is not supported on Wear")
+@RequireFeature(PackageManager.FEATURE_APP_WIDGETS)
 @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN, codeName = "CinnamonBun")
 class SearchEngineRoleTest {
