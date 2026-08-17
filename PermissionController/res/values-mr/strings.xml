@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"गोपनीयता डॅशबोर्ड"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"अ‍ॅप परवानग्या"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI असिस्टंट अ‍ॅक्टिव्हिटी"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"डेटा लॉगिंग"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Compute Core मधून बाहेर पडणारा डेटा"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"कोणतेही AI असिस्टंट इंस्टॉल केलेले नाहीत"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"मागील २४ तासांत कोणतेही अ‍ॅक्सेस नाहीत"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"मागील ७ दिवसांत कोणतेही अ‍ॅक्सेस नाहीत"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"अनुमती नाही"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> वरील <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"सर्व फाइलचा ॲक्सेस असलेली आणखी ॲप्स पहा"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"संपर्क व्यवस्थापित करू शकणारी आणखी अ‍ॅप्स पहा"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ॲपला काम करत राहण्यासाठी अनुमती द्या&lt;/b&gt;&lt;br&gt;&lt;br&gt;ॲपला काम करत राहता यावे, यासाठी त्याला तुमचे स्थानिक नेटवर्क अ‍ॅक्सेस करण्याची आणि फक्त या नेटवर्कवरील डिव्हाइसशी कनेक्ट करण्याची अनुमती दिली जाऊ शकते.&lt;br&gt;&lt;br&gt;तुम्ही ॲपला जवळपासची सर्व डिव्हाइस शोधण्याची आणि त्यांच्याशी कनेक्ट करण्याची अनुमती देत नाही, तोपर्यंत ते ब्लूटूथ व इतर तंत्रज्ञाने वापरून डिव्हाइसशी कनेक्ट करू शकत नाही."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ॲपला काम करत राहण्यासाठी अनुमती दिली आहे&lt;/b&gt;&lt;br&gt;&lt;br&gt;ॲपला काम करत राहता यावे, यासाठी त्याला तुमचे स्थानिक नेटवर्क अ‍ॅक्सेस करण्याची आणि फक्त या नेटवर्कवरील डिव्हाइसशी कनेक्ट करण्याची अनुमती दिली जाऊ शकते.&lt;br&gt;&lt;br&gt;तुम्ही ॲपला जवळपासची सर्व डिव्हाइस शोधण्याची आणि त्यांच्याशी कनेक्ट करण्याची अनुमती देत नाही, तोपर्यंत ते ब्लूटूथ व इतर तंत्रज्ञाने वापरून डिव्हाइसशी कनेक्ट करू शकत नाही."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{एक दिवस}other{# दिवस}}"</string>
@@ -450,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"सद्य डीफॉल्ट"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"पुन्हा विचारू नका"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"डीफॉल्ट सेट करा"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"आताच नको"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"मायक्रोफोन &lt;b&gt;फोन कॉल&lt;/b&gt; मध्ये वापरत आहे"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"कॅमेरा आणि मायक्रोफोन &lt;b&gt;व्हिडिओ कॉल&lt;/b&gt; मध्ये वापरत आहे"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"कॅमेरा &lt;b&gt;व्हिडिओ कॉल&lt;/b&gt; मध्ये वापरत आहे"</string>
@@ -746,33 +745,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"पुन्हा प्रयत्न करायचा आहे का?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"एजंट"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"या अ‍ॅप्समधील माहिती अ‍ॅक्सेस करू शकणारे आणि कृती करू शकणारे एजंट"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"एजंट"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"एजंटसाठी या डिव्हाइसवर अ‍ॅक्सेस व्यवस्थापित करा"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"कोणतीही एजंट ॲप्स उपलब्ध नाहीत"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"हे वैशिष्ट्य सुरू करण्यासाठी तुमच्या डिव्हाइसवर एजंट ॲप इंस्टॉल करा"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"अ‍ॅप अ‍ॅक्सेस"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"तुमच्याकरिता माहिती मिळवण्यासाठी आणि कृती करण्यासाठी हा एजंट अ‍ॅक्सेस करू शकणारी अ‍ॅप्स व सेटिंग्ज"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ऑटोमेशन"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी, <xliff:g id="APP_NAME">%1$s</xliff:g> हे तुम्ही अनुमती दिलेल्या ॲप्सच्या स्क्रीन आशयाशी कनेक्ट करू शकते, तो पाहू शकते आणि त्याच्याशी संवाद साधू शकते"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> ॲक्सेस करण्यासाठी कोणतीही ॲप्स उपलब्ध नाहीत"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टीम"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ॲप्स"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"एजंट अ‍ॅक्सेस"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"या अ‍ॅपमधील माहिती अ‍ॅक्सेस करू शकणारे आणि तुमच्यासाठी कृती करू शकणारे एजंट"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमती आहे"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"अनुमती नाही"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"एजंट अ‍ॅक्सेसला अनुमती नाही"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"एजंट अ‍ॅक्सेस नाकारलेला नाही"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"अ‍ॅप अ‍ॅक्सेस करण्याची अनुमती नाही"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"अ‍ॅप अ‍ॅक्सेस करणे नाकारले नाही"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"प्रत्येक वेळी विचारा"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"अनुमती नाही"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"अ‍ॅपचा अ‍ॅक्सेस"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> चा अ‍ॅक्सेस"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> चा <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ला असलेला अ‍ॅक्सेस"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"अनुमती द्या"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"अनुमती देऊ नका"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"डिव्हाइस सेटिंग्ज"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ला <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> चा एजंट म्हणून अनुमती द्यायची?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"हा एजंट तुमच्यासाठी माहिती मिळवण्याकरिता आणि कृती करण्यासाठी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> अ‍ॅक्सेस करू शकेल"</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"अनुमती द्या"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"अनुमती देऊ नका"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ऑटोमेशन"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{० डिजिटल असिस्टंटला अनुमती आहे}=1{१ डिजिटल असिस्टंटला अनुमती आहे}other{# डिजिटल असिस्टंटना अनुमती आहे}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ला &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ऑटोमेट करण्याची अनुमती द्यायची आहे का?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> बॅकग्राउंडमध्ये असतानादेखील, तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ला <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> डेटा वापरता येईल आणि त्याच्या स्क्रीनवरील आशय पाहता येईल व त्याच्याशी संवाद साधता येईल"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"फक्त यावेळी"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"अनुमती देऊ नका"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ला स्क्रीन आणि अ‍ॅप डेटा वापरण्याची अनुमती द्यायची आहे का?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"या असिस्टंटला तुमच्या स्क्रीनवर उघड्या असलेल्या ॲपमधील माहिती आणि आशय ॲक्सेस करता येईल"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"अनुमती द्या"</string>
