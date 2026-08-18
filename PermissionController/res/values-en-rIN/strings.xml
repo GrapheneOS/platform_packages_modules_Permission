@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privacy dashboard"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"App permissions"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI assistant activity"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Data logging"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Data leaving Private Compute Core"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"No AI assistants installed"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"No accesses in the past 24 hrs"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"No accesses in past 7 days"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Not allowed"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> on <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"See more apps that can access all files"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"See more apps that can manage contacts"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Allow to keep app working&lt;/b&gt;&lt;br&gt;&lt;br&gt;For an app to keep working, it may be allowed to access your local network and connect with devices on this network only.&lt;br&gt;&lt;br&gt;The app can\'t connect to devices using Bluetooth and other technologies unless you allow it to find and connect to all nearby devices."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Allowed to keep app working&lt;/b&gt;&lt;br&gt;&lt;br&gt;For an app to keep working, it may be allowed to access your local network and connect with devices on this network only.&lt;br&gt;&lt;br&gt;The app can’t connect to devices using Bluetooth and other technologies unless you allow it to find and connect to all nearby devices."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 day}other{# days}}"</string>
@@ -450,6 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Current default"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Don\'t ask again"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Set as default"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Not now"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Microphone is used in &lt;b&gt;phone call&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Camera and microphone are used in &lt;b&gt;video call&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Camera is used in &lt;b&gt;video call&lt;/b&gt;"</string>
@@ -746,33 +745,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Retry?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agents"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agents that can access info or take actions in apps"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agents"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Manage access for agents on this device"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"No agent apps available"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"Install an agent app on your device to enable this feature"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"App access"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Apps and settings that this agent can access to get info and take actions for you"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automation"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"To help you complete tasks, <xliff:g id="APP_NAME">%1$s</xliff:g> can connect to, see and interact with the screen content of apps that you\'ve allowed"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"No apps are available for <xliff:g id="APP_NAME">%1$s</xliff:g> access"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Agent access"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agents that can access info and take actions for you in this app"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Allowed"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Not allowed"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"No agent accesses allowed"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"No agent accesses denied"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"No app accesses allowed"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"No app accesses denied"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Ask every time"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Not allowed"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Access to app"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Access to <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> access to <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Allow"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Don\'t allow"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Device settings"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Allow <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> to be an agent for <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"This agent will be able to access <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> to get info and take actions for you"</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Allow"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Don\'t allow"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automation"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 digital assistants allowed}=1{1 digital assistant allowed}other{# digital assistants allowed}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Allow &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; to automate &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> will be able to use <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> data, and see and interact with its screen content to help you complete tasks, even when <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> is in the background"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Only this time"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Don\'t allow"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Allow &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; to use screen and app data?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"This assistant will be able to access info and content from the app open on your screen"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Allow"</string>

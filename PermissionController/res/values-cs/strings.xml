@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Panel ochrany soukromí"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Oprávnění k aplikacím"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivita AI asistenta"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Ukládání dat"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Data opouštějící Private Compute Core"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nejsou nainstalováni žádní AI asistenti"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Žádné přístupy za posledních 24 hodin"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Žádné přístupy za posledních 7 dní"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Přístup zakázán"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> na <xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Zobrazit další aplikace s přístupem ke všem souborům"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Zobrazit další aplikace, které můžou spravovat kontakty"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Povolit, aby aplikace mohla fungovat&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aby aplikace mohla dál fungovat, může jí být povolen přístup k místní síti a připojení k zařízením pouze v této síti.&lt;br&gt;&lt;br&gt;Přes Bluetooth a pomocí dalších technologií se aplikace může k zařízením připojovat pouze v případě, že jí povolíte vyhledávat všechna zařízení v okolí a připojovat se k nim."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Povoleno, aby aplikace mohla fungovat&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aby aplikace fungovala, může mít povolený přístup k vaší místní síti a připojovat se pouze k zařízením v této síti.&lt;br&gt;&lt;br&gt;Aplikace se nemůže připojovat k zařízením pomocí Bluetooth a dalších technologií, pokud jí nepovolíte vyhledávat a připojovat se ke všem zařízením v okolí."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 den}few{# dny}many{# dne}other{# dní}}"</string>
@@ -450,6 +448,8 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Aktuálně výchozí"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Příště se neptat"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Změnit na výchozí"</string>
+    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
+    <skip />
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofon je používán při &lt;b&gt;telefonním hovoru&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Fotoaparát a mikrofon jsou používány při &lt;b&gt;videohovoru&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Fotoaparát je používán při &lt;b&gt;videohovoru&lt;/b&gt;"</string>
@@ -746,33 +746,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Zkusit znovu?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agenti"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agenti, kteří mají v aplikacích přístup k informacím a můžou provádět akce"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"Agenti"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"Správa přístupu agentů na tomto zařízení"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"Nejsou k dispozici žádné agentní aplikace"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"K aktivaci této funkce nainstalujte do zařízení agentní aplikaci"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"Přístup k aplikacím"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"Aplikace a nastavení, ze kterých může tento agent načítat informace a provádět za vás akce"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizace"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"Aby vám aplikace <xliff:g id="APP_NAME">%1$s</xliff:g> mohla pomáhat s prováděním úkolů, může se připojovat k obsahu obrazovek aplikací, u kterých to má povolené, číst ho a interagovat s ním"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nejsou k dispozici žádné aplikace pro přístup k aplikaci <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Systém"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikace"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"Přístup agenta"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"Agenti, kteří mají v této aplikaci přístup k informacím a mohou za vás provádět akce"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Povoleno"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"Nepovoleno"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"Žádné povolené přístupy agenta"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"Žádné odepřené přístupy agenta"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"Žádné povolené přístupy k aplikacím"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"Žádné zakázané přístupy k aplikacím"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Pokaždé se zeptat"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Nepovoleno"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Přístup k aplikaci"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Přístup k aplikaci <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Přístup agenta <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> k aplikaci <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Povolit"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Nepovolovat"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Nastavení zařízení"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"Povolit aplikaci <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> jako agenta pro aplikaci <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"Tento agent bude mít přístup k aplikaci <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> k získávání informací a provádění kroků za vás."</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"Povolit"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"Nepovolovat"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizace"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 povolených digitálních asistentů}=1{1 povolený digitální asistent}few{# povolení digitální asistenti}many{# povoleného digitálního asistenta}other{# povolených digitálních asistentů}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Povolit aplikaci &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizovat aplikaci &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikace <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bude moct používat data aplikace <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> a zobrazit obsah její obrazovky. Díky integraci vám bude moct pomáhat s úkoly i v případě, že aplikace <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> bude na pozadí"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Pouze tentokrát"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Nepovolovat"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Povolit aplikaci &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; používat data obrazovky a aplikací?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"Tento asistent bude mít přístup k informacím a obsahu z aplikace otevřené na obrazovce"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"Povolit"</string>

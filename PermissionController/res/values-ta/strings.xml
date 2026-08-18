@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"தனியுரிமை டாஷ்போர்டு"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ஆப்ஸ் அனுமதிகள்"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI அசிஸ்டண்ட் செயல்பாடு"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"தரவுப் பதிவு"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"PCCயிலிருந்து வெளியேறும் தரவு"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI அசிஸ்டண்ட்டுகள் நிறுவவில்லை"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"24 மணிநேரமாக அணுகல்கள் இல்லை"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"7 நாட்களாக அணுகல்கள் இல்லை"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"அனுமதிக்கப்படாதவை"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> சாதனத்தில் <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"அனைத்து ஃபைல்களையும் அணுகக்கூடிய கூடுதல் ஆப்ஸைப் பாருங்கள்"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"தொடர்புகளை நிர்வகிக்கக்கூடிய மேலும் பல ஆப்ஸைப் பாருங்கள்"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ஆப்ஸ் தொடர்ந்து இயங்க அனுமதித்தல்&lt;/b&gt;&lt;br&gt;&lt;br&gt;ஆப்ஸ் தொடர்ந்து இயங்க, உங்கள் லோக்கல் நெட்வொர்க்கை அணுகவும் இந்த நெட்வொர்க்கில் உள்ள சாதனங்களுடன் மட்டுமே இணைக்கவும் அதற்கு அனுமதி வழங்கப்படலாம்.&lt;br&gt;&lt;br&gt;அருகிலுள்ள அனைத்துச் சாதனங்களையும் கண்டறிந்து அவற்றுடன் இணைக்க நீங்கள் ஆப்ஸை அனுமதிக்காத வரை புளூடூத்தையும் பிற தொழில்நுட்பங்களையும் பயன்படுத்திச் சாதனங்களுடன் ஆப்ஸால் இணைக்க முடியாது."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ஆப்ஸ் தொடர்ந்து இயங்க அனுமதிக்கப்பட்டது&lt;/b&gt;&lt;br&gt;&lt;br&gt;ஆப்ஸ் தொடர்ந்து இயங்க, உங்கள் லோக்கல் நெட்வொர்க்கை அணுகவும் இந்த நெட்வொர்க்கில் உள்ள சாதனங்களுடன் மட்டுமே இணைக்கவும் அதற்கு அனுமதி வழங்கப்படலாம்.&lt;br&gt;&lt;br&gt;அருகிலுள்ள அனைத்துச் சாதனங்களையும் கண்டறிந்து அவற்றுடன் இணைக்க நீங்கள் ஆப்ஸை அனுமதிக்காத வரை புளூடூத்தையும் பிற தொழில்நுட்பங்களையும் பயன்படுத்திச் சாதனங்களுடன் ஆப்ஸால் இணைக்க முடியாது."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 நாள்}other{# நாட்கள்}}"</string>
@@ -450,6 +448,8 @@
     <string name="request_role_current_default" msgid="738722892438247184">"தற்போதைய இயல்பான ஆப்ஸ்"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"மீண்டும் கேட்காதே"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"இயல்பு ஆப்ஸாக அமை"</string>
+    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
+    <skip />
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;மொபைல் அழைப்பில்&lt;/b&gt; மைக்ரோஃபோன் பயன்படுத்தப்படுகிறது"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;வீடியோ அழைப்பில்&lt;/b&gt; கேமராவும் மைக்ரோஃபோனும் பயன்படுத்தப்படுகின்றன"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;வீடியோ அழைப்பில்video call&lt;/b&gt; கேமரா பயன்படுத்தப்படுகிறது"</string>
@@ -746,33 +746,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"மீண்டும் முயலவா?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"ஏஜெண்ட்டுகள்"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"ஆப்ஸில் தகவல்களை அணுகக்கூடிய அல்லது செயல்களைச் செய்யக்கூடிய ஏஜெண்ட்டுகள்"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"ஏஜெண்ட்டுகள்"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"இந்தச் சாதனத்திலுள்ள ஏஜெண்ட்டுகளுக்கான அணுகலை நிர்வகிக்கலாம்"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"ஏஜெண்ட் ஆப்ஸ் எதுவுமில்லை"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"இந்த அம்சத்தை ஆன் செய்ய உங்கள் சாதனத்தில் ஓர் ஏஜெண்ட் ஆப்ஸை நிறுவுங்கள்"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"ஆப்ஸ் அணுகல்"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"உங்களுக்காகத் தகவல்களைப் பெறுவதற்கும் செயல்களைச் செய்வதற்கும் இந்த ஏஜெண்ட் அணுகக்கூடிய ஆப்ஸும் அமைப்புகளும்"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ஆட்டோமேஷன்"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதித்துள்ள ஆப்ஸுடன் <xliff:g id="APP_NAME">%1$s</xliff:g> ஆப்ஸால் இணைய முடியும், அவற்றின் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> அணுகலுக்கு எந்த ஆப்ஸும் இல்லை"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"சிஸ்டம்"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ஆப்ஸ்"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"ஏஜெண்ட் அணுகல்"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"இந்த ஆப்ஸில் தகவல்களை அணுகி உங்களுக்காகச் செயல்களைச் செய்யக்கூடிய ஏஜெண்ட்டுகள்"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"அனுமதிக்கப்பட்டது"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"அனுமதிக்கப்படவில்லை"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"ஏஜெண்ட் அணுகல்கள் வழங்கப்படவில்லை"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"ஏஜெண்ட் அணுகல்கள் மறுக்கப்படவில்லை"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"ஆப்ஸ் அணுகல்கள் வழங்கப்படவில்லை"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"ஆப்ஸ் அணுகல்கள் மறுக்கப்படவில்லை"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ஒவ்வொரு முறையும் கேள்"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"அனுமதிக்கப்படவில்லை"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ஆப்ஸுக்கான அணுகல்"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ஆப்ஸுக்கான அணுகல்"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸுக்கான <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> அணுகல்"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"அனுமதி"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"அனுமதிக்காதே"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"சாதன அமைப்புகள்"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>க்கான ஏஜெண்ட்டாக <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> இருக்க அனுமதிக்கவா?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"தகவல்களைப் பெற்று உங்களுக்காகச் செயல்களைச் செய்ய இந்த ஏஜெண்ட்டால் <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸை அணுக முடியும்"</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"அனுமதி"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"அனுமதிக்காதே"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ஆட்டோமேஷன்"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 டிஜிட்டல் அசிஸ்டண்ட்டுகள் அனுமதிக்கப்பட்டுள்ளன}=1{1 டிஜிட்டல் அசிஸ்டண்ட் அனுமதிக்கப்பட்டுள்ளது}other{# டிஜிட்டல் அசிஸ்டண்ட்டுகள் அனுமதிக்கப்பட்டுள்ளன}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ஐ ஆட்டோமேட் செய்ய &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ஐ அனுமதிக்கவா?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ஆப்ஸ் பின்னணியில் இயங்கும்போதுகூட பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ஆப்ஸால் <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> தரவைப் பயன்படுத்தவும் அதன் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"இப்போது மட்டும்"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"அனுமதிக்காதே"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"திரையிலும் ஆப்ஸிலும் உள்ள தரவைப் பயன்படுத்த &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ஆப்ஸை அனுமதிக்கவா?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"உங்கள் திரையில் திறந்துள்ள ஆப்ஸில் இருக்கும் தகவல்களையும் உள்ளடக்கத்தையும் இந்த அசிஸ்டண்ட்டால் அணுக முடியும்"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"அனுமதி"</string>

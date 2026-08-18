@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ಗೌಪ್ಯತೆ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ಆ್ಯಪ್ ಅನುಮತಿಗಳು"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI ಅಸಿಸ್ಟೆಂಟ್ ಚಟುವಟಿಕೆ"</string>
-    <!-- no translation found for permission_usage_pcc_title (7738319502079980997) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (4539197224735659448) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (1265174881208287419) -->
-    <skip />
+    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"ಡೇಟಾ ಲಾಗಿಂಗ್"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Compute Core ನಿಂದ ಹೊರಹೋಗುವ ಡೇಟಾ"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ಯಾವುದೇ AI ಅಸಿಸ್ಟೆಂಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿಲ್ಲ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ಕಳೆದ 24 ಗಂಟೆಗಳಲ್ಲಿ ಯಾವುದೇ ಆ್ಯಕ್ಸೆಸ್‌ಗಳಿಲ್ಲ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ಆ್ಯಕ್ಸೆಸ್‌ಗಳಿಲ್ಲ"</string>
@@ -288,6 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"ಅನುಮತಿಸಿಲ್ಲದಿರುವುದು"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> ನಲ್ಲಿನ <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದಾದ ಇನ್ನಷ್ಟು ಆ್ಯಪ್‌ಗಳನ್ನು ನೋಡಿ"</string>
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"ಸಂಪರ್ಕಗಳನ್ನು ನಿರ್ವಹಿಸಬಹುದಾದ ಇನ್ನಷ್ಟು ಆ್ಯಪ್‌ಗಳನ್ನು ನೋಡಿ"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;ಆ್ಯಪ್ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು ಅನುಮತಿಸಿ&lt;/b&gt;&lt;br&gt;&lt;br&gt;ಆ್ಯಪ್ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು, ನಿಮ್ಮ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಮತ್ತು ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರುವ ಸಾಧನಗಳೊಂದಿಗೆ ಮಾತ್ರ ಕನೆಕ್ಟ್ ಮಾಡಲು ಅದನ್ನು ಅನುಮತಿಸಬಹುದು.&lt;br&gt;&lt;br&gt;ನೀವು ಎಲ್ಲಾ ಸಮೀಪದ ಸಾಧನಗಳನ್ನು ಹುಡುಕಲು ಮತ್ತು ಕನೆಕ್ಟ್ ಮಾಡಲು ಅನುಮತಿಸದ ಹೊರತು, ಆ್ಯಪ್ ಬ್ಲೂಟೂತ್ ಮತ್ತು ಇತರ ತಂತ್ರಜ್ಞಾನಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಸಾಧನಗಳಿಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;ಆ್ಯಪ್ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು ಅನುಮತಿಸಲಾಗಿದೆ&lt;/b&gt;&lt;br&gt;&lt;br&gt;ಆ್ಯಪ್ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ಮುಂದುವರಿಸಲು, ನಿಮ್ಮ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಮತ್ತು ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರುವ ಸಾಧನಗಳೊಂದಿಗೆ ಮಾತ್ರ ಕನೆಕ್ಟ್ ಮಾಡಲು ಅದನ್ನು ಅನುಮತಿಸಬಹುದು.&lt;br&gt;&lt;br&gt;ನೀವು ಎಲ್ಲಾ ಸಮೀಪದ ಸಾಧನಗಳನ್ನು ಹುಡುಕಲು ಮತ್ತು ಕನೆಕ್ಟ್ ಮಾಡಲು ಅನುಮತಿಸದ ಹೊರತು ಆ್ಯಪ್ ಬ್ಲೂಟೂತ್ ಮತ್ತು ಇತರ ತಂತ್ರಜ್ಞಾನಗಳನ್ನು ಬಳಸಿಕೊಂಡು ಸಾಧನಗಳಿಗೆ ಕನೆಕ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 ದಿನ}one{# ದಿನಗಳು}other{# ದಿನಗಳು}}"</string>
@@ -450,6 +448,8 @@
     <string name="request_role_current_default" msgid="738722892438247184">"ಪ್ರಸ್ತುತ ಡೀಫಾಲ್ಟ್"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ಮತ್ತೆ ಕೇಳಬೇಡ"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸೆಟ್ ಮಾಡಿ"</string>
+    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
+    <skip />
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ಫೋನ್ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;ವೀಡಿಯೋ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಕ್ಯಾಮರಾ ಮತ್ತು ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;ವೀಡಿಯೋ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಕ್ಯಾಮರಾವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
@@ -746,33 +746,48 @@
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ಪುನಃ ಪ್ರಯತ್ನಿಸಬೇಕೆ?"</string>
     <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"ಏಜೆಂಟ್‌ಗಳು"</string>
     <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದಾದ ಅಥವಾ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಏಜೆಂಟ್‌ಗಳು"</string>
-    <string name="app_interaction_agent_list_title" msgid="7453122946525420918">"ಏಜೆಂಟ್‌ಗಳು"</string>
-    <string name="app_interaction_agent_list_summary" msgid="7163402705645218206">"ಈ ಸಾಧನದಲ್ಲಿ ಏಜೆಂಟ್‌ಗಳಿಗಾಗಿ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ನಿರ್ವಹಿಸಿ"</string>
-    <string name="app_interaction_agent_list_empty_title" msgid="1975782736031516629">"ಯಾವುದೇ ಏಜೆಂಟ್ ಆ್ಯಪ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ"</string>
-    <string name="app_interaction_agent_list_empty_summary" msgid="3810642586516850093">"ಈ ಫೀಚರ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಏಜೆಂಟ್ ಆ್ಯಪ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ"</string>
-    <string name="app_interaction_agent_access_title" msgid="4023369240199564067">"ಆ್ಯಪ್ ಆ್ಯಕ್ಸೆಸ್"</string>
-    <string name="app_interaction_agent_access_summary" msgid="8321777470324169737">"ಈ ಏಜೆಂಟ್ ಮಾಹಿತಿಯನ್ನು ಪಡೆಯಲು ಮತ್ತು ನಿಮಗಾಗಿ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದಾದ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು"</string>
+    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
+    <skip />
+    <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ಆಟೋಮೇಷನ್"</string>
+    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು, ನೀವು ಅನುಮತಿಸಿದ ಆ್ಯಪ್‌ಗಳ ಸ್ಕ್ರೀನ್ ಕಂಟೆಂಟ್‌ಗೆ <xliff:g id="APP_NAME">%1$s</xliff:g> ಕನೆಕ್ಟ್ ಮಾಡಬಹುದು, ನೋಡಬಹುದು ಮತ್ತು ಸಂವಹನ ನಡೆಸಬಹುದು"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> ಆ್ಯಕ್ಸೆಸ್‌ಗಾಗಿ ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ಸಿಸ್ಟಂ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ಆ್ಯಪ್‌ಗಳು"</string>
-    <string name="app_interaction_target_access_title" msgid="2118966228836100321">"ಏಜೆಂಟ್ ಆ್ಯಕ್ಸೆಸ್"</string>
-    <string name="app_interaction_target_access_summary" msgid="9211859608108007071">"ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದಾದ ಮತ್ತು ನಿಮಗಾಗಿ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಏಜೆಂಟ್‌ಗಳು"</string>
+    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
+    <skip />
+    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
+    <skip />
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ಅನುಮತಿಸಲಾಗಿದೆ"</string>
-    <string name="app_interaction_access_denied_header" msgid="2857241312163483249">"ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
-    <string name="app_interaction_agent_access_none_allowed_title" msgid="6176878906151524834">"ಯಾವುದೇ ಏಜೆಂಟ್ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
-    <string name="app_interaction_agent_access_none_denied_title" msgid="8147501350151626474">"ಯಾವುದೇ ಏಜೆಂಟ್ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ನಿರಾಕರಿಸಲಾಗಿಲ್ಲ"</string>
-    <string name="app_interaction_target_access_none_allowed_title" msgid="2624733069087562823">"ಯಾವುದೇ ಆ್ಯಪ್ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
-    <string name="app_interaction_target_access_none_denied_title" msgid="9101747932565379601">"ಯಾವುದೇ ಆ್ಯಪ್ ಆ್ಯಕ್ಸೆಸ್ ಅನ್ನು ನಿರಾಕರಿಸಲಾಗಿಲ್ಲ"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ಪ್ರತಿ ಬಾರಿ ಕೇಳಿ"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ"</string>
+    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
+    <skip />
+    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
+    <skip />
+    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
+    <skip />
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ಆ್ಯಪ್‌ಗೆ ಆ್ಯಕ್ಸೆಸ್"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ಗೆ ಆ್ಯಕ್ಸೆಸ್"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ಗೆ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ಆ್ಯಕ್ಸೆಸ್"</string>
     <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"ಅನುಮತಿಸಿ"</string>
     <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"ಅನುಮತಿಸಬೇಡಿ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ಸಾಧನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="5846173822514331733">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ಗೆ ಏಜೆಂಟ್ ಆಗಲು <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ಅನ್ನು ಅನುಮತಿಸಬೇಕೆ?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="2614121356071865296">"ಮಾಹಿತಿ ಪಡೆಯಲು ಹಾಗೂ ನಿಮಗಾಗಿ ಕ್ರಮ ತೆಗೆದುಕೊಳ್ಳಲು ಈ ಏಜೆಂಟ್ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡುತ್ತದೆ."</string>
-    <string name="request_app_interaction_dialog_button_allow" msgid="6263332577825306869">"ಅನುಮತಿಸಿ"</string>
-    <string name="request_app_interaction_dialog_button_dont_allow" msgid="8980593539624879133">"ಅನುಮತಿಸಬೇಡಿ"</string>
+    <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ಆಟೋಮೇಷನ್"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}=1{1 ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಅನ್ನು ಅನುಮತಿಸಲಾಗಿದೆ}one{# ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}other{# ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}}"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ಅನ್ನು ಆಟೋಮೇಟ್ ಮಾಡಲು &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ಗೆ ಅನುಮತಿಸಬೇಕೇ?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ಹಿನ್ನೆಲೆಯಲ್ಲಿರುವಾಗಲೂ ಸಹ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ಡೇಟಾ ಬಳಸಲು ಮತ್ತು ಅದರ ಸ್ಕ್ರೀನ್ ಕಂಟೆಂಟ್ ನೋಡಲು ಮತ್ತು ಸಂವಹನ ನಡೆಸಲು <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ಗೆ ಸಾಧ್ಯವಾಗುತ್ತದೆ"</string>
+    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
+    <skip />
+    <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"ಈ ಬಾರಿ ಮಾತ್ರ"</string>
+    <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ಅನುಮತಿಸಬೇಡಿ"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"ಸ್ಕ್ರೀನ್ ಮತ್ತು ಆ್ಯಪ್ ಡೇಟಾವನ್ನು ಬಳಸಲು &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ಗೆ ಅನುಮತಿ ನೀಡಬೇಕೇ?"</string>
     <string name="request_read_screen_context_dialog_description" msgid="627006720540705018">"ನಿಮ್ಮ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ತೆರೆದಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಮಾಹಿತಿ ಮತ್ತು ಕಂಟೆಂಟ್ ಅನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಲು ಈ ಅಸಿಸ್ಟೆಂಟ್‌ಗೆ ಸಾಧ್ಯವಾಗುತ್ತದೆ"</string>
     <string name="request_read_screen_context_dialog_button_allow" msgid="5664102873265905702">"ಅನುಮತಿ ನೀಡಿ"</string>

@@ -33,6 +33,9 @@
     <protected-broadcast android:name="android.intent.action.TIME_SET" />
     <protected-broadcast android:name="android.intent.action.TIME_TICK" />
     <protected-broadcast android:name="android.intent.action.TIMEZONE_CHANGED" />
+    <protected-broadcast android:name="android.intent.action.TIMEZONE_OFFSET_CHANGED" />
+    <protected-broadcast android:name="android.intent.action.HOME_TIME_ZONE_CHANGED" />
+    <protected-broadcast android:name="android.intent.action.HOME_TIME_ZONE_OFFSET_CHANGED" />
     <protected-broadcast android:name="android.intent.action.DATE_CHANGED" />
     <protected-broadcast android:name="android.intent.action.PRE_BOOT_COMPLETED" />
     <protected-broadcast android:name="android.intent.action.BOOT_COMPLETED" />
@@ -10070,6 +10073,13 @@
         -->
     <permission android:name="android.permission.BIND_ON_DEVICE_SANDBOXED_INFERENCE_SERVICE"
         android:protectionLevel="signature"/>
+
+    <!-- Allows the system to bind to the safety evaluator service.
+         <p>Protection level: internal
+         @hide
+    -->
+    <permission android:name="android.permission.BIND_SAFETY_EVALUATOR_SERVICE"
+        android:protectionLevel="internal" />
 
 
     <!-- Allows applications to use the user-initiated jobs API. For more details
