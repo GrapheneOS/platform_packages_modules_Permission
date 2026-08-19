@@ -178,6 +178,33 @@ class SearchEngineRoleTest {
         assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, false)
     }
 
+    @Test
+    fun searchEngineRoleEnabled_whenUserSetupSearchEngineRoleHolderSet_grantsRoleToDefaultHolder() {
+        runWithShellPermissionIdentity { searchManager.isSearchEngineRoleAvailable = false }
+        eventually {
+            val isAvailable = callWithShellPermissionIdentity {
+                roleManager.isRoleAvailable(SEARCH_ENGINE_ROLE)
+            }
+            assertThat(isAvailable).isFalse()
+        }
+
+        runWithShellPermissionIdentity {
+            searchManager.userSetupSearchEngineRoleHolder = UNQUALIFIED_APP_PACKAGE_NAME
+            searchManager.isSearchEngineRoleAvailable = true
+        }
+
+        eventually {
+            val isAvailable = callWithShellPermissionIdentity {
+                roleManager.isRoleAvailable(SEARCH_ENGINE_ROLE)
+            }
+            assertThat(isAvailable).isTrue()
+            val holders = callWithShellPermissionIdentity {
+                roleManager.getRoleHolders(SEARCH_ENGINE_ROLE)
+            }
+            assertThat(holders).containsExactly(UNQUALIFIED_APP_PACKAGE_NAME)
+        }
+    }
+
     @Ignore("b/537147402")
     @Test
     fun allowlistChanged_whenRoleHolderNotAllowlisted_revokesRoleHolder() {

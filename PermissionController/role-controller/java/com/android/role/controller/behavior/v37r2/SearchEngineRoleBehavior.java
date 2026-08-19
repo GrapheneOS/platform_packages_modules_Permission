@@ -31,6 +31,7 @@ import android.os.UserHandle;
 import android.os.allowlist.AllowlistManager;
 import android.os.allowlist.AllowlistRequest;
 import android.os.allowlist.AllowlistResponse;
+import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.Log;
 
@@ -73,6 +74,22 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         Context userContext = UserUtils.getUserContext(context, user);
         SearchManager userSearchManager = userContext.getSystemService(SearchManager.class);
         return userSearchManager.isSearchEngineRoleAvailable();
+    }
+
+    // Return the user setup role holder if it's set as part of migration - it won't be set when
+    // role is set as available out of the migration flow.
+    @Nullable
+    @Override
+    public List<String> getDefaultHoldersAsUser(@NonNull Role role, @NonNull UserHandle user,
+            @NonNull Context context) {
+        Context userContext = UserUtils.getUserContext(context, user);
+        SearchManager userSearchManager = userContext.getSystemService(SearchManager.class);
+        String userSetupRoleHolder = userSearchManager.getUserSetupSearchEngineRoleHolder();
+        if (!TextUtils.isEmpty(userSetupRoleHolder)) {
+            return Collections.singletonList(userSetupRoleHolder);
+        }
+        // Role will use the config default from roles.xml when we return null.
+        return null;
     }
 
     @Nullable
