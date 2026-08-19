@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"ಪ್ರಸ್ತುತ ಡೀಫಾಲ್ಟ್"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ಮತ್ತೆ ಕೇಳಬೇಡ"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸೆಟ್ ಮಾಡಿ"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"ಈಗ ಬೇಡ"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ಫೋನ್ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;ವೀಡಿಯೋ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಕ್ಯಾಮರಾ ಮತ್ತು ಮೈಕ್ರೋಫೋನ್ ಅನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;ವೀಡಿಯೋ ಕರೆಯಲ್ಲಿ&lt;/b&gt; ಕ್ಯಾಮರಾವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"ನಿಮ್ಮ ಫೋನ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ಪುನಃ ಪ್ರಯತ್ನಿಸಬೇಕೆ?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"ಏಜೆಂಟ್‌ಗಳು"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ಮಾಹಿತಿಯನ್ನು ಆ್ಯಕ್ಸೆಸ್ ಮಾಡಬಹುದಾದ ಅಥವಾ ಕ್ರಮಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಏಜೆಂಟ್‌ಗಳು"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}=1{1 ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್ ಅನ್ನು ಅನುಮತಿಸಲಾಗಿದೆ}one{# ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}other{# ಡಿಜಿಟಲ್ ಅಸಿಸ್ಟೆಂಟ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಲಾಗಿದೆ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ಅನ್ನು ಆಟೋಮೇಟ್ ಮಾಡಲು &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ಗೆ ಅನುಮತಿಸಬೇಕೇ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ಹಿನ್ನೆಲೆಯಲ್ಲಿರುವಾಗಲೂ ಸಹ ಕಾರ್ಯಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ಡೇಟಾ ಬಳಸಲು ಮತ್ತು ಅದರ ಸ್ಕ್ರೀನ್ ಕಂಟೆಂಟ್ ನೋಡಲು ಮತ್ತು ಸಂವಹನ ನಡೆಸಲು <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ಗೆ ಸಾಧ್ಯವಾಗುತ್ತದೆ"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ಅನುಮತಿಸಿ"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"ಈ ಬಾರಿ ಮಾತ್ರ"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ಅನುಮತಿಸಬೇಡಿ"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"ಸ್ಕ್ರೀನ್ ಮತ್ತು ಆ್ಯಪ್ ಡೇಟಾವನ್ನು ಬಳಸಲು &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ಗೆ ಅನುಮತಿ ನೀಡಬೇಕೇ?"</string>

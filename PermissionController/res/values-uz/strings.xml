@@ -743,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Telefonga qarang"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Telefonga ulanmadi"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Qayta urinib koʻrasizmi?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agentlar"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Ilovalarda maʼlumotlarga kira oladigan yoki amallar bajara oladigan agentlar"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->

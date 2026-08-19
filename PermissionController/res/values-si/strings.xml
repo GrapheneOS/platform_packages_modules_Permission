@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"වත්මන් පෙරනිමිය"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"නැවත නොඅසන්න"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"පෙරනිමි ලෙස සකසන්න"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"දැන් නොවේ"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"මයික්‍රෆෝනය &lt;b&gt;දුරකථන ඇමතුම්&lt;/b&gt; තුළ භාවිත වේ"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"කැමරාව සහ මයික්‍රෆෝනය &lt;b&gt;වීඩියෝ ඇමතුම&lt;/b&gt; තුළ භාවිත වේ"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"කැමරාව &lt;b&gt;වීඩියෝ ඇමතුම්&lt;/b&gt; තුළ භාවිත වේ"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"ඔබේ දුරකථනය පරීක්ෂා කරන්න"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"ඔබේ දුරකථනය වෙත ළඟා විය නොහැකි විය"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"යළි උත්සාහ කරන්න ද?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"නියෝජිතයින්"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"යෙදුම්වල තතු වෙත ප්‍රවේශ විය හැකි හෝ ක්‍රියාමාර්ග ගත හැකි නියෝජිතයන්"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{ඩිජිටල් සහායකයින් 0කට ඉඩ දී ඇත}=1{1 ඩිජිටල් සහායකයෙකුට ඉඩ ඇත}one{ඩිජිටල් සහායකයින් #කට ඉඩ දී ඇත}other{ඩිජිටල් සහායකයින් #කට ඉඩ දී ඇත}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ස්වයංකරණය කිරීමට ඉඩ දෙන්න ද?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> පසුබිමේ ඇති විට පවා, ඔබට කාර්යයන් සම්පූර්ණ කිරීමට උදවු කිරීමට <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> දත්ත භාවිතා කිරීමට සහ එහි තිර අන්තර්ගතය බැලීමට සහ අන්තර් ක්‍රියා කිරීමට හැකි වනු ඇත"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ඉඩ දෙන්න"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"මෙම වතාවේ පමණි"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ඉඩ නොදෙන්න"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට තිරය සහ යෙදුම් දත්ත භාවිත කිරීමට ඉඩ දෙන්න ද?"</string>

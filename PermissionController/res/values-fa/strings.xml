@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"برنامه پیش‌فرض کنونی"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"دیگر نپرسیدن"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"تنظیم برای پیش‌فرض"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"حالا نه"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"‏در &lt;b&gt;تماس تلفنی&lt;/b&gt; از میکروفون استفاده می‌شود"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"‏در &lt;b&gt;تماس تصویری&lt;/b&gt; از دوربین و میکروفون استفاده می‌شود"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"‏در &lt;b&gt;تماس تصویری&lt;/b&gt; از دوربین استفاده می‌شود"</string>
@@ -744,36 +743,24 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"بررسی تلفن"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"ارتباط با تلفن برقرار نشد"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"مجدداً امتحان می‌کنید؟"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"عامل‌ها"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"عامل‌ها می‌توانند در برنامه‌ها اقدام انجام دهند یا به اطلاعات دسترسی داشته باشند"</string>
-    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
-    <skip />
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"خودکارسازی"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"برنامه‌های دستیار دیجیتال می‌توانند با برنامه‌هایی که اجازه می‌دهید تعامل داشته باشند تا به شما در انجام تکالیف کمک کنند"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{به ۱ برنامه اجازه داده شد}one{به # برنامه اجازه داده شد}other{به # برنامه اجازه داده شد}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"خودکارسازی"</string>
     <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"برای کمک به شما در انجام تکالیف، «<xliff:g id="APP_NAME">%1$s</xliff:g>» می‌تواند به برنامه‌هایی که اجازه داده‌اید متصل شود، محتوای صفحه آن‌ها را ببیند، و با آن‌ها تعامل داشته باشد"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"هیچ برنامه‌ای برای دست یافتن به <xliff:g id="APP_NAME">%1$s</xliff:g> دردسترس نیست"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"سیستم"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"برنامه‌ها"</string>
-    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
-    <skip />
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"خودکارسازی"</string>
+    <string name="app_interaction_target_access_summary" msgid="1564026672943590009">"برنامه‌های دستیار می‌توانند با محتوای صفحه <xliff:g id="APP_NAME">%1$s</xliff:g> تعامل داشته باشند تا به شما در انجام تکالیف کمک کنند"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"برخی از انواع خودکارسازی ممکن است به دستیار دیجیتال پیش‌فرض شما محدود شوند."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"اجازه داشتن"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"هربار پرسیدن"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"اجازه نداشتن"</string>
-    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
-    <skip />
-    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
-    <skip />
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"دستیار دیجیتال پیش‌فرض"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"سایر دستیارهای دیجیتال"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"دستیارهای دیجیتال"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"هیچ برنامه‌ای اجازه ندارد"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"دست یافتن به برنامه"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"دست یافتن به <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"دست یافتن <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> به <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
@@ -784,8 +771,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{‫۰ دستیار دیجیتال اجازه دارد}=1{‫۱ دستیار دیجیتال اجازه دارد}one{‫# دستیار دیجیتال اجازه دارد}other{‫# دستیار دیجیتال اجازه دارند}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"به «<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>» اجازه خودکارسازی «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» را می‌دهید؟"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"‫«<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>» می‌تواند از داده‌های «<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>» استفاده کند و محتوای صفحه‌نمایش آن را ببیند و با آن تعامل داشته باشد تا به شما در انجام تکالیف کمک کند، حتی زمانی که «<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>» در پس‌زمینه است"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"اجازه دادن"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"فقط این بار"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"اجازه ندادن"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; مجاز است از داده‌های برنامه و صفحه‌نمایش استفاده کند؟"</string>
