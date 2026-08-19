@@ -17,7 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_interaction_access_settings_title" msgid="6867113665214552533">"Агенти"</string>
-    <string name="app_interaction_access_settings_summary" msgid="1439438806297786705">"Агенти, които имат достъп до информация или могат да предприемат действия в приложенията"</string>
     <string name="permission_usage_summary" msgid="5178155152906671751">"Активност в приложенията и асистента с AI"</string>
 </resources>

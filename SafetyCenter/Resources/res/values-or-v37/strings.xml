@@ -17,7 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_interaction_access_settings_title" msgid="6867113665214552533">"ଏଜେଣ୍ଟ"</string>
-    <string name="app_interaction_access_settings_summary" msgid="1439438806297786705">"ଆପ୍ସରେ ସୂଚନାକୁ ଆକ୍ସେସ କରିପାରୁଥିବା କିମ୍ବା ପଦକ୍ଷେପ ନେଇପାରୁଥିବା ଏଜେଣ୍ଟ"</string>
     <string name="permission_usage_summary" msgid="5178155152906671751">"ଆପ ଓ AI ଆସିଷ୍ଟାଣ୍ଟର କାର୍ଯ୍ୟକଳାପ"</string>
 </resources>
