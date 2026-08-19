@@ -15,15 +15,33 @@
   ~ limitations under the License.
   -->
 
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@color/settingslib_materialColorSurfaceContainerHighest" />
-            <corners android:radius="28dp" />
-        </shape>
-    </item>
-
-    <item
-        android:gravity="center_horizontal|bottom"
-        android:drawable="@drawable/search_engine_role_request_illustration_foreground" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="330dp"
+    android:height="165dp"
+    android:viewportWidth="330"
+    android:viewportHeight="165">
+    <path
+        android:pathData="M82.5,0H247.5C293.07,0 330,36.93 330,82.5C330,128.07 293.07,165 247.5,165H82.5C36.93,165 0,128.07 0,82.5C0,36.93 36.93,0 82.5,0Z"
+        android:fillColor="@color/settingslib_materialColorSurfaceBright"/>
+    <path
+        android:pathData="M216.13,87.82H111.15C103.4,87.82 97.12,94.11 97.12,101.85C97.12,109.6 103.4,115.88 111.15,115.88H216.13C223.89,115.88 230.17,109.6 230.17,101.85C230.17,94.11 223.88,87.82 216.13,87.82Z"
+        android:fillColor="@color/settingslib_materialColorPrimary"/>
+    <path
+        android:pathData="M108.99,76.22C115.56,76.22 120.87,70.9 120.87,64.34C120.87,57.77 115.56,52.45 108.99,52.45C102.42,52.45 97.1,57.77 97.1,64.34C97.1,70.9 102.42,76.22 108.99,76.22Z"
+        android:fillColor="@color/settingslib_materialColorPrimary"/>
+    <path
+        android:pathData="M218.32,76.22C224.89,76.22 230.21,70.9 230.21,64.34C230.21,57.77 224.89,52.45 218.32,52.45C211.75,52.45 206.43,57.77 206.43,64.34C206.43,70.9 211.75,76.22 218.32,76.22Z"
+        android:fillColor="@color/settingslib_materialColorPrimary"/>
+    <path
+        android:pathData="M145.44,76.22C152,76.22 157.33,70.9 157.33,64.34C157.33,57.77 152.01,52.45 145.44,52.45C138.87,52.45 133.55,57.77 133.55,64.34C133.55,70.9 138.87,76.22 145.44,76.22Z"
+        android:fillColor="@color/settingslib_materialColorPrimary"/>
+    <path
+        android:pathData="M181.88,76.22C188.44,76.22 193.76,70.9 193.76,64.34C193.76,57.77 188.45,52.45 181.88,52.45C175.31,52.45 169.99,57.77 169.99,64.34C169.99,70.9 175.31,76.22 181.88,76.22Z"
+        android:fillColor="@color/settingslib_materialColorPrimary"/>
+    <path
+        android:pathData="M122.52,109.26L116.98,103.72C117.33,103.23 117.61,102.69 117.82,102.1C118.09,101.4 118.2,100.63 118.2,99.85C118.2,97.89 117.5,96.21 116.13,94.85C114.78,93.48 113.1,92.79 111.14,92.79C109.17,92.79 107.48,93.48 106.11,94.85C104.76,96.21 104.08,97.89 104.08,99.85C104.08,101.81 104.76,103.5 106.11,104.86C107.48,106.22 109.17,106.9 111.14,106.9C111.93,106.9 112.7,106.77 113.4,106.52C113.99,106.31 114.54,106.03 115.02,105.68L120.56,111.22C120.82,111.49 121.17,111.63 121.55,111.63C121.92,111.63 122.27,111.49 122.53,111.22C122.79,110.97 122.94,110.61 122.94,110.24C122.94,109.86 122.8,109.52 122.53,109.25L122.52,109.26ZM108.1,96.81C108.95,95.96 109.95,95.56 111.14,95.56C112.34,95.56 113.32,95.96 114.16,96.81C115.01,97.66 115.42,98.63 115.42,99.83C115.42,101.04 115,102.03 114.16,102.88C113.34,103.7 112.34,104.1 111.14,104.1C109.94,104.1 108.95,103.69 108.1,102.88C107.27,102.04 106.87,101.04 106.87,99.84C106.87,98.64 107.28,97.66 108.1,96.82V96.81V96.81Z"
+        android:fillColor="@color/settingslib_materialColorOnPrimary"/>
+    <path
+        android:pathData="M247.5,0V122.35C247.5,128.68 242.39,133.82 236.09,133.82H90.72C84.42,133.82 79.31,128.68 79.31,122.35V0.06C77.42,0.14 75.55,0.27 73.7,0.46V122.34C73.7,131.77 81.34,139.44 90.73,139.44H236.1C245.49,139.44 253.13,131.78 253.13,122.34V0.19C251.27,0.06 249.4,0 247.52,0H247.5Z"
+        android:fillColor="@color/settingslib_materialColorOutline"/>
+</vector>

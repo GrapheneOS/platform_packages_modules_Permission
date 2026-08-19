@@ -20,6 +20,7 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFA
 import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_ASSISTANT_SETTINGS_READ_SCREEN_CONTEXT_TOGGLE_ACTION_REPORTED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.ROLE_SETTINGS_FRAGMENT_ACTION_REPORTED;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.role.RoleManager;
 import android.content.ComponentName;
@@ -32,7 +33,6 @@ import android.os.Bundle;
 import android.os.Process;
 import android.os.UserHandle;
 import android.service.personalcontext.Flags;
-import android.annotation.SuppressLint;
 import android.util.ArrayMap;
 
 import androidx.annotation.NonNull;
@@ -107,6 +107,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
     private String mRoleName;
     @NonNull
     private UserHandle mUser;
+    @Nullable
+    private String mRequestingPackageName;
 
     @NonNull
     private Role mRole;
@@ -127,10 +129,29 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
     @NonNull
     public static DefaultAppChildFragment newInstance(@NonNull String roleName,
             @NonNull UserHandle user) {
+        return newInstance(roleName, user, null);
+    }
+
+    /**
+     * Create a new instance of this fragment.
+     *
+     * @param roleName the name of the role for the default app
+     * @param user the user for the default app
+     * @param requestingPackageName the package name of the application requesting the role
+     *
+     * @return a new instance of this fragment
+     */
+    @NonNull
+    public static DefaultAppChildFragment newInstance(@NonNull String roleName,
+            @NonNull UserHandle user, @Nullable String requestingPackageName) {
         DefaultAppChildFragment fragment = new DefaultAppChildFragment();
         Bundle arguments = new Bundle();
         arguments.putString(Intent.EXTRA_ROLE_NAME, roleName);
         arguments.putParcelable(Intent.EXTRA_USER, user);
+        if (requestingPackageName != null) {
+            arguments.putString(DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME,
+                    requestingPackageName);
+        }
         fragment.setArguments(arguments);
         return fragment;
     }
@@ -142,6 +163,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         Bundle arguments = getArguments();
         mRoleName = arguments.getString(Intent.EXTRA_ROLE_NAME);
         mUser = arguments.getParcelable(Intent.EXTRA_USER);
+        mRequestingPackageName = arguments.getString(
+                DefaultAppActivity.EXTRA_REQUESTING_PACKAGE_NAME);
 
         if (savedInstanceState != null) {
             mViewLogged = savedInstanceState.getBoolean(KEY_VIEW_LOGGED, false);
@@ -429,6 +452,11 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
                 if (packageName != null) {
                     mRole.onHolderSelectedAsUser(packageName, liveData.getLastUser(),
                             requireContext());
+                }
+                if (mRequestingPackageName != null) {
+                    int resultCode = Objects.equals(packageName, mRequestingPackageName)
+                            ? Activity.RESULT_OK : Activity.RESULT_CANCELED;
+                    requireActivity().setResult(resultCode);
                 }
                 liveData.resetState();
                 break;
