@@ -215,11 +215,9 @@ public class RequestSearchEngineRoleFragment extends DialogFragment {
         reportRequestResult(
                 PermissionControllerStatsLog.ROLE_REQUEST_RESULT_REPORTED__RESULT__USER_GRANTED);
 
-        // TODO(b/543564831): use the FORWARD_RESULT flag here, and then add logic to
-        //  DefaultAppChildFragment to set RESULT_OK when the last user change is setting the
-        //  requesting app as default
         Context context = requireContext();
-        Intent intent = DefaultAppActivity.createIntent(mRoleName, Process.myUserHandle(), context);
+        Intent intent = DefaultAppActivity.createIntent(mRoleName, Process.myUserHandle(),
+                mPackageName, context).addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT);
         startActivity(intent);
         finish();
     }
@@ -229,9 +227,11 @@ public class RequestSearchEngineRoleFragment extends DialogFragment {
             setDeniedAlways();
             reportRequestResult(PermissionControllerStatsLog
                     .ROLE_REQUEST_RESULT_REPORTED__RESULT__USER_DENIED_WITH_ALWAYS);
+            finish();
         } else {
             reportRequestResult(PermissionControllerStatsLog
                     .ROLE_REQUEST_RESULT_REPORTED__RESULT__USER_DENIED);
+            setDeniedOnceAndFinish();
         }
     }
 
