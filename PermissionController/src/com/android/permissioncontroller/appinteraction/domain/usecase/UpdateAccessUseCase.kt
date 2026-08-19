@@ -15,11 +15,16 @@
  */
 package com.android.permissioncontroller.appinteraction.domain.usecase
 
+import android.app.AppInteractionManager.ACCESS_FLAG_ONE_TIME
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_REVOKED
+import android.app.AppInteractionManager.ACCESS_FLAG_UNREQUESTABLE
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 
 /**
  * This use case updates access state for a specified interactor and target packages.
@@ -30,16 +35,41 @@ class UpdateAccessUseCase(private val appInteractionRepository: AppInteractionRe
     suspend operator fun invoke(
         interactorPackageName: String,
         targetPackageName: String,
-        isGranted: Boolean,
-    ) {
-        appInteractionRepository.updateAccessFlags(
-            interactorPackageName,
-            targetPackageName,
-            ACCESS_FLAG_USER_GRANTED or
-                ACCESS_FLAG_USER_REVOKED or
-                ACCESS_FLAG_OTHER_GRANTED or
-                ACCESS_FLAG_OTHER_REVOKED,
-            if (isGranted) ACCESS_FLAG_USER_GRANTED else ACCESS_FLAG_USER_REVOKED,
-        )
-    }
+        accessState: Int,
+    ) =
+        when (accessState) {
+            ACCESS_STATE_ALLOWED ->
+                appInteractionRepository.updateAccessFlags(
+                    interactorPackageName,
+                    targetPackageName,
+                    ACCESS_FLAG_OTHER_REVOKED or
+                        ACCESS_FLAG_USER_GRANTED or
+                        ACCESS_FLAG_USER_REVOKED or
+                        ACCESS_FLAG_ONE_TIME or
+                        ACCESS_FLAG_UNREQUESTABLE,
+                    ACCESS_FLAG_USER_GRANTED,
+                )
+            ACCESS_STATE_ASK_EVERY_TIME ->
+                appInteractionRepository.updateAccessFlags(
+                    interactorPackageName,
+                    targetPackageName,
+                    ACCESS_FLAG_OTHER_GRANTED or
+                        ACCESS_FLAG_USER_GRANTED or
+                        ACCESS_FLAG_USER_REVOKED or
+                        ACCESS_FLAG_ONE_TIME or
+                        ACCESS_FLAG_UNREQUESTABLE,
+                    ACCESS_FLAG_USER_REVOKED or ACCESS_FLAG_ONE_TIME,
+                )
+            ACCESS_STATE_NOT_ALLOWED ->
+                appInteractionRepository.updateAccessFlags(
+                    interactorPackageName,
+                    targetPackageName,
+                    ACCESS_FLAG_OTHER_GRANTED or
+                        ACCESS_FLAG_USER_GRANTED or
+                        ACCESS_FLAG_USER_REVOKED or
+                        ACCESS_FLAG_ONE_TIME,
+                    ACCESS_FLAG_USER_REVOKED,
+                )
+            else -> error("Unknown access state $accessState")
+        }
 }

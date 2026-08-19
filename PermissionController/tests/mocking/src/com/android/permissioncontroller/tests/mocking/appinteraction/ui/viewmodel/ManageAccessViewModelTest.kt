@@ -15,9 +15,12 @@
  */
 package com.android.permissioncontroller.tests.mocking.appinteraction.ui.viewmodel
 
+import android.app.AppInteractionManager.ACCESS_FLAG_ONE_TIME
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
+import android.os.Process
+import android.os.UserHandle
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -25,12 +28,16 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
+import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_NOT_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.ManageAccessUiState
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.ManageAccessViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeDefaultAssistantRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.Executor
@@ -64,8 +71,11 @@ class ManageAccessViewModelTest {
     @Mock private lateinit var application: PermissionControllerApplication
 
     private lateinit var appInteractionRepository: AppInteractionRepository
+    private lateinit var defaultAssistantRepository: DefaultAssistantRepository
 
     private var mockitoSession: MockitoSession? = null
+
+    private val user: UserHandle = Process.myUserHandle()
 
     @Before
     fun setup() {
@@ -76,18 +86,10 @@ class ManageAccessViewModelTest {
                 .strictness(Strictness.LENIENT)
                 .startMocking()
         ExtendedMockito.doReturn(application).`when` { PermissionControllerApplication.get() }
-
         whenever(application.applicationContext).thenReturn(application)
         whenever(application.mainExecutor).thenReturn(Mockito.mock(Executor::class.java))
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
-
-        appInteractionRepository =
-            FakeAppInteractionRepository(
-                interactors = interactorPackageNames,
-                targets = systemTargetPackageNames + targetPackageNames,
-                accessFlags = accessFlags,
-            )
     }
 
     @After
@@ -96,45 +98,109 @@ class ManageAccessViewModelTest {
     }
 
     @Test
-    fun expectedInteractorAndTarget() = runTest {
-        val viewModel = getViewModel(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
-        val uiState = getManageAccessUiState(viewModel)
+    fun testManageAccess_allowedAndDefaultAssistant() = runTest {
+        val uiState =
+            getUiState(
+                interactor = TEST_INTERACTOR_PACKAGE_NAME,
+                target = TEST_TARGET_PACKAGE_NAME,
+                defaultAssistant = TEST_INTERACTOR_PACKAGE_NAME,
+                accessFlags =
+                    mapOf(
+                        (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED
+                    ),
+            )
 
         assertTrue(uiState is Stateful.Success)
-
-        // Correct Interactor label returned
         assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
-        // Correct Target label returned
         assertThat(uiState.value!!.targetPackageName).isEqualTo(TEST_TARGET_PACKAGE_NAME)
-        // Correct expected access state
-        assertThat(uiState.value!!.accessGranted).isTrue()
+        assertThat(uiState.value!!.accessState).isEqualTo(ACCESS_STATE_ALLOWED)
+        assertThat(uiState.value!!.isDefaultAssistant).isTrue()
+        assertThat(uiState.value!!.isAppFunctionSupported).isTrue()
+        assertThat(uiState.value!!.isComputerControlSupported).isTrue()
     }
 
     @Test
-    fun expectedInteractorAndTarget_deviceSettings() = runTest {
-        val viewModel =
-            getViewModel(TEST_INTERACTOR_PACKAGE_NAME, DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
-        val uiState = getManageAccessUiState(viewModel)
+    fun testManageAccess_revokedAndNotDefaultAssistant() = runTest {
+        val uiState =
+            getUiState(
+                interactor = TEST_INTERACTOR_PACKAGE_NAME,
+                target = DEVICE_SETTINGS_TARGET_PACKAGE_NAME,
+                defaultAssistant = "other.package",
+                accessFlags =
+                    mapOf(
+                        (TEST_INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_REVOKED
+                    ),
+            )
 
         assertTrue(uiState is Stateful.Success)
-
-        // Correct Interactor label returned
         assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
-        // Correct Target label returned, for device settings it should be the package name.
         assertThat(uiState.value!!.targetPackageName).isEqualTo(DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
-        // Correct expected access state
-        assertThat(uiState.value!!.accessGranted).isFalse()
+        assertThat(uiState.value!!.accessState).isEqualTo(ACCESS_STATE_NOT_ALLOWED)
+        assertThat(uiState.value!!.isDefaultAssistant).isFalse()
     }
 
     @Test
-    fun updateAccessState() = runTest {
+    fun testManageAccess_oneTimeAccess() = runTest {
+        val uiState =
+            getUiState(
+                interactor = TEST_INTERACTOR_PACKAGE_NAME,
+                target = TEST_TARGET_PACKAGE_NAME,
+                accessFlags =
+                    mapOf(
+                        (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
+                            ACCESS_FLAG_ONE_TIME
+                    ),
+            )
+
+        assertTrue(uiState is Stateful.Success)
+        assertThat(uiState.value!!.accessState).isEqualTo(ACCESS_STATE_ASK_EVERY_TIME)
+    }
+
+    @Test
+    fun testUpdateAccessState() = runTest {
+        defaultAssistantRepository = FakeDefaultAssistantRepository(TEST_INTERACTOR_PACKAGE_NAME)
+        appInteractionRepository =
+            FakeAppInteractionRepository(
+                interactors = listOf(TEST_INTERACTOR_PACKAGE_NAME),
+                targets = listOf(TEST_TARGET_PACKAGE_NAME),
+                accessFlags =
+                    mapOf(
+                        (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED
+                    ),
+            )
         val viewModel = getViewModel(TEST_INTERACTOR_PACKAGE_NAME, TEST_TARGET_PACKAGE_NAME)
 
-        viewModel.updateAccessState(false)
-        assertThat(getManageAccessUiState(viewModel).value?.accessGranted ?: true).isFalse()
+        viewModel.updateAccessState(ACCESS_STATE_NOT_ALLOWED)
+        assertThat(getManageAccessUiState(viewModel).value?.accessState)
+            .isEqualTo(ACCESS_STATE_NOT_ALLOWED)
 
-        viewModel.updateAccessState(true)
-        assertThat(getManageAccessUiState(viewModel).value?.accessGranted ?: false).isTrue()
+        viewModel.updateAccessState(ACCESS_STATE_ALLOWED)
+        assertThat(getManageAccessUiState(viewModel).value?.accessState)
+            .isEqualTo(ACCESS_STATE_ALLOWED)
+
+        viewModel.updateAccessState(ACCESS_STATE_ASK_EVERY_TIME)
+        assertThat(getManageAccessUiState(viewModel).value?.accessState)
+            .isEqualTo(ACCESS_STATE_ASK_EVERY_TIME)
+    }
+
+    private fun TestScope.getUiState(
+        interactor: String = TEST_INTERACTOR_PACKAGE_NAME,
+        target: String = TEST_TARGET_PACKAGE_NAME,
+        defaultAssistant: String? = null,
+        accessFlags: Map<Pair<String, String>, Int> = emptyMap(),
+    ): Stateful<ManageAccessUiState> {
+        defaultAssistantRepository = FakeDefaultAssistantRepository(defaultAssistant)
+        appInteractionRepository =
+            FakeAppInteractionRepository(
+                interactors = listOf(interactor),
+                targets = listOf(target, DEVICE_SETTINGS_TARGET_PACKAGE_NAME),
+                accessFlags = accessFlags,
+            )
+        val viewModel = getViewModel(interactor, target)
+        return getManageAccessUiState(viewModel)
     }
 
     private fun TestScope.getViewModel(
@@ -145,11 +211,12 @@ class ManageAccessViewModelTest {
             application,
             interactorPackageName,
             targetPackageName,
+            user,
             appInteractionRepository,
-            GetAccessStateUseCase(appInteractionRepository),
+            defaultAssistantRepository,
             UpdateAccessUseCase(appInteractionRepository),
-            backgroundScope,
-            StandardTestDispatcher(testScheduler),
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
         )
     }
 
@@ -169,16 +236,5 @@ class ManageAccessViewModelTest {
         private const val TEST_INTERACTOR_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_TARGET_PACKAGE_NAME = "test.target.package"
         private const val DEVICE_SETTINGS_TARGET_PACKAGE_NAME = "android"
-
-        private val interactorPackageNames = listOf(TEST_INTERACTOR_PACKAGE_NAME)
-        private val systemTargetPackageNames = listOf(DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
-        private val targetPackageNames = listOf(TEST_TARGET_PACKAGE_NAME)
-        private val accessFlags =
-            mapOf(
-                (TEST_INTERACTOR_PACKAGE_NAME to DEVICE_SETTINGS_TARGET_PACKAGE_NAME) to
-                    ACCESS_FLAG_USER_REVOKED,
-                (TEST_INTERACTOR_PACKAGE_NAME to TEST_TARGET_PACKAGE_NAME) to
-                    ACCESS_FLAG_USER_GRANTED,
-            )
     }
 }

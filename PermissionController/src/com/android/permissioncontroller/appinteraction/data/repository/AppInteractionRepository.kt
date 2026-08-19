@@ -16,6 +16,7 @@
 
 package com.android.permissioncontroller.appinteraction.data.repository
 
+import android.app.AppInteractionAccessInfo
 import android.app.AppInteractionContract
 import android.app.AppInteractionManager
 import android.app.Application
@@ -66,6 +67,16 @@ interface AppInteractionRepository {
     /** Returns a map of all interactors and their access flags for a given target package. */
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun getTargetAccessFlags(packageName: String): Map<String, Int>?
+
+    /**
+     * Get the app interaction access information for an interactor-target app pair, about how and
+     * what access the interactor has for the target app.
+     */
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
+    suspend fun getAccessInfo(
+        interactorPackageName: String,
+        targetPackageName: String,
+    ): AppInteractionAccessInfo?
 
     /**
      * Returns the access flags for the given interactor and target package name. See
@@ -160,6 +171,15 @@ class AppInteractionRepositoryImpl(
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override fun getTargetAccessFlags(packageName: String): Map<String, Int>? =
         appInteractionManager?.getTargetAccessFlags(packageName)
+
+    @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
+    override suspend fun getAccessInfo(
+        interactorPackageName: String,
+        targetPackageName: String,
+    ): AppInteractionAccessInfo? =
+        withContext(dispatcher) {
+            appInteractionManager?.getAccessInfo(interactorPackageName, targetPackageName)
+        }
 
     @RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     override suspend fun getAccessFlags(
