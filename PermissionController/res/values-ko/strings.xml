@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"현재 기본 앱"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"다시 묻지 않음"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"기본 앱으로 설정"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"나중에"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;전화 통화&lt;/b&gt;에 마이크를 사용하고 있습니다."</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;영상 통화&lt;/b&gt;에 카메라 및 마이크를 사용하고 있습니다."</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;영상 통화&lt;/b&gt;에 카메라를 사용하고 있습니다."</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"휴대전화를 확인하세요"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"휴대전화에 연결할 수 없습니다"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"다시 시도하시겠습니까?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"에이전트"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"앱에서 정보에 액세스하거나 작업을 실행할 수 있는 에이전트"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{디지털 어시스턴트 0개 허용됨}=1{디지털 어시스턴트 1개 허용됨}other{디지털 어시스턴트 #개 허용됨}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱이 &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; 앱을 자동화하도록 허용하시겠습니까?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>에서 <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> 데이터를 사용할 수 있고, <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> 앱이 백그라운드에 있는 경우에도 사용자가 작업을 완료할 수 있도록 앱의 화면 콘텐츠를 보고 상호작용할 수 있습니다."</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"허용"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"이번만 허용"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"허용 안 함"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱에서 화면 및 앱 데이터를 사용하도록 허용하시겠습니까?"</string>

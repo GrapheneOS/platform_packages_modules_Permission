@@ -743,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Check your phone"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Couldn\'t reach your phone"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Retry?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agents"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agents that can access info or take actions in apps"</string>
     <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automation"</string>
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digital assistant apps can interact with apps you allow to help you complete tasks"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app allowed}other{# apps allowed}}"</string>

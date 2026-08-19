@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"বর্তমান ডিফল্ট"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"আর দেখতে চাই না"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ডিফল্ট হিসেবে রাখুন"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"এখন নয়"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ফোন কল&lt;/b&gt; করার সময় মাইক্রোফোন ব্যবহার করা হয়"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"&lt;b&gt;ভিডিও কল&lt;/b&gt; করার সময় ক্যামেরা ও মাইক্রোফোন ব্যবহার করা হয়"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"&lt;b&gt;ভিডিও কল&lt;/b&gt; করার সময় ক্যামেরা ব্যবহার করা হয়"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"আপনার ফোন চেক করুন"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"আপনার ফোনে কানেক্ট করা যায়নি"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"আবার চেষ্টা করতে চান?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"এজেন্ট"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"যেসব এজেন্ট অ্যাপের মধ্যে তথ্য অ্যাক্সেস করতে বা অ্যাকশন নিতে পারে"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{০টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}=1{১টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}one{#টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}other{#টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; অ্যাপকে অটোমেট করার অনুমতি &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; অ্যাপকে দেবেন?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>, <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ডেটা ব্যবহার করতে পারবে এবং আপনাকে টাস্ক সম্পূর্ণ করতে সাহায্য করার জন্য এটির স্ক্রিনে দেখানো কন্টেন্ট দেখতে ও সেটির সাথে ইন্টার‍্যাক্ট করতে পারবে, এমনকি <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ব্যাকগ্রাউন্ডে থাকলেও"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"অনুমতি দিন"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"শুধু এখন"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"অনুমতি দেবেন না"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;-কে স্ক্রিন ও অ্যাপ ডেটা ব্যবহার করার অনুমতি দেবেন?"</string>
