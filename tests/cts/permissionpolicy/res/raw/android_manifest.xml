@@ -4715,8 +4715,19 @@
         @FlaggedApi(android.app.admin.flags.Flags.FLAG_ALLOW_DEVICE_CONTROLLER_REBOOT)
     -->
     <permission android:name="android.permission.MANAGE_DEVICE_POLICY_REBOOT"
-                android:protectionLevel="internal|role"
-                android:featureFlag="android.app.admin.flags.allow_device_controller_reboot" />
+        android:protectionLevel="internal|role"
+        android:featureFlag="android.app.admin.flags.allow_device_controller_reboot" />
+
+    <!-- Allows an application to manage user and device affiliation IDs.
+         <p>Protection level: internal|role
+         <p>Intended for use by the DEVICE_CONTROLLER role only.
+         @hide
+         @SystemApi
+         @FlaggedApi(android.app.admin.flags.Flags.FLAG_PERMISSION_MANAGE_AFFILIATION_IDS)
+    -->
+    <permission android:name="android.permission.MANAGE_AFFILIATION_IDS"
+        android:protectionLevel="internal|role"
+        android:featureFlag="android.app.admin.flags.permission_manage_affiliation_ids" />
 
     <!-- Allows an application to manage policy related to system apps.
         <p>{@link Manifest.permission#MANAGE_DEVICE_POLICY_ACROSS_USERS_FULL} is required to call
