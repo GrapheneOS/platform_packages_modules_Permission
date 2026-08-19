@@ -59,6 +59,9 @@ public class AppOpPermissions {
             return false;
         }
         String appOp = AppOpsManagerCompat.permissionToOp(appOpPermission);
+        if (appOp == null) {
+            return false;
+        }
         if (!overrideNonDefaultMode) {
             Integer currentMode = Permissions.getAppOpModeAsUser(packageName, appOp, user, context);
             if (currentMode != null && currentMode != Permissions.getDefaultAppOpMode(appOp)) {
@@ -91,6 +94,10 @@ public class AppOpPermissions {
             return false;
         }
         String appOp = AppOpsManager.permissionToOp(appOpPermission);
+        if (appOp == null) {
+            return false;
+        }
+
         Integer currentMode = Permissions.getAppOpModeAsUser(packageName, appOp, user, context);
         boolean changed = false;
         if (currentMode != null && currentMode == AppOpsManager.MODE_ALLOWED) {
