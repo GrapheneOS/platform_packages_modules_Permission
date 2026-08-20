@@ -426,6 +426,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                                 targetLabel,
                             )
                         )
+                        isSelectable = false
                     }
             howItWorksCategory.addPreference(computerControlPreference)
         }
@@ -443,6 +444,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                                 targetLabel,
                             )
                         )
+                        isSelectable = false
                     }
             howItWorksCategory.addPreference(appFunctionPreference)
         }
