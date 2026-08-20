@@ -345,6 +345,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                     key = PREFERENCE_KEY_ALLOW
                     setTitle(R.string.app_interaction_manage_access_allow)
                     setOnClickListener { viewModel.updateAccessState(ACCESS_STATE_ALLOWED) }
+                    isPersistent = false
                 }
         allowPreference.isChecked = accessState == ACCESS_STATE_ALLOWED
         accessStateCategory.addPreference(allowPreference)
@@ -355,6 +356,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                     key = PREFERENCE_KEY_ASK_EVERY_TIME
                     setTitle(R.string.app_interaction_manage_access_ask_every_time)
                     setOnClickListener { viewModel.updateAccessState(ACCESS_STATE_ASK_EVERY_TIME) }
+                    isPersistent = false
                 }
         askEveryTimePreference.isChecked = accessState == ACCESS_STATE_ASK_EVERY_TIME
         accessStateCategory.addPreference(askEveryTimePreference)
@@ -365,6 +367,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                     key = PREFERENCE_KEY_DONT_ALLOW
                     setTitle(R.string.app_interaction_manage_access_dont_allow)
                     setOnClickListener { viewModel.updateAccessState(ACCESS_STATE_NOT_ALLOWED) }
+                    isPersistent = false
                 }
         dontAllowPreference.isChecked = accessState == ACCESS_STATE_NOT_ALLOWED
         accessStateCategory.addPreference(dontAllowPreference)
