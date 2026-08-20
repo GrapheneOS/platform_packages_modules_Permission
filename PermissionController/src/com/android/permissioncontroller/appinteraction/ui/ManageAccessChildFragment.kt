@@ -297,6 +297,7 @@ class ManageAccessChildFragment<PF> : Fragment()
             oldPreferences[PREFERENCE_KEY_BANNER] as? BannerMessagePreference
                 ?: BannerMessagePreference(requireContext()).apply {
                     key = PREFERENCE_KEY_BANNER
+                    icon = requireContext().getDrawable(R.drawable.ic_info_outline)
                     title =
                         getString(
                             R.string.app_interaction_manage_access_non_default_assistant_title,
@@ -320,10 +321,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                             )
                         startActivity(intent)
                     }
-                    setDismissButtonOnClickListener {
-                        viewModel.dismissDefaultAssistantBanner()
-                        preferenceScreen.removePreference(this)
-                    }
+                    setDismissButtonOnClickListener { viewModel.dismissDefaultAssistantBanner() }
                 }
         preferenceScreen.addPreference(preference)
     }

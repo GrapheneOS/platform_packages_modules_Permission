@@ -119,11 +119,9 @@ class InteractorAccessTest : BaseUsePermissionTest() {
     fun clickTargetApp_startsManageAccess() {
         startAppInteractionAgentAccessActivity()
 
-        // Trigger grant/revoke access from setting entry
         try {
             doAndWaitForWindowTransition { click(By.textContains(TARGET_APP_LABEL)) }
 
-            // Manage Access title in collapsing toolbar requires descContains
             findView(By.descContains(APP_INTERACTION_MANAGE_ACCESS_TITLE), true)
         } finally {
             pressBack()
@@ -158,7 +156,10 @@ class InteractorAccessTest : BaseUsePermissionTest() {
                 context.startActivity(
                     Intent(ACTION_MANAGE_INTERACTOR_ACCESS).apply {
                         addFlags(FLAG_ACTIVITY_NEW_TASK)
-                        putExtra(Intent.EXTRA_PACKAGE_NAME, INTERACTOR_APP_PACKAGE_NAME)
+                        putExtra(
+                            AppInteractionManager.EXTRA_INTERACTOR_PACKAGE_NAME,
+                            INTERACTOR_APP_PACKAGE_NAME,
+                        )
                     }
                 )
             }
@@ -184,6 +185,6 @@ class InteractorAccessTest : BaseUsePermissionTest() {
             "To help you complete tasks, CtsAgentApp can connect to, see, and interact with the" +
                 " screen content of apps you\u2019ve allowed"
 
-        private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Access to $TARGET_APP_LABEL"
+        private const val APP_INTERACTION_MANAGE_ACCESS_TITLE = "Automation"
     }
 }

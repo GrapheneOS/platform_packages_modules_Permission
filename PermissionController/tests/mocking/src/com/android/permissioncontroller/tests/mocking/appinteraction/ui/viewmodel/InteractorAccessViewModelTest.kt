@@ -21,6 +21,8 @@ import android.app.AppInteractionManager.ACCESS_FLAG_OTHER_REVOKED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.os.Build
+import android.os.Process
+import android.os.UserHandle
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -28,12 +30,14 @@ import androidx.test.filters.SdkSuppress
 import com.android.dx.mockito.inline.extended.ExtendedMockito
 import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessUiState
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModel
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeDefaultAssistantRepository
 import com.android.permissioncontroller.tests.mocking.coroutines.collectLastValue
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository
 import com.google.common.truth.Truth.assertThat
@@ -68,9 +72,12 @@ class InteractorAccessViewModelTest {
     @Mock private lateinit var application: PermissionControllerApplication
 
     private lateinit var appInteractionRepository: AppInteractionRepository
+    private lateinit var defaultAssistantRepository: DefaultAssistantRepository
     private lateinit var packageRepository: PackageRepository
 
     private var mockitoSession: MockitoSession? = null
+
+    private val user: UserHandle = Process.myUserHandle()
 
     @Before
     fun setup() {
@@ -86,6 +93,7 @@ class InteractorAccessViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
+        defaultAssistantRepository = FakeDefaultAssistantRepository(null)
         packageRepository = FakePackageRepository()
     }
 
@@ -252,10 +260,12 @@ class InteractorAccessViewModelTest {
         return InteractorAccessViewModel(
             application,
             interactorPackageName,
+            user,
             appInteractionRepository,
+            defaultAssistantRepository,
             GetAccessStateUseCase(appInteractionRepository),
-            backgroundScope,
-            StandardTestDispatcher(testScheduler),
+            scope = backgroundScope,
+            dispatcher = StandardTestDispatcher(testScheduler),
         )
     }
 

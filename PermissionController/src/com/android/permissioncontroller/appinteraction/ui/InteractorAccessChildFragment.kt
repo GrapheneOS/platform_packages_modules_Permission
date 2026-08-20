@@ -15,6 +15,7 @@
  */
 package com.android.permissioncontroller.appinteraction.ui
 
+import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
@@ -41,6 +42,8 @@ import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAc
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorAccessViewModelFactory
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
+import com.android.permissioncontroller.role.ui.DefaultAppActivity
+import com.android.settingslib.widget.BannerMessagePreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -68,7 +71,11 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         interactorPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
 
         val factory =
-            InteractorAccessViewModelFactory(requireActivity().application, interactorPackageName)
+            InteractorAccessViewModelFactory(
+                requireActivity().application,
+                interactorPackageName,
+                Process.myUserHandle(),
+            )
         viewModel = ViewModelProvider(this, factory).get(InteractorAccessViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
@@ -130,6 +137,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                                         allowedTargets,
                                         askEveryTimeTargets,
                                         notAllowedTargets,
+                                        uiState.value.isDefaultAssistant,
                                     )
                                 )
                             }
@@ -183,8 +191,15 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
         val askEveryTimeTargets = uiState.value?.askEveryTimeTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
+        val isDefaultAssistant = uiState.value?.isDefaultAssistant ?: false
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
+        addDefaultAssistantBannerPreference(
+            preferenceScreen,
+            interactorLabel,
+            isDefaultAssistant,
+            oldPreferences,
+        )
         addTargetPreferenceCategory(
             context,
             allowedTargets,
@@ -267,6 +282,48 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         preferenceGroup.addPreference(preference)
     }
 
+    private fun addDefaultAssistantBannerPreference(
+        preferenceScreen: PreferenceScreen,
+        interactorLabel: String,
+        isDefaultAssistant: Boolean,
+        oldPreferences: Map<String, Preference>,
+    ) {
+        if (isDefaultAssistant || viewModel.isDefaultAssistantBannerDismissed()) {
+            return
+        }
+
+        val preference =
+            oldPreferences[PREFERENCE_KEY_BANNER] as? BannerMessagePreference
+                ?: BannerMessagePreference(requireContext()).apply {
+                    key = PREFERENCE_KEY_BANNER
+                    icon = requireContext().getDrawable(R.drawable.ic_info_outline)
+                    title =
+                        getString(
+                            R.string.app_interaction_interactor_access_non_default_assistant_title,
+                            interactorLabel,
+                        )
+                    summary =
+                        getString(
+                            R.string.app_interaction_interactor_access_non_default_assistant_summary
+                        )
+                    setAttentionLevel(BannerMessagePreference.AttentionLevel.NORMAL)
+                    setPositiveButtonText(
+                        R.string.app_interaction_interactor_access_non_default_assistant_button
+                    )
+                    setPositiveButtonOnClickListener {
+                        val intent =
+                            DefaultAppActivity.createIntent(
+                                RoleManager.ROLE_ASSISTANT,
+                                Process.myUserHandle(),
+                                requireContext(),
+                            )
+                        startActivity(intent)
+                    }
+                    setDismissButtonOnClickListener { viewModel.dismissDefaultAssistantBanner() }
+                }
+        preferenceScreen.addPreference(preference)
+    }
+
     private fun addTargetPreferenceCategory(
         context: Context,
         targets: List<AppInteractionPackageInfo>,
@@ -339,12 +396,15 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
     @Suppress("UNCHECKED_CAST")
     private fun requirePreferenceFragment(): PF = requireParentFragment() as PF
 
-    /** The data class for UI state of ManageAccess screen that includes drawables and labels. */
+    /**
+     * The data class for UI state of InteractorAccess screen that includes drawables and labels.
+     */
     data class InteractorAccessRichUiState(
         val interactor: AppInteractionPackageInfo,
         val allowedTargets: List<AppInteractionPackageInfo> = emptyList(),
         val askEveryTimeTargets: List<AppInteractionPackageInfo> = emptyList(),
         val notAllowedTargets: List<AppInteractionPackageInfo> = emptyList(),
+        val isDefaultAssistant: Boolean,
     )
 
     /** Interface that the parent fragment must implement. */
@@ -366,6 +426,8 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         private val LOG_TAG = InteractorAccessChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
             InteractorAccessChildFragment::class.java.name + ".preference.INTRO"
+        private val PREFERENCE_KEY_BANNER =
+            InteractorAccessChildFragment::class.java.name + ".preference.BANNER"
         private val PREFERENCE_KEY_ALLOWED_CATEGORY =
             InteractorAccessChildFragment::class.java.name + ".preference.ALLOWED_CATEGORY"
         private val PREFERENCE_KEY_ASK_EVERY_TIME_CATEGORY =

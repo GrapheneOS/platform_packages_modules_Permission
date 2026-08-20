@@ -2215,6 +2215,12 @@
     <string name="app_interaction_interactor_access_title" description="Title for Automation Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent Access Settings page. [CHAR LIMIT=130] -->
     <string name="app_interaction_interactor_access_summary" description="The summary of the Automation Agent Access Settings, which describes the page contents">To help you complete tasks, <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> can connect to, see, and interact with the screen content of apps you\u2019ve allowed</string>
+    <!-- Title for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_title">Set <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> as your assistant to use screen automation</string>
+    <!-- Summary for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_summary">Some types of automation only work with the app that\u2019s set as your default digital assistant</string>
+    <!-- Button for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_button">Assistant settings</string>
     <!-- Label when there are no apps available for app interaction target list [CHAR LIMIT=30] -->
     <string name="app_interaction_agent_access_app_targets_empty_title" description="Label when there are no target apps available for app interaction agent access">No apps are available for <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> access</string>
     <!-- Category title for system apps list section of Agent Access Settings page [CHAR LIMIT=30] -->
