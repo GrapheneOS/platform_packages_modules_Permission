@@ -57,8 +57,8 @@ class PermissionUsageFragmentTest : PermissionHub2Test() {
     private val APP = "com.android.permissioncontroller.tests.appthatrequestpermission"
     private val APP_LABEL = "CameraRequestApp"
     private val CAMERA_PREF_LABEL = "Camera"
-    private val PCC_DASHBOARD_LABEL = "Private Compute Core"
-    private val PCC_SUB_PREFERENCE_LABEL = "Data logging"
+    private val PCC_DASHBOARD_LABEL = "Data logs"
+    private val PCC_SUB_PREFERENCE_LABEL = "Private Compute Core"
 
     /**
      * Returns `true` if [Intent.ACTION_REVIEW_PERMISSION_USAGE] is handled by permission controller
