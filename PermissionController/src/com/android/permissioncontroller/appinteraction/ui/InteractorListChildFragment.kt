@@ -59,7 +59,7 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
     where PF : PreferenceFragmentCompat, PF : InteractorListChildFragment.Parent {
     private lateinit var user: UserHandle
     private lateinit var viewModel: InteractorListViewModel
-    private lateinit var getAppFunctionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
+    private lateinit var getAppInteractionPackageInfoUseCase: GetAppInteractionPackageInfoUseCase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,7 +70,7 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         viewModel = ViewModelProvider(this, factory).get(InteractorListViewModel::class.java)
 
         val packageRepository = PackageRepository.createInstance(requireContext())
-        getAppFunctionPackageInfoUseCase =
+        getAppInteractionPackageInfoUseCase =
             GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
 
         val collator =
@@ -80,17 +80,12 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
         fun getSortedPackageInfos(context: Context, interactorPackageNames: Map<String, Int>) =
             interactorPackageNames
                 .mapNotNull { (packageName, allowedCount) ->
-                    getAppFunctionPackageInfoUseCase(packageName, context, user)?.let { packageInfo
-                        ->
+                    getAppInteractionPackageInfoUseCase(packageName, context, user)?.let {
+                        packageInfo ->
                         packageInfo to allowedCount
                     }
                 }
-                .sortedWith(
-                    compareByDescending<Pair<AppInteractionPackageInfo, Int>> { (_, allowedCount) ->
-                            allowedCount
-                        }
-                        .thenBy(collator) { (packageInfo, _) -> packageInfo.label }
-                )
+                .sortedWith(compareBy(collator) { (packageInfo, _) -> packageInfo.label })
                 .toMap()
 
         val preferenceFragment = requirePreferenceFragment()
@@ -248,9 +243,7 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
                     key = categoryKey
-                    if (!interactors.isEmpty()) {
-                        setTitle(categoryTitleResId)
-                    }
+                    setTitle(categoryTitleResId)
                 }
         preferenceScreen.addPreference(preferenceCategory)
         if (interactors.isEmpty()) {
