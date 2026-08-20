@@ -2254,6 +2254,8 @@
                 featureFlag="android.app.admin.flags.Flags.multiUserManagementReporting" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_PHYSICAL_SIM"
                 featureFlag="android.app.admin.flags.Flags.physicalSimPolicy"/>
+            <permission name="android.permission.MANAGE_DEVICE_POLICY_REBOOT"
+                featureFlag="android.app.admin.flags.Flags.allowDeviceControllerReboot" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_RUNTIME_PERMISSIONS" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SAFE_BOOT" />
             <permission name="android.permission.MANAGE_DEVICE_POLICY_SUPPORT_MESSAGE"
