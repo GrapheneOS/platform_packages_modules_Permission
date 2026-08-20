@@ -743,36 +743,24 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"तुमचा फोन तपासा"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"तुमच्या फोनशी कनेक्ट करता आले नाही"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"पुन्हा प्रयत्न करायचा आहे का?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"एजंट"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"या अ‍ॅप्समधील माहिती अ‍ॅक्सेस करू शकणारे आणि कृती करू शकणारे एजंट"</string>
-    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
-    <skip />
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"ऑटोमेशन"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी तुम्ही अनुमती दिलेल्या अ‍ॅप्सशी डिजिटल असिस्टंट अ‍ॅप्स संवाद साधू शकतात"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{१ ॲपला अनुमती दिली आहे}other{# ॲपना अनुमती दिली आहे}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ऑटोमेशन"</string>
     <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी, <xliff:g id="APP_NAME">%1$s</xliff:g> हे तुम्ही अनुमती दिलेल्या ॲप्सच्या स्क्रीन आशयाशी कनेक्ट करू शकते, तो पाहू शकते आणि त्याच्याशी संवाद साधू शकते"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> ॲक्सेस करण्यासाठी कोणतीही ॲप्स उपलब्ध नाहीत"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टीम"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ॲप्स"</string>
-    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
-    <skip />
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ऑटोमेशन"</string>
+    <string name="app_interaction_target_access_summary" msgid="1564026672943590009">"तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी असिस्टंट ॲप्स ही <xliff:g id="APP_NAME">%1$s</xliff:g> च्या स्क्रीनवरील आशयाशी संवाद साधू शकतात"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"काही प्रकारचे ऑटोमेशन तुमच्या डीफॉल्ट डिजिटल असिस्टंटपुरते मर्यादित असू शकते."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमती आहे"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"प्रत्येक वेळी विचारा"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"अनुमती नाही"</string>
-    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
-    <skip />
-    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
-    <skip />
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"डीफॉल्ट डिजिटल असिस्टंट"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"इतर डिजिटल असिस्टंट"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"डिजिटल असिस्टंट"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"कोणत्याही अ‍ॅप्सना अनुमती दिलेली नाही"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"अ‍ॅपचा अ‍ॅक्सेस"</string>
     <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> चा अ‍ॅक्सेस"</string>
     <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> चा <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ला असलेला अ‍ॅक्सेस"</string>
@@ -783,8 +771,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{० डिजिटल असिस्टंटला अनुमती आहे}=1{१ डिजिटल असिस्टंटला अनुमती आहे}other{# डिजिटल असिस्टंटना अनुमती आहे}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ला &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ऑटोमेट करण्याची अनुमती द्यायची आहे का?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> बॅकग्राउंडमध्ये असतानादेखील, तुम्हाला टास्क पूर्ण करण्यात मदत करण्यासाठी <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ला <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> डेटा वापरता येईल आणि त्याच्या स्क्रीनवरील आशय पाहता येईल व त्याच्याशी संवाद साधता येईल"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"अनुमती द्या"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"फक्त यावेळी"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"अनुमती देऊ नका"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ला स्क्रीन आणि अ‍ॅप डेटा वापरण्याची अनुमती द्यायची आहे का?"</string>

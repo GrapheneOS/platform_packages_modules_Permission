@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"હાલની ડિફૉલ્ટ"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"ફરીથી પૂછશો નહીં"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ડિફૉલ્ટ તરીકે સેટ"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"હમણાં નહીં"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"માઇક્રોફોનનો ઉપયોગ &lt;b&gt;ફોન કૉલ&lt;/b&gt;માં થાય છે"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"કૅમેરા અને માઇક્રોફોનનો ઉપયોગ &lt;b&gt;વીડિયો કૉલ&lt;/b&gt;માં થાય છે"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"કૅમેરાનો ઉપયોગ &lt;b&gt;વીડિયો કૉલ&lt;/b&gt;માં થાય છે"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"તમારો ફોન ચેક કરો"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"તમારા ફોન સુધી પહોંચી શકાયું નથી"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"ફરી પ્રયાસ કરીએ?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"એજન્ટ"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"માહિતી ઍક્સેસ કરી શકે અથવા ઍપમાં પગલાં લઈ શકે તેવા એજન્ટ"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}=1{1 ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}one{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}other{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ઑટોમૅટ કરવાની મંજૂરી આપીએ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"જ્યારે <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> બૅકગ્રાઉન્ડમાં હોય ત્યારે પણ, કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ના ડેટાનો ઉપયોગ કરી શકશે અને તેની સ્ક્રીન પરનું કન્ટેન્ટ જોઈ શકશે તેમજ તેની સાથે ક્રિયાપ્રતિક્રિયા કરી શકશે"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"મંજૂરી આપો"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"માત્ર આ વખતે"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"મંજૂરી આપશો નહીં"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને સ્ક્રીન અને ઍપ ડેટાનો ઉપયોગ કરવાની મંજૂરી આપીએ?"</string>

@@ -17,8 +17,8 @@
 package com.android.permissioncontroller.role.ui;
 
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
-import android.permission.flags.Flags;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +31,7 @@ import com.android.permissioncontroller.common.ui.SettingsActivity;
 import com.android.permissioncontroller.role.ui.auto.AutoDefaultAppListFragment;
 import com.android.permissioncontroller.role.ui.handheld.HandheldDefaultAppListFragment;
 import com.android.permissioncontroller.role.ui.wear.WearDefaultAppListFragment;
+import com.android.role.controller.compat.BuildCompat;
 
 /**
  * Activity for the list of default apps.
@@ -63,8 +64,8 @@ public class DefaultAppListActivity extends SettingsActivity {
             boolean first) {
         super.onApplyThemeResource(theme, resid, first);
 
-        // TODO(b/512330919): Replace with checking CINNAMON_BUN_2 after SDK finalization.
-        if (Flags.appInteractionAccessControlEnabled() && DeviceUtils.isHandheld(this)) {
+        if (BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
+                && DeviceUtils.isHandheld(this)) {
             getTheme().applyStyle(R.style.ThemeOverlay_DefaultAppSettings, true);
         }
     }

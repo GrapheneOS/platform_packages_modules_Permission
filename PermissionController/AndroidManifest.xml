@@ -628,9 +628,13 @@
 
         <activity android:name="com.android.permissioncontroller.appinteraction.ui.ManageAccessActivity"
             android:enabled="@bool/is_at_least_v37"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/app_interaction_manage_access_default_title"
             android:theme="@style/Theme.PermissionController.Settings.FilterTouches">
+            <intent-filter android:priority="1">
+                <action android:name="android.app.action.MANAGE_INTERACTOR_TARGET_ACCESS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <provider android:name="com.android.permissioncontroller.permission.service.PermissionSearchIndexablesProvider"

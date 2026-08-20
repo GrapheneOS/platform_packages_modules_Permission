@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Nuvarande standardapp"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Fråga inte igen"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Ange som standard"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Inte nu"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofonen används för &lt;b&gt;telefonsamtal&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Kameran och mikrofonen används för &lt;b&gt;videosamtal&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Kameran används för &lt;b&gt;videosamtal&lt;/b&gt;"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Kontrollera telefonen"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Det gick inte att nå telefonen"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Vill du försöka igen?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agenter"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agenter som kan komma åt information eller vidta åtgärder i appar"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 digitala assistenter tillåts}=1{1 digital assistent tillåts}other{# digitala assistenter tillåts}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Tillåt &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; att automatisera &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> kan använda data från <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> och se och interagera med skärminnehållet för att hjälpa dig att utföra uppgifter, även om <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> körs i bakgrunden"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Tillåt"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Bara denna gång"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Tillåt inte"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Vill du tillåta att &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; använder skärm- och appdata?"</string>

@@ -17,7 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="app_interaction_access_settings_title" msgid="6867113665214552533">"代理"</string>
-    <string name="app_interaction_access_settings_summary" msgid="1439438806297786705">"可存取應用程式內資訊或執行操作的代理"</string>
     <string name="permission_usage_summary" msgid="5178155152906671751">"應用程式和 AI 助理活動"</string>
 </resources>

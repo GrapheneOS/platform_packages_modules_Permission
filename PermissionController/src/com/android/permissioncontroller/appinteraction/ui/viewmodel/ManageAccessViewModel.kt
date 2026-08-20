@@ -18,17 +18,21 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
+import android.app.role.OnRoleHoldersChangedListener
+import android.app.role.RoleManager
 import android.os.Build
+import android.os.UserHandle
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
-import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.UpdateAccessUseCase
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.data.repository.v31.PackageChangeListener
@@ -43,15 +47,22 @@ class ManageAccessViewModel(
     application: Application,
     private val interactorPackageName: String,
     private val targetPackageName: String,
+    private val user: UserHandle,
     private val appInteractionRepository: AppInteractionRepository,
-    private val getAccessStateUseCase: GetAccessStateUseCase,
+    private val defaultAssistantRepository: DefaultAssistantRepository,
     private val updateAccessUseCase: UpdateAccessUseCase,
+    val state: SavedStateHandle = SavedStateHandle(emptyMap()),
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AndroidViewModel(application) {
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
+    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
+        if (roleName == RoleManager.ROLE_ASSISTANT) {
+            refresh()
+        }
+    }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     private val _uiStateFlow = MutableStateFlow<Stateful<ManageAccessUiState>>(Stateful.Loading())
@@ -62,25 +73,44 @@ class ManageAccessViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
+        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+            ContextCompat.getMainExecutor(application.applicationContext),
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.register()
         refresh()
     }
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
+        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.unregister()
     }
 
     private fun refresh() {
         coroutineScope.launch(dispatcher) {
             try {
-                val accessState = getAccessStateUseCase(interactorPackageName, targetPackageName)
+                val accessInfo =
+                    appInteractionRepository.getAccessInfo(
+                        interactorPackageName,
+                        targetPackageName,
+                    )!!
+                val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 _uiStateFlow.value =
                     Stateful.Success(
                         ManageAccessUiState(
                             interactorPackageName,
                             targetPackageName,
-                            accessState == ACCESS_STATE_ALLOWED,
+                            GetAccessStateUseCase.getAccessState(accessInfo.accessFlags),
+                            accessInfo.isAppFunctionSupported,
+                            accessInfo.isComputerControlSupported,
+                            interactorPackageName == defaultAssistant,
+                            state[KEY_HOW_IT_WORKS_EXPANDED] ?: false,
+                            state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] ?: false,
                         )
                     )
             } catch (e: Exception) {
@@ -89,10 +119,35 @@ class ManageAccessViewModel(
         }
     }
 
-    fun updateAccessState(granted: Boolean) {
+    fun updateAccessState(accessState: Int) {
         coroutineScope.launch(dispatcher) {
-            updateAccessUseCase(interactorPackageName, targetPackageName, granted)
+            updateAccessUseCase(interactorPackageName, targetPackageName, accessState)
         }
+    }
+
+    fun isHowItWorkExpanded(): Boolean =
+        (_uiStateFlow.value as? Stateful.Success)?.value?.isHowItWorksExpanded ?: false
+
+    fun setHowItWorksExpanded(toExpand: Boolean) {
+        if (toExpand != state[KEY_HOW_IT_WORKS_EXPANDED]) {
+            state[KEY_HOW_IT_WORKS_EXPANDED] = toExpand
+        }
+        refresh()
+    }
+
+    fun isDefaultAssistantBannerDismissed(): Boolean =
+        (_uiStateFlow.value as? Stateful.Success)?.value?.isDefaultAssistantBannerDismissed ?: false
+
+    fun dismissDefaultAssistantBanner() {
+        state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] = true
+        refresh()
+    }
+
+    companion object {
+        private val KEY_HOW_IT_WORKS_EXPANDED =
+            ManageAccessViewModel::class.java.name + ".state.HOW_IT_WORKS_EXPANDED"
+        private val KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED =
+            ManageAccessViewModel::class.java.name + ".state.DEFAULT_ASSISTANT_BANNER_DISMISSED"
     }
 }
 
@@ -100,7 +155,12 @@ class ManageAccessViewModel(
 data class ManageAccessUiState(
     val interactorPackageName: String,
     val targetPackageName: String,
-    val accessGranted: Boolean,
+    val accessState: Int,
+    val isAppFunctionSupported: Boolean,
+    val isComputerControlSupported: Boolean,
+    val isDefaultAssistant: Boolean,
+    val isHowItWorksExpanded: Boolean,
+    val isDefaultAssistantBannerDismissed: Boolean,
 )
 
 @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
@@ -108,18 +168,20 @@ class ManageAccessViewModelFactory(
     private val application: Application,
     private val interactorPackageName: String,
     private val targetPackageName: String,
+    private val user: UserHandle,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
-        val getAccessRequestStateUseCase = GetAccessStateUseCase(appInteractionRepository)
+        val defaultAssistantRepository = DefaultAssistantRepository.getInstance(application)
         val updateAccessUseCase = UpdateAccessUseCase(appInteractionRepository)
         return ManageAccessViewModel(
             application,
             interactorPackageName,
             targetPackageName,
+            user,
             appInteractionRepository,
-            getAccessRequestStateUseCase,
+            defaultAssistantRepository,
             updateAccessUseCase,
         )
             as T

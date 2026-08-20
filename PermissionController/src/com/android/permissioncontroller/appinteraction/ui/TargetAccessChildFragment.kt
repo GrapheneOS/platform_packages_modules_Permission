@@ -90,16 +90,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
                         packageInfo to accessState
                     }
                 }
-                .sortedWith(
-                    compareBy<Pair<AppInteractionPackageInfo, Int>> { (_, accessState) ->
-                            when (accessState) {
-                                ACCESS_STATE_ALLOWED -> 0
-                                ACCESS_STATE_ASK_EVERY_TIME -> 1
-                                else -> 2
-                            }
-                        }
-                        .thenBy(collator) { (packageInfo, _) -> packageInfo.label }
-                )
+                .sortedWith(compareBy(collator) { (packageInfo, _) -> packageInfo.label })
                 .toMap()
 
         val preferenceFragment = requirePreferenceFragment()
@@ -273,9 +264,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
             oldPreferenceCategory
                 ?: PreferenceCategory(context).apply {
                     key = categoryKey
-                    if (!interactors.isEmpty()) {
-                        setTitle(categoryTitleResId)
-                    }
+                    setTitle(categoryTitleResId)
                 }
         preferenceScreen.addPreference(preferenceCategory)
 

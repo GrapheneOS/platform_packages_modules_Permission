@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Aktuálne predvolená"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Nabudúce sa nepýtať"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Nastav. ako predvol."</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Teraz nie"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Mikrofón sa používa v &lt;b&gt;telefonickom hovore&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Fotoaparát a mikrofón sa používajú vo &lt;b&gt;videohovore&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Fotoaparát sa používa vo &lt;b&gt;videohovore&lt;/b&gt;"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Skontrolovať telefón"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"S telefónom sa nepodarilo spojiť"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Chcete to skúsiť znova?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Agenty"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Agenty, ktoré majú prístup k informáciám alebo môžu vykonávať akcie v aplikáciách"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{Bolo povolených 0 digitálnych asistentov}=1{Bol povolený 1 digitálny asistent}few{Boli povolení # digitálni asistenti}many{# digital assistants allowed}other{Bolo povolených # digitálnych asistentov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Chcete povoliť aplikácii &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizovať aplikáciu &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikácia <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bude môcť používať dáta aplikácie <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, čítať obsah jej obrazovky a interagovať s ním, aby vám pomáhala dokončovať úlohy, a to aj vtedy, keď bude aplikácia <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> spustená na pozadí"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Povoliť"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Iba tentokrát"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Nepovoliť"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Chcete povoliť aplikácii &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; používať údaje z obrazovky a aplikácie?"</string>

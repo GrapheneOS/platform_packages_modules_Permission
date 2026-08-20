@@ -17,13 +17,18 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
+import android.app.role.OnRoleHoldersChangedListener
+import android.app.role.RoleManager
+import android.os.UserHandle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
+import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
@@ -40,14 +45,22 @@ import kotlinx.coroutines.launch
 class InteractorAccessViewModel(
     application: Application,
     private val interactorPackageName: String,
+    private val user: UserHandle,
     private val appInteractionRepository: AppInteractionRepository,
+    private val defaultAssistantRepository: DefaultAssistantRepository,
     private val getAccessStateUseCase: GetAccessStateUseCase,
+    val state: SavedStateHandle = SavedStateHandle(emptyMap()),
     scope: CoroutineScope? = null,
     val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : AndroidViewModel(application) {
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
+    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
+        if (roleName == RoleManager.ROLE_ASSISTANT) {
+            refresh()
+        }
+    }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
@@ -60,12 +73,21 @@ class InteractorAccessViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
+        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+            ContextCompat.getMainExecutor(application.applicationContext),
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.register()
         refresh()
     }
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
+        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
+            roleHoldersChangedListener,
+            user,
+        )
         packageChangeListener.unregister()
     }
 
@@ -73,8 +95,11 @@ class InteractorAccessViewModel(
         coroutineScope.launch(dispatcher) {
             try {
                 val accessStates = getAccessStateUseCase.forInteractor(interactorPackageName)
+                val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 _uiStateFlow.value =
-                    Stateful.Success(createUiState(interactorPackageName, accessStates))
+                    Stateful.Success(
+                        createUiState(interactorPackageName, accessStates, defaultAssistant)
+                    )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
             }
@@ -84,6 +109,7 @@ class InteractorAccessViewModel(
     private fun createUiState(
         interactorPackageName: String,
         accessStates: Map<String, Int> = emptyMap(),
+        defaultAssistant: String?,
     ): InteractorAccessUiState {
         val allowedTargets = mutableListOf<String>()
         val askEveryTimeTargets = mutableListOf<String>()
@@ -101,7 +127,22 @@ class InteractorAccessViewModel(
             allowedTargets,
             askEveryTimeTargets,
             notAllowedTargets,
+            interactorPackageName == defaultAssistant,
+            state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] ?: false,
         )
+    }
+
+    fun isDefaultAssistantBannerDismissed(): Boolean =
+        (_uiStateFlow.value as? Stateful.Success)?.value?.isDefaultAssistantBannerDismissed ?: false
+
+    fun dismissDefaultAssistantBanner() {
+        state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] = true
+        refresh()
+    }
+
+    companion object {
+        private val KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED =
+            InteractorAccessViewModel::class.java.name + ".state.DEFAULT_ASSISTANT_BANNER_DISMISSED"
     }
 }
 
@@ -110,21 +151,27 @@ data class InteractorAccessUiState(
     val allowedTargetPackageNames: List<String> = emptyList(),
     val askEveryTimeTargetPackageNames: List<String> = emptyList(),
     val notAllowedTargetPackageNames: List<String> = emptyList(),
+    val isDefaultAssistant: Boolean,
+    val isDefaultAssistantBannerDismissed: Boolean,
 )
 
 /** Factory for [InteractorAccessViewModel]. */
 class InteractorAccessViewModelFactory(
     private val application: Application,
     private val interactorPackageName: String,
+    private val user: UserHandle,
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val defaultAssistantRepository = DefaultAssistantRepository.getInstance(application)
         val getAccessStateUseCase = GetAccessStateUseCase(appInteractionRepository)
         return InteractorAccessViewModel(
             application,
             interactorPackageName,
+            user,
             appInteractionRepository,
+            defaultAssistantRepository,
             getAccessStateUseCase,
         )
             as T

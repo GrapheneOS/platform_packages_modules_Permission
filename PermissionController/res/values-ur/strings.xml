@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"موجودہ ڈیفالٹ"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"دوبارہ نہ پوچھیں"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"بطور ڈیفالٹ سیٹ کریں"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"ابھی نہیں"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"‏&lt;b&gt;فون کال&lt;/b&gt; میں مائیکروفون کا استعمال کیا جاتا ہے"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"‏&lt;b&gt;ویڈیو کال&lt;/b&gt; میں کیمرا اور مائیکروفون کا استعمال کیا جاتا ہے"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"‏کیمرا &lt;b&gt;ویڈیو کالll&lt;/b&gt; میں استعمال کیا جاتا ہے"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"اپنا فون چیک کریں"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"آپ کے فون سے منسلک نہیں کیا جا سکا"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"دوبارہ کوشش کریں؟"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"ایجنٹس"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"وہ ایجنٹس جو ایپس میں معلومات تک رسائی حاصل کر سکتے ہیں یا کارروائیاں کر سکتے ہیں"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{‫0 ڈیجیٹل اسسٹنٹس کی اجازت ہے}=1{‫1 ڈیجیٹل اسسٹنٹ کی اجازت ہے}other{‫# ڈیجیٹل اسسٹنٹس کی اجازت ہے}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"‏‫&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; کو خودکار بنانے کی اجازت دیں؟"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"‫<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ڈیٹا استعمال کر سکے گی اور آپ کو ٹاسکس مکمل کرنے میں مدد کرنے کے لیے اس کی اسکرین کے مواد کو دیکھ سکے گی اور اس کے ساتھ تعامل کر سکے گی، چاہے <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> پس منظر میں ہو"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"اجازت دیں"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"صرف اس وقت"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"اجازت نہ دیں"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"‏‫‎&lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو اسکرین اور ایپ کا ڈیٹا استعمال کرنے کی اجازت دیں؟"</string>

@@ -16,11 +16,13 @@
 
 package com.android.permissioncontroller.tests.mocking.appinteraction.data.repository
 
+import android.app.AppInteractionAccessInfo
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_GRANTED
 import android.app.AppInteractionManager.ACCESS_FLAG_USER_REVOKED
 import android.app.OnAppInteractionAccessChangedListener
 import android.content.Context
 import android.net.Uri
+import android.os.Parcel
 import android.os.UserHandle
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.AccessHistory
@@ -62,6 +64,24 @@ class FakeAppInteractionRepository(
         interactorPackageName: String,
         targetPackageName: String,
     ): Int = _accessFlags.getOrDefault(interactorPackageName to targetPackageName, 0)
+
+    override suspend fun getAccessInfo(
+        interactorPackageName: String,
+        targetPackageName: String,
+    ): AppInteractionAccessInfo? {
+        val flags = _accessFlags.getOrDefault(interactorPackageName to targetPackageName, 0)
+        val parcel =
+            Parcel.obtain().apply {
+                writeString(interactorPackageName)
+                writeString(targetPackageName)
+                writeBoolean(true)
+                writeBoolean(true)
+                writeInt(flags)
+                setDataPosition(0)
+            }
+
+        return AppInteractionAccessInfo.CREATOR.createFromParcel(parcel).also { parcel.recycle() }
+    }
 
     override suspend fun updateAccessFlags(
         interactorPackageName: String,

@@ -448,8 +448,7 @@
     <string name="request_role_current_default" msgid="738722892438247184">"Núverandi sjálfgefið forrit"</string>
     <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Ekki spyrja aftur"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Velja sem sjálfgefið"</string>
-    <!-- no translation found for request_search_engine_role_not_now (8110191087549337459) -->
-    <skip />
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Ekki núna"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Hljóðnemi er í notkun í &lt;b&gt;símtali&lt;/b&gt;"</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"Myndavél og hljóðnemi eru í notkun í &lt;b&gt;myndsímtali&lt;/b&gt;"</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"Myndavél er í notkun í &lt;b&gt;myndsímtali&lt;/b&gt;"</string>
@@ -744,8 +743,6 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Athugaðu símann"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Ekki náðist samband við símann þinn"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Reyna aftur?"</string>
-    <string name="app_interaction_access_settings_title" msgid="2756325087792272982">"Fulltrúar"</string>
-    <string name="app_interaction_access_settings_summary" msgid="2268368450149962005">"Fulltrúar sem eru með aðgang að upplýsingum og geta gripið til aðgerða í forritum"</string>
     <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
     <skip />
     <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
@@ -784,8 +781,7 @@
     <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{Engir stafrænir hjálparar leyfðir}=1{Einn stafrænn hjálpari leyfður}one{# stafrænn hjálpari leyfður}other{# stafrænir hjálparar leyfðir}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Viltu leyfa &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að gera &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; sjálfvirkt?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> mun geta notað gögn frá <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> og séð og notað skjáefni þess til að hjálpa þér að ljúka verkefnum, jafnvel þótt <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> vinni í bakgrunni"</string>
-    <!-- no translation found for request_app_interaction_access_dialog_button_allow (5173236143071214858) -->
-    <skip />
+    <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Leyfa"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Aðeins í þetta skipti"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ekki leyfa"</string>
     <string name="request_read_screen_context_dialog_title" msgid="9048738661085777679">"Leyfa &lt;b&gt;<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að nota skjá- og forritagögn?"</string>

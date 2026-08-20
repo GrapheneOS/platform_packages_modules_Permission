@@ -2215,6 +2215,12 @@
     <string name="app_interaction_interactor_access_title" description="Title for Automation Agent List Settings page">Automation</string>
     <!-- Summary for App Interaction Agent Access Settings page. [CHAR LIMIT=130] -->
     <string name="app_interaction_interactor_access_summary" description="The summary of the Automation Agent Access Settings, which describes the page contents">To help you complete tasks, <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> can connect to, see, and interact with the screen content of apps you\u2019ve allowed</string>
+    <!-- Title for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_title">Set <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> as your assistant to use screen automation</string>
+    <!-- Summary for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_summary">Some types of automation only work with the app that\u2019s set as your default digital assistant</string>
+    <!-- Button for the non-default assistant banner for App Interaction Agent Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_interactor_access_non_default_assistant_button">Assistant settings</string>
     <!-- Label when there are no apps available for app interaction target list [CHAR LIMIT=30] -->
     <string name="app_interaction_agent_access_app_targets_empty_title" description="Label when there are no target apps available for app interaction agent access">No apps are available for <xliff:g id="app_name" example="Example Agent App">%1$s</xliff:g> access</string>
     <!-- Category title for system apps list section of Agent Access Settings page [CHAR LIMIT=30] -->
@@ -2247,13 +2253,37 @@
     <!-- Default Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
     <string name="app_interaction_manage_access_default_title">Access to app</string>
     <!-- Title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_manage_access_title">Access to <xliff:g id="target_app_name" example="Example Target App">%1$s</xliff:g></string>
-    <!-- Allow/Deny group title for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
-    <string name="app_interaction_manage_access_radiobutton_group_title"><xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> access to <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g></string>
+    <string name="app_interaction_manage_access_title">Automation</string>
+    <!-- Header summary for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_manage_access_header_summary">Using automation on <xliff:g id="target_app_name" example="Example Target App">%1$s</xliff:g></string>
+    <!-- Top intro for App Interaction Manage Access Settings page. [CHAR LIMIT=70] -->
+    <string name="app_interaction_manage_access_top_intro">To help you complete tasks, <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> can use <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> data, and see and interact with its screen content</string>
+    <!-- Title for the non-default assistant banner for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_non_default_assistant_title">Set <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> as your assistant to use screen automation</string>
+    <!-- Summary for the non-default assistant banner for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_non_default_assistant_summary">These settings will apply when <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> is your default digital assistant</string>
+    <!-- Button for the non-default assistant banner for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_non_default_assistant_button">Change assistant</string>
     <!-- Label for the allow button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
-    <string name="manage_app_interaction_access_allow">Allow</string>
+    <string name="app_interaction_manage_access_allow">Allow</string>
+    <!-- Label for the ask every time button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="app_interaction_manage_access_ask_every_time">Ask every time</string>
     <!-- Label for the deny button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
-    <string name="manage_app_interaction_access_dont_allow">Don\u2019t allow</string>
+    <string name="app_interaction_manage_access_dont_allow">Don\u2019t allow</string>
+    <!-- Label for the Hot it works button for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="app_interaction_manage_access_how_it_works">How it works</string>
+    <!-- Category title for the Hot it works section for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_how_it_works_category">To help you complete tasks, <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> can automate <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> using:</string>
+    <!-- Title for the computer control details for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="app_interaction_manage_access_computer_control_title">Screen automation</string>
+    <!-- Summary for the computer control details for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_computer_control_summary">To help with a specific task, <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> can see and interact with the <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> app as if you were doing it yourself. Only <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> screen content is shared with <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g>.</string>
+    <!-- Title for the app function details for App Interaction Manage Access Settings page. [CHAR LIMIT=15]  -->
+    <string name="app_interaction_manage_access_app_function_title">App connection (Android MCP)</string>
+    <!-- Summary for the app function details for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_app_function_summary"><xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> has a pre-determined set of actions that it allows <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> to perform in the <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> app. No screen content is shared with <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g>.</string>
+    <!-- Footer for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
+    <string name="app_interaction_manage_access_footer"><xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> and other digital assistants may be able to automate tasks using <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> in other ways not shown here</string>
 
     <!-- Device settings target title [CHAR LIMIT=30] -->
     <string name="app_interaction_device_settings_target_title" description="Target app title used for Device Settings">Device Settings</string>
