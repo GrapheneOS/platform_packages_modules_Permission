@@ -15,10 +15,12 @@
  */
 package com.android.permissioncontroller.appinteraction.ui.handheld
 
+import android.app.AppInteractionManager
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
+import android.permission.flags.Flags
 import android.text.format.DateFormat
 import android.util.Log
 import android.view.Menu
@@ -387,9 +389,28 @@ class InteractorUsageDetailsFragment : SettingsWithLargeHeader() {
                 if (uiInfo.interactionUri != null) {
                     widgetLayoutResource = R.layout.agent_activity_preference_widget
                 }
-                // The preference is not clickable. Hence setting this to prevent ripple effect when
-                // clicking on the preference
-                isSelectable = false
+                if (Flags.appInteractionAccessControlEnabled()) {
+                    setOnPreferenceClickListener {
+                        val intent =
+                            Intent(AppInteractionManager.ACTION_MANAGE_INTERACTOR_TARGET_ACCESS)
+                                .apply {
+                                    putExtra(
+                                        AppInteractionManager.EXTRA_INTERACTOR_PACKAGE_NAME,
+                                        uiInfo.interactorPackageName,
+                                    )
+                                    putExtra(
+                                        AppInteractionManager.EXTRA_TARGET_PACKAGE_NAME,
+                                        uiInfo.targetPackageName,
+                                    )
+                                }
+                        context.startActivity(intent)
+                        true
+                    }
+                } else {
+                    // The preference is not clickable. Hence setting this to prevent ripple effect
+                    // when clicking on the preference
+                    isSelectable = false
+                }
             }
 
     fun addTopIntro(preferenceScreen: PreferenceScreen) {
