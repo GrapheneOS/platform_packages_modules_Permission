@@ -241,11 +241,11 @@ class SearchEngineRoleTest {
         UiAutomatorUtils2.waitFindObject(POSITIVE_BUTTON_SELECTOR).click()
 
         UiAutomatorUtils2.waitFindObject(APP_LABEL_SELECTOR).click()
+        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
         pressBack()
 
         val result = waitForResult()
         assertThat(result.first).isEqualTo(Activity.RESULT_OK)
-        assertRoleHolder(SEARCH_ENGINE_ROLE, APP_PACKAGE_NAME, true)
     }
 
     @Test
