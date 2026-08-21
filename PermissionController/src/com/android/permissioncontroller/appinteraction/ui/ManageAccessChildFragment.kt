@@ -249,10 +249,14 @@ class ManageAccessChildFragment<PF> : Fragment()
         // with Settings team on making the class open for extension
         val preference =
             (oldPreferences[PREFERENCE_KEY_INTRO] as? LayoutPreference)
-                ?: LayoutPreference(requireContext(), R.layout.double_icon_intro_preference).apply {
-                    key = PREFERENCE_KEY_INTRO
-                    isSelectable = false
-                }
+                ?: LayoutPreference(
+                        requireContext(),
+                        R.layout.app_interaction_double_icon_intro_preference,
+                    )
+                    .apply {
+                        key = PREFERENCE_KEY_INTRO
+                        isSelectable = false
+                    }
         preference.apply {
             findViewById<ImageView>(R.id.interactor_icon)?.setImageDrawable(interactorIcon)
             findViewById<ImageView>(R.id.target_icon)?.setImageDrawable(targetIcon)

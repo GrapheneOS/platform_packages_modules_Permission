@@ -22,6 +22,8 @@ import android.icu.text.Collator
 import android.os.Bundle
 import android.os.UserHandle
 import android.util.Log
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.ViewModelProvider
@@ -42,6 +44,8 @@ import com.android.permissioncontroller.appinteraction.ui.viewmodel.TargetAccess
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.TargetAccessViewModelFactory
 import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
+import com.android.settingslib.widget.LayoutPreference
+import com.android.settingslib.widget.TopIntroPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -173,6 +177,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
         val nonDefaultInteractors = uiState.value?.nonDefaultInteractors ?: emptyMap()
 
         addHeaderPreference(preferenceScreen, targetLabel, targetIcon, oldPreferences)
+        addTopIntroPreference(preferenceScreen, targetLabel, oldPreferences)
         addInteractorsPreferenceCategory(
             oldDefaultInteractorsCategory,
             PREFERENCE_KEY_DEFAULT_INTERACTOR_CATEGORY,
@@ -233,17 +238,30 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
         oldPreferences: Map<String, Preference>,
     ) {
         val preference =
-            oldPreferences[PREFERENCE_KEY_INTRO]
+            (oldPreferences[PREFERENCE_KEY_INTRO]
                 ?: requirePreferenceFragment().createHeaderPreference().apply {
                     key = PREFERENCE_KEY_INTRO
-                    summary = getString(R.string.app_interaction_target_access_summary, targetLabel)
-                }
-        // Old preference might need to be updated
+                })
+                as LayoutPreference
         preference.apply {
-            icon = targetIcon
-            title = targetLabel
+            findViewById<ImageView>(android.R.id.icon)?.setImageDrawable(targetIcon)
+            findViewById<TextView>(android.R.id.title)?.text = targetLabel
         }
         preferenceGroup.addPreference(preference)
+    }
+
+    private fun addTopIntroPreference(
+        preferenceScreen: PreferenceScreen,
+        targetLabel: String,
+        oldPreferences: Map<String, Preference>,
+    ) {
+        val preference =
+            oldPreferences[PREFERENCE_KEY_TOP_INTRO] as? TopIntroPreference
+                ?: TopIntroPreference(requireContext()).apply { key = PREFERENCE_KEY_TOP_INTRO }
+        preference.apply {
+            title = getString(R.string.app_interaction_target_access_top_intro, targetLabel)
+        }
+        preferenceScreen.addPreference(preference)
     }
 
     private fun addInteractorsPreferenceCategory(
@@ -370,6 +388,8 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
         private val LOG_TAG = TargetAccessChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
             TargetAccessChildFragment::class.java.name + ".preference.INTRO"
+        private val PREFERENCE_KEY_TOP_INTRO =
+            TargetAccessChildFragment::class.java.name + ".preference.TOP_INTRO"
         private val PREFERENCE_KEY_DEFAULT_INTERACTOR_CATEGORY =
             TargetAccessChildFragment::class.java.name + ".preference.DEFAULT_INTERACTOR_CATEGORY"
         private val PREFERENCE_KEY_NON_DEFAULT_INTERACTOR_CATEGORY =

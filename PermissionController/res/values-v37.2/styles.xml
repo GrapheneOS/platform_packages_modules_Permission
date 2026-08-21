@@ -37,4 +37,94 @@
     </style>
 
     <!-- END SEARCH ROLE REQUEST DIALOG -->
+
+    <!-- START APP INTERACTION UI -->
+
+    <style name="AppInteractionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">@dimen/settingslib_expressive_space_small4</item>
+        <item name="android:paddingBottom">@dimen/settingslib_expressive_space_small1</item>
+        <item name="android:paddingStart">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="android:paddingEnd">?android:attr/listPreferredItemPaddingEnd</item>
+    </style>
+
+    <style name="AppInteractionHeaderContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+    </style>
+
+    <style name="AppInteractionHeaderIconFrame">
+        <item name="android:minWidth">@dimen/settingslib_expressive_space_large3</item>
+        <item name="android:minHeight">@dimen/settingslib_expressive_space_large3</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="AppInteractionHeaderIconBackground">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <!--
+          ~ Assigning visibility to gone here (it's different from IntroPreference layout) because
+          ~ IntroPreference does this in its Kotlin code
+          -->
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="AppInteractionHeaderIcon">
+        <item name="android:layout_width">@dimen/settingslib_expressive_space_large3</item>
+        <item name="android:layout_height">@dimen/settingslib_expressive_space_large3</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:antialias">true</item>
+    </style>
+
+    <style name="AppInteractionHeaderTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/settingslib_expressive_space_small1</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:ellipsize">marquee</item>
+        <item name="android:textDirection">locale</item>
+        <item name="android:textAppearance">@style/TextAppearance.SettingsLib.TitleLarge.Emphasized</item>
+    </style>
+
+    <style name="AppInteractionHeaderSummary">
+        <item name="android:textAppearance">@style/TextAppearance.SettingsLib.TitleMedium</item>
+        <item name="android:textColor">@color/settingslib_materialColorOnSurfaceVariant</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="AppInteractionHeaderBottomSpacer">
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="AppInteractionHeaderDoubleIconIconFrame">
+        <item name="android:layout_width">120dp</item>
+        <item name="android:layout_height">80dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:background">@drawable/app_interaction_manage_access_double_icon_background</item>
+    </style>
+
+    <style name="AppInteractionHeaderDoubleIconInteractorIcon">
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="AppInteractionHeaderDoubleIconTargetIcon">
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_gravity">end|center_vertical</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <!-- END APP INTERACTION UI -->
 </resources>
