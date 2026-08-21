@@ -2287,7 +2287,7 @@
     <!-- Subtitle explaining how many digital assistants are currently allowed [CHAR LIMIT=60] -->
     <string name="app_interaction_automation_permission_subtitle" description="Subtitle explaining how many digital assistants are currently allowed">
         {count, plural,
-            =0    {0 digital assistants allowed}
+            =0    {No digital assistants allowed}
             =1    {1 digital assistant allowed}
             other {# digital assistants allowed}
         }
