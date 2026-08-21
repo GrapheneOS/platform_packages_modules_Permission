@@ -179,9 +179,8 @@
                 featureFlag="android.media.audio.Flags.manageAssistantAudioPermissionSpecial" />
         </app-op-permissions>
         <app-ops>
-            <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35" />
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -295,8 +294,7 @@
             <app-op name="android:run_in_background" maxTargetSdkVersion="25" mode="allowed" />
             <app-op name="android:run_any_in_background" mode="allowed" />
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
         <preferred-activities>
             <preferred-activity>
@@ -389,10 +387,8 @@
             <app-op name="android:run_any_in_background" mode="allowed" />
             <app-op name="android:read_device_identifiers" mode="allowed" />
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:write_restricted_messages" mode="allowed"
-                    featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                    featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:write_restricted_messages" mode="allowed" minSdkVersion="37" />
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
         <preferred-activities>
             <preferred-activity>
@@ -626,8 +622,7 @@
         </app-op-permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -667,8 +662,7 @@
         </permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -784,8 +778,7 @@
         <app-ops>
             <app-op name="android:control_audio" mode="allowed" minSdkVersion="36"/>
             <app-op name="android:control_audio_partial" mode="allowed" minSdkVersion="36"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1356,8 +1349,7 @@
        </permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1385,8 +1377,7 @@
        </app-op-permissions>
         <app-ops>
             <app-op name="android:receive_sensitive_notifications" mode="allowed" minSdkVersion="35"/>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
@@ -1842,8 +1833,7 @@
             <permission name="android.permission.NET_TUNNELING" />
         </permissions>
         <app-ops>
-            <app-op name="android:read_restricted_messages" mode="allowed"
-                featureFlag="com.android.internal.telephony.flags.Flags.secureAccessToRestrictedRcsMessages"/>
+            <app-op name="android:read_restricted_messages" mode="allowed" minSdkVersion="37" />
         </app-ops>
     </role>
 
