@@ -231,6 +231,13 @@ class GetHibernationExemptionsUseCaseImpl(
                         Manifest.permission.INSTALL_PACKAGE_UPDATES,
                         uid,
                     ) == PackageManager.PERMISSION_GRANTED
+            val hasInstallPackagesAsRegisteredAppStore =
+                SdkLevel.isAtLeastC() &&
+                    android.permission.flags.Flags.registeredAppStore() &&
+                    permissionRepository.checkPermission(
+                        Manifest.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE,
+                        uid,
+                    ) == PackageManager.PERMISSION_GRANTED
             val opMode =
                 appOpRepository.checkOpRawNoThrow(
                     AppOpsManager.OPSTR_REQUEST_INSTALL_PACKAGES,
@@ -239,11 +246,15 @@ class GetHibernationExemptionsUseCaseImpl(
                 )
 
             // An app is exempt as an installer if it has system install permissions AND
-            // if the user has explicitly granted it the REQUEST_INSTALL_PACKAGES AppOp.
+            // if the user has explicitly granted it the REQUEST_INSTALL_PACKAGES AppOp, OR if it
+            // has the INSTALL_PACKAGES_AS_REGISTERED_APP_STORE permission.
             // We do not need to check UPDATE_PACKAGES_WITHOUT_USER_ACTION because it is a normal
             // permission and always granted if requested; the AppOp is the actual secure gate.
             // This avoids expensive installer of record checks.
-            if (hasInstallOrUpdate && opMode == AppOpsManager.MODE_ALLOWED) {
+            if (
+                hasInstallPackagesAsRegisteredAppStore ||
+                    (hasInstallOrUpdate && opMode == AppOpsManager.MODE_ALLOWED)
+            ) {
                 if (Log.isLoggable(LOG_TAG, Log.DEBUG)) {
                     DumpableLog.d(LOG_TAG, "Exempted $packageName - installer app")
                 }
