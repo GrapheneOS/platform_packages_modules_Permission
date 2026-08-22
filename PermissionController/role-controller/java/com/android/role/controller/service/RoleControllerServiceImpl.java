@@ -260,6 +260,7 @@ public class RoleControllerServiceImpl extends RoleControllerService {
         }
 
         boolean added = false;
+        boolean dontKillApp = hasFlag(flags, RoleManager.MANAGE_HOLDERS_FLAG_DONT_KILL_APP);
         if (role.isExclusive()) {
             if (role.getExclusivity() == Role.EXCLUSIVITY_PROFILE_GROUP) {
                 sSetActiveUserForRoleMethod.setActiveUserForRole(roleName, mUser.getIdentifier(),
@@ -287,7 +288,7 @@ public class RoleControllerServiceImpl extends RoleControllerService {
                     return false;
                 }
 
-                boolean removed = removeRoleHolderInternal(role, currentPackageName, false);
+                boolean removed = removeRoleHolderInternal(role, currentPackageName, dontKillApp);
                 if (!removed) {
                     // TODO: Clean up?
                     return false;
@@ -295,7 +296,6 @@ public class RoleControllerServiceImpl extends RoleControllerService {
             }
         }
 
-        boolean dontKillApp = hasFlag(flags, RoleManager.MANAGE_HOLDERS_FLAG_DONT_KILL_APP);
         added = addRoleHolderInternal(role, packageName, dontKillApp,
                 role.shouldOverrideUserWhenGranting(), added);
         if (!added) {
