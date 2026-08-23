@@ -17,56 +17,49 @@
 
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/entity_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    style="@style/SettingsLibEntityHeader">
+    android:paddingBottom="@dimen/settingslib_expressive_space_none"
+    style="@style/AppInteractionHeader">
 
     <LinearLayout
         android:id="@+id/entity_header_content"
-        style="@style/SettingsLibEntityHeaderContent">
+        style="@style/AppInteractionHeaderContent">
 
         <FrameLayout
             android:id="@android:id/icon_frame"
-            android:layout_width="120dp"
-            android:layout_height="80dp"
-            android:layout_gravity="center_horizontal"
-            android:background="@drawable/app_interaction_manage_access_double_icon_background">
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/AppInteractionHeaderIconFrame">
 
             <ImageView
-                android:id="@+id/interactor_icon"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="10dp"
+                android:id="@+id/icon_background"
                 android:importantForAccessibility="no"
-                android:scaleType="fitCenter" />
+                android:src="@drawable/settingslib_expressive_header_icon_background"
+                style="@style/AppInteractionHeaderIconBackground" />
 
             <ImageView
-                android:id="@+id/target_icon"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="8dp"
+                android:id="@android:id/icon"
                 android:importantForAccessibility="no"
-                android:scaleType="fitCenter" />
+                style="@style/AppInteractionHeaderIcon" />
         </FrameLayout>
 
         <TextView
             android:id="@android:id/title"
-            style="@style/SettingsLibEntityHeaderTitle" />
+            style="@style/AppInteractionHeaderTitle" />
 
         <TextView
             android:id="@+id/summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            style="@style/TextAppearance.SettingsLib.BodyMedium" />
+            style="@style/AppInteractionHeaderSummary" />
 
         <Space
             android:id="@+id/entity_header_bottom_spacer"
             android:layout_width="match_parent"
             android:layout_height="@dimen/settingslib_expressive_space_small1"
-            android:visibility="gone" />
+            style="@style/AppInteractionHeaderBottomSpacer" />
     </LinearLayout>
 </RelativeLayout>

@@ -20,9 +20,10 @@ import android.os.Bundle
 import android.os.UserHandle
 import android.view.View
 import androidx.preference.Preference
+import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.ui.TargetAccessChildFragment
 import com.android.settingslib.widget.FooterPreference
-import com.android.settingslib.widget.IntroPreference
+import com.android.settingslib.widget.LayoutPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
 
 /**
@@ -55,7 +56,8 @@ class TargetAccessPreferenceFragment :
         // Preferences will be added by the child fragment later.
     }
 
-    override fun createHeaderPreference(): Preference = IntroPreference(requireContext())
+    override fun createHeaderPreference(): Preference =
+        LayoutPreference(requireContext(), R.layout.app_interaction_intro_preference)
 
     override fun createPreference(): Preference =
         Preference(requireContext()).apply { isPersistent = false }

@@ -24,6 +24,8 @@ import android.os.Bundle
 import android.os.Process
 import android.os.UserHandle
 import android.util.Log
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.ViewModelProvider
@@ -44,6 +46,8 @@ import com.android.permissioncontroller.common.model.Stateful
 import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.role.ui.DefaultAppActivity
 import com.android.settingslib.widget.BannerMessagePreference
+import com.android.settingslib.widget.LayoutPreference
+import com.android.settingslib.widget.TopIntroPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -194,6 +198,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val isDefaultAssistant = uiState.value?.isDefaultAssistant ?: false
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
+        addTopIntroPreference(preferenceScreen, interactorLabel, oldPreferences)
         addDefaultAssistantBannerPreference(
             preferenceScreen,
             interactorLabel,
@@ -265,21 +270,30 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         oldPreferences: Map<String, Preference>,
     ) {
         val preference =
-            oldPreferences[PREFERENCE_KEY_INTRO]
+            (oldPreferences[PREFERENCE_KEY_INTRO]
                 ?: requirePreferenceFragment().createHeaderPreference().apply {
                     key = PREFERENCE_KEY_INTRO
-                    summary =
-                        getString(
-                            R.string.app_interaction_interactor_access_summary,
-                            interactorLabel,
-                        )
-                }
-        // Old preference might need to be updated
+                })
+                as LayoutPreference
         preference.apply {
-            icon = interactorIcon
-            title = interactorLabel
+            findViewById<ImageView>(android.R.id.icon)?.setImageDrawable(interactorIcon)
+            findViewById<TextView>(android.R.id.title)?.text = interactorLabel
         }
         preferenceGroup.addPreference(preference)
+    }
+
+    private fun addTopIntroPreference(
+        preferenceScreen: PreferenceScreen,
+        interactorLabel: String,
+        oldPreferences: Map<String, Preference>,
+    ) {
+        val preference =
+            oldPreferences[PREFERENCE_KEY_TOP_INTRO] as? TopIntroPreference
+                ?: TopIntroPreference(requireContext()).apply { key = PREFERENCE_KEY_TOP_INTRO }
+        preference.apply {
+            title = getString(R.string.app_interaction_interactor_access_top_intro, interactorLabel)
+        }
+        preferenceScreen.addPreference(preference)
     }
 
     private fun addDefaultAssistantBannerPreference(
@@ -426,6 +440,8 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         private val LOG_TAG = InteractorAccessChildFragment::class.java.simpleName
         private val PREFERENCE_KEY_INTRO =
             InteractorAccessChildFragment::class.java.name + ".preference.INTRO"
+        private val PREFERENCE_KEY_TOP_INTRO =
+            InteractorAccessChildFragment::class.java.name + ".preference.TOP_INTRO"
         private val PREFERENCE_KEY_BANNER =
             InteractorAccessChildFragment::class.java.name + ".preference.BANNER"
         private val PREFERENCE_KEY_ALLOWED_CATEGORY =
