@@ -316,6 +316,11 @@ public final class ManagePermissionsActivity extends SettingsActivity {
                 }
 
                 UserHandle userHandle = getIntent().getParcelableExtra(Intent.EXTRA_USER);
+                if (userHandle == null) {
+                    Log.i(LOG_TAG, "Missing mandatory argument EXTRA_USER");
+                    finishAfterTransition();
+                    return;
+                }
                 String caller = getIntent().getStringExtra(EXTRA_CALLER_NAME);
 
                 if (groupName == null) {
