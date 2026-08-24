@@ -152,7 +152,6 @@ class ManageAccessChildFragment<PF> : Fragment()
                 var preferenceScreen = preferenceFragment.preferenceScreen
                 val oldPreferences = mutableMapOf<String, Preference>()
                 var oldAccessStateCategory: PreferenceCategory? = null
-                var oldHowItWorksCategory: PreferenceCategory? = null
 
                 if (preferenceScreen == null) {
                     preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
@@ -161,10 +160,6 @@ class ManageAccessChildFragment<PF> : Fragment()
                     oldAccessStateCategory =
                         preferenceScreen.findPreference(PREFERENCE_KEY_ACCESS_STATE_CATEGORY)
                     clearPreferenceCategory(oldAccessStateCategory, oldPreferences)
-
-                    oldHowItWorksCategory =
-                        preferenceScreen.findPreference(PREFERENCE_KEY_HOW_IT_WORKS_CATEGORY)
-                    clearPreferenceCategory(oldHowItWorksCategory, oldPreferences)
 
                     clearPreferences(preferenceScreen, oldPreferences)
                 }
@@ -196,7 +191,6 @@ class ManageAccessChildFragment<PF> : Fragment()
                     oldPreferences,
                 )
                 addHowItWorks(
-                    oldHowItWorksCategory,
                     preferenceScreen,
                     interactorLabel,
                     targetLabel,
@@ -378,7 +372,6 @@ class ManageAccessChildFragment<PF> : Fragment()
     }
 
     private fun addHowItWorks(
-        oldHowItWorksCategory: PreferenceCategory?,
         preferenceScreen: PreferenceScreen,
         interactorLabel: String,
         targetLabel: String,
@@ -405,20 +398,21 @@ class ManageAccessChildFragment<PF> : Fragment()
         }
         preferenceScreen.addPreference(howItWorksButton)
 
-        val howItWorksCategory =
-            oldHowItWorksCategory
-                ?: PreferenceCategory(requireContext()).apply {
-                    key = PREFERENCE_KEY_HOW_IT_WORKS_CATEGORY
-                    setTitle(
-                        getString(
-                            R.string.app_interaction_manage_access_how_it_works_category,
-                            interactorLabel,
-                            targetLabel,
-                        )
-                    )
+        val howItWorksTopIntroPreference =
+            oldPreferences[PREFERENCE_KEY_HOW_IT_WORKS_TOP_INTRO] as? TopIntroPreference
+                ?: TopIntroPreference(requireContext()).apply {
+                    key = PREFERENCE_KEY_HOW_IT_WORKS_TOP_INTRO
                 }
-        howItWorksCategory.isVisible = isHowItWorksExpanded
-        preferenceScreen.addPreference(howItWorksCategory)
+        howItWorksTopIntroPreference.apply {
+            title =
+                getString(
+                    R.string.app_interaction_manage_access_how_it_works_category,
+                    interactorLabel,
+                    targetLabel,
+                )
+            isVisible = isHowItWorksExpanded
+        }
+        preferenceScreen.addPreference(howItWorksTopIntroPreference)
 
         if (isComputerControlSupported) {
             val computerControlPreference =
@@ -435,7 +429,8 @@ class ManageAccessChildFragment<PF> : Fragment()
                         )
                         isSelectable = false
                     }
-            howItWorksCategory.addPreference(computerControlPreference)
+            computerControlPreference.isVisible = isHowItWorksExpanded
+            preferenceScreen.addPreference(computerControlPreference)
         }
 
         if (isAppFunctionSupported) {
@@ -453,7 +448,8 @@ class ManageAccessChildFragment<PF> : Fragment()
                         )
                         isSelectable = false
                     }
-            howItWorksCategory.addPreference(appFunctionPreference)
+            appFunctionPreference.isVisible = isHowItWorksExpanded
+            preferenceScreen.addPreference(appFunctionPreference)
         }
     }
 
@@ -516,8 +512,6 @@ class ManageAccessChildFragment<PF> : Fragment()
             ManageAccessChildFragment::class.java.name + ".preference.TOP_INTRO"
         private val PREFERENCE_KEY_ACCESS_STATE_CATEGORY =
             ManageAccessChildFragment::class.java.name + ".preference.ACCESS_STATE_CATEGORY"
-        private val PREFERENCE_KEY_HOW_IT_WORKS_CATEGORY =
-            ManageAccessChildFragment::class.java.name + ".preference.HOW_IT_WORKS_CATEGORY"
         private val PREFERENCE_KEY_BANNER =
             ManageAccessChildFragment::class.java.name + ".preference.BANNER"
         private val PREFERENCE_KEY_ALLOW =
@@ -528,6 +522,8 @@ class ManageAccessChildFragment<PF> : Fragment()
             ManageAccessChildFragment::class.java.name + ".preference.DONT_ALLOW"
         private val PREFERENCE_KEY_HOW_IT_WORKS_BUTTON =
             ManageAccessChildFragment::class.java.name + ".preference.HOW_IT_WORKS_BUTTON"
+        private val PREFERENCE_KEY_HOW_IT_WORKS_TOP_INTRO =
+            ManageAccessChildFragment::class.java.name + ".preference.HOW_IT_WORKS_TOP_INTRO"
         private val PREFERENCE_KEY_APP_FUNCTION =
             ManageAccessChildFragment::class.java.name + ".preference.APP_FUNCTION"
         private val PREFERENCE_KEY_COMPUTER_CONTROL =
