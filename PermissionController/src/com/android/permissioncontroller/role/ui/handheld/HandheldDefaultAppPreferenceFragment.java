@@ -31,6 +31,7 @@ import com.android.permissioncontroller.role.ui.DefaultAppChildFragment;
 import com.android.permissioncontroller.role.ui.RoleApplicationPreference;
 import com.android.role.controller.compat.BuildCompat;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
+import com.android.settingslib.widget.ZeroStatePreference;
 
 /**
  * Handheld preference fragment for a default app.
@@ -124,6 +125,16 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     @Override
     public void setTitle(@NonNull CharSequence title) {
         requireParent().setTitle(title);
+    }
+
+    @NonNull
+    @Override
+    public Preference createEmptyPreference() {
+        ZeroStatePreference preference = new ZeroStatePreference(requireContext());
+        preference.setIcon(R.drawable.ic_apps_24dp);
+        preference.setSelectable(false);
+        preference.setScreenCentering(true);
+        return preference;
     }
 
     @NonNull

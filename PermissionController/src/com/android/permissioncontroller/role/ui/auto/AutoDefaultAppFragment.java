@@ -30,6 +30,7 @@ import com.android.permissioncontroller.role.ui.DefaultAppActivity;
 import com.android.permissioncontroller.role.ui.DefaultAppChildFragment;
 import com.android.permissioncontroller.role.ui.RoleApplicationPreference;
 import com.android.role.controller.model.Role;
+import com.android.settingslib.widget.ZeroStatePreference;
 
 /** Screen to pick a default app for a particular {@link Role}. */
 public class AutoDefaultAppFragment extends AutoSettingsFrameFragment implements
@@ -110,6 +111,16 @@ public class AutoDefaultAppFragment extends AutoSettingsFrameFragment implements
     @Override
     public void setTitle(@NonNull CharSequence title) {
         setHeaderLabel(title);
+    }
+
+    @NonNull
+    @Override
+    public Preference createEmptyPreference() {
+        ZeroStatePreference preference = new ZeroStatePreference(requireContext());
+        preference.setIcon(R.drawable.ic_apps_24dp);
+        preference.setSelectable(false);
+        preference.setScreenCentering(true);
+        return preference;
     }
 
     @NonNull
