@@ -45,8 +45,6 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControl
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlStyle
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlType
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 import com.android.settingslib.RestrictedLockUtils
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
@@ -66,7 +64,6 @@ fun WearAppPermissionScreen(
     onAdvancedConfirmDialogCancelButtonClick: () -> Unit,
     onDisabledAllowButtonClick: () -> Unit,
 ) {
-    val materialUIVersion = ResourceHelper.materialUIVersionInSettings
     val buttonState by
         remember(viewModel.buttonStateLiveData) {
                 viewModel.buttonStateLiveData.asFlow().debounce(100L)
@@ -91,14 +88,12 @@ fun WearAppPermissionScreen(
             onDisabledAllowButtonClick,
         )
         ConfirmDialog(
-            materialUIVersion = materialUIVersion,
             showDialog = showConfirmDialog,
             args = confirmDialogViewModel.confirmDialogArgs,
             onOkButtonClick = onConfirmDialogOkButtonClick,
             onCancelButtonClick = onConfirmDialogCancelButtonClick,
         )
         AdvancedConfirmDialog(
-            materialUIVersion = materialUIVersion,
             showDialog = showAdvancedConfirmDialog,
             args = confirmDialogViewModel.advancedConfirmDialogArgs,
             onOkButtonClick = onAdvancedConfirmDialogOkButtonClick,
@@ -216,7 +211,6 @@ internal fun labelsByButton(buttonType: ButtonType) =
 
 @Composable
 internal fun ConfirmDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion,
     showDialog: Boolean,
     args: ConfirmDialogArgs?,
     onOkButtonClick: (ConfirmDialogArgs) -> Unit,
@@ -232,7 +226,6 @@ internal fun ConfirmDialog(
             }
 
         WearPermissionConfirmationDialog(
-            materialUIVersion = materialUIVersion,
             show = showDialog,
             message = stringResource(it.messageId),
             positiveButtonContent = positiveButton,
@@ -243,7 +236,6 @@ internal fun ConfirmDialog(
 
 @Composable
 internal fun AdvancedConfirmDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion,
     showDialog: Boolean,
     args: AdvancedConfirmDialogArgs?,
     onOkButtonClick: (AdvancedConfirmDialogArgs) -> Unit,
@@ -279,7 +271,6 @@ internal fun AdvancedConfirmDialog(
             }
 
         WearPermissionConfirmationDialog(
-            materialUIVersion = materialUIVersion,
             show = showDialog,
             title = title,
             iconRes = mainIcon,

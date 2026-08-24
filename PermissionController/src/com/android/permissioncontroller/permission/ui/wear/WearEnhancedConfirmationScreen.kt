@@ -34,10 +34,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.FragmentActivity
 import androidx.wear.compose.foundation.SwipeToDismissValue
 import androidx.wear.compose.foundation.rememberSwipeToDismissBoxState
-import androidx.wear.compose.material.ChipDefaults
-import androidx.wear.compose.material.CircularProgressIndicator
-import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.SwipeToDismissBox
+import androidx.wear.compose.material3.CircularProgressIndicator
+import androidx.wear.compose.material3.MaterialTheme
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.permission.ui.wear.model.WearEnhancedConfirmationViewModel
 import com.android.permissioncontroller.permission.ui.wear.model.WearEnhancedConfirmationViewModel.ScreenState
@@ -48,11 +47,11 @@ import com.android.permissioncontroller.wear.permission.components.CheckYourPhon
 import com.android.permissioncontroller.wear.permission.components.ScrollableScreen
 import com.android.permissioncontroller.wear.permission.components.dismiss
 import com.android.permissioncontroller.wear.permission.components.findActivity
-import com.android.permissioncontroller.wear.permission.components.material2.Chip
 import com.android.permissioncontroller.wear.permission.components.material3.DialogButtonContent
+import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButton
+import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButtonStyle
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionConfirmationDialog
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionIconBuilder
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
 
 @Composable
 fun WearEnhancedConfirmationScreen(
@@ -60,7 +59,6 @@ fun WearEnhancedConfirmationScreen(
     title: String?,
     message: CharSequence?,
 ) {
-    val materialUIVersion = ResourceHelper.materialUIVersionInSettings
     var dismissed by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val ecmScreenState = remember { viewModel.screenState }
@@ -96,16 +94,15 @@ fun WearEnhancedConfirmationScreen(
                 WearPermissionIconBuilder.builder(R.drawable.ic_android_security_privacy),
             content = {
                 item {
-                    Chip(
+                    WearPermissionButton(
                         label = stringResource(R.string.enhanced_confirmation_dialog_ok),
                         onClick = { dismiss(activity) },
                         modifier = Modifier.fillMaxWidth(),
-                        textColor = MaterialTheme.colors.surface,
-                        colors = ChipDefaults.primaryChipColors(),
+                        style = WearPermissionButtonStyle.Primary,
                     )
                 }
                 item {
-                    Chip(
+                    WearPermissionButton(
                         label = stringResource(R.string.enhanced_confirmation_dialog_learn_more),
                         onClick = { viewModel.openUriOnPhone(context) },
                         modifier = Modifier.fillMaxWidth(),
@@ -124,7 +121,6 @@ fun WearEnhancedConfirmationScreen(
     @Composable
     fun ShowRemoteConnectionErrorDialog() =
         WearPermissionConfirmationDialog(
-            materialUIVersion = materialUIVersion,
             show = true,
             title = stringResource(R.string.wear_phone_connection_error),
             message = stringResource(R.string.wear_phone_connection_should_retry),
@@ -139,7 +135,9 @@ fun WearEnhancedConfirmationScreen(
 
     SwipeToDismissBox(state = state) { isBackground ->
         if (isBackground || dismissed) {
-            Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colors.background)) {
+            Box(
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+            ) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             }
         } else {

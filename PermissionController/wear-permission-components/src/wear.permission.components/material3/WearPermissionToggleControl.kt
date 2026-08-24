@@ -34,10 +34,7 @@ import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.SwitchButton
 import androidx.wear.compose.material3.Text
 import com.android.permissioncontroller.wear.permission.components.R
-import com.android.permissioncontroller.wear.permission.components.material2.ToggleChip
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 /** Defines various toggle control types. */
 enum class WearPermissionToggleControlType {
@@ -61,7 +58,6 @@ fun WearPermissionToggleControl(
     onCheckedChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     labelMaxLines: Int? = null,
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     iconBuilder: WearPermissionIconBuilder? = null,
     secondaryLabel: String? = null,
     secondaryLabelMaxLines: Int? = null,
@@ -69,35 +65,19 @@ fun WearPermissionToggleControl(
     style: WearPermissionToggleControlStyle = WearPermissionToggleControlStyle.Default,
 ) {
     CompositionLocalProvider(LocalHapticFeedback provides style.hapticFeedback()) {
-        if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
-            ToggleChip(
-                toggleControl = toggleControl,
-                label = label,
-                labelMaxLine = labelMaxLines,
-                checked = checked,
-                onCheckedChanged = onCheckedChanged,
-                modifier = modifier,
-                icon = iconBuilder?.iconResource,
-                secondaryLabel = secondaryLabel,
-                secondaryLabelMaxLine = secondaryLabelMaxLines,
-                enabled = enabled,
-                colors = style.material2ToggleControlColors(),
-            )
-        } else {
-            WearPermissionToggleControlInternal(
-                label = label,
-                toggleControl = toggleControl,
-                checked = checked,
-                onCheckedChanged = onCheckedChanged,
-                modifier = modifier,
-                iconBuilder = iconBuilder,
-                labelMaxLines = labelMaxLines,
-                secondaryLabel = secondaryLabel,
-                secondaryLabelMaxLines = secondaryLabelMaxLines,
-                enabled = enabled,
-                style = style,
-            )
-        }
+        WearPermissionToggleControlInternal(
+            label = label,
+            toggleControl = toggleControl,
+            checked = checked,
+            onCheckedChanged = onCheckedChanged,
+            modifier = modifier,
+            iconBuilder = iconBuilder,
+            labelMaxLines = labelMaxLines,
+            secondaryLabel = secondaryLabel,
+            secondaryLabelMaxLines = secondaryLabelMaxLines,
+            enabled = enabled,
+            style = style,
+        )
     }
 }
 

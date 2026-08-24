@@ -33,41 +33,27 @@ import androidx.wear.compose.material3.LocalTextConfiguration
 import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.TextConfiguration
-import com.android.permissioncontroller.wear.permission.components.material2.ListFooter
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 @Composable
 fun WearPermissionListFooter(
     label: WearPermissionTextProvider,
     modifier: Modifier = Modifier,
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     iconBuilder: WearPermissionIconBuilder? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
-        ListFooter(
-            description = label.toString(),
-            iconRes = iconBuilder?.iconResource as? Int,
-            onClick = onClick,
-        )
-    } else {
-        ListFooterTextProvider {
-            Column(
-                modifier =
-                    modifier
-                        .fillMaxWidth()
-                        .requiredHeightIn(min = 1.dp)
-                        .then(
-                            if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-                        )
-            ) {
-                iconBuilder?.let {
-                    it.build()
-                    Spacer(Modifier.height(4.dp))
-                }
-                WearPermissionText(label)
+    ListFooterTextProvider {
+        Column(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .requiredHeightIn(min = 1.dp)
+                    .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+        ) {
+            iconBuilder?.let {
+                it.build()
+                Spacer(Modifier.height(4.dp))
             }
+            WearPermissionText(label)
         }
     }
 }

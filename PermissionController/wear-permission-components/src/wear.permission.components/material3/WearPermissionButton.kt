@@ -33,10 +33,7 @@ import androidx.wear.compose.material3.ButtonColors
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.LocalTextConfiguration
 import androidx.wear.compose.material3.Text
-import com.android.permissioncontroller.wear.permission.components.material2.Chip
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 /**
  * This component is wrapper on material Button component
@@ -47,7 +44,6 @@ import com.android.permissioncontroller.wear.permission.components.theme.WearPer
 fun WearPermissionButton(
     label: String,
     modifier: Modifier = Modifier,
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     iconBuilder: WearPermissionIconBuilder? = null,
     labelMaxLines: Int? = null,
     secondaryLabel: String? = null,
@@ -57,32 +53,17 @@ fun WearPermissionButton(
     style: WearPermissionButtonStyle = WearPermissionButtonStyle.Secondary,
 ) {
     CompositionLocalProvider(LocalHapticFeedback provides style.hapticFeedback()) {
-        if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL2_5) {
-            Chip(
-                label = label,
-                labelMaxLines = labelMaxLines,
-                onClick = onClick,
-                modifier = modifier,
-                secondaryLabel = secondaryLabel,
-                secondaryLabelMaxLines = secondaryLabelMaxLines,
-                icon = iconBuilder?.let { { iconBuilder.build() } },
-                largeIcon = false,
-                colors = style.material2ChipColors(),
-                enabled = enabled,
-            )
-        } else {
-            WearPermissionButtonInternal(
-                iconBuilder = iconBuilder,
-                label = label,
-                labelMaxLines = labelMaxLines,
-                secondaryLabel = secondaryLabel,
-                secondaryLabelMaxLines = secondaryLabelMaxLines,
-                onClick = onClick,
-                modifier = modifier,
-                enabled = enabled,
-                colors = style.material3ButtonColors(),
-            )
-        }
+        WearPermissionButtonInternal(
+            iconBuilder = iconBuilder,
+            label = label,
+            labelMaxLines = labelMaxLines,
+            secondaryLabel = secondaryLabel,
+            secondaryLabelMaxLines = secondaryLabelMaxLines,
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            colors = style.material3ButtonColors(),
+        )
     }
 }
 

@@ -14,20 +14,6 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- font-family-device-default is expected to be preloaded in the font_customization.xml(/vendor/<OEM>/products/<PRODUCT>/fonts/fonts_customization.xml)-->
-    <!-- Falls back to system default when font-family-device-default doesn't exist    -->
-    <string name="wear_material_compose_display_1_font_family">font-family-device-default</string>
-    <string name="wear_material_compose_display_2_font_family">font-family-device-default</string>
-    <string name="wear_material_compose_display_3_font_family">font-family-device-default</string>
-    <string name="wear_material_compose_title_1_font_family">font-family-medium-device-default</string>
-    <string name="wear_material_compose_title_2_font_family">font-family-medium-device-default</string>
-    <string name="wear_material_compose_title_3_font_family">font-family-device-default</string>
-    <string name="wear_material_compose_body_1_font_family">font-family-text-device-default</string>
-    <string name="wear_material_compose_body_2_font_family">font-family-text-device-default</string>
-    <string name="wear_material_compose_button_font_family">font-family-text-medium-device-default</string>
-    <string name="wear_material_compose_caption_1_font_family">font-family-text-medium-device-default</string>
-    <string name="wear_material_compose_caption_2_font_family">font-family-text-medium-device-default</string>
-    <string name="wear_material_compose_caption_3_font_family">font-family-text-medium-device-default</string>
 
     <string name="wear_compose_material3_arc_small_font_family">font-family-flex-device-default</string>
     <string name="wear_compose_material3_arc_medium_font_family">font-family-flex-device-default</string>

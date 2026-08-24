@@ -33,8 +33,6 @@ import androidx.wear.compose.foundation.rememberSwipeToDismissBoxState
 import androidx.wear.compose.material.SwipeToDismissBox
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionIconBuilder
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionScaffold
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 /**
  * Screen that contains a list of items defined using the [content] parameter, adds the time text
@@ -44,7 +42,6 @@ import com.android.permissioncontroller.wear.permission.components.theme.WearPer
  */
 @Composable
 fun ScrollableScreen(
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     asScalingList: Boolean = true,
     showTimeText: Boolean = true,
     title: String? = null,
@@ -76,30 +73,28 @@ fun ScrollableScreen(
     if (getBackStackEntryCount(activity) > 0) {
         SwipeToDismissBox(state = state) { isBackground ->
             WearPermissionScaffold(
-                materialUIVersion,
-                asScalingList,
-                showTimeText,
-                title,
-                subtitle,
-                imageBuilder,
+                asScalingList = asScalingList,
+                showTimeText = showTimeText,
+                title = title,
+                subtitle = subtitle,
+                imageBuilder = imageBuilder,
                 isLoading = isLoading || isBackground || dismissed,
-                content,
-                titleTestTag,
-                subtitleTestTag,
+                content = content,
+                titleTestTag = titleTestTag,
+                subtitleTestTag = subtitleTestTag,
             )
         }
     } else {
         WearPermissionScaffold(
-            materialUIVersion,
-            asScalingList,
-            showTimeText,
-            title,
-            subtitle,
-            imageBuilder,
-            isLoading,
-            content,
-            titleTestTag,
-            subtitleTestTag,
+            asScalingList = asScalingList,
+            showTimeText = showTimeText,
+            title = title,
+            subtitle = subtitle,
+            imageBuilder = imageBuilder,
+            isLoading = isLoading,
+            content = content,
+            titleTestTag = titleTestTag,
+            subtitleTestTag = subtitleTestTag,
         )
     }
 }

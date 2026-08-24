@@ -32,8 +32,6 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControl
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlStyle
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlType
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 @Composable
 fun WearDefaultAppScreen(helper: WearDefaultAppHelper) {
@@ -44,11 +42,9 @@ fun WearDefaultAppScreen(helper: WearDefaultAppHelper) {
 
     val showConfirmDialog by
         helper.confirmDialogViewModel.showConfirmDialogLiveData.observeAsState(false)
-    val materialUIVersion = ResourceHelper.materialUIVersionInSettings
     Box {
         WearDefaultAppContent(isLoading, recommendedItems, otherItems, noneEntry, helper)
         ConfirmDialog(
-            materialUIVersion = materialUIVersion,
             showDialog = showConfirmDialog,
             args = helper.confirmDialogViewModel.confirmDialogArgs,
         )
@@ -115,14 +111,9 @@ private fun RoleApplicationEntryToggle(itemInfo: WearRoleAppEntryInfo) =
     )
 
 @Composable
-private fun ConfirmDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion,
-    showDialog: Boolean,
-    args: ConfirmDialogArgs?,
-) {
+private fun ConfirmDialog(showDialog: Boolean, args: ConfirmDialogArgs?) {
     args?.run {
         WearPermissionConfirmationDialog(
-            materialUIVersion = materialUIVersion,
             show = showDialog,
             title = info.title?.toString(),
             message = info.message.toString(),
