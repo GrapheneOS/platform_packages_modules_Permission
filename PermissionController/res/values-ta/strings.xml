@@ -747,12 +747,20 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதிக்கும் ஆப்ஸுடன் டிஜிட்டல் அசிஸ்டண்ட் ஆப்ஸால் இணைந்து செயல்பட முடியும்"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ஆப்ஸ் அனுமதிக்கப்பட்டுள்ளது}other{# ஆப்ஸ் அனுமதிக்கப்பட்டுள்ளன}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ஆட்டோமேஷன்"</string>
-    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதித்துள்ள ஆப்ஸுடன் <xliff:g id="APP_NAME">%1$s</xliff:g> ஆப்ஸால் இணைய முடியும், அவற்றின் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
+    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
+    <skip />
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> அணுகலுக்கு எந்த ஆப்ஸும் இல்லை"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"சிஸ்டம்"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ஆப்ஸ்"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ஆட்டோமேஷன்"</string>
-    <string name="app_interaction_target_access_summary" msgid="1564026672943590009">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, <xliff:g id="APP_NAME">%1$s</xliff:g> ஆப்ஸின் திரை உள்ளடக்கத்துடன் அசிஸ்டண்ட் ஆப்ஸால் இணைந்து செயல்பட முடியும்"</string>
+    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
+    <skip />
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"சில வகையான ஆட்டோமேஷன்கள் உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டுக்குக் கட்டுப்படுத்தப்படலாம்."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"அனுமதிக்கப்பட்டது"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ஒவ்வொரு முறையும் கேள்"</string>
@@ -762,13 +770,42 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"டிஜிட்டல் அசிஸ்டண்ட்டுகள்"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"எந்த ஆப்ஸும் அனுமதிக்கப்படவில்லை"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ஆப்ஸுக்கான அணுகல்"</string>
-    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ஆப்ஸுக்கான அணுகல்"</string>
-    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸுக்கான <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> அணுகல்"</string>
-    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"அனுமதி"</string>
-    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"அனுமதிக்காதே"</string>
+    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
+    <skip />
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"சாதன அமைப்புகள்"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ஆட்டோமேஷன்"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{0 டிஜிட்டல் அசிஸ்டண்ட்டுகள் அனுமதிக்கப்பட்டுள்ளன}=1{1 டிஜிட்டல் அசிஸ்டண்ட் அனுமதிக்கப்பட்டுள்ளது}other{# டிஜிட்டல் அசிஸ்டண்ட்டுகள் அனுமதிக்கப்பட்டுள்ளன}}"</string>
+    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
+    <skip />
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ஐ ஆட்டோமேட் செய்ய &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ஐ அனுமதிக்கவா?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ஆப்ஸ் பின்னணியில் இயங்கும்போதுகூட பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ஆப்ஸால் <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> தரவைப் பயன்படுத்தவும் அதன் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"அனுமதி"</string>

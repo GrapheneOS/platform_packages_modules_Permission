@@ -747,12 +747,20 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"デジタル アシスタント アプリは、ユーザーが許可したアプリを操作してタスクの完了をサポートできます"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 個のアプリが許可されています}other{# 個のアプリが許可されています}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化"</string>
-    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"ユーザーの作業をサポートするため、<xliff:g id="APP_NAME">%1$s</xliff:g> は、ユーザーが許可したアプリの画面内容への接続、参照、操作を行うことができます"</string>
+    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
+    <skip />
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> へのアクセスに使用できるアプリはありません"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自動化"</string>
-    <string name="app_interaction_target_access_summary" msgid="1564026672943590009">"アシスタント アプリは、<xliff:g id="APP_NAME">%1$s</xliff:g> の画面上のコンテンツを操作して、タスクの完了をサポートできます"</string>
+    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
+    <skip />
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"一部の種類の自動化は、デフォルトのデジタル アシスタントに制限される場合があります。"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"許可されたアプリ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"毎回確認"</string>
@@ -762,13 +770,42 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"デジタル アシスタント"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"許可されているアプリはありません"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"アプリへのアクセス"</string>
-    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> へのアクセス"</string>
-    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> から <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> へのアクセス"</string>
-    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"許可"</string>
-    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"許可しない"</string>
+    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
+    <skip />
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"デバイスの設定"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{許可されているデジタル アシスタント: 0 個}=1{許可されているデジタル アシスタント: 1 個}other{許可されているデジタル アシスタント: # 個}}"</string>
+    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
+    <skip />
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; の自動化を許可しますか？"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> は、<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> のデータを使用し、その画面上のコンテンツを参照および操作して、タスクを完了できるようになります（<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> がバックグラウンドで動作している場合でも同様です）"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"許可"</string>
