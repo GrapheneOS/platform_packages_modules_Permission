@@ -743,42 +743,69 @@
     <string name="wear_check_your_phone_title" msgid="7957291983474981420">"Kiểm tra điện thoại của bạn"</string>
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Không kết nối được với điện thoại của bạn"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Thử lại?"</string>
-    <!-- no translation found for app_interaction_interactor_list_title (94017248999838913) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_summary (7142913685788913526) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_list_interactor_summary (202123262477274647) -->
-    <skip />
+    <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Tự động hoá"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Các ứng dụng trợ lý kỹ thuật số có thể tương tác với những ứng dụng mà bạn cho phép để giúp bạn hoàn thành công việc"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ứng dụng được cho phép}other{# ứng dụng được cho phép}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Tự động hoá"</string>
-    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"Để giúp bạn hoàn thành công việc, <xliff:g id="APP_NAME">%1$s</xliff:g> có thể kết nối, xem và tương tác với nội dung trên màn hình của những ứng dụng mà bạn cho phép"</string>
+    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
+    <skip />
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Không ứng dụng nào có quyền truy cập vào <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Hệ thống"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Ứng dụng"</string>
-    <!-- no translation found for app_interaction_target_access_title (4687052568483063479) -->
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Tự động hoá"</string>
+    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
     <skip />
-    <!-- no translation found for app_interaction_target_access_summary (1564026672943590009) -->
-    <skip />
-    <!-- no translation found for app_interaction_target_access_footer_title (7433826032389419447) -->
-    <skip />
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Một số loại quy trình tự động hoá có thể bị giới hạn đối với trợ lý kỹ thuật số mặc định của bạn."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Được phép"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Luôn hỏi"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Không được phép"</string>
-    <!-- no translation found for app_interaction_access_default_interactors_header (2307806484057622503) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_non_default_interactors_header (2130502847452574826) -->
-    <skip />
-    <!-- no translation found for app_interaction_access_interactors_header (5744419538695788561) -->
-    <skip />
-    <!-- no translation found for app_interaction_no_apps_allowed_title (4044899556929146207) -->
-    <skip />
+    <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Trợ lý kỹ thuật số mặc định"</string>
+    <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Trợ lý kỹ thuật số khác"</string>
+    <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Trợ lý kỹ thuật số"</string>
+    <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Chưa cho phép ứng dụng nào"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Quyền truy cập vào ứng dụng"</string>
-    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"Quyền truy cập vào <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"Quyền truy cập của <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> vào <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>"</string>
-    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"Cho phép"</string>
-    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"Không cho phép"</string>
+    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
+    <skip />
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Cài đặt thiết bị"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Tự động hoá"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{Không được phép dùng trợ lý kỹ thuật số nào}=1{Được phép dùng 1 trợ lý kỹ thuật số}other{Được phép dùng # trợ lý kỹ thuật số}}"</string>
+    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
+    <skip />
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Cho phép &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; tự động hoá &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> sẽ có thể dùng dữ liệu của <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, cũng như xem và tương tác với nội dung trên màn hình của ứng dụng đó để giúp bạn hoàn thành công việc, ngay cả khi <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> đang chạy ở chế độ nền"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Cho phép"</string>
