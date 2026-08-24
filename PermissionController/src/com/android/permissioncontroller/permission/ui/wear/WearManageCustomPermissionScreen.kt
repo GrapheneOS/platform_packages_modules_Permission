@@ -17,35 +17,19 @@
 package com.android.permissioncontroller.permission.ui.wear
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.permission.ui.model.ManageCustomPermissionsViewModel
 import com.android.permissioncontroller.wear.permission.components.ScrollableScreen
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButton
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionIconBuilder
 
 @Composable
-fun WearManageCustomPermissionScreen(
-    viewModel: ManageCustomPermissionsViewModel,
-    onPermGroupClick: (String) -> Unit,
-) {
-    val permissionGroups = viewModel.uiDataLiveData.observeAsState(emptyMap())
-    var isLoading by remember { mutableStateOf(true) }
-
+fun WearManageCustomPermissionScreen(helper: WearManageCustomPermissionsHelper) {
     WearManageCustomPermissionContent(
-        isLoading,
-        getPermGroupChipParams(permissionGroups.value),
-        onPermGroupClick,
+        isLoading = helper.isLoading,
+        permGroupChipParams = helper.permGroupChipParams,
+        onPermGroupClick = helper.onPermGroupClick,
     )
-
-    if (isLoading && permissionGroups.value.isNotEmpty()) {
-        isLoading = false
-    }
 }
 
 @Composable
