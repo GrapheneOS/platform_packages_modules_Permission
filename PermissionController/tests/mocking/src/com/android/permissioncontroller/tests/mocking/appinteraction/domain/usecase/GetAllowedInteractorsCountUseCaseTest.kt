@@ -17,7 +17,11 @@
 package com.android.permissioncontroller.tests.mocking.appinteraction.domain.usecase
 
 import android.app.AppInteractionManager
+import android.os.Build
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAllowedInteractorsCountUseCase
 import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
@@ -28,12 +32,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
+@SdkSuppress(minSdkVersion = Build.VERSION_CODES.CINNAMON_BUN)
+@RequiresFlagsEnabled(
+    GetAllowedInteractorsCountUseCaseTest.FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED
+)
 class GetAllowedInteractorsCountUseCaseTest {
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
+
     private val dispatcher = UnconfinedTestDispatcher()
 
     @Test
@@ -231,5 +242,10 @@ class GetAllowedInteractorsCountUseCaseTest {
         assertThat(emittedValues).containsExactly(0, 1).inOrder()
 
         job.cancel()
+    }
+
+    companion object {
+        const val FLAG_APP_INTERACTION_ACCESS_CONTROL_ENABLED =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
     }
 }
