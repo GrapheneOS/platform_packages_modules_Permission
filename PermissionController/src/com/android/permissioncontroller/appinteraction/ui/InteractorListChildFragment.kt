@@ -271,16 +271,16 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
                     ?: preferenceFragment.createPreference().apply {
                         key = interactor.key.packageName
                         onPreferenceClickListener = this@InteractorListChildFragment
-                        summary =
-                            StringUtils.getIcuPluralsString(
-                                requireContext(),
-                                R.string.app_interaction_interactor_list_interactor_summary,
-                                interactor.value,
-                            )
                     }
             preference.apply {
-                title = interactor.key.label
                 icon = interactor.key.icon
+                title = interactor.key.label
+                summary =
+                    StringUtils.getIcuPluralsString(
+                        requireContext(),
+                        R.string.app_interaction_interactor_list_interactor_summary,
+                        interactor.value,
+                    )
             }
             preferenceGroup.addPreference(preference)
         }

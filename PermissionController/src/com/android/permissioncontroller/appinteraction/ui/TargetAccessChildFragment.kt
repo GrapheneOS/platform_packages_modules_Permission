@@ -312,19 +312,19 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
                     ?: preferenceFragment.createPreference().apply {
                         key = interactorPackageName
                         onPreferenceClickListener = this@TargetAccessChildFragment
-                        summary =
-                            when (interactor.value) {
-                                ACCESS_STATE_ALLOWED ->
-                                    getString(R.string.app_interaction_access_allowed_header)
-                                ACCESS_STATE_ASK_EVERY_TIME ->
-                                    getString(R.string.app_interaction_access_ask_every_time_header)
-                                else ->
-                                    getString(R.string.app_interaction_access_not_allowed_header)
-                            }
                     }
             preference.apply {
-                title = interactor.key.label
                 icon = interactor.key.icon
+                title = interactor.key.label
+                summary =
+                    when (interactor.value) {
+                        ACCESS_STATE_ALLOWED ->
+                            getString(R.string.app_interaction_access_allowed_header)
+                        ACCESS_STATE_ASK_EVERY_TIME ->
+                            getString(R.string.app_interaction_access_ask_every_time_header)
+                        else ->
+                            getString(R.string.app_interaction_access_not_allowed_header)
+                    }
             }
             preferenceGroup.addPreference(preference)
         }
