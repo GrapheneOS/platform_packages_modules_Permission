@@ -29,7 +29,6 @@ import android.Manifest;
 import android.app.ActionBar;
 import android.content.Context;
 import android.content.Intent;
-import android.content.ActivityNotFoundException;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -67,8 +66,8 @@ import kotlin.Unit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.Map;
+import java.util.Objects;
 
 /** The main page for the privacy dashboard. */
 @RequiresApi(Build.VERSION_CODES.S)
@@ -346,7 +345,7 @@ public class PermissionUsageFragment extends SettingsWithLargeHeader {
         PreferenceCategory pccCategory = null;
         if (isPccDashboardAvailable()) {
             pccCategory = new PreferenceCategory(context);
-            pccCategory.setTitle(R.string.permission_usage_pcc_title);
+            pccCategory.setTitle(R.string.permission_usage_pcc_category_title);
             screen.addPreference(pccCategory);
         }
 

@@ -18,16 +18,19 @@ package com.android.permissioncontroller.permission.service;
 
 import static android.provider.SearchIndexablesContract.INDEXABLES_RAW_COLUMNS;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_INTENT_ACTION;
+import static android.provider.SearchIndexablesContract.RawData.COLUMN_INTENT_TARGET_PACKAGE;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_KEY;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_KEYWORDS;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_RANK;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_SCREEN_TITLE;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_TITLE;
 
+import android.app.AppInteractionManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.MatrixCursor;
+import android.permission.flags.Flags;
 import android.util.Log;
 
 import com.android.permissioncontroller.R;
@@ -51,6 +54,19 @@ public class PermissionSearchIndexablesProvider extends BaseSearchIndexablesProv
 
         List<String> permissionGroupNames = PermissionMapping.getPlatformPermissionGroups();
         MatrixCursor cursor = new MatrixCursor(INDEXABLES_RAW_COLUMNS);
+
+        if (Flags.appInteractionAccessControlEnabled()) {
+            CharSequence automationLabel = context.getString(
+                    R.string.app_interaction_automation_permission_title);
+            cursor.newRow().add(COLUMN_RANK, 0)
+                    .add(COLUMN_TITLE, automationLabel)
+                    .add(COLUMN_KEYWORDS, automationLabel + ", " + context.getString(
+                            R.string.permission_search_keyword))
+                    .add(COLUMN_KEY, createRawDataKey("automation", context))
+                    .add(COLUMN_INTENT_ACTION,
+                            AppInteractionManager.ACTION_MANAGE_APP_INTERACTION_ACCESS)
+                    .add(COLUMN_SCREEN_TITLE, context.getString(R.string.app_permission_manager));
+        }
 
         int numPermissionGroups = permissionGroupNames.size();
         for (int i = 0; i < numPermissionGroups; i++) {

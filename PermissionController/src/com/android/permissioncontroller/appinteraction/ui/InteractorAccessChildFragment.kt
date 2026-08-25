@@ -388,8 +388,8 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                     }
             // Ensure current ux state reflects the data state
             preference.apply {
-                title = target.label
                 icon = target.icon
+                title = target.label
             }
             preferenceGroup.addPreference(preference)
         }

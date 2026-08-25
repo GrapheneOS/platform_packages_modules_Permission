@@ -747,12 +747,20 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"يمكن لتطبيقات المساعد الرقمي التفاعل مع التطبيقات المسموح لها لمساعدتك في إكمال المهام"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{تم السماح بتطبيق واحد}zero{تم السماح بـ # تطبيق}two{تم السماح بتطبيقَين}few{تم السماح بـ # تطبيقات}many{تم السماح بـ # تطبيقًا}other{تم السماح بـ # تطبيق}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"التشغيل الآلي"</string>
-    <string name="app_interaction_interactor_access_summary" msgid="8231908735256705609">"لمساعدتك في إكمال المهام، يمكن أن يتصل \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" بمحتوى شاشة التطبيقات التي سمحت بها والاطّلاع عليه والتفاعل معه"</string>
+    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
+    <skip />
+    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
+    <skip />
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ما مِن تطبيقات متاحة للوصول إلى \"<xliff:g id="APP_NAME">%1$s</xliff:g>\""</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"النظام"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"التطبيقات"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"التشغيل الآلي"</string>
-    <string name="app_interaction_target_access_summary" msgid="1564026672943590009">"‏يمكن لتطبيقات \"مساعد Google\" التفاعل مع محتوى شاشة \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" لمساعدتك في إكمال المهام"</string>
+    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
+    <skip />
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"قد تقتصر بعض أنواع التشغيل الآلي على مساعدك الرقمي التلقائي."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"الوكلاء المسموح لهم"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"السؤال في كل مرّة"</string>
@@ -762,13 +770,42 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"المساعدون الرقميون"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"لم يتم السماح لأي تطبيقات"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"الوصول إلى التطبيق"</string>
-    <string name="app_interaction_manage_access_title" msgid="4938965940129851044">"الوصول إلى \"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>\""</string>
-    <string name="app_interaction_manage_access_radiobutton_group_title" msgid="7476992570994462953">"وصول \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" إلى \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\""</string>
-    <string name="manage_app_interaction_access_allow" msgid="959402745920563137">"سماح"</string>
-    <string name="manage_app_interaction_access_dont_allow" msgid="7468597484340251944">"عدم السماح"</string>
+    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
+    <skip />
+    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
+    <skip />
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"إعدادات الجهاز"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"التشغيل الآلي"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3566843370422451263">"{count,plural, =0{تم السماح بـ 0 مساعد رقمي}=1{تم السماح بمساعد رقمي واحد}two{تم السماح بمساعدَين رقميَّين}few{تم السماح بـ # مساعدِين رقميّين}many{تم السماح بـ # مساعدًا رقميًا}other{تم السماح بـ # مساعد رقمي}}"</string>
+    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
+    <skip />
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"‏السماح لـ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; بتشغيل &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; آليًا؟"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"سيتمكّن \"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>\" من استخدام بيانات \"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>\" والاطّلاع على محتوى شاشته والتفاعل معه لمساعدتك في إكمال المهام، حتى عند عمل \"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>\" في الخلفية"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"سماح"</string>

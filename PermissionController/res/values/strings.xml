@@ -384,13 +384,13 @@
     <string name="permission_usage_agent_activity_title">AI assistant activity</string>
 
     <!-- Title for private compute core category in privacy dashboard [CHAR LIMIT=30] -->
-    <string name="permission_usage_pcc_title">Private Compute Core</string>
+    <string name="permission_usage_pcc_category_title">Data logs</string>
 
     <!-- Title for PCC Dashboard preference [CHAR LIMIT=30] -->
-    <string name="permission_usage_pcc_dashboard_title">Data logging</string>
+    <string name="permission_usage_pcc_dashboard_title">Private Compute Core</string>
 
-   <!-- Summary for PCC Dashboard preference [CHAR LIMIT=30] -->
-    <string name="permission_usage_pcc_dashboard_summary">Data leaving Private Compute Core</string>
+   <!-- Summary for PCC Dashboard preference [CHAR LIMIT=50] -->
+    <string name="permission_usage_pcc_dashboard_summary">Download data logs and summaries</string>
 
     <!-- Preference title for the agent activity when there's no agents installed on the device [CHAR LIMIT=30] [SCREENSHOT=screen/9fW4XJSjGe8wQqY] -->
     <string name="empty_agent_activity_preference_title">No AI assistants installed</string>

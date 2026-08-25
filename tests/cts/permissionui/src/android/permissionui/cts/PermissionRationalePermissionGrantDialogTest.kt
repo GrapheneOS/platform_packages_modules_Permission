@@ -27,6 +27,7 @@ import android.safetylabel.SafetyLabelConstants.PERMISSION_RATIONALE_ENABLED
 import androidx.test.filters.FlakyTest
 import androidx.test.filters.SdkSuppress
 import com.android.compatibility.common.util.DeviceConfigStateChangerRule
+import com.android.compatibility.common.util.SystemUtil.eventually
 import com.android.modules.utils.build.SdkLevel
 import org.junit.Assume
 import org.junit.Before
@@ -360,8 +361,11 @@ class PermissionRationalePermissionGrantDialogTest : BaseUsePermissionTest() {
             clickPermissionRationaleViewInGrantDialog()
             assertPermissionRationaleDialogIsVisible(true)
             pressBack()
-            assertPermissionRationaleDialogIsVisible(false)
-            assertPermissionRationaleContainerOnGrantDialogIsVisible(true)
+            waitForIdle()
+            eventually {
+                assertPermissionRationaleDialogIsVisible(false)
+                assertPermissionRationaleContainerOnGrantDialogIsVisible(true)
+            }
         }
     }
 }
