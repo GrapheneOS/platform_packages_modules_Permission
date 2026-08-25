@@ -23,14 +23,15 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.android.car.ui.FocusArea;
-import com.android.car.ui.R;
 import com.android.car.ui.baselayout.Insets;
 import com.android.car.ui.preference.PreferenceFragment;
+import com.android.car.ui.recyclerview.CarUiRecyclerView;
 import com.android.car.ui.toolbar.MenuItem;
 import com.android.car.ui.toolbar.ToolbarController;
 
@@ -64,14 +65,30 @@ public abstract class AutoSettingsFrameFragment extends PreferenceFragment {
         // don't allow scrolling behind the toolbar to be consistent with the rest of Settings
         // reference UI. Scrolling behind toolbar also leads to flakier tests due to UI being
         // visible but clicks are intercepted and dropped by the toolbar.
-        FocusArea focusArea = getView().findViewById(R.id.car_ui_focus_area);
-        focusArea.setHighlightPadding(
-                /* left= */ 0, /* top= */  0, /* right= */  0, /* bottom= */  0);
-        focusArea.setBoundsOffset(/* left= */ 0, /* top= */  0, /* right= */  0, /* bottom= */  0);
-        getView().setPadding(
-                insets.getLeft(), insets.getTop(), insets.getRight(), insets.getBottom());
-        getCarUiRecyclerView().setPadding(
-                /* left= */ 0, /* top= */  0, /* right= */  0, /* bottom= */  0);
+        View view = getView();
+        if (view != null) {
+            view.setPadding(
+                    insets.getLeft(), insets.getTop(), insets.getRight(), insets.getBottom());
+        }
+        CarUiRecyclerView recyclerView = getCarUiRecyclerView();
+        if (recyclerView != null) {
+            recyclerView.setPadding(
+                    /* left= */ 0, /* top= */ 0, /* right= */ 0, /* bottom= */ 0);
+            // In car_ui_preference_fragment.xml, CarUiRecyclerView is enclosed in a FocusArea.
+            // Traverse ancestors to find the enclosing FocusArea, defensively accounting for any
+            // intermediate wrappers introduced by OEM RROs.
+            ViewParent parent = recyclerView.getView().getParent();
+            while (parent != null && !(parent instanceof FocusArea) && parent != view) {
+                parent = parent.getParent();
+            }
+            if (parent instanceof FocusArea) {
+                FocusArea focusArea = (FocusArea) parent;
+                focusArea.setHighlightPadding(
+                        /* left= */ 0, /* top= */ 0, /* right= */ 0, /* bottom= */ 0);
+                focusArea.setBoundsOffset(
+                        /* left= */ 0, /* top= */ 0, /* right= */ 0, /* bottom= */ 0);
+            }
+        }
     }
 
     /** Sets the header text of this fragment. */
