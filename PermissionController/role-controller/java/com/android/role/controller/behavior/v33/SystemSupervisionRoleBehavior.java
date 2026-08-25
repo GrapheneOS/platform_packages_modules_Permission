@@ -16,24 +16,55 @@
 
 package com.android.role.controller.behavior.v33;
 
+import android.app.NotificationManager;
+import android.app.NotificationManager;
 import android.app.supervision.SupervisionManager;
+import android.app.supervision.flags.Flags;
+import android.app.supervision.flags.Flags;
 import android.content.Context;
 import android.os.Build;
+import android.os.UserHandle;
+import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.android.modules.utils.build.SdkLevel;
 import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
+import com.android.role.controller.util.UserUtils;
+import com.android.role.controller.util.UserUtils;
 
 /**
  * Class for behavior of the system supervision role.
 */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 public class SystemSupervisionRoleBehavior implements RoleBehavior {
+
+    @Override
+    public void grantAsUser(@NonNull Role role, @NonNull String packageName, boolean overrideUser,
+            @NonNull UserHandle user, @NonNull Context context) {
+        if (!Flags.enableSupervisionPackageUsageApis()) {
+            return;
+        }
+        Context userContext = UserUtils.getUserContext(context, user);
+        NotificationManager userNotificationManager =
+                userContext.getSystemService(NotificationManager.class);
+        userNotificationManager.setNotificationPolicyAccessGranted(packageName, true);
+    }
+
+    @Override
+    public void revokeAsUser(@NonNull Role role, @NonNull String packageName,
+            @NonNull UserHandle user, @NonNull Context context) {
+        if (!Flags.enableSupervisionPackageUsageApis()) {
+            return;
+        }
+        Context userContext = UserUtils.getUserContext(context, user);
+        NotificationManager userNotificationManager =
+                userContext.getSystemService(NotificationManager.class);
+        userNotificationManager.setNotificationPolicyAccessGranted(packageName, false);
+    }
 
     @Override
     @Nullable
