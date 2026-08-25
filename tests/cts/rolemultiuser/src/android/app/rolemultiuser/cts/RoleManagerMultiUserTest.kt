@@ -28,6 +28,8 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager.DISALLOW_CONFIG_DEFAULT_APPS
 import android.provider.Settings
+import android.server.wm.WaitForValidActivityState
+import android.server.wm.WindowManagerStateHelper
 import android.util.Log
 import android.util.Pair
 import androidx.test.filters.SdkSuppress
@@ -39,7 +41,6 @@ import com.android.bedstead.enterprise.annotations.EnsureHasUserRestriction
 import com.android.bedstead.enterprise.annotations.EnsureHasWorkProfile
 import com.android.bedstead.enterprise.annotations.RequireRunOnWorkProfile
 import com.android.bedstead.enterprise.workProfile
-import com.android.bedstead.flags.annotations.RequireFlagsEnabled
 import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.DeviceState
 import com.android.bedstead.harrier.UserType.INITIAL_USER
@@ -1671,7 +1672,7 @@ class RoleManagerMultiUserTest {
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-            roleRequestNotShown()
+            assertAdminDialogShownAndDismiss()
         } finally {
             // clearDefaultHoldersForTestForAllUsers and clearRoleVisibleForTestForAllUsers require
             // INTERACT_ACROSS_USERS_FULL and MANAGE_ROLE_HOLDERS permissions to validate cross user
@@ -1704,7 +1705,7 @@ class RoleManagerMultiUserTest {
             }
 
             requestRole(PROFILE_GROUP_EXCLUSIVITY_ROLE_NAME)
-            roleRequestNotShown()
+            assertAdminDialogShownAndDismiss()
         } finally {
             // clearDefaultHoldersForTestForAllUsers and clearRoleVisibleForTestForAllUsers require
             // INTERACT_ACROSS_USERS_FULL and MANAGE_ROLE_HOLDERS permissions to validate cross user
@@ -1786,17 +1787,19 @@ class RoleManagerMultiUserTest {
         return waitForResult()
     }
 
-    private fun roleRequestNotShown() {
-        val requestRoleItem =
-            waitFindObjectOrNull(By.textStartsWith(APP_LABEL), IDLE_TIMEOUT_MILLIS)
-        assertNull(requestRoleItem)
+    private fun assertAdminDialogShownAndDismiss() {
+        waitForTargetActivity(Intent(Settings.ACTION_SHOW_ADMIN_SUPPORT_DETAILS))
 
-        val requestRoleTitle =
-            waitFindObjectOrNull(By.textStartsWith(ROLE_REQUEST_TITLE), IDLE_TIMEOUT_MILLIS)
-        assertNull(requestRoleTitle)
+        pressBack()
 
         val result: Pair<Int, Intent?> = waitForResult()
         assertThat(result.first).isEqualTo(Activity.RESULT_CANCELED)
+    }
+
+    private fun waitForTargetActivity(intent: Intent) {
+        val targetActivity = intent.resolveActivity(context.packageManager)
+        checkNotNull(targetActivity) { "Failed to resolve activity for intent: $intent" }
+        WindowManagerStateHelper().waitForValidState(WaitForValidActivityState(targetActivity))
     }
 
     @Throws(InterruptedException::class)
