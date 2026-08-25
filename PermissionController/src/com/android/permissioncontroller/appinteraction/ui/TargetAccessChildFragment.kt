@@ -292,6 +292,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
                     ?: requirePreferenceFragment().createPreference().apply {
                         key = PREFERENCE_KEY_ZERO_STATE
                         setTitle(R.string.app_interaction_no_apps_allowed_title)
+                        isSelectable = false
                     }
             preferenceCategory.addPreference(preference)
         } else {
@@ -322,8 +323,7 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
                             getString(R.string.app_interaction_access_allowed_header)
                         ACCESS_STATE_ASK_EVERY_TIME ->
                             getString(R.string.app_interaction_access_ask_every_time_header)
-                        else ->
-                            getString(R.string.app_interaction_access_not_allowed_header)
+                        else -> getString(R.string.app_interaction_access_not_allowed_header)
                     }
             }
             preferenceGroup.addPreference(preference)
