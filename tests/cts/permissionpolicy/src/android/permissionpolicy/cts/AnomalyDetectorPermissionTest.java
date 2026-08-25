@@ -24,15 +24,9 @@ import static com.google.common.truth.Truth.assertThat;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.os.Process;
-import android.os.profiling.anomaly.flags.Flags;
-import android.platform.test.annotations.RequiresFlagsEnabled;
-import android.platform.test.flag.junit.CheckFlagsRule;
-import android.platform.test.flag.junit.DeviceFlagsValueProvider;
-
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -45,10 +39,7 @@ import java.util.stream.Collectors;
  * {@link android.Manifest.permission.CONFIGURE_ANOMALY_DETECTOR} permission.
  */
 @RunWith(AndroidJUnit4.class)
-@RequiresFlagsEnabled(Flags.FLAG_ANOMALY_DETECTOR_CORE_C)
 public final class AnomalyDetectorPermissionTest {
-    @Rule
-    public final CheckFlagsRule mCheckFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule();
 
     @Test
     public void testAnomalyDetectorPermission() {
