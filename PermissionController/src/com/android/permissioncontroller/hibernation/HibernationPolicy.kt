@@ -721,6 +721,14 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
                     -1 /* pid */,
                     pkg.uid,
                 ) == PERMISSION_GRANTED
+        val hasInstallPackagesAsRegisteredAppStorePermission =
+            SdkLevel.isAtLeastC() &&
+                android.permission.flags.Flags.registeredAppStore() &&
+                context.checkPermission(
+                    Manifest.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE,
+                    -1 /* pid */,
+                    pkg.uid,
+                ) == PERMISSION_GRANTED
         val hasUpdatePackagesWithoutUserActionPermission =
             context.checkPermission(UPDATE_PACKAGES_WITHOUT_USER_ACTION, -1 /* pid */, pkg.uid) ==
                 PERMISSION_GRANTED
@@ -730,7 +738,11 @@ suspend fun isPackageHibernationExemptBySystem(pkg: LightPackageInfo, user: User
             ) && hasUpdatePackagesWithoutUserActionPermission
         // Grant if app w/ privileged install/update permissions or app is an installer app that
         // updates packages without user action.
-        if (hasInstallOrUpdatePermissions || isInstallerOfRecord) {
+        if (
+            hasInstallOrUpdatePermissions ||
+                hasInstallPackagesAsRegisteredAppStorePermission ||
+                isInstallerOfRecord
+        ) {
             if (Log.isLoggable(LOG_TAG, Log.INFO)) {
                 DumpableLog.i(LOG_TAG, "Exempted ${pkg.packageName} - installer app")
             }

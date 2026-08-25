@@ -23,9 +23,13 @@ import android.content.ComponentName
 import android.os.Build
 import android.os.Process
 import android.permission.PermissionControllerManager
+import android.platform.test.annotations.RequiresFlagsDisabled
+import android.platform.test.annotations.RequiresFlagsEnabled
+import android.platform.test.flag.junit.DeviceFlagsValueProvider
 import androidx.annotation.RequiresApi
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
+import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.appops.data.repository.v31.AppOpRepository
 import com.android.permissioncontroller.device.data.repository.v31.DevicePolicyRepository
 import com.android.permissioncontroller.hibernation.GetHibernationExemptionsUseCaseImpl
@@ -44,6 +48,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import org.junit.Assume
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -51,6 +57,8 @@ import org.junit.runner.RunWith
 @SdkSuppress(minSdkVersion = Build.VERSION_CODES.S)
 @RequiresApi(Build.VERSION_CODES.S)
 class GetHibernationExemptionsUseCaseImplTest {
+
+    @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
 
     private val currentUser = Process.myUserHandle()
     private val testPackageName = "com.test.unused.app"
@@ -394,6 +402,58 @@ class GetHibernationExemptionsUseCaseImplTest {
     }
 
     @Test
+    @RequiresFlagsEnabled(FLAG_REGISTERED_APP_STORE)
+    fun invoke_appIsInstallerWithRegisteredAppStorePermission_isExempted() = runTest {
+        Assume.assumeTrue(SdkLevel.isAtLeastC())
+        val pkg = createPackageInfoModel(testPackageName)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        fakePermissionRepository.grantPermission(
+            testUid,
+            Manifest.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE,
+        )
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
+
+        assertWithMessage("App with INSTALL_PACKAGES_AS_REGISTERED_APP_STORE should be exempted")
+            .that(result)
+            .contains(testPackageName)
+    }
+
+    @Test
+    @RequiresFlagsDisabled(FLAG_REGISTERED_APP_STORE)
+    fun invoke_appHasRegisteredAppStorePermission_flagDisabled_isNotExempted() = runTest {
+        Assume.assumeTrue(SdkLevel.isAtLeastC())
+        val pkg = createPackageInfoModel(testPackageName)
+        val fakePkgRepo = setupAppUsage(testPackageName)
+        fakePermissionRepository.grantPermission(
+            testUid,
+            Manifest.permission.INSTALL_PACKAGES_AS_REGISTERED_APP_STORE,
+        )
+        val useCase = createUseCase(packageRepository = fakePkgRepo)
+
+        val result =
+            useCase.getExemptedPackages(
+                currentUser,
+                listOf(pkg),
+                isAutomotive = false,
+                isSystemExemptEnabled = false,
+            )
+
+        assertWithMessage(
+                "App with INSTALL_PACKAGES_AS_REGISTERED_APP_STORE but flag disabled should not be exempted"
+            )
+            .that(result)
+            .isEmpty()
+    }
+
+    @Test
     fun invoke_nonAuto_targetSdkQ_isExempted() = runTest {
         val pkg = createPackageInfoModel(testPackageName, targetSdkVersion = Build.VERSION_CODES.Q)
         val fakePkgRepo = setupAppUsage(testPackageName)
@@ -577,5 +637,12 @@ class GetHibernationExemptionsUseCaseImplTest {
             packages = mapOf(packageName to pkg),
             launcherPackages = launcherPackages,
         )
+    }
+
+    companion object {
+        // Flag lib changes has caused issues with jarjar and now annotations require the jarjar
+        // package prepended to the flag string
+        private const val FLAG_REGISTERED_APP_STORE =
+            "com.android.permissioncontroller.jarjar.android.permission.flags.registered_app_store"
     }
 }
