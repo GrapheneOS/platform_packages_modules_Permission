@@ -63,4 +63,7 @@
     <bool name="config_permissionFooterPreferenceIconVisible">true</bool>
 
     <bool name="config_useFocusIndicatorInPermissionDialogBeforeUserSetupComplete">false</bool>
+
+    <!-- Whether to show the assistant personal context settings toggle. -->
+    <bool name="config_showAssistantPersonalContextSettings">true</bool>
 </resources>

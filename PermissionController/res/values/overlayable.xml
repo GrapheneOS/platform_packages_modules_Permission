@@ -496,6 +496,7 @@
             <item type="bool" name="config_showHomeConfirmationDialog" />
             <item type="bool" name="config_useCollapsingToolbarInDefaultAppSettings" />
             <item type="bool" name="config_usePreferenceSpacingInDefaultAppSettings" />
+            <item type="bool" name="config_showAssistantPersonalContextSettings" />
             <!-- END ROLE CONFIGS -->
 
             <!-- START CAR DIMENS -->

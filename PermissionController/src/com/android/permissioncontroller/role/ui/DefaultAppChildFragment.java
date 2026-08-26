@@ -608,7 +608,9 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
         if (!(BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
                 && Flags.allowUnderstanderRegistration()
-                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT))) {
+                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT)
+                && context.getResources().getBoolean(
+                        R.bool.config_showAssistantPersonalContextSettings))) {
             return;
         }
 
