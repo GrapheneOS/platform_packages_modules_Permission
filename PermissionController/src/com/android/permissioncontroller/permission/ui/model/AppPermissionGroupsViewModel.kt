@@ -43,6 +43,7 @@ import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISS
 import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISSION_GROUPS_FRAGMENT_AUTO_REVOKE_ACTION__ACTION__SWITCH_DISABLED
 import com.android.permissioncontroller.PermissionControllerStatsLog.APP_PERMISSION_GROUPS_FRAGMENT_AUTO_REVOKE_ACTION__ACTION__SWITCH_ENABLED
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAllowedInteractorsCountUseCase
 import com.android.permissioncontroller.hibernation.isHibernationEnabled
@@ -93,10 +94,7 @@ class AppPermissionGroupsViewModel(
     val app = PermissionControllerApplication.get()!!
 
     val targetAllowedInteractorsCountLiveData: LiveData<Int?> =
-        if (
-            SdkLevel.isAtLeastC() &&
-                android.permission.flags.Flags.appInteractionAccessControlEnabled()
-        ) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(app.applicationContext)) {
             val repository = AppInteractionRepository.getInstance(app)
             GetAllowedInteractorsCountUseCase(repository)
                 .invoke(packageName)

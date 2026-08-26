@@ -18,7 +18,6 @@ package com.android.permissioncontroller.permission.service;
 
 import static android.provider.SearchIndexablesContract.INDEXABLES_RAW_COLUMNS;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_INTENT_ACTION;
-import static android.provider.SearchIndexablesContract.RawData.COLUMN_INTENT_TARGET_PACKAGE;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_KEY;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_KEYWORDS;
 import static android.provider.SearchIndexablesContract.RawData.COLUMN_RANK;
@@ -30,10 +29,10 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.database.MatrixCursor;
-import android.permission.flags.Flags;
 import android.util.Log;
 
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.permission.utils.PermissionMapping;
 
 import java.util.List;
@@ -55,7 +54,7 @@ public class PermissionSearchIndexablesProvider extends BaseSearchIndexablesProv
         List<String> permissionGroupNames = PermissionMapping.getPlatformPermissionGroups();
         MatrixCursor cursor = new MatrixCursor(INDEXABLES_RAW_COLUMNS);
 
-        if (Flags.appInteractionAccessControlEnabled()) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(context)) {
             CharSequence automationLabel = context.getString(
                     R.string.app_interaction_automation_permission_title);
             cursor.newRow().add(COLUMN_RANK, 0)
