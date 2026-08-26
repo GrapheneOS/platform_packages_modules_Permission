@@ -22,7 +22,6 @@ import android.app.Application
 import android.content.Intent
 import android.health.connect.HealthPermissions.HEALTH_PERMISSION_GROUP
 import android.os.Bundle
-import android.permission.flags.Flags
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MediatorLiveData
@@ -31,6 +30,7 @@ import androidx.lifecycle.asLiveData
 import androidx.lifecycle.map
 import androidx.navigation.fragment.findNavController
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAllowedInteractorsCountUseCase
 import com.android.permissioncontroller.permission.data.PermGroupsPackagesLiveData
@@ -65,7 +65,7 @@ class ManageStandardPermissionsViewModel(private val app: Application) : Android
 
     @SuppressLint("NewApi")
     val allowedInteractorsCountLiveData =
-        if (Flags.appInteractionAccessControlEnabled()) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(app.applicationContext)) {
             GetAllowedInteractorsCountUseCase(
                     repository = AppInteractionRepository.getInstance(app)
                 )

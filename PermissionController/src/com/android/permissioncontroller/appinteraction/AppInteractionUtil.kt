@@ -26,6 +26,7 @@ import androidx.annotation.RequiresApi
 import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.flags.Flags.automotivePrivacyDashboardAgentActivityEnabled
 import com.android.permissioncontroller.flags.Flags.privacyDashboardAgentActivityEnabled
+import com.android.role.controller.compat.BuildCompat
 
 object AppInteractionUtil {
 
@@ -47,9 +48,11 @@ object AppInteractionUtil {
                 .getTargetAccessFlags(packageName) != null
 
     @JvmStatic
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun isAppInteractionUiEnabled(context: Context): Boolean {
         val packageManager = context.packageManager
-        return Flags.appInteractionAccessControlEnabled() &&
+        return BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2 &&
+            Flags.appInteractionAccessControlEnabled() &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)

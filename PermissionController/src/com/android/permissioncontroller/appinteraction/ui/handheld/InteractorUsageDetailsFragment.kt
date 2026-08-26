@@ -20,7 +20,6 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.UserHandle
-import android.permission.flags.Flags
 import android.text.format.DateFormat
 import android.util.Log
 import android.view.Menu
@@ -47,6 +46,7 @@ import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DAS
 import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DASHBOARD_AGENT_TIMELINE_OPTION_INTERACTION_REPORTED__ACTION__SHOW_TWENTY_FOUR_HOURS_CLICKED
 import com.android.permissioncontroller.PermissionControllerStatsLog.PRIVACY_DASHBOARD_AGENT_TIMELINE_VIEWED
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil
 import com.android.permissioncontroller.appinteraction.domain.model.InteractorTimelineItem
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsUiState
 import com.android.permissioncontroller.appinteraction.ui.viewmodel.InteractorUsageDetailsViewModel
@@ -389,7 +389,7 @@ class InteractorUsageDetailsFragment : SettingsWithLargeHeader() {
                 if (uiInfo.interactionUri != null) {
                     widgetLayoutResource = R.layout.agent_activity_preference_widget
                 }
-                if (Flags.appInteractionAccessControlEnabled()) {
+                if (AppInteractionUtil.isAppInteractionUiEnabled(requireContext())) {
                     setOnPreferenceClickListener {
                         val intent =
                             Intent(AppInteractionManager.ACTION_MANAGE_INTERACTOR_TARGET_ACCESS)
