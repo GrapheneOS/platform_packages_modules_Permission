@@ -53,7 +53,9 @@ class InteractorAccessPreferenceFragment :
     }
 
     override fun createHeaderPreference(): Preference =
-        LayoutPreference(requireContext(), R.layout.app_interaction_intro_preference)
+        LayoutPreference(requireContext(), R.layout.app_interaction_intro_preference).apply {
+            isSelectable = false
+        }
 
     override fun createPreference(): Preference =
         Preference(requireContext()).apply { isPersistent = false }

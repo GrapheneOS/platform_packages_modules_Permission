@@ -365,6 +365,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                     ?: requirePreferenceFragment().createPreference().apply {
                         key = PREFERENCE_KEY_ZERO_STATE
                         setTitle(R.string.app_interaction_no_apps_allowed_title)
+                        isSelectable = false
                     }
             preferenceCategory.addPreference(preference)
         } else {

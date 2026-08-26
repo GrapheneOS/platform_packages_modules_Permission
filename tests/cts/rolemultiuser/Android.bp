@@ -32,6 +32,7 @@ android_test {
         "bedstead-enterprise",
         "com.android.permission.flags-aconfig-java-export",
         "ctstestrunner-axt",
+        "cts-wm-util",
         "flag-junit",
         "Nene",
         "truth",
