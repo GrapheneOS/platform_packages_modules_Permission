@@ -111,18 +111,18 @@
     </style>
 
     <style name="AppInteractionHeaderDoubleIconInteractorIcon">
-        <item name="android:layout_width">60dp</item>
-        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">72dp</item>
         <item name="android:layout_gravity">start|center_vertical</item>
-        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:layout_marginStart">4dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
 
     <style name="AppInteractionHeaderDoubleIconTargetIcon">
-        <item name="android:layout_width">32dp</item>
-        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_width">35dp</item>
+        <item name="android:layout_height">35dp</item>
         <item name="android:layout_gravity">end|center_vertical</item>
-        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
 
