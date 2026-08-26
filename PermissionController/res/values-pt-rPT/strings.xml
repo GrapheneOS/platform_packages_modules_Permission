@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Painel de privacidade"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Autorizações de apps"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Atividade do assistente de IA"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Registo de dados"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Dados do Private Compute Core"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nenhum assist. de IA instalado"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Sem acessos nas últ. 24 horas"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sem acessos nos últimos 7 dias"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatização"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Defina a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como o seu assistente para usar a automatização do ecrã"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Alguns tipos de automatização só funcionam c/ a app definida como assis. digital predefinido"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Definições do assistente"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Não existem apps disponíveis para o acesso à app <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Assistentes digitais"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Nenhuma app permitida"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Acesso à app"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatização"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"A usar a automatização na app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Para ajudar a concluir tarefas, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode usar os dados de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, e ver/interagir com o conteúdo"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Defina a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como o seu assistente para usar a automatização do ecrã"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Estas def. vão ser aplicadas quando a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> for o assist. digital pred."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Alterar assistente"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Permitir"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Perg. sempre"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Não permitir"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Como funciona"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Para ajudar a concluir tarefas, o agente <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode automatizar a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> com:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automat. do ecrã"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Para ajudar com uma tarefa, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> pode ver e interagir com a app <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> como se fosse feito por si. Apenas o conteúdo do ecrã de <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> é partilhado com <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Lig. da app (MCP do Android)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> tem um conjunto de ações que permite que o agente <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> execute na app <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Nenhum conteúdo do ecrã é partilhado com <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e outros assistentes digitais podem conseguir automatizar tarefas com a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de outras formas"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Definições do dispositivo"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatização"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usar dados do ecrã e de apps"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permitir que o assistente aceda às informações e ao conteúdo da app aberta no seu ecrã"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permitir que a app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> aceda às informações e ao conteúdo da app aberta no seu ecrã"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Assistência proativa"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Receber sugestões personalizadas no momento certo, com base no conteúdo do seu ecrã, nas notificações e nas informações das apps"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Receber sugestões personalizadas no momento certo da app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, com base no conteúdo do seu ecrã, nas notificações e nas informações das apps"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permitir"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Não permitir"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Permitir que a app &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; aceda à localização exata quando optar por partilhá-la?"</string>

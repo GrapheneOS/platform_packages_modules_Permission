@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Нууцлалын хяналтын самбар"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Аппын зөвшөөрөл"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"ХОУ-ы туслахын үйл ажиллагаа"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Өгөгдөл лог хийх"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Өгөгдөл Private Compute Core-с гарч байна"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ямар ч ХОУ-ы туслах суулгаагүй"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Сүүлийн 24 цагт хандаагүй"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Сүүлийн 7 хоногт хандаагүй"</string>
@@ -750,12 +753,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматжуулалт"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Дэлгэцийн автоматжуулалтыг ашиглахын тулд <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-г туслахаараа тохируулна уу"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Зарим автоматжуулалт өгөгдмөл дижитал туслах болгосон аппад ажиллана"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Туслахын тохиргоо"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g>-н хандалтад ашиглах боломжтой апп байхгүй байна"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Систем"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Аппууд"</string>
@@ -771,38 +771,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Дижитал туслахууд"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Зөвшөөрөлтэй апп алга"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Аппад хандах"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Автоматжуулалт"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> дээр автоматжуулалтыг ашиглаж байна"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Танд даалгавар гүйцэтгэхэд туслахын тулд <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-н өгөгдлийг ашиглах, дэлгэцийн контентыг нь харах, харилцах боломжтой"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Дэлгэцийн автоматжуулалтыг ашиглахын тулд <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-г туслахаараа тохируулна уу"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-г таны өгөгдмөл дижитал туслах байхад эдгээр тохиргоо хэрэгжинэ"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Туслахыг өөрчлөх"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Зөвшөөрөх"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Тухай бүрд асуу"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Бүү зөвшөөр"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Хэрхэн ажилладаг вэ?"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Танд даалгавар гүйцэтгэхэд туслахаар <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> дараахыг ашиглан <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-г автоматжуулж болно:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Дэлгэцийн автоматжуулалт"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Тодорхой даалгаварт туслахын тулд <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> таныг өөрөө ашиглаж байгаа мэтээр <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> аппыг харах, харилцах боломжтой. <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>-н дэлгэцийн контентыг л <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>-тай хуваалцдаг."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Аппын холболт (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-д <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-г <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> аппад тодорхой үйлдлүүд гүйцэтгэхийг зөвшөөрдөг урьдчилан тохируулсан багц үйлдлүүд байдаг. Дэлгэцийн ямар ч контентыг <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>-тай хуваалцдаггүй."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> болон бусад дижитал туслах <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-г ашиглан энд харуулаагүй бусад аргаар даалгаврыг автоматжуулах боломжтой байж магадгүй"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Төхөөрөмжийн тохиргоо"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматжуулалт"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -819,9 +803,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Дэлгэц, аппын өгөгдлийг ашиглах"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Туслахад таны дэлгэц дээрх нээлттэй аппын мэдээлэл, контентод хандахыг зөвшөөрөх"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>-д таны дэлгэц дээрх нээлттэй аппын мэдээлэл, контентод хандахыг зөвшөөрөх"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proactive Assistance"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Дэлгэц дээрх контент, мэдэгдэл, аппуудын мэдээлэлд тулгуурлан өөрт хэрэгцээтэй зөвлөмжийг цаг алдалгүй аваарай"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>-с дэлгэц дээрх контент, мэдэгдэл, аппуудын мэдээлэлд тулгуурлан өөрт хэрэгцээтэй зөвлөмжийг цаг алдалгүй аваарай"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Зөвшөөрөх"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Зөвшөөрөхгүй"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Та нарийвчилсан байршлаа хуваалцахаар сонгоход &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;-д нарийвчилсан байршилд хандахыг зөвшөөрөх үү?"</string>

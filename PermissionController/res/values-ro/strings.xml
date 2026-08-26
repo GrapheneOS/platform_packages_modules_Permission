@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Tablou de bord de confidențialitate"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Permisiuni pentru aplicație"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Activitatea asistentului AI"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Înregistrarea datelor"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Date care părăsesc Private Compute Core"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nu sunt instalați asistenți AI"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nicio accesare în ultimele 24 h"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nicio accesare în ultimele 7 zile"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizare"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Setează <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ca asistent pentru a folosi automatizarea ecranului"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Unele tipuri de automatizare funcționează numai cu aplicația setată ca asistent digital prestabilit"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Setări pentru asistent"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nu sunt disponibile aplicații pentru accesul <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplicații"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Asistenți digitali"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Nu este permisă nicio aplicație"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Acces la aplicație"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizare"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Se folosește automatizarea în <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Pentru a te ajuta să finalizezi activități, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> poate să folosească datele din <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, să vadă conținutul de pe ecran și să interacționeze cu el"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Setează <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ca asistent pentru a folosi automatizarea ecranului"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Aceste setări se vor aplica dacă <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> este asistentul digital prestabilit"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Schimbă asistentul"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Permite"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Întreabă de fiecare dată"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Nu permite"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Cum funcționează"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Pentru a te ajuta să finalizezi activități, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> poate automatiza <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> folosind:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automatizarea ecranului"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Pentru a te ajuta cu o anumită activitate, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> poate să vadă și să interacționeze cu <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ca și cum ai face-o tu. Numai conținutul de pe ecranul <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> e trimis la <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Conectarea la aplicație (MCP Android)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> are un set predefinit de acțiuni pe care le poate realiza <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> în <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Conținutul de pe ecran nu e trimis la <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> și alți asistenți digitali pot automatiza activități folosind <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> în alte moduri neprezentate aici"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Setările dispozitivului"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizare"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Folosește datele de pe ecran și din aplicație"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permite asistentului să acceseze informații și conținut din aplicația deschisă pe ecran"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permite ca <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> să acceseze informații și conținut din aplicația deschisă pe ecran"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Asistență proactivă"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Primește sugestii personalizate la momentul potrivit, pe baza conținutului de pe ecran, a notificărilor și a informațiilor din aplicații"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Primește sugestii personalizate la momentul potrivit de la <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, pe baza conținutului de pe ecran, a notificărilor și a informațiilor din aplicații"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permite"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Nu permite"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Permiți ca &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; să acceseze locația exactă când alegi să o afișezi?"</string>

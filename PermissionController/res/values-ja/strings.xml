@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"プライバシー ダ⁠ッ⁠シ⁠ュ⁠ボ⁠ー⁠ド"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"アプリの権限"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI アシスタントのアクティビティ"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"データロギング"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Compute Coreからの送信データ"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI アシスタントが未インストール"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"過去 24 時間にアクセスなし"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"過去 7 日間にアクセスなし"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"一部の種類の自動化は、デフォルトのデジタル アシスタントとして設定されているアプリでのみ機能します"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"アシスタントの設定"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> へのアクセスに使用できるアプリはありません"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"デジタル アシスタント"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"許可されているアプリはありません"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"アプリへのアクセス"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"自動化"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> で自動化を使用する"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"タスクを完了するため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は、<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> のデータの使用およびその画面コンテンツの参照、操作が可能です"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をデフォルトのデジタル アシスタントにすると、これらの設定が適用されます"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"アシスタントを変更"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"許可"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"毎回確認"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"許可しない"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"仕組み"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"タスクを完了するため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は以下を使用して <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を自動できます。"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"スクリーン オートメーション"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"特定のタスクを実行するため、<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> は、ユーザーと同じように <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> アプリを参照、操作できます。<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> の画面コンテンツのみが <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> と共有されます。"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"アプリの接続（Android MCP）"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> には、<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> が <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> アプリで実行できるアクションが事前に定義されています。画面コンテンツが <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> と共有されることはありません。"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> などのデジタル アシスタントは、ここにない他の方法で <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を使ってタスクを自動化できることがあります。"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"デバイスの設定"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"画面とアプリのデータの使用"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"画面で開いているアプリの情報やコンテンツへのアクセスをアシスタントに許可します"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"画面で開いているアプリの情報やコンテンツへのアクセスを <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> に許可します"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"先回りアシスト"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"画面上のコンテンツ、通知、アプリの情報に基づいてパーソナライズされた提案を適切なタイミングで受け取る"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"画面上のコンテンツ、通知、アプリの情報に基づいてパーソナライズされた <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> からの提案を適切なタイミングで受け取る"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"許可"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"許可しない"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"正確な位置情報を共有することを選択した場合に、&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; がその情報にアクセスすることを許可しますか？"</string>
