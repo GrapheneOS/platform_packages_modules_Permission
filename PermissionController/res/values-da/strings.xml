@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatlivspanel"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptilladelser"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitet for AI-assistent"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Datalogging"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Data, der forlader Private Compute Core"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Der er ikke installeret nogen AI-assistenter"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen adgang i seneste 24 t."</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen adgang i seneste 7 dage"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisering"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Angiv <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som din assistent for at bruge skærmautomatisering"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Nogle typer automatisering fungerer kun med den app, der er angivet som din standardassistent"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Indstillinger for Assistent"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Der er ingen tilgængelige apps med adgang til <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Digitale assistenter"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Ingen apps har tilladelse"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Adgang til appen"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatisering"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Bruger automatisering i <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"For at hjælpe dig med opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bruge <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-data og se og interagere med appens skærmindhold"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Angiv <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som din assistent for at bruge skærmautomatisering"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Disse indstillinger anvendes, når <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> er din primære digitale assistent"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Skift assistent"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Tillad"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Spørg hver gang"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Tillad ikke"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Sådan fungerer det"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"For at hjælpe dig med opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> automatisere <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ved hjælp af:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Skærmautomatisering"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> kan hjælpe med opgaver ved at se og interagere med appen <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>, som om du selv gjorde det. Kun skærmindhold fra <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> deles med <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Apptilknytning (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> har bestemte handlinger, som <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> må udføre i appen <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Der deles ikke skærmindhold med <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og andre digitale assistenter kan muligvis automatisere opgaver med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på måder, der ikke vises her"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Enhedsindstillinger"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Brug skærm- og appdata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Giv assistenten adgang til oplysninger og indhold fra den app, der er åben på din skærm"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Giv <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> adgang til oplysninger og indhold fra den app, der er åben på din skærm"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Proaktiv hjælp"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Få personligt tilpassede forslag på det rette tidspunkt baseret på indholdet på din skærm, notifikationer og oplysninger fra apps"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Få personligt tilpassede forslag på det rette tidspunkt fra <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> baseret på indholdet på din skærm, notifikationer og oplysninger fra apps"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Tillad"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Tillad ikke"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vil du give &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; adgang til din præcise lokation, når du vælger at dele den?"</string>

@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ផ្ទាំងគ្រប់គ្រង​ឯកជនភាព"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ការអនុញ្ញាតកម្មវិធី"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"សកម្មភាពជំនួយការ AI"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"ការកត់ត្រាទិន្នន័យ"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"ទិន្នន័យដែលចាកចេញពី Private Compute Core"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"មិនបានដំឡើងជំនួយការ AI ទេ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"គ្មានការចូលប្រើរយៈពេល 24 ម៉ោងចុងក្រោយ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"គ្មានការចូលប្រើរយៈពេល 7 ថ្ងៃចុងក្រោយ"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ស្វ័យប្រវត្តិកម្ម"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"កំណត់ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការរបស់អ្នក ដើម្បីប្រើស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ប្រភេទស្វ័យប្រវត្តិកម្មខ្លះដំណើរការតែជាមួយកម្មវិធីដែលត្រូវបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"ការកំណត់ Google Assistant"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"មិនមានកម្មវិធីណាអាចចូលប្រើ <xliff:g id="APP_NAME">%1$s</xliff:g> បានទេ"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ប្រព័ន្ធ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"កម្មវិធី"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ជំនួយការឌីជីថល"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"គ្មានកម្មវិធីដែលបានទទួល​ការអនុញ្ញាតទេ"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"សិទ្ធិចូលប្រើកម្មវិធី"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ស្វ័យប្រវត្តិកម្ម"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"ការប្រើស្វ័យប្រវត្តិកម្មនៅលើ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ដើម្បីជួយអ្នកបំពេញកិច្ចការ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> អាចប្រើទិន្នន័យ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ព្រមទាំងមើលឃើញ និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារលើអេក្រង់របស់វា"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"កំណត់ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការរបស់អ្នក ដើម្បីប្រើស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"ការកំណត់ទាំងនេះនឹងត្រូវបានអនុវត្តពេល <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"ប្ដូរជំនួយការ"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"អនុញ្ញាត"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"សួរគ្រប់ពេល"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"កុំអនុញ្ញាត"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"របៀបដែលវាដំណើរការ"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"ដើម្បីជួយអ្នកក្នុងការបំពេញកិច្ចការ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> អាចធ្វើស្វ័យប្រវត្តិកម្ម <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ដោយប្រើ៖"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"ស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"ដើម្បីជួយពាក់ព័ន្ធនឹងកិច្ចការជាក់លាក់ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> អាចមើលឃើញ និងធ្វើអន្តរកម្មជាមួយកម្មវិធី <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ដូចជាអ្នកកំពុងធ្វើវាដោយខ្លួនឯង។ ខ្លឹមសារអេក្រង់ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ប៉ុណ្ណោះត្រូវបានចែករំលែកជាមួយ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>។"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ការតភ្ជាប់កម្មវិធី (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> មានសំណុំសកម្មភាពដែលបានកំណត់ជាមុនដែលវាអាចឱ្យ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ធ្វើក្នុងកម្មវិធី <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>។ គ្មានខ្លឹមសារអេក្រង់ត្រូវបានចែករំលែកជាមួយ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> ទេ។"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> និងជំនួយការឌីជីថលផ្សេងទៀតប្រហែលអាចធ្វើស្វ័យប្រវត្តិកម្មកិច្ចការដោយប្រើ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> តាមវិធីផ្សេងទៀតដែលមិនបង្ហាញនៅទីនេះ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ការកំណត់​ឧបករណ៍"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ស្វ័យប្រវត្តិកម្ម"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ប្រើទិន្នន័យកម្មវិធី និងអេក្រង់"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"អនុញ្ញាតឱ្យជំនួយ​ការចូលប្រើព័ត៌មាន និងខ្លឹមសារពីកម្មវិធីដែលបើកនៅលើអេក្រង់របស់អ្នក"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"អនុញ្ញាតឱ្យ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ចូលប្រើព័ត៌មាន និងខ្លឹមសារពីកម្មវិធីដែលបើកនៅលើអេក្រង់របស់អ្នក"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"ជំនួយរហ័ស"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"ទទួលបានការណែនាំដែលមានលក្ខណៈផ្ទាល់ខ្លួននៅពេលវេលាសមស្រប ដោយផ្អែកលើខ្លឹមសារនៃអេក្រង់របស់អ្នក ការជូនដំណឹង និងព័ត៌មានពីកម្មវិធី"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"ទទួលបានការណែនាំដែលមានលក្ខណៈផ្ទាល់ខ្លួននៅពេលវេលាសមស្របពី <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ដោយផ្អែកលើខ្លឹមសារនៃអេក្រង់របស់អ្នក ការជូនដំណឹង និងព័ត៌មានពីកម្មវិធី"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"អនុញ្ញាត"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"មិនអនុញ្ញាត"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"អនុញ្ញាតឱ្យ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; ចូលប្រើទីតាំងជាក់លាក់ នៅពេលអ្នកជ្រើសរើសចែករំលែកវាឬ?"</string>

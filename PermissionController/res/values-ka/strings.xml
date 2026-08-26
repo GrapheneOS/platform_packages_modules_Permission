@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"კონფიდენციალურობის საინფ. დაფა"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"აპის ნებართვები"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI ასისტენტის აქტივობა"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"მონაცემთა აღრიცხვა"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Computer Core-იდან გამავალი მონაცემები"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI ასისტენტები დაყენებული არაა"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ბოლო 24 სთ-ში წვდომა არ ყოფილა"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ბოლო 7 დღეში წვდომა არ ყოფილა"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ავტომატიზაცია"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ის დაყენება ასისტენტად ეკრანის ავტომატიზაციის გამოსაყენებლად"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ავტომატიზაციის ზოგიერთი ტიპი მუშაობს მხოლოდ იმ აპთან, რომელიც დაყენებულია თქვენს ნაგულისხმევ ციფრულ ასისტენტად"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"ასისტენტის პარამეტრები"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ხელმისაწვდომი აპები არ არის <xliff:g id="APP_NAME">%1$s</xliff:g>-ის წვდომისთვის"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"სისტემა"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"აპები"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ციფრული ასისტენტები"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"დაშვებული აპები არ არის"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"აპზე წვდომა"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ავტომატიზაცია"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"ავტომატიზაციის გამოყენება <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>-ზე"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ამოცანის შესრულებაში დასახმარებლად <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ს შეუძლია გამოიყენოს <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ის მონაცემები, ნახოს და ინტერაქციაში შევიდეს მისი ეკრანის კონტენტთან"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ის დაყენება ასისტენტად ეკრანის ავტომატიზაციის გამოსაყენებლად"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"პარამეტრები გავრცელდება, როცა <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ნაგულისხმევად ციფრული ასისტენტია"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"ასისტენტის შეცვლა"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"დაშვება"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ყოველთვის მკითხეთ"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"არ დაიშვას"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"მუშაობის პრინციპი"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"ამოცანის შესრულებაში დასახმარებლად <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ს შეუძლია <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ის ავტომატიზება შემდეგის გამოყენებით:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"ეკრანის ავტომატიზაცია"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"კონკრეტულ ამოცანაში დასახმარებლად <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>-ს შეუძლია ნახოს და ინტერაქციაში შევიდეს <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> აპთან ისე, თითქოს ამას თქვენ აკეთებთ. მხოლოდ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>-ის ეკრანის კონტენტი ზიარდება <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>-თან."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"აპების დაკავშირება (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-ს აქვს წინასწარ განსაზღვრული მოქმედებების ნაკრები, რომელთა შესრულების ნებას რთავს <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-ს <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> აპში. ეკრანის კონტენტი არ უზიარდება <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>-ს."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"შეიძლება <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ს და სხვა ციფრულ ასისტენტებს შეეძლოთ ამოცანების ავტომატიზება <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ის გამოყენებით ისეთი გზებით, რომლებიც აქ არ არის ნაჩვენები"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"მოწყობილობის პარამეტრები"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ავტომატიზაცია"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ეკრანისა და აპის მონაცემების გამოყენება"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ასისტენტის წვდომის დაშვება ინფორმაციასა და კონტენტზე ეკრანზე გახსნილი აპიდან"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>-ის წვდომის დაშვება ინფორმაციასა და კონტენტზე ეკრანზე გახსნილი აპიდან"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"პროაქტიური დახმარება"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"მიიღეთ პერსონალიზებული შეთავაზებები შესაფერის დროს, თქვენი ეკრანის კონტენტის, შეტყობინებებისა და აპებიდან მიღებული ინფორმაციის საფუძველზე"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"მიიღეთ პერსონალიზებული შეთავაზებები შესაფერის დროს <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>-ისგან, თქვენი ეკრანის კონტენტის, შეტყობინებებისა და აპებიდან მიღებული ინფორმაციის საფუძველზე"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"დაშვება"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"არ დაიშვას"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"გსურთ, &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; აპს ჰქონდეს წვდომა ზუსტ მდებარეობაზე, როცა გაზიარებას აირჩევთ?"</string>

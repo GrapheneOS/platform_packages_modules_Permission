@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"پرائیویسی ڈیش بورڈ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ایپ کی اجازتیں"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"‏‫AI اسسٹنٹ کی سرگرمی"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"پرائیویٹ کمپیوٹ کور"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"ڈیٹا لاگنگ"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"پرائیویٹ کمپیوٹ کور سے باہر جانے والا ڈیٹا"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"‏کوئی AI اسسٹنٹ انسٹال نہیں ہے"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"گزشتہ 24 گھنٹوں میں کوئی رسائی نہیں"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"پچھلے 7 دنوں میں کوئی رسائی نہیں"</string>
@@ -818,9 +821,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"اسکرین اور ایپ کا ڈیٹا استعمال کریں"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"اسسٹنٹ کو اپنی اسکرین پر ایپ اوپن سے معلومات اور مواد تک رسائی کی اجازت دیں"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"‫<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> کو اپنی اسکرین پر ایپ اوپن سے معلومات اور مواد تک رسائی کی اجازت دیں"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"فعال معاونت"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"اپنی اسکرین کے مواد، اطلاعات اور ایپس کی معلومات کی بنیاد پر صحیح وقت پر ذاتی نوعیت کی تجاویز حاصل کریں"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"اپنی اسکرین کے مواد، اطلاعات اور ایپس کی معلومات کی بنیاد پر <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> سے صحیح وقت پر ذاتی نوعیت کی تجاویز حاصل کریں"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"اجازت دیں"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"اجازت نہ دیں"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"‏آپ کے قطعی مقام کا اشتراک کرنے کا انتخاب کرنے پر &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو اس تک رسائی کی اجازت دیں؟"</string>

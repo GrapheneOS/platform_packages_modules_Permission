@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"प्राइवसी डैशबोर्ड"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ऐप्लिकेशन अनुमतियां"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"एआई असिस्टेंट की गतिविधि"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"डेटा लॉग करने की सुविधा"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Private Compute Core से डेटा एक्सपोर्ट किया जा रहा है"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"कोई एआई असिस्टेंट इंस्टॉल नहीं है"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"पिछले 24 घंटे में ऐक्सेस नहीं किया गया"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"पिछले 7 दिन में ऐक्सेस नहीं किया गया"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ऑटोमेशन"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"स्क्रीन ऑटोमेशन इस्तेमाल करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"कुछ ऑटोमेशन सिर्फ़ डिफ़ॉल्ट डिजिटल असिस्टेंट ऐप के साथ काम करते हैं"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"असिस्टेंट की सेटिंग"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> को ऐक्सेस करने के लिए, कोई ऐप्लिकेशन उपलब्ध नहीं है"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टम"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ऐप्लिकेशन"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"डिजिटल असिस्टेंट"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"किसी भी ऐप्लिकेशन को अनुमति नहीं दी गई है"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ऐप्लिकेशन का ऐक्सेस"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ऑटोमेशन"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> पर ऑटोमेशन का इस्तेमाल किया जा रहा है"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> टास्क पूरे करने के लिए, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का डेटा ऐक्सेस कर सकता है. साथ ही, उसकी स्क्रीन के कॉन्टेंट को देख और उससे इंटरैक्ट कर सकता है"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"स्क्रीन ऑटोमेशन इस्तेमाल करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को डिफ़ॉल्ट असिस्टेंट के तौर पर सेट करने से ये सेटिंग लागू होंगी"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"असिस्टेंट बदलें"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"अनुमति दें"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"हर बार पूछें"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"अनुमति न दें"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"यह कैसे काम करता है"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"टास्क पूरे करने में मदद करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> इनसे <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऑटोमेट कर सकता है:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"स्क्रीन ऑटोमेशन"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> किसी टास्क में मदद करने के लिए, <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ऐप को ऐक्सेस और उससे इंटरैक्ट कर सकता है, ठीक वैसा ही जैसे आपने खुद किया हो. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> के साथ सिर्फ़ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> की स्क्रीन का कॉन्टेंट शेयर किया जाता है."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ऐप कनेक्शन (Android एमसीपी)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> में पहले से तय की गई कार्रवाइयों का एक सेट है. यह ऐप्लिकेशन <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> को <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ऐप में, तय की गई कार्रवाइयां करने की अनुमति देता है. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> के साथ स्क्रीन पर मौजूद कोई भी कॉन्टेंट शेयर नहीं किया जाता."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> और अन्य डिजिटल असिस्टेंट, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का इस्तेमाल करके ऐसे अन्य तरीकों से टास्क अपने-आप पूरे कर सकते हैं जो यहां नहीं दिखाए गए हैं"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"डिवाइस की सेटिंग"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ऑटोमेशन"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रीन और ऐप्लिकेशन का डेटा ऐक्सेस करने की अनुमति दें"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"असिस्टेंट को स्क्रीन पर खुले ऐप्लिकेशन से जानकारी और कॉन्टेंट ऐक्सेस करने की अनुमति दें"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> को डिवाइस की स्क्रीन पर खुले ऐप्लिकेशन से जानकारी और कॉन्टेंट ऐक्सेस करने की अनुमति दें"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"अपने-आप मिलने वाली मदद"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"स्क्रीन पर मौजूद कॉन्टेंट, सूचनाओं, और ऐप्लिकेशन से मिली जानकारी के आधार पर, सही समय पर अपनी दिलचस्पी के हिसाब से सुझाव पाएं"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> से, स्क्रीन पर मौजूद कॉन्टेंट, सूचनाओं, और ऐप्लिकेशन से मिली जानकारी के आधार पर, सही समय पर अपनी दिलचस्पी के हिसाब से सुझाव पाएं"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमति दें"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमति न दें"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"क्या &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; को जगह की सटीक जानकारी एक्सेस करने की अनुमति देनी है, जब आप इसे शेयर करें?"</string>
