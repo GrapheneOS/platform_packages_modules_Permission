@@ -17,6 +17,7 @@
 package android.permission.cts
 
 import android.Manifest
+import android.app.AppInteractionManager
 import android.app.appfunctions.AppFunctionException
 import android.app.appfunctions.AppFunctionManager
 import android.app.appfunctions.ExecuteAppFunctionRequest
@@ -100,6 +101,11 @@ class DeviceStateAppFunctionServiceTest {
         Assume.assumeFalse(isWatch)
 
         setAppFunctionAllowlist(permissionControllerPackageName)
+        setAppInteractionAccessGranted(
+            context.packageName,
+            permissionControllerPackageName,
+            true,
+        )
         appFunctionManager = context.getSystemService(AppFunctionManager::class.java)
         assertThat(appFunctionManager).isNotNull()
         installTestAppAndGrantPermission()
@@ -107,6 +113,11 @@ class DeviceStateAppFunctionServiceTest {
 
     @After
     fun tearDown() {
+        setAppInteractionAccessGranted(
+            context.packageName,
+            permissionControllerPackageName,
+            false,
+        )
         clearAppFunctionAllowlist()
         SystemUtil.runShellCommand("pm uninstall " + TEST_PACKAGE_NAME)
     }
@@ -313,6 +324,33 @@ class DeviceStateAppFunctionServiceTest {
         val deviceStateItems = screen.getPropertyDocumentArray("deviceStateItems")
         assertThat(deviceStateItems).isNotNull()
         screenValidations.putIfAbsent("DefaultAppScreen", true)
+    }
+
+    private fun setAppInteractionAccessGranted(
+        interactorPackage: String,
+        targetPackage: String,
+        isGranted: Boolean,
+    ) {
+        if (Build.VERSION.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+            return
+        }
+        uiAutomation.adoptShellPermissionIdentity(
+            Manifest.permission.MANAGE_APP_INTERACTION_ACCESS
+        )
+        try {
+            val appInteractionManager =
+                checkNotNull(context.getSystemService(AppInteractionManager::class.java))
+            appInteractionManager.updateAccessFlags(
+                interactorPackage,
+                targetPackage,
+                AppInteractionManager.ACCESS_FLAG_USER_GRANTED or
+                    AppInteractionManager.ACCESS_FLAG_USER_REVOKED,
+                if (isGranted) AppInteractionManager.ACCESS_FLAG_USER_GRANTED
+                else AppInteractionManager.ACCESS_FLAG_USER_REVOKED,
+            )
+        } finally {
+            uiAutomation.dropShellPermissionIdentity()
+        }
     }
 
     private fun setAppFunctionAllowlist(targetPackage: String) {
