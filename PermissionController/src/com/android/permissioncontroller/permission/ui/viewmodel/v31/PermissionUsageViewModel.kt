@@ -260,8 +260,9 @@ class PermissionUsageViewModelFactory(private val app: Application) : ViewModelP
             }
         val appFunctionPackageInfoUseCase =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+                val appInteractionRepository = AppInteractionRepository.getInstance(app)
                 val packageRepository = PackageRepository.getInstance(app)
-                GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+                GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
             } else {
                 NoOpAppInteractionPackageInfoUseCase()
             }

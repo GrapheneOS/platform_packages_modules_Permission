@@ -28,6 +28,7 @@ import com.android.permissioncontroller.PermissionControllerApplication
 import com.android.permissioncontroller.R
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
+import com.android.permissioncontroller.tests.mocking.appinteraction.data.repository.FakeAppInteractionRepository
 import com.android.permissioncontroller.tests.mocking.pm.data.repository.FakePackageRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
@@ -69,7 +70,7 @@ class GetAppInteractionPackageInfoUseCaseTest {
                 .strictness(Strictness.LENIENT)
                 .startMocking()
         ExtendedMockito.doReturn(application).`when` { PermissionControllerApplication.get() }
-        whenever(application.getString(R.string.app_interaction_device_settings_target_title))
+        whenever(application.getString(R.string.device_assistance_title))
             .thenReturn(DEVICE_SETTINGS_LABEL)
         whenever(application.getDrawable(R.drawable.ic_app_interaction_target_device_settings))
             .thenReturn(fallbackDeviceSettingsIcon)
@@ -89,13 +90,19 @@ class GetAppInteractionPackageInfoUseCaseTest {
     @Test
     fun getAppInteractionPackageInfo_returnsAppInteractionPackageInfo() = runTest {
         val expectedPackageInfo =
-            AppInteractionPackageInfo(TEST_PACKAGE_NAME, TEST_LABEL, packageIcon)
+            AppInteractionPackageInfo(
+                TEST_PACKAGE_NAME,
+                TEST_LABEL,
+                packageIcon,
+                isDeviceAssistancePackage = false,
+            )
         val useCase =
             GetAppInteractionPackageInfoUseCaseImpl(
+                FakeAppInteractionRepository(),
                 FakePackageRepository(
                     packagesAndLabels = packagesAndLabels,
                     packageIcons = packagesAndIcons,
-                )
+                ),
             )
         val actualPackageInfo = useCase(TEST_PACKAGE_NAME, application, Process.myUserHandle())
         assertThat(actualPackageInfo).isEqualTo(expectedPackageInfo)
@@ -108,17 +115,44 @@ class GetAppInteractionPackageInfoUseCaseTest {
                 DEVICE_SETTINGS_PACKAGE_NAME,
                 DEVICE_SETTINGS_LABEL,
                 deviceSettingsIcon,
+                isDeviceAssistancePackage = true,
             )
         val useCase =
             GetAppInteractionPackageInfoUseCaseImpl(
+                FakeAppInteractionRepository(),
                 FakePackageRepository(
                     packagesAndLabels = packagesAndLabels,
                     packageIcons = packagesAndIcons,
                     settingsPackageName = DEVICE_SETTINGS_PACKAGE_NAME,
-                )
+                ),
             )
         val actualPackageInfo =
             useCase(DEVICE_SETTINGS_PACKAGE_NAME, application, Process.myUserHandle())
+        assertThat(actualPackageInfo).isEqualTo(expectedPackageInfo)
+    }
+
+    @Test
+    fun getAppInteractionPackageInfo_returnsDeviceAssistancePackageInfo() = runTest {
+        val expectedPackageInfo =
+            AppInteractionPackageInfo(
+                ORIGINAL_DEVICE_SETTINGS_PACKAGE_NAME,
+                DEVICE_SETTINGS_LABEL,
+                deviceSettingsIcon,
+                isDeviceAssistancePackage = true,
+            )
+        val useCase =
+            GetAppInteractionPackageInfoUseCaseImpl(
+                FakeAppInteractionRepository(
+                    deviceAssistancePackageNames = listOf(ORIGINAL_DEVICE_SETTINGS_PACKAGE_NAME)
+                ),
+                FakePackageRepository(
+                    packagesAndLabels = packagesAndLabels,
+                    packageIcons = packagesAndIcons,
+                    settingsPackageName = DEVICE_SETTINGS_PACKAGE_NAME,
+                ),
+            )
+        val actualPackageInfo =
+            useCase(ORIGINAL_DEVICE_SETTINGS_PACKAGE_NAME, application, Process.myUserHandle())
         assertThat(actualPackageInfo).isEqualTo(expectedPackageInfo)
     }
 
@@ -130,13 +164,15 @@ class GetAppInteractionPackageInfoUseCaseTest {
                     DEVICE_SETTINGS_PACKAGE_NAME,
                     DEVICE_SETTINGS_LABEL,
                     fallbackDeviceSettingsIcon,
+                    isDeviceAssistancePackage = true,
                 )
             val useCase =
                 GetAppInteractionPackageInfoUseCaseImpl(
+                    FakeAppInteractionRepository(),
                     FakePackageRepository(
                         packagesAndLabels = packagesAndLabels,
                         packageIcons = packagesAndIcons,
-                    )
+                    ),
                 )
             val actualPackageInfo =
                 useCase(DEVICE_SETTINGS_PACKAGE_NAME, application, Process.myUserHandle())
@@ -151,13 +187,15 @@ class GetAppInteractionPackageInfoUseCaseTest {
                     DEVICE_SETTINGS_PACKAGE_NAME,
                     DEVICE_SETTINGS_LABEL,
                     fallbackDeviceSettingsIcon,
+                    isDeviceAssistancePackage = true,
                 )
             val useCase =
                 GetAppInteractionPackageInfoUseCaseImpl(
+                    FakeAppInteractionRepository(),
                     FakePackageRepository(
                         packagesAndLabels = packagesAndLabels,
                         settingsPackageName = DEVICE_SETTINGS_PACKAGE_NAME,
-                    )
+                    ),
                 )
             val actualPackageInfo =
                 useCase(DEVICE_SETTINGS_PACKAGE_NAME, application, Process.myUserHandle())
@@ -172,7 +210,8 @@ class GetAppInteractionPackageInfoUseCaseTest {
         private const val TEST_PACKAGE_NAME = "test.interactor.package"
         private const val TEST_LABEL = "Test Interactor"
         private const val DEVICE_SETTINGS_PACKAGE_NAME = "android"
-        private const val DEVICE_SETTINGS_LABEL = "Device Settings"
+        private const val DEVICE_SETTINGS_LABEL = "Device Assistance"
+        private const val ORIGINAL_DEVICE_SETTINGS_PACKAGE_NAME = "test.device.assistance.package"
         private val packagesAndLabels = mapOf(TEST_PACKAGE_NAME to TEST_LABEL)
     }
 }

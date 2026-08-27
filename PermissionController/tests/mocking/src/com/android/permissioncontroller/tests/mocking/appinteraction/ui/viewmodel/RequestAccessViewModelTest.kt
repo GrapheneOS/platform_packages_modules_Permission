@@ -43,8 +43,19 @@ class RequestAccessViewModelTest {
     @Test
     fun getUiState_validPackages_returnsExpectedState() {
         val interactorInfo =
-            AppInteractionPackageInfo(INTERACTOR_PACKAGE_NAME, INTERACTOR_LABEL, null)
-        val targetInfo = AppInteractionPackageInfo(TARGET_PACKAGE_NAME, TARGET_LABEL, null)
+            AppInteractionPackageInfo(
+                INTERACTOR_PACKAGE_NAME,
+                INTERACTOR_LABEL,
+                null,
+                isDeviceAssistancePackage = false,
+            )
+        val targetInfo =
+            AppInteractionPackageInfo(
+                TARGET_PACKAGE_NAME,
+                TARGET_LABEL,
+                null,
+                isDeviceAssistancePackage = false,
+            )
 
         whenever(
                 getAppInteractionPackageInfoUseCase(

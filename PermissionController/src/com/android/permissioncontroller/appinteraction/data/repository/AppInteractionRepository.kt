@@ -129,7 +129,7 @@ interface AppInteractionRepository {
                     AppInteractionRepositoryImpl(application).also { instance = it }
                 }
 
-        const val DEVICE_SETTINGS_TARGET_PACKAGE_NAME = "android"
+        const val DEVICE_ASSISTANCE_PACKAGE_NAME = "android"
     }
 }
 

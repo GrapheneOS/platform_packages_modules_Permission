@@ -33,6 +33,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
@@ -80,17 +81,19 @@ class ManageAccessChildFragment<PF> : Fragment()
             arguments.getString(ManageAccessActivity.EXTRA_INTERACTOR_PACKAGE_NAME)!!
         targetPackageName = arguments.getString(ManageAccessActivity.EXTRA_TARGET_PACKAGE_NAME)!!
 
+        val application = requireActivity().application
         val factory =
             ManageAccessViewModelFactory(
-                requireActivity().application,
+                application,
                 interactorPackageName,
                 targetPackageName,
                 Process.myUserHandle(),
             )
         viewModel = ViewModelProvider(this, factory).get(ManageAccessViewModel::class.java)
-        val packageRepository = PackageRepository.createInstance(requireContext())
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val packageRepository = PackageRepository.createInstance(application)
         getAppFunctionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+            GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
 
         val preferenceFragment = requirePreferenceFragment()
         preferenceFragment.lifecycleScope.launch {
