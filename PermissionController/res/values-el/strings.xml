@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Πίνακας ελέγχου απορρήτου"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Άδειες εφαρμογών"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Δραστηριότητα βοηθού AI"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"Καταγραφή δεδομένων"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"Έξοδος δεδομένων από το PCC"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Καμία εγκατάσταση βοηθού AI"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Χωρίς πρόσβαση τελ. 24 ώρες"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Χωρίς πρόσβαση τελ. 7 ημέρες"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Αυτοματισμός"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ορίστε την εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ως βοηθό για να χρησιμοποιήσετε τον αυτοματισμό οθόνης"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Ορισμένοι τύποι αυτοματισμού λειτουργούν μόνο με την εφαρμογή που έχετε ορίσει ως προεπιλεγμένο ψηφιακό βοηθό"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Ρυθμίσεις Βοηθού"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Δεν υπάρχουν διαθέσιμες εφαρμογές για πρόσβαση στην εφαρμογή <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Σύστημα"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Εφαρμογές"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Ψηφιακοί βοηθοί"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"Δεν επιτρέπονται εφαρμογές"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Πρόσβαση στην εφαρμογή"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Αυτοματισμός"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Χρήση αυτοματισμού στην εφαρμογή <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Για να σας βοηθήσει να ολοκληρώνετε εργασίες, η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> μπορεί να χρησιμοποιεί δεδομένα της εφαρμογής <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> και να βλέπει και να αλληλεπιδρά με το περιεχόμενο οθόνης της"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Ορίστε την εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ως βοηθό για να χρησιμοποιήσετε τον αυτοματισμό οθόνης"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Αυτές οι ρυθμίσεις θα ισχύουν όταν η εφαρμογή <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> έχει οριστεί ως ο προεπιλεγμένος ψηφιακός βοηθός"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Αλλαγή βοηθού"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Να επιτρέπεται"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Ερώτηση κάθε φορά"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Να μην επιτρέπεται"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Πώς λειτουργεί"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Για να σας βοηθήσει να ολοκληρώσετε εργασίες, το <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> μπορεί να αυτοματοποιήσει το <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> χρησιμοποιώντας:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Αυτοματισμός οθόνης"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Για να σας βοηθήσει με μια συγκεκριμένη εργασία, η εφαρμογή <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> μπορεί να βλέπει και να αλληλεπιδρά με την εφαρμογή <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>, σαν να το κάνατε εσείς. Μόνο το περιεχόμενο της οθόνης <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> κοινοποιείται στην καρτέλα <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Σύνδεση εφαρμογής (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"Η εφαρμογή <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> έχει ένα προκαθορισμένο σύνολο ενεργειών που επιτρέπει στην εφαρμογή <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> να εκτελείται στην εφαρμογή <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Δεν κοινοποιείται περιεχόμενο οθόνης στην εφαρμογή <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Ο <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> και άλλοι ψηφιακοί βοηθοί ενδέχεται να μπορούν να αυτοματοποιούν εργασίες χρησιμοποιώντας την εφαρμογή <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> με άλλους τρόπους που δεν εμφανίζονται εδώ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Ρυθμίσεις συσκευής"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Αυτοματισμός"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Χρήση δεδομένων οθόνης και εφαρμογών"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Να επιτρέπεται στον βοηθό να έχει πρόσβαση σε πληροφορίες και περιεχόμενο από την εφαρμογή που είναι ανοιχτή στην οθόνη σας"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Να επιτρέπεται στην εφαρμογή <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> η πρόσβαση σε πληροφορίες και περιεχόμενο από την εφαρμογή που είναι ανοιχτή στην οθόνη σας"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"Προνοητική Υποστήριξη"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"Λάβετε εξατομικευμένες προτάσεις την κατάλληλη στιγμή, με βάση το περιεχόμενο της οθόνης, τις ειδοποιήσεις και τις πληροφορίες από τις εφαρμογές"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"Λάβετε εξατομικευμένες προτάσεις την κατάλληλη στιγμή από την εφαρμογή <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>, με βάση το περιεχόμενο της οθόνης, τις ειδοποιήσεις και τις πληροφορίες από τις εφαρμογές"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Να επιτρέπεται"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Να μην επιτρέπεται"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Να επιτρέπεται στην εφαρμογή &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; η πρόσβαση στην ακριβή τοποθεσία όταν επιλέγετε να την κοινοποιείτε;"</string>

@@ -129,9 +129,12 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"පෞද්ගලිකත්ව උපකරණ පුවරුව"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"යෙදුම් අවසර"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI සහායක ක්‍රියාකාරකම්"</string>
-    <string name="permission_usage_pcc_title" msgid="7738319502079980997">"Private Compute Core"</string>
-    <string name="permission_usage_pcc_dashboard_title" msgid="4539197224735659448">"දත්ත ලොග් කිරීම"</string>
-    <string name="permission_usage_pcc_dashboard_summary" msgid="1265174881208287419">"දත්ත Private Compute Core වෙතින් පිටවීම"</string>
+    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
+    <skip />
+    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
+    <skip />
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI සහායකයින් ස්ථාපනය කර නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"පසුගිය පැය 24 තුළ ප්‍රවේශ නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"පසුගිය දින 7 තුළ ප්‍රවේශ නැත"</string>
@@ -749,12 +752,9 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ස්වයංකරණය"</string>
     <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
     <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"තිර ස්වයංකරණය භාවිතා කිරීමට <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ සහායක ලෙස සකසන්න"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"සමහර ස්වයංකරණ වර්ග ක්‍රියා කරන්නේ ඔබේ පෙරනිමි ඩිජිටල් සහායක ලෙස සකසා ඇති යෙදුම සමග පමණි"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"සහායක සැකසීම්"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> ප්‍රවේශය සඳහා ලබා ගත හැකි යෙදුම් නොමැත"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"පද්ධතිය"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"යෙදුම්"</string>
@@ -770,38 +770,22 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ඩිජිටල් සහයකයින්"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"යෙදුම් කිසිවකට අවසර නැත"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"යෙදුමට ප්‍රවේශය"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ස්වයංකරණය"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> මත ස්වයංකරණය භාවිතා කිරීම"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ඔබට කාර්යයන් සම්පූර්ණ කිරීමට උදවු කිරීමට, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> දත්ත භාවිත කිරීමට සහ එහි තිර අන්තර්ගතය බැලීමට සහ අන්තර් ක්‍රියා කිරීමට හැක"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"තිර ස්වයංකරණය භාවිතා කිරීමට <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ සහායක ලෙස සකසන්න"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ පෙරනිමි ඩිජිටල් සහායක වන විට මෙම සැකසීම් අදාළ වනු ඇත"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"සහායක වෙනස් කරන්න"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"ඉඩ දෙන්න"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"සෑම වේලාවේම අසන්න"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"ඉඩ නොදෙන්න"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"එය ක්‍රියා කරන ආකාරය"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට උදවු වීමට, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> හට මේවා භාවිතයෙන් <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ස්වයංක්‍රීය කළ හැක:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"තිර ස්වයංක්‍රීයකරණය"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"නිශ්චිත කාර්යයක් සඳහා උදවු කිරීමට, ඔබ විසින්ම සිදු කරන්නාක් මෙන් <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> යෙදුම බැලීමට සහ ඒ සමඟ අන්තර් ක්‍රියා කිරීමට <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> හට හැකියාව ඇත. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> සමග බෙදා ගනු ලබන්නේ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> තිර අන්තර්ගතය පමණි."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"යෙදුම් සම්බන්ධතාවය (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> යෙදුම තුළ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> හට සිදු කිරීමට ඉඩ දෙන පූර්ව-නිශ්චිත ක්‍රියා කට්ටලයක් ඇත. කිසිදු තිර අන්තර්ගතයක් <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> සමඟ බෙදා නොගනී."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> සහ අනෙකුත් ඩිජිටල් සහායකයින්ට, මෙහි පෙන්වා නොමැති වෙනත් ක්‍රම මඟින් <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> භාවිතා කරමින් කාර්යයන් ස්වයංක්‍රීය කිරීමට හැකියාව තිබිය හැක"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"උපාංග සැකසුම්"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ස්වයංකරණය"</string>
     <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
@@ -818,9 +802,12 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"තිරය සහ යෙදුම් දත්ත භාවිතා කරන්න"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට සහායකට ඉඩ දෙන්න"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> හට ඔබේ තිරය මත විවෘත යෙදුමෙන් තතු සහ අන්තර්ගතයට ප්‍රවේශ වීමට ඉඩ දෙන්න"</string>
-    <string name="allow_personal_context_setting_title" msgid="316259611837929372">"පූර්වසක්‍රිය සහය"</string>
-    <string name="allow_personal_context_setting_default_description" msgid="6781342701839080081">"ඔබේ තිරයේ අන්තර්ගතය, දැනුම්දීම් සහ යෙදුම් වලින් තතු මත පදනම්ව, නිවැරදි වේලාවට පුද්ගලායනය කළ යෝජනා ලබා ගන්න"</string>
-    <string name="allow_personal_context_setting_description" msgid="982610201968469502">"ඔබේ තිරයේ අන්තර්ගතය, දැනුම්දීම් සහ යෙදුම් වලින් තතු මත පදනම්ව, <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> වෙතින් නිවැරදි වේලාවට පුද්ගලායනය කළ යෝජනා ලබා ගන්න"</string>
+    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
+    <skip />
+    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
+    <skip />
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ඉඩ දෙන්න"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ඉඩ නොදෙන්න"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ඔබ එය බෙදා ගැනීමට තෝරා ගත් විට &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට නිශ්චිත ස්ථානයට ප්‍රවේශ වීමට ඉඩ දෙන්න ද?"</string>

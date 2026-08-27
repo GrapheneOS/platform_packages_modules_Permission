@@ -30,7 +30,6 @@ import android.app.AppInteractionManager;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Bundle;
-import android.permission.flags.Flags;
 import android.util.Log;
 import android.view.MenuItem;
 
@@ -41,6 +40,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.modules.utils.build.SdkLevel;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.permission.data.PermGroupsPackagesUiInfoLiveData;
 import com.android.permissioncontroller.permission.ui.UnusedAppsFragment;
 import com.android.permissioncontroller.permission.ui.model.ManageStandardPermissionsViewModel;
@@ -104,7 +104,7 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
         mViewModel.getNumCustomPermGroups().observe(this, permNames -> updatePermissionsUi());
         mViewModel.getNumAutoRevoked().observe(this, show -> updatePermissionsUi());
         mViewModel.getNumUnusedStandardPermGroups().observe(this, show -> updatePermissionsUi());
-        if (Flags.appInteractionAccessControlEnabled()) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(getContext())) {
             mViewModel.getAllowedInteractorsCountLiveData().observe(this,
                     count -> updatePermissionsUi());
         }
@@ -201,7 +201,7 @@ public final class ManageStandardPermissionsFragment extends ManagePermissionsFr
 
     @Override
     protected void addExtraSortedPreferences(PreferenceScreen screen) {
-        if (Flags.appInteractionAccessControlEnabled()) {
+        if (AppInteractionUtil.isAppInteractionUiEnabled(getContext())) {
             Preference automationPreference = screen.findPreference(AUTOMATION_KEY);
 
             if (automationPreference == null) {

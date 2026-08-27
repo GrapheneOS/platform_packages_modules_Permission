@@ -17,13 +17,10 @@
 package com.android.role.controller.behavior.v33;
 
 import android.app.NotificationManager;
-import android.app.NotificationManager;
 import android.app.supervision.SupervisionManager;
-import android.app.supervision.flags.Flags;
 import android.app.supervision.flags.Flags;
 import android.content.Context;
 import android.os.Build;
-import android.os.UserHandle;
 import android.os.UserHandle;
 
 import androidx.annotation.NonNull;
@@ -33,7 +30,6 @@ import androidx.annotation.RequiresApi;
 import com.android.role.controller.compat.BuildCompat;
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
-import com.android.role.controller.util.UserUtils;
 import com.android.role.controller.util.UserUtils;
 
 /**

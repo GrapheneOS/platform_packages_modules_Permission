@@ -21,7 +21,7 @@
         android:height="68dp"
         android:gravity="start|center_vertical">
         <shape android:shape="oval">
-            <solid android:color="@color/app_interaction_double_icon_background_color" />
+            <solid android:color="@color/settingslib_materialColorSurfaceContainerHighest" />
         </shape>
     </item>
 
@@ -30,7 +30,7 @@
         android:height="40dp"
         android:gravity="end|center_vertical">
         <shape android:shape="oval">
-            <solid android:color="@color/app_interaction_double_icon_background_color" />
+            <solid android:color="@color/settingslib_materialColorSurfaceContainerHighest" />
         </shape>
     </item>
 </layer-list>

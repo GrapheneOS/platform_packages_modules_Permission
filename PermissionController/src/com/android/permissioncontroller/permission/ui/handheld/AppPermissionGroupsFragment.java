@@ -76,6 +76,7 @@ import com.android.modules.utils.build.SdkLevel;
 import com.android.permission.flags.Flags;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.permission.model.livedatatypes.HibernationSettingState;
 import com.android.permissioncontroller.permission.model.v31.AppPermissionUsage;
 import com.android.permissioncontroller.permission.model.v31.PermissionUsages;
@@ -530,7 +531,7 @@ public final class AppPermissionGroupsFragment extends SettingsWithLargeHeader i
             return;
         }
 
-        if (!android.permission.flags.Flags.appInteractionAccessControlEnabled()
+        if (!AppInteractionUtil.isAppInteractionUiEnabled(getContext())
                 || allowedInteractorsCount == null) {
             category.setVisible(false);
             return;

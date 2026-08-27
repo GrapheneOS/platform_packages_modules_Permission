@@ -54,11 +54,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.android.modules.utils.build.SdkLevel;
-import com.android.permissioncontroller.DeviceUtils;
 import com.android.permissioncontroller.PermissionControllerProto.PermissionControllerDumpProto;
 import com.android.permissioncontroller.PermissionControllerStatsLog;
 import com.android.permissioncontroller.R;
+import com.android.permissioncontroller.appinteraction.AppInteractionUtil;
 import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository;
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase;
 import com.android.permissioncontroller.ecm.EnhancedConfirmationStatsLogUtils;
@@ -444,9 +443,7 @@ public final class PermissionControllerServiceImpl extends PermissionControllerL
         mServiceModel.onGetAppPermissions(packageName, (groupUiInfos) -> {
             List<RuntimePermissionPresentationInfo> permissions = new ArrayList<>();
 
-            if (SdkLevel.isAtLeastC()
-                    && android.permission.flags.Flags.appInteractionAccessControlEnabled()
-                    && DeviceUtils.isHandheld(this)) {
+            if (AppInteractionUtil.isAppInteractionUiEnabled(this)) {
                 AppInteractionRepository repository =
                         AppInteractionRepository.Companion.getInstance(getApplication());
                 Map<String, Integer> interactors = repository.getTargetAccessFlags(packageName);
