@@ -174,7 +174,8 @@ class TargetAccessViewModelTest {
         defaultAssistant: String? = null,
         accessFlags: Map<Pair<String, String>, Int> = emptyMap(),
     ): Stateful<TargetAccessUiState> {
-        defaultAssistantRepository = FakeDefaultAssistantRepository(defaultAssistant)
+        defaultAssistantRepository =
+            FakeDefaultAssistantRepository(defaultAssistant = defaultAssistant)
         appInteractionRepository =
             FakeAppInteractionRepository(
                 interactors = interactors,

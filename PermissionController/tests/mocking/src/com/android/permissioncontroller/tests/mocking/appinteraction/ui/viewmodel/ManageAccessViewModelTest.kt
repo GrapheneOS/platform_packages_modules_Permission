@@ -115,6 +115,7 @@ class ManageAccessViewModelTest {
         assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
         assertThat(uiState.value!!.targetPackageName).isEqualTo(TEST_TARGET_PACKAGE_NAME)
         assertThat(uiState.value!!.accessState).isEqualTo(ACCESS_STATE_ALLOWED)
+        assertThat(uiState.value!!.isVisibleForAssistant).isTrue()
         assertThat(uiState.value!!.isDefaultAssistant).isTrue()
         assertThat(uiState.value!!.isAppFunctionSupported).isTrue()
         assertThat(uiState.value!!.isComputerControlSupported).isTrue()
@@ -126,6 +127,7 @@ class ManageAccessViewModelTest {
             getUiState(
                 interactor = TEST_INTERACTOR_PACKAGE_NAME,
                 target = DEVICE_SETTINGS_TARGET_PACKAGE_NAME,
+                isVisibleForAssistant = false,
                 defaultAssistant = "other.package",
                 accessFlags =
                     mapOf(
@@ -138,6 +140,7 @@ class ManageAccessViewModelTest {
         assertThat(uiState.value!!.interactorPackageName).isEqualTo(TEST_INTERACTOR_PACKAGE_NAME)
         assertThat(uiState.value!!.targetPackageName).isEqualTo(DEVICE_SETTINGS_TARGET_PACKAGE_NAME)
         assertThat(uiState.value!!.accessState).isEqualTo(ACCESS_STATE_NOT_ALLOWED)
+        assertThat(uiState.value!!.isVisibleForAssistant).isFalse()
         assertThat(uiState.value!!.isDefaultAssistant).isFalse()
     }
 
@@ -160,7 +163,8 @@ class ManageAccessViewModelTest {
 
     @Test
     fun testUpdateAccessState() = runTest {
-        defaultAssistantRepository = FakeDefaultAssistantRepository(TEST_INTERACTOR_PACKAGE_NAME)
+        defaultAssistantRepository =
+            FakeDefaultAssistantRepository(defaultAssistant = TEST_INTERACTOR_PACKAGE_NAME)
         appInteractionRepository =
             FakeAppInteractionRepository(
                 interactors = listOf(TEST_INTERACTOR_PACKAGE_NAME),
@@ -189,10 +193,12 @@ class ManageAccessViewModelTest {
     private fun TestScope.getUiState(
         interactor: String = TEST_INTERACTOR_PACKAGE_NAME,
         target: String = TEST_TARGET_PACKAGE_NAME,
+        isVisibleForAssistant: Boolean = true,
         defaultAssistant: String? = null,
         accessFlags: Map<Pair<String, String>, Int> = emptyMap(),
     ): Stateful<ManageAccessUiState> {
-        defaultAssistantRepository = FakeDefaultAssistantRepository(defaultAssistant)
+        defaultAssistantRepository =
+            FakeDefaultAssistantRepository(isVisibleForAssistant, defaultAssistant)
         appInteractionRepository =
             FakeAppInteractionRepository(
                 interactors = listOf(interactor),

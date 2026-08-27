@@ -18,8 +18,6 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
-import android.app.role.OnRoleHoldersChangedListener
-import android.app.role.RoleManager
 import android.os.Build
 import android.os.UserHandle
 import androidx.annotation.RequiresApi
@@ -58,11 +56,7 @@ class ManageAccessViewModel(
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
-    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
-        if (roleName == RoleManager.ROLE_ASSISTANT) {
-            refresh()
-        }
-    }
+    private val defaultAssistantChangedListener = { refresh() }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     private val _uiStateFlow = MutableStateFlow<Stateful<ManageAccessUiState>>(Stateful.Loading())
@@ -73,9 +67,9 @@ class ManageAccessViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
-        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+        defaultAssistantRepository.addOnDefaultAssistantChangedListener(
             ContextCompat.getMainExecutor(application.applicationContext),
-            roleHoldersChangedListener,
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.register()
@@ -84,8 +78,8 @@ class ManageAccessViewModel(
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
-        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
-            roleHoldersChangedListener,
+        defaultAssistantRepository.removeOnDefaultAssistantChangedListener(
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.unregister()
@@ -99,6 +93,11 @@ class ManageAccessViewModel(
                         interactorPackageName,
                         targetPackageName,
                     )!!
+                val isVisibleForAssistant =
+                    defaultAssistantRepository.isVisibleForAssistant(
+                        interactorPackageName,
+                        user,
+                    )
                 val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 _uiStateFlow.value =
                     Stateful.Success(
@@ -108,6 +107,7 @@ class ManageAccessViewModel(
                             GetAccessStateUseCase.getAccessState(accessInfo.accessFlags),
                             accessInfo.isAppFunctionSupported,
                             accessInfo.isComputerControlSupported,
+                            isVisibleForAssistant,
                             interactorPackageName == defaultAssistant,
                             state[KEY_HOW_IT_WORKS_EXPANDED] ?: false,
                             state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] ?: false,
@@ -158,6 +158,7 @@ data class ManageAccessUiState(
     val accessState: Int,
     val isAppFunctionSupported: Boolean,
     val isComputerControlSupported: Boolean,
+    val isVisibleForAssistant: Boolean,
     val isDefaultAssistant: Boolean,
     val isHowItWorksExpanded: Boolean,
     val isDefaultAssistantBannerDismissed: Boolean,

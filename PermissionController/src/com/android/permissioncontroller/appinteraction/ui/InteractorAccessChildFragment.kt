@@ -141,6 +141,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                                         allowedTargets,
                                         askEveryTimeTargets,
                                         notAllowedTargets,
+                                        uiState.value.isVisibleForAssistant,
                                         uiState.value.isDefaultAssistant,
                                     )
                                 )
@@ -195,6 +196,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
         val askEveryTimeTargets = uiState.value?.askEveryTimeTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
+        val isVisibleForAssistant = uiState.value?.isVisibleForAssistant ?: false
         val isDefaultAssistant = uiState.value?.isDefaultAssistant ?: false
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
@@ -202,6 +204,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         addDefaultAssistantBannerPreference(
             preferenceScreen,
             interactorLabel,
+            isVisibleForAssistant,
             isDefaultAssistant,
             oldPreferences,
         )
@@ -299,10 +302,15 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
     private fun addDefaultAssistantBannerPreference(
         preferenceScreen: PreferenceScreen,
         interactorLabel: String,
+        isVisibleForAssistant: Boolean,
         isDefaultAssistant: Boolean,
         oldPreferences: Map<String, Preference>,
     ) {
-        if (isDefaultAssistant || viewModel.isDefaultAssistantBannerDismissed()) {
+        if (
+            !isVisibleForAssistant ||
+                isDefaultAssistant ||
+                viewModel.isDefaultAssistantBannerDismissed()
+        ) {
             return
         }
 
@@ -419,6 +427,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets: List<AppInteractionPackageInfo> = emptyList(),
         val askEveryTimeTargets: List<AppInteractionPackageInfo> = emptyList(),
         val notAllowedTargets: List<AppInteractionPackageInfo> = emptyList(),
+        val isVisibleForAssistant: Boolean,
         val isDefaultAssistant: Boolean,
     )
 
