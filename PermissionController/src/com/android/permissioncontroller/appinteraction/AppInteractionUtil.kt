@@ -56,7 +56,6 @@ object AppInteractionUtil {
         return BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2 &&
             Flags.appInteractionAccessControlEnabled() &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
-            !packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) &&
             !packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)
     }
 
