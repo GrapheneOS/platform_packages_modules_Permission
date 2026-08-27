@@ -93,7 +93,7 @@ class InteractorAccessViewModelTest {
         whenever(application.registerReceiverForAllUsers(any(), any(), any(), any()))
             .thenReturn(null)
 
-        defaultAssistantRepository = FakeDefaultAssistantRepository(null)
+        defaultAssistantRepository = FakeDefaultAssistantRepository()
         packageRepository = FakePackageRepository()
     }
 

@@ -120,6 +120,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                                         uiState.value.accessState,
                                         uiState.value.isAppFunctionSupported,
                                         uiState.value.isComputerControlSupported,
+                                        uiState.value.isVisibleForAssistant,
                                         uiState.value.isDefaultAssistant,
                                     )
                                 )
@@ -186,6 +187,7 @@ class ManageAccessChildFragment<PF> : Fragment()
                 addDefaultAssistantBannerPreference(
                     preferenceScreen,
                     interactorLabel,
+                    uiState.value.isVisibleForAssistant,
                     uiState.value.isDefaultAssistant,
                     oldPreferences,
                 )
@@ -290,10 +292,15 @@ class ManageAccessChildFragment<PF> : Fragment()
     private fun addDefaultAssistantBannerPreference(
         preferenceScreen: PreferenceScreen,
         interactorLabel: String,
+        isVisibleForAssistant: Boolean,
         isDefaultAssistant: Boolean,
         oldPreferences: Map<String, Preference>,
     ) {
-        if (isDefaultAssistant || viewModel.isDefaultAssistantBannerDismissed()) {
+        if (
+            !isVisibleForAssistant ||
+                isDefaultAssistant ||
+                viewModel.isDefaultAssistantBannerDismissed()
+        ) {
             return
         }
 
@@ -488,6 +495,7 @@ class ManageAccessChildFragment<PF> : Fragment()
         val accessState: Int,
         val isAppFunctionSupported: Boolean,
         val isComputerControlSupported: Boolean,
+        val isVisibleForAssistant: Boolean,
         val isDefaultAssistant: Boolean,
     )
 

@@ -16,29 +16,37 @@
 
 package com.android.permissioncontroller.tests.mocking.appinteraction.data.repository
 
-import android.app.role.OnRoleHoldersChangedListener
 import android.os.UserHandle
 import com.android.permissioncontroller.appinteraction.data.repository.DefaultAssistantRepository
 import java.util.concurrent.Executor
 
-class FakeDefaultAssistantRepository(private val defaultAssistant: String? = null) :
-    DefaultAssistantRepository {
-    private val listeners: MutableSet<OnRoleHoldersChangedListener> = mutableSetOf()
+class FakeDefaultAssistantRepository(
+    private val isVisibleForAssistant: Boolean = true,
+    private val defaultAssistant: String? = null,
+) : DefaultAssistantRepository {
+    private val listeners: MutableSet<() -> Unit> = mutableSetOf()
+
+    override suspend fun isVisibleForAssistant(packageName: String, user: UserHandle): Boolean =
+        isVisibleForAssistant
 
     override suspend fun getDefaultAssistant(user: UserHandle): String? = defaultAssistant
 
-    override fun addOnRoleHoldersChangedListener(
+    override fun addOnDefaultAssistantChangedListener(
         executor: Executor,
-        listener: OnRoleHoldersChangedListener,
+        listener: () -> Unit,
         user: UserHandle,
     ) {
         listeners.add(listener)
     }
 
-    override fun removeOnRoleHoldersChangedListener(
-        listener: OnRoleHoldersChangedListener,
+    override fun removeOnDefaultAssistantChangedListener(
+        listener: () -> Unit,
         user: UserHandle,
     ) {
         listeners.remove(listener)
+    }
+
+    fun notifyDefaultAssistantChanged() {
+        listeners.toList().forEach { it() }
     }
 }
