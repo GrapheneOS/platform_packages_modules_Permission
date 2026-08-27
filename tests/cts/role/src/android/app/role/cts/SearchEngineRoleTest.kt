@@ -100,6 +100,9 @@ class SearchEngineRoleTest {
 
     @After
     fun tearDown() {
+        if (!RoleManagerUtil.isCddCompliantScreenSize()) {
+            return
+        }
         pressBack()
         clearPackageData(APP_PACKAGE_NAME)
         runWithShellPermissionIdentity {
