@@ -44,6 +44,7 @@ android_test {
         "appsearch_flags_java_exported_lib",
         "anomaly-detector-exported-aconfig-flags-lib",
         "com_android_launcher3_flags_lib",
+        "npumanager_exported_aconfig_flags_lib",
     ],
     srcs: [
         "src/**/*.java",
