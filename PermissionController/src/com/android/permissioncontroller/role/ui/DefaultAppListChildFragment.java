@@ -226,7 +226,7 @@ public class DefaultAppListChildFragment<PF extends PreferenceFragmentCompat
             RolePreference rolePreference = (RolePreference) oldPreferences.get(role.getName());
             Preference preference;
             if (rolePreference == null) {
-                rolePreference = preferenceFragment.createPreference();
+                rolePreference = preferenceFragment.createRolePreference();
                 preference = rolePreference.asPreference();
                 preference.setKey(role.getName());
                 preference.setIconSpaceReserved(true);
@@ -337,7 +337,7 @@ public class DefaultAppListChildFragment<PF extends PreferenceFragmentCompat
          * @return a new preference for a default app
          */
         @NonNull
-        RolePreference createPreference();
+        RolePreference createRolePreference();
 
         /**
          * Callback when changes have been made to the {@link PreferenceScreen} of the parent
