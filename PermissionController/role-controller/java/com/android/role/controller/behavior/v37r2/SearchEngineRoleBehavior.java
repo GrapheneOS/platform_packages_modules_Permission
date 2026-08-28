@@ -62,8 +62,10 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
     @Override
     public boolean isAvailableAsUser(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
-        // Search Engine role doesn't support Wear
-        if (context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
+        // Search Engine role doesn't support Automotive or Wear
+        PackageManager packageManager = context.getPackageManager();
+        if (packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
+                || packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)) {
             return false;
         }
 

@@ -36,6 +36,7 @@ import androidx.test.rule.ActivityTestRule
 import androidx.test.uiautomator.By
 import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.annotations.RequireFeature
+import com.android.bedstead.harrier.annotations.RequireNotAutomotive
 import com.android.bedstead.harrier.annotations.RequireNotWatch
 import com.android.compatibility.common.util.DisableAnimationRule
 import com.android.compatibility.common.util.FreezeRotationRule
@@ -58,6 +59,7 @@ import org.junit.runner.RunWith
 /** Tests for Search Engine Role */
 @RunWith(BedsteadJUnit4::class)
 @AppModeFull(reason = "Instant apps cannot access RoleManager")
+@RequireNotAutomotive(reason = "Search engine role is not supported on Automotive")
 @RequireNotWatch(reason = "Search engine role is not supported on Wear")
 @RequireFeature(PackageManager.FEATURE_APP_WIDGETS)
 @RequiresFlagsEnabled(Flags.FLAG_SEARCH_ENGINE_ROLE_ENABLED)
