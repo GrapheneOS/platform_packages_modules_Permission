@@ -47,6 +47,8 @@ object AppInteractionUtil {
                 .getSystemService(AppInteractionManager::class.java)
                 .getTargetAccessFlags(packageName) != null
 
+    // This method must be in sync with
+    // com.android.server.appinteraction.AppInteractionManagerService.isAppInteractionUserControlSupported
     @JvmStatic
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
     fun isAppInteractionUiEnabled(context: Context): Boolean {
