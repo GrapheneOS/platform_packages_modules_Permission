@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Құпиялық тақтасы"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Қолданба рұқсаттары"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI көмекшісін пайдалану тарихы"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Дерек журналдары"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Дерек журналдары мен қорытындыларын жүктеп алу"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI көмекшілері орнатылмаған"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Соңғы 24 сағатта кірмеген."</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Соңғы 7 күнде кірмеген"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Цифрлық көмекші қолданбалары тапсырмаларды орындауға көмектесу үшін сіз рұқсат берген қолданбалармен өзара әрекеттесе алады."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 қолданбаға рұқсат берілген}other{# қолданбаға рұқсат берілген}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматтандырылған әрекеттер"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> рұқсат етілген қолданбалардың экран контентіне қосыла алады, оны көре алады және онымен әрекеттесе алады."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Экранды автоматтандыру үшін <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасын көмекші етіп орнатыңыз"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Кейбір авто-әрекеттер әдепкі етіп орнатылған көмекшімен ғана істейді."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Көмекші параметрлері"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Жүйе"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Қолданбалар"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Автоматтандырылған әрекеттер"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Көмекші қолданбалар тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> экранындағы контентпен әрекеттесе алады."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Автоматтандырылған әрекеттердің кейбір түрлері әдепкі цифрлық көмекшіңізбен шектелуі мүмкін."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Рұқсат етілген"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Әрдайым сұрау"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> және басқа цифрлық көмекшілер <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасын мұнда көрсетілмеген басқа жолдармен пайдалануы мүмкін."</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Құрылғы параметрлері"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматтандырылған әрекеттер"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Цифрлық көмекшілерге рұқсат берілмеген.}=1{1 цифрлық көмекшіге рұқсат берілген.}other{# цифрлық көмекшіге рұқсат берілген.}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; қолданбасына &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; қолданбасын автоматтандыруға рұқсат беру керек пе?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> тапсырма орындау үшін <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> деректерін пайдалана алады және <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> фондық режимде болған кезде, оның экран контентін көріп, әрекеттесе алады."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Рұқсат беру"</string>

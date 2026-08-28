@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Контролна табла за приватност"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Дозволе за апликације"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Активности AI помоћника"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Евиденције података"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Приватно рачунско језгро"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Преузми евиденције података и резимее"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Није инсталиран ниједан AI помоћник"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Нема приступа у протекла 24 сата"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Нема приступа у протеклих 7 дана"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Апликације дигиталног помоћника могу да остварују интеракцију са апликацијама којима дозволите да вам помажу у обављању задатака"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Дозвољена је 1 апликација}one{Дозвољена је # апликација}few{Дозвољене су # апликације}other{Дозвољено је # апликација}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Аутоматизација"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Да би вам помогла да обављате задатке, апликација <xliff:g id="APP_NAME">%1$s</xliff:g> може да се повеже са садржајем екрана апликација које сте дозволили, да га види и остварује интеракцију са њим"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Подесите <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> као помоћник да бисте користили аутоматизацију екрана"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Неки типови аутоматизације раде само са апликацијом коју сте подесили као подразумевани дигитални помоћник"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Подешавања Помоћника"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Систем"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Апликације"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Аутоматизација"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Апликације помоћника могу да остварују интеракцију са садржајем екрана апликације <xliff:g id="APP_NAME">%1$s</xliff:g> како би вам помогле да обављате задатке"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Неки типови аутоматизације могу да буду ограничени на подразумевани дигитални помоћник."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Дозвољен"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Увек питај"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> и други дигитални помоћници могу да аутоматизују задатке помоћу апликације <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> на друге начине који овде нису приказани"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Подешавања уређаја"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Аутоматизација"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Није дозвољен ниједан дигитални помоћник}=1{Дозвољен је 1 дигитални помоћник}one{Дозвољен је # дигитални помоћник}few{Дозвољена су # дигитална помоћника}other{Дозвољено је # дигиталних помоћника}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Дозв. да &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; аутоматизује &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ће користити податке апл.<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, видети садржај екрана и имати интеракцију са њим да бисте лакше обављали задатке, чак и уз <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> у позадини"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Дозволи"</string>

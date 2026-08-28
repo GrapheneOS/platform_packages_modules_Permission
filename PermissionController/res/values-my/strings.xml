@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ကိုယ်ရေးဒေတာ ဒက်ရှ်ဘုတ်"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"အက်ပ်ခွင့်ပြုချက်များ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI လက်ထောက် လုပ်ဆောင်ချက်"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ဒေတာမှတ်တမ်းများ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ဒေတာမှတ်တမ်းနှင့် အနှစ်ချုပ်များ ဒေါင်းလုဒ်လုပ်ရန်"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI လက်ထောက် ထည့်သွင်းမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ပြီးခဲ့သော ၂၄ နာရီအတွင်း သုံးမထားပါ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ပြီးခဲ့သော ၇ ရက်အတွင်း သုံးမထားပါ"</string>
@@ -723,7 +720,7 @@
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"သင့်စက်နှင့် ဒေတာကို ကာကွယ်ရန်အတွက် ဤဆက်တင်ကို ပိတ်ထားသည်။ <xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g>လူလိမ်များသည် အရင်းအမြစ်အသစ်မှ အမျိုးအမည်မသိအက်ပ်များကို သင့်အား ထည့်သွင်းခိုင်းခြင်းဖြင့် အန္တရာယ်အက်ပ်များ ထည့်သွင်းရန် ကြိုးပမ်းနိုင်သည်။"</string>
+</xliff:g>လူလိမ်များသည် ရင်းမြစ်အသစ်မှ အမျိုးအမည်မသိအက်ပ်များကို သင့်အား ထည့်သွင်းခိုင်းခြင်းဖြင့် အန္တရာယ်အက်ပ်များ ထည့်သွင်းရန် ကြိုးပမ်းနိုင်သည်။"</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>လူလိမ်များသည် အက်ပ်အတွက် အများသုံးနိုင်ခွင့်ပြုရန် တောင်းဆိုခြင်းဖြင့် သင့်စက်ကို ထိန်းချုပ်ရန် ကြိုးပမ်းနိုင်သည်။"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ဒစ်ဂျစ်တယ်အထောက်အကူအက်ပ်များသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် သင် ခွင့်ပြုသော အက်ပ်များနှင့် ပြန်လှန်တုံ့ပြန်နိုင်သည်"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{အက်ပ် ၁ ခု ခွင့်ပြုထားသည်}other{အက်ပ် # ခု ခွင့်ပြုထားသည်}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"အလိုအလျောက်စနစ်"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် <xliff:g id="APP_NAME">%1$s</xliff:g> သည် သင်ခွင့်ပြုထားသော အက်ပ်များ၏ စခရင်အကြောင်းအရာနှင့် ချိတ်ဆက်နိုင်၊ ကြည့်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်သည်"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"စခရင်အလိုအလျောက်စနစ် သုံးရန် <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ကို အထောက်အကူအဖြစ် သတ်မှတ်ပါ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"အလိုအလျောက်စနစ်အချို့က မူရင်းဒစ်ဂျစ်တယ်အထောက်အကူအဖြစ် သတ်မှတ်ထားသော အက်ပ်ဖြင့်သာ အလုပ်လုပ်သည်"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"အထောက်အကူ ဆက်တင်များ"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"စနစ်"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"အက်ပ်များ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"အလိုအလျောက်စနစ်"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"အထောက်အကူအက်ပ်များသည် လုပ်ဆောင်စရာများ ပြီးမြောက်စေရန် <xliff:g id="APP_NAME">%1$s</xliff:g> ၏ စခရင်အကြောင်းအရာနှင့် ပြန်လှန်တုံ့ပြန်နိုင်သည်"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"အလိုအလျောက်စနစ် အမျိုးအစားအချို့ကို သင်၏မူရင်း ဒစ်ဂျစ်တယ်အထောက်အကူအတွက် ကန့်သတ်ထားနိုင်သည်။"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ခွင့်ပြုထားသည်"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"အကြိမ်တိုင်း မေးရန်"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> နှင့် အခြားဒစ်ဂျစ်တယ်အထောက်အကူများသည် ဤနေရာ၌ ပြမထားသောနည်းများဖြင့် <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> သုံး၍ လုပ်ဆောင်စရာများ အလိုအလျောက်လုပ်နိုင်သည်"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"စက်ဆက်တင်များ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"အလိုအလျောက်စနစ်"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ဒစ်ဂျစ်တယ်အထောက်အကူများကို ခွင့်ပြုမထားပါ}=1{ဒစ်ဂျစ်တယ်အထောက်အကူ ၁ ခုကို ခွင့်ပြုထားသည်}other{ဒစ်ဂျစ်တယ်အထောက်အကူ # ခုကို ခွင့်ပြုထားသည်}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; အား &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ကို အလိုအလျောက်လုပ်ဆောင်ခွင့်ပြုမလား"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> သည် လုပ်ဆောင်စရာ ပြီးမြောက်ရန် <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ဒေတာ သုံးနိုင်မည်ဖြစ်ပြီး နောက်ခံတွင် <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ရှိနေချိန်၌ပင် စခရင်ပါ အကြောင်းအရာများကို မြင်နိုင်၊ ပြန်လှန်တုံ့ပြန်နိုင်မည်"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ခွင့်ပြုရန်"</string>

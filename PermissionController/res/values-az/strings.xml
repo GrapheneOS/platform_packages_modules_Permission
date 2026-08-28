@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Məxfilik paneli"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Tətbiq icazələri"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Sİ assistenti fəaliyyəti"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Data jurnalları"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Məxfi hesablama nüvəsi"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Data jurnalları və xülasələrini endirin"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Sİ assistenti quraşdırılmayıb"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Son 24 saatda giriş olmayıb"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Son 7 gündə giriş olmayıb"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Rəqəmsal assistent tətbiqləri tapşırıqları tamamlamağınıza kömək etmək üçün icazə verdiyiniz tətbiqlərlə interaksiya yarada bilər"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 tətbiqə icazə verilir}other{# tətbiqə icazə verilir}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Avtomatlaşdırma"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Tapşırıqları tamamlamağınıza kömək etmək üçün <xliff:g id="APP_NAME">%1$s</xliff:g> icazə verdiyiniz tətbiqlərin ekran kontentinə qoşula, onu görə və onunla interaksiya yarada bilər"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ekran avtomatlaşmasından istifadə etmək üçün <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> tətbiqini assistent kimi ayarlayın"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Bəzi avtomatlaşdırma növləri yalnız defolt rəqəmsal assistent kimi ayarlanan tətbiqlə işləyir"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Yardım ayarları"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Tətbiqlər"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Avtomatlaşdırma"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Assistenti olan tətbiqlər tapşırıqları tamamlamağınıza kömək etmək üçün <xliff:g id="APP_NAME">%1$s</xliff:g> tətbiqinin ekran kontenti ilə interaksiya yarada bilər"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Bəzi avtomatlaşdırma növləri defolt rəqəmsal assistentinizlə məhdudlaşdırıla bilər."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"İcazə verilib"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Hər dəfə soruşulsun"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> və digər rəqəmsal assistentlər burada göstərilməyən digər yollarla <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> istifadə edərək tapşırıqları avtomatlaşdıra bilər"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Cihaz ayarları"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Avtomatlaşdırma"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Rəqəmsal assistentlərə icazə verilmir}=1{1 rəqəmsal assistentə icazə verilir}other{# rəqəmsal assistentə icazə verilir}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; tətbiqinə &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; tətbiqini avtomatlaşdırmaq icazəsi verilsin?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> datasından istifadə edə, habelə tapşırıqları tamamlamağınıza kömək etməsi üçün <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> arxa fonda olsa belə, onun ekran kontentini görə və onunla interaksiya yarada biləcək"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"İcazə verin"</string>

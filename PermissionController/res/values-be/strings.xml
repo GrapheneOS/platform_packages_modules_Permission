@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Панэль кіравання доступам"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Дазволы праграм"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Дзеянні AI-памочніка"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Журналы даных"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Ядро канфідэнцыяльных вылічэнняў"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Спампоўванне журналаў даных і зводак"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI-памочнікі не ўсталяваны"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"За апошнія 24 гадзіны спроб доступу не было"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"За апошнія 7 дзён спроб доступу не было"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Праграмы лічбавых памочнікаў могуць узаемадзейнічаць з дазволенымі вамі праграмамі, каб дапамагаць вам выконваць задачы"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Дазволена 1 праграма}one{Дазволена # праграма}few{Дазволены # праграмы}many{Дазволены # праграм}other{Дазволены # праграмы}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Аўтаматызацыя"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Каб дапамагаць вам выконваць задачы, праграма \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" можа падключацца да праграм, якім вы далі дазвол, праглядаць змесціва іх экранаў і ўзаемадзейнічаць з ім"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Зрабіце праграму \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" памочнікам, каб карыстацца аўтаматызацыяй экрана"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Для некаторых аўтаматызацый трэба, каб праграма была памочнікам"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Налады памочніка"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Сістэма"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Праграмы"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Аўтаматызацыя"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Праграмы памочнікаў могуць узаемадзейнічаць са змесцівам экрана праграмы \"<xliff:g id="APP_NAME">%1$s</xliff:g>\", каб дапамагаць вам выконваць задачы"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Некаторыя тыпы аўтаматызацыі могуць быць даступныя толькі стандартнаму лічбаваму памочніку."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Дазволена"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Заўсёды пытацца"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> і іншыя памочнікі могуць аўтаматызаваць задачы з дапамогай праграмы \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\" іншымі спосабамі"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Налады прылады"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Аўтаматызацыя"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Лічбавыя памочнікі не дазволены}=1{Дазволены 1 лічбавы памочнік}one{Дазволены # лічбавы памочнік}few{Дазволены # лічбавыя памочнікі}many{Дазволены # лічбавых памочнікаў}other{Дазволены # лічбавага памочніка}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Дазволіць праграме &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; аўтаматызаваць праграму &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Праграма \"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>\" зможа выкарыстоўваць даныя праграмы \"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>\", а таксама праглядаць змесціва экрана гэтай праграмы і ўзаемадзейнічаць з ім, каб дапамагаць вам выконваць задачы, нават калі праграма \"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>\" працуе ў фонавым рэжыме"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Дазволіць"</string>

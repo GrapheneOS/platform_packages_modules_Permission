@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Panel de privacidade"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Permisos de aplicacións"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Actividade do asistente de IA"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Rexistros de datos"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Descargar resumos e rexistros de datos"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Sen asistente de IA instalado"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Sen accesos nas últimas 24 h"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Sen accesos nos últimos 7 días"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"As aplicacións de asistente dixital poden interactuar coas que permitas para axudarche a completar tarefas"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplicación permitida}other{# aplicacións permitidas}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatización"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Co fin de axudarche a completar as tarefas, <xliff:g id="APP_NAME">%1$s</xliff:g> pode conectarse ao contido da pantalla das aplicacións que permitiches, así como velo e interactuar con el"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Define <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como asistente para usar a automatización da pantalla"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Algunhas automatizacións só funcionan coa aplicación de asistente dixital predeterminado"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Configuración do Asistente"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplicacións"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatización"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"As aplicacións de asistente poden interactuar co contido da pantalla de <xliff:g id="APP_NAME">%1$s</xliff:g> para axudarche a completar tarefas"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Algúns tipos de automatización poden estar restrinxidos ao teu asistente dixital predeterminado."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Permiso concedido"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Preguntar sempre"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e outros asistentes poden automatizar tarefas con <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de xeitos non mostrados aquí"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Configuración do dispositivo"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatización"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Non se permite ningún asistente dixital}=1{1 asistente dixital permitido}other{# asistentes dixitais permitidos}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Queres permitir que &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; acceda ao dispositivo &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> poderá usar os datos de <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, así como ver o contido da súa pantalla e interactuar con el para axudarche a completar tarefas, mesmo cando <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> estea en segundo plano"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Permitir"</string>

@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Adatvédelmi irányítópult"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Alkalmazásengedélyek"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI-asszisztens tevékenységei"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Adatnaplók"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Adatnaplók és összefoglalók letöltése"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nincs telepítve AI-asszisztens"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"0 hozzáférés az elmúlt napban"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"0 hozzáférés az előző 7 napban"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"A digitálisasszisztens-alkalmazások interakcióba léphetnek az Ön által engedélyezett alkalmazásokkal, hogy segítsenek Önnek a feladatok elvégzésében."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 alkalmazás engedélyezve}other{# alkalmazás engedélyezve}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizálás"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"A(z) <xliff:g id="APP_NAME">%1$s</xliff:g> csatlakozhat az Ön által engedélyezett alkalmazásokhoz, valamint láthatja és használhatja a képernyőjük tartalmát, hogy segítsen Önnek feladatok elvégzésében."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"A képernyő-automatizáláshoz állítsa be a(z) <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> appot asszisztensként."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Bizonyos típusú automatizálások csak azzal az alkalmazással működnek, amely az Ön alapértelmezett digitális asszisztense."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asszisztens beállításai"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Rendszer"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Alkalmazások"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizálás"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"A segédalkalmazások interakcióba léphetnek a(z) <xliff:g id="APP_NAME">%1$s</xliff:g> képernyőjének tartalmával, hogy segítsenek Önnek a feladatok elvégzésében."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Egyes automatizálási típusok az alapértelmezett digitális asszisztensére korlátozódhatnak."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Engedélyezett"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Mindig kérdezzen rá"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"A(z) <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> és más digitális asszisztensek az itt nem látható egyéb módokon is képesek lehetnek feladatok automatizálására a(z) <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> használatával"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Eszközbeállítások"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizálás"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nincs engedélyezve digitális asszisztens}=1{1 digitális asszisztens van engedélyezve}other{# digitális asszisztens van engedélyezve}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Engedélyezi a(z) &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; számára, hogy automatizálja a következőt: &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>’s&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"A(z) <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> használhatja a(z) <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> adatait, valamint láthatja és használhatja a képernyőjének tartalmát, hogy segítsen Önnek a feladatok elvégzésében, még akkor is, amikor a(z) <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> a háttérben fut."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Engedélyezés"</string>
