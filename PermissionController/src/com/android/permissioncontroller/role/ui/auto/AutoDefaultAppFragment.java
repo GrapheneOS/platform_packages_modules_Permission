@@ -23,6 +23,8 @@ import android.os.UserHandle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreferenceCompat;
+import androidx.preference.TwoStatePreference;
 
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.auto.AutoSettingsFrameFragment;
@@ -127,6 +129,12 @@ public class AutoDefaultAppFragment extends AutoSettingsFrameFragment implements
         }
         preference.setSelectable(false);
         return preference;
+    }
+
+    @NonNull
+    @Override
+    public TwoStatePreference createTwoStatePreference() {
+        return new SwitchPreferenceCompat(requireContext());
     }
 
     @Override

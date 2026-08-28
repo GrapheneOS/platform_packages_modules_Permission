@@ -24,6 +24,8 @@ import android.os.UserHandle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreferenceCompat;
+import androidx.preference.TwoStatePreference;
 
 import com.android.permissioncontroller.R;
 import com.android.permissioncontroller.role.ui.DefaultAppActivity;
@@ -136,6 +138,12 @@ public class HandheldDefaultAppPreferenceFragment extends SettingsBasePreference
     @Override
     public Preference createDescriptionPreference(boolean isFooter) {
         return new HandheldDescriptionPreference(requireContext(), isFooter);
+    }
+
+    @NonNull
+    @Override
+    public TwoStatePreference createTwoStatePreference() {
+        return new SwitchPreferenceCompat(requireContext());
     }
 
     @Override

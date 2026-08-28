@@ -57,7 +57,7 @@ public class AutoDefaultAppListFragment extends AutoSettingsFrameFragment implem
 
     @NonNull
     @Override
-    public RolePreference createPreference() {
+    public RolePreference createRolePreference() {
         return new AutoRolePreference(requireContext());
     }
 
