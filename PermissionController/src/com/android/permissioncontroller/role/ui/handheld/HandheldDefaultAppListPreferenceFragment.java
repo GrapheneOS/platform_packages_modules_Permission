@@ -72,7 +72,7 @@ public class HandheldDefaultAppListPreferenceFragment extends SettingsBasePrefer
 
     @NonNull
     @Override
-    public RolePreference createPreference() {
+    public RolePreference createRolePreference() {
         return new HandheldRolePreference(requireContext());
     }
 

@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Pribatutasun-panela"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Aplikazio-baimenak"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AA bidezko laguntzailearen jarduerak"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datuen erregistroak"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Deskargatu datuen erregistroak eta laburpenak"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ez dago AA bidezko laguntzailerik instalatuta"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ez da atzitu azken 24 orduetan"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ez da atzitu azken 7 egunetan"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Laguntzaile digitalen aplikazioek baimena eman diezun aplikazioekin interakzioan jardun dezakete, zereginak osatzen laguntzeko"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikazio baimendu da}other{# aplikazio baimendu dira}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizazioa"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Zereginak osatzeko, baimena eman diezun aplikazioen pantailako edukira konektatu, hura ikusi eta harekin interakzioan jardun daiteke <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ezarri <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> laguntzaile gisa pantailaren automatizazioa erabiltzeko"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Automatizazio mota batzuk laguntzaile digital lehenetsia den aplikazioarekin soilik dabiltza"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Laguntzailea zerbitzuaren ezarpenak"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikazioak"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizazioa"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Laguntzaileen aplikazioek <xliff:g id="APP_NAME">%1$s</xliff:g> aplikazioaren pantailako edukiarekin interakzioan jardun dezakete, zereginak osatzen laguntzeko"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Baliteke automatizazio mota batzuk laguntzaile digital lehenetsira mugatuta egotea."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Baimena dauka"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Galdetu beti"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Baliteke <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> eta beste laguntzaile digital batzuek <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> erabilita zereginak automatizatzeko beste modu batzuk izatea"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Gailuaren ezarpenak"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizazioa"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ez dago laguntzaile digitalik baimenduta}=1{1 laguntzaile digital dago baimenduta}other{# laguntzaile digital daude baimenduta}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; aplikazioak &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; automatizatzea baimendu?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> aplikazioaren datuak erabiltzeko gai izango da, baita haren pantailako edukia ikusteko eta harekin interakzioan jarduteko ere, zereginak osatzen laguntzeko, <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> atzeko planoan badago ere"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Baimendu"</string>

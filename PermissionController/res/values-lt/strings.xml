@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatumo inform. suvestinė"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Programos leidimai"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"DI padėjėjo veikla"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Duomenų žurnalai"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Atsisiųsti duomenų žurnalus ir suvestines"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Neįdiegta jokių DI padėjėjų"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Per pastarąsias dvidešimt keturias valandas nebuvo prieigų"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Per pastarąsias septynias dienas nebuvo prieigų"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Skaitmeninio asistento programos gali sąveikauti su jūsų leidžiamomis programomis, kad padėtų atlikti užduotis"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Leidžiama viena programa}one{Leidžiama # programa}few{Leidžiamos # programos}many{Leidžiama # programos}other{Leidžiama # programų}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizavimas"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Kad padėtų jums atlikti užduotis, „<xliff:g id="APP_NAME">%1$s</xliff:g>“ gali prisijungti prie jūsų leistų programų ekrano turinio, jį peržiūrėti ir su juo sąveikauti"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Nustatykite „<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ kaip asistentą, kad galėtumėte naudoti ekrano automatizavimą"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Kai kurių tipų automatizavimas veikia tik su programa, kuri nustatyta kaip numatytasis skaitmeninis asistentas"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asistento nustatymai"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Programos"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizavimas"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Asistento programos gali sąveikauti su „<xliff:g id="APP_NAME">%1$s</xliff:g>“ ekrano turiniu, kad padėtų jums atlikti užduotis"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Kai kurių tipų automatizavimas gali būti prieinamas tik numatytajam skaitmeniniam asistentui."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Leidžiama"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Klausti kaskart"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"„<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>“ ir kiti skaitmeniniai asistentai gali automatizuoti užduotis naudodami „<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>“ kitais būdais, kurie čia nerodomi"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Įrenginio nustatymai"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizavimas"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Neleidžiama naudoti skaitmeninių asistentų}=1{Leidžiamas 1 skaitmeninis asistentas}one{Leidžiama # skaitmeninis asistentas}few{Leidžiami # skaitmeniniai asistentai}many{Leidžiama # skaitmeninio asistento}other{Leidžiama # skaitmeninių asistentų}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Leisti programai &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizuoti &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"„<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>“ galės naudoti „<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>“ duomenis ir peržiūrėti ekrano turinį bei sąveikauti su juo, kad padėtų jums atlikti užduotis, net kai „<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>“ veikia fone"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Leisti"</string>

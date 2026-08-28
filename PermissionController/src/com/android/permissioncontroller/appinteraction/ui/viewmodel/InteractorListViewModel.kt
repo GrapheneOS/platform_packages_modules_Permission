@@ -17,8 +17,6 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
-import android.app.role.OnRoleHoldersChangedListener
-import android.app.role.RoleManager
 import android.os.UserHandle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -51,11 +49,7 @@ class InteractorListViewModel(
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
-    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
-        if (roleName == RoleManager.ROLE_ASSISTANT) {
-            refresh()
-        }
-    }
+    private val defaultAssistantChangedListener = { refresh() }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
@@ -67,9 +61,9 @@ class InteractorListViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
-        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+        defaultAssistantRepository.addOnDefaultAssistantChangedListener(
             ContextCompat.getMainExecutor(application.applicationContext),
-            roleHoldersChangedListener,
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.register()
@@ -78,8 +72,8 @@ class InteractorListViewModel(
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
-        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
-            roleHoldersChangedListener,
+        defaultAssistantRepository.removeOnDefaultAssistantChangedListener(
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.unregister()

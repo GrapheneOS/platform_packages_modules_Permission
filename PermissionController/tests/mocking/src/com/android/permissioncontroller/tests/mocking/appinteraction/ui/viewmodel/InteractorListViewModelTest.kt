@@ -192,7 +192,8 @@ class InteractorListViewModelTest {
         defaultAssistant: String? = null,
         accessFlags: Map<Pair<String, String>, Int> = emptyMap(),
     ): Stateful<InteractorListUiState> {
-        defaultAssistantRepository = FakeDefaultAssistantRepository(defaultAssistant)
+        defaultAssistantRepository =
+            FakeDefaultAssistantRepository(defaultAssistant = defaultAssistant)
         appInteractionRepository =
             FakeAppInteractionRepository(
                 interactors = interactors,

@@ -20,6 +20,7 @@ import static android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATI
 
 import android.annotation.SuppressLint;
 import android.app.SearchManager;
+import android.app.role.RoleManager;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProviderInfo;
 import android.content.Context;
@@ -41,6 +42,7 @@ import androidx.annotation.RequiresFlag;
 
 import com.android.role.controller.model.Role;
 import com.android.role.controller.model.RoleBehavior;
+import com.android.role.controller.util.CollectionUtils;
 import com.android.role.controller.util.UserUtils;
 
 import java.util.ArrayList;
@@ -62,8 +64,10 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
     @Override
     public boolean isAvailableAsUser(@NonNull Role role, @NonNull UserHandle user,
             @NonNull Context context) {
-        // Search Engine role doesn't support Wear
-        if (context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH)) {
+        // Search Engine role doesn't support Automotive or Wear
+        PackageManager packageManager = context.getPackageManager();
+        if (packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)
+                || packageManager.hasSystemFeature(PackageManager.FEATURE_WATCH)) {
             return false;
         }
 
@@ -105,7 +109,6 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         return !getQualifyingPackagesInternal(packageName, user, context).isEmpty();
     }
 
-
     @NonNull
     private ArraySet<String> getQualifyingPackagesInternal(@Nullable String filterPackageName,
             @NonNull UserHandle user, @NonNull Context context) {
@@ -129,6 +132,20 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
         // Get allowlisted packages.
         List<SignedPackageWithMetadata> allowlistedPackages = getAllowlistedPackages(
                 filterPackageName, userContext, user);
+        if (allowlistedPackages == null) {
+            // When querying allowlist fails, fallback to the current role holder (if any)
+            RoleManager userRoleManager = userContext.getSystemService(RoleManager.class);
+            String currentPackageName = CollectionUtils.firstOrNull(userRoleManager.getRoleHolders(
+                    RoleManager.ROLE_SEARCH_ENGINE));
+            if (currentPackageName != null) {
+                if (filterPackageName == null
+                        || Objects.equals(currentPackageName, filterPackageName)) {
+                    qualifyingPackages.add(currentPackageName);
+                }
+            }
+
+            return qualifyingPackages;
+        }
 
         // A qualified search provider needs to have a search box widget
         int allowlistedPackagesSize = allowlistedPackages.size();
@@ -137,6 +154,9 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
             String packageName = signedPackageWithMetadata.getSignedPackage().getPackageName();
             if (hasQualifyingAppWidget(packageName, user, context)) {
                 qualifyingPackages.add(packageName);
+            } else {
+                Log.i(LOG_TAG, packageName + " not qualified for "
+                        + RoleManager.ROLE_SEARCH_ENGINE + " due to missing qualifying app widget");
             }
         }
 
@@ -144,7 +164,7 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
     }
 
     @SuppressLint("NewApi")
-    @NonNull
+    @Nullable
     private List<SignedPackageWithMetadata> getAllowlistedPackages(@Nullable String filterPackage,
             @NonNull Context userContext, @NonNull UserHandle user) {
         Bundle requestData = new Bundle();
@@ -170,7 +190,7 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
             AllowlistResponse response = future.get(5, TimeUnit.SECONDS);
             if (response.getStatus() != AllowlistManager.RESPONSE_STATUS_SUCCESS) {
                 Log.w(LOG_TAG, "Failed to query allowlist. response=" + response.getStatus());
-                return Collections.emptyList();
+                return null;
             }
             Bundle responseData = response.getData();
             List<SignedPackageWithMetadata> allowedPackages = responseData.getParcelableArrayList(
@@ -178,13 +198,13 @@ public class SearchEngineRoleBehavior implements RoleBehavior {
                     SignedPackageWithMetadata.class);
             if (allowedPackages == null) {
                 Log.w(LOG_TAG, "Response is missing key ALLOWED_PACKAGES_WITH_METADATA");
-                return Collections.emptyList();
+                return null;
             }
 
             return allowedPackages;
         } catch (InterruptedException | ExecutionException | TimeoutException e) {
             Log.e(LOG_TAG, "Failed to query allowlist", e);
-            return Collections.emptyList();
+            return null;
         }
     }
 

@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Personvernoversikt"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptillatelser"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitet med AI-assistent"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datalogger"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Intelligent enhetslagring"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Last ned datalogger og sammendrag"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ingen AI-assistent installert"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ingen bruk de siste 24 timene"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ingen bruk de siste 7 dagene"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitale assistentapper kan samhandle med apper du gir tillatelse til, for å hjelpe deg med å fullføre oppgaver"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app er tillatt}other{# apper er tillatt}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisering"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"For å hjelpe deg med å fullføre oppgaver kan <xliff:g id="APP_NAME">%1$s</xliff:g> koble til, se og samhandle med skjerminnholdet i apper du har gitt tillatelse til"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Angi <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som assistent for å bruke skjermautomatisering"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Noen automatiseringer fungerer bare med appen som er angitt som standard digital assistent"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistent-innstillinger"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apper"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatisering"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Assistentapper kan samhandle med skjerminnholdet i <xliff:g id="APP_NAME">%1$s</xliff:g> for å hjelpe deg med å fullføre oppgaver"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Noen typer automatisering kan være begrenset til den digitale assistenten du har angitt som standard."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Tillatt"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Spør hver gang"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og andre digitale assistenter kan muligens automatisere oppgaver med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på måter som ikke vises her"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Enhetsinnstillinger"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ingen digitale assistenter er tillatt}=1{1 digital assistent er tillatt}other{# digitale assistenter er tillatt}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"La &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatisere &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> kan bruke <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-data og se og samhandle med innholdet på skjermen for å hjelpe deg med å utføre oppgaver, selv når <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> er i bakgrunnen"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Tillat"</string>

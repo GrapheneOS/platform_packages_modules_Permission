@@ -21,24 +21,8 @@ import androidx.annotation.DimenRes
 import androidx.annotation.DoNotInline
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
-import com.android.permission.flags.Flags
 
 object ResourceHelper {
-
-    val materialUIVersionInApp: WearPermissionMaterialUIVersion =
-        WearPermissionMaterialUIVersion.MATERIAL3
-
-    private val material3EnabledInSettings: Boolean
-        get() {
-            return Flags.wearComposeMaterial3()
-        }
-
-    val materialUIVersionInSettings: WearPermissionMaterialUIVersion =
-        if (material3EnabledInSettings) {
-            WearPermissionMaterialUIVersion.MATERIAL3
-        } else {
-            WearPermissionMaterialUIVersion.MATERIAL2_5
-        }
 
     @DoNotInline
     fun getColor(context: Context, @ColorRes id: Int): Color? {

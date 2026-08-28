@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privatsphäre-Dashboard"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"App-Berechtigungen"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitäten des KI-Assistenten"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datenprotokolle"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Datenprotokolle und Zusammenfassungen herunterladen"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Keine KI-Assistenten installiert"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Keine Zugriffe in den letzten 24 Stunden"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Keine Zugriffe in den letzten 7 Tagen"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Apps für digitale Assistenten können mit Apps interagieren, denen du erlaubt hast, dir beim Erledigen von Aufgaben zu helfen"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 App zugelassen}other{# Apps zugelassen}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisierung"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Um dir beim Erledigen von Aufgaben zu helfen, kann <xliff:g id="APP_NAME">%1$s</xliff:g> eine Verbindung zu den Bildschirminhalten von Apps, denen du die Berechtigung erteilt hast, herstellen, auf sie zugreifen und mit ihnen interagieren"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> als Assistenten festlegen, um Bildschirmautomatisierung zu nutzen"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Einige Automatisierungen funktionieren nur mit der Standard-App für den digitalen Assistenten"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Einstellungen für Assistenten"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatisierung"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Assistenten-Apps können mit den Bildschirminhalten von <xliff:g id="APP_NAME">%1$s</xliff:g> interagieren, um dir beim Erledigen von Aufgaben zu helfen"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Einige Arten von Automatisierungen sind möglicherweise auf deinen standardmäßigen digitalen Assistenten beschränkt."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Zulässig"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Jedes Mal fragen"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> und andere digitale Assistenten können mit <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> eventuell Aufgaben auf andere Weise automatisieren"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Geräteeinstellungen"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisierung"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Keine digitalen Assistenten zulässig}=1{1 digitaler Assistent zulässig}other{# digitale Assistenten zulässig}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; Zugriff auf &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; gewähren?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> kann Daten von <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> verwenden und Bildschirminhalte abrufen und mit ihnen interagieren, um dir beim Erledigen von Aufgaben zu helfen – auch wenn <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> im Hintergrund ausgeführt wird"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Zulassen"</string>

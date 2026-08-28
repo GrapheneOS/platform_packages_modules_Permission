@@ -33,6 +33,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
@@ -66,17 +67,16 @@ class InteractorListChildFragment<PF> : Fragment(), OnPreferenceClickListener
 
         user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
 
-        val factory = InteractorListViewModelFactory(requireActivity().application, user)
+        val application = requireActivity().application
+        val factory = InteractorListViewModelFactory(application, user)
         viewModel = ViewModelProvider(this, factory).get(InteractorListViewModel::class.java)
 
-        val packageRepository = PackageRepository.createInstance(requireContext())
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val packageRepository = PackageRepository.createInstance(application)
         getAppInteractionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+            GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
 
-        val collator =
-            Collator.getInstance(
-                requireActivity().application.resources.configuration.getLocales().get(0)
-            )
+        val collator = Collator.getInstance(resources.configuration.getLocales().get(0))
         fun getSortedPackageInfos(context: Context, interactorPackageNames: Map<String, Int>) =
             interactorPackageNames
                 .mapNotNull { (packageName, allowedCount) ->

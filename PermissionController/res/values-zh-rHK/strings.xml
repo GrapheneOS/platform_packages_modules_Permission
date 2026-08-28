@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"私隱資訊主頁"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"應用程式權限"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI 助理活動"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"資料記錄"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"下載資料記錄和摘要"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"未安裝 AI 助理"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"過去 24 小時內沒有存取記錄"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"過去 7 天內沒有存取記錄"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"數碼助理應用程式可與你允許的應用程式互動，協助你完成工作"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{已允許 1 個應用程式}other{已允許 # 個應用程式}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化操作"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"「<xliff:g id="APP_NAME">%1$s</xliff:g>」可以連接你允許的應用程式，並查看其螢幕內容並與之互動，協助你完成工作"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"將「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」設定為數碼助理，以使用螢幕自動化操作"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"部分自動化操作類型只適用於設定為預設數碼助理的應用程式"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"「Google 助理」設定"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"系統"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"應用程式"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自動化操作"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"數碼助理應用程式可與「<xliff:g id="APP_NAME">%1$s</xliff:g>」的螢幕內容互動，協助你完成工作"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"部分類型的自動化操作可能僅限預設數碼助理使用。"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"允許"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"每次都詢問"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"「<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>」和其他數碼助理可能可以透過此處未有顯示的其他方式，使用「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」自動執行任務"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"裝置設定"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化操作"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{不允許使用任何數碼助理}=1{允許使用 1 個數碼助理}other{允許使用 # 個數碼助理}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"要允許「<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>」&lt;b&gt;&lt;/b&gt;對「<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>」執行自動化操作嗎？&lt;b&gt;&lt;/b&gt;"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"「<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>」將可使用「<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>」的資料，並查看其螢幕內容並與之互動，協助你完成工作，即使「<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>」在背景執行亦然"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"允許"</string>

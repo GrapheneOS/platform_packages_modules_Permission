@@ -17,16 +17,12 @@ package com.android.permissioncontroller.wear.permission.components.material3
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.wear.compose.material.ToggleChipColors
-import androidx.wear.compose.material.ToggleChipDefaults.toggleChipColors
 import androidx.wear.compose.material3.CheckboxButtonColors
 import androidx.wear.compose.material3.CheckboxButtonDefaults.checkboxButtonColors
 import androidx.wear.compose.material3.RadioButtonColors
 import androidx.wear.compose.material3.RadioButtonDefaults.radioButtonColors
 import androidx.wear.compose.material3.SwitchButtonColors
 import androidx.wear.compose.material3.SwitchButtonDefaults.switchButtonColors
-import com.android.permissioncontroller.wear.permission.components.material2.toggleChipBackgroundColors
-import com.android.permissioncontroller.wear.permission.components.material2.toggleChipDisabledColors
 
 /**
  * Defines toggle control styles, It helps in setting the right colors scheme to a toggle control.
@@ -61,15 +57,6 @@ internal fun WearPermissionToggleControlStyle.switchButtonColorScheme(): SwitchB
         WearPermissionToggleControlStyle.Default -> switchButtonColors()
         WearPermissionToggleControlStyle.Transparent -> switchButtonTransparentColors()
         WearPermissionToggleControlStyle.DisabledLike -> switchButtonDisabledLikeColors()
-    }
-}
-
-@Composable
-internal fun WearPermissionToggleControlStyle.material2ToggleControlColors(): ToggleChipColors {
-    return when (this) {
-        WearPermissionToggleControlStyle.Default -> toggleChipColors()
-        WearPermissionToggleControlStyle.Transparent -> toggleChipBackgroundColors()
-        WearPermissionToggleControlStyle.DisabledLike -> toggleChipDisabledColors()
     }
 }
 

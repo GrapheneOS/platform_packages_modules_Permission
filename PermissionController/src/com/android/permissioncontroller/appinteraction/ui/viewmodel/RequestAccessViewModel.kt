@@ -24,6 +24,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
@@ -72,9 +73,10 @@ class RequestAccessViewModelFactory(
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
         val packageRepository = PackageRepository.createInstance(application)
         val getAppInteractionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+            GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
         return RequestAccessViewModel(
             application,
             interactorPackageName,

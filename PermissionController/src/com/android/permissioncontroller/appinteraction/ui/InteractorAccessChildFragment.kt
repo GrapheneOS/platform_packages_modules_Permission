@@ -37,6 +37,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAppInteractionPackageInfoUseCaseImpl
 import com.android.permissioncontroller.appinteraction.domain.usecase.v31.GetAppInteractionPackageInfoUseCase
@@ -74,29 +75,35 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
 
         interactorPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
 
+        val application = requireActivity().application
         val factory =
             InteractorAccessViewModelFactory(
-                requireActivity().application,
+                application,
                 interactorPackageName,
                 Process.myUserHandle(),
             )
         viewModel = ViewModelProvider(this, factory).get(InteractorAccessViewModel::class.java)
 
-        val packageRepository = PackageRepository.createInstance(requireContext())
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val packageRepository = PackageRepository.createInstance(application)
         getAppInteractionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+            GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
 
-        val collator =
-            Collator.getInstance(
-                requireActivity().application.resources.configuration.getLocales().get(0)
-            )
+        val collator = Collator.getInstance(resources.configuration.getLocales().get(0))
         fun getSortedPackageInfos(
             context: Context,
             userHandle: UserHandle,
             targetPackageNames: List<String>,
-        ) =
+        ): List<AppInteractionPackageInfo> =
             targetPackageNames
                 .mapNotNull { getAppInteractionPackageInfoUseCase(it, context, userHandle) }
+                .distinctBy {
+                    if (it.isDeviceAssistancePackage) {
+                        AppInteractionRepository.DEVICE_ASSISTANCE_PACKAGE_NAME
+                    } else {
+                        it.packageName
+                    }
+                }
                 .sortedWith(compareBy(collator) { it.label })
 
         val preferenceFragment = requirePreferenceFragment()
@@ -141,6 +148,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
                                         allowedTargets,
                                         askEveryTimeTargets,
                                         notAllowedTargets,
+                                        uiState.value.isVisibleForAssistant,
                                         uiState.value.isDefaultAssistant,
                                     )
                                 )
@@ -195,6 +203,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
         val askEveryTimeTargets = uiState.value?.askEveryTimeTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
+        val isVisibleForAssistant = uiState.value?.isVisibleForAssistant ?: false
         val isDefaultAssistant = uiState.value?.isDefaultAssistant ?: false
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
@@ -202,6 +211,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         addDefaultAssistantBannerPreference(
             preferenceScreen,
             interactorLabel,
+            isVisibleForAssistant,
             isDefaultAssistant,
             oldPreferences,
         )
@@ -299,10 +309,15 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
     private fun addDefaultAssistantBannerPreference(
         preferenceScreen: PreferenceScreen,
         interactorLabel: String,
+        isVisibleForAssistant: Boolean,
         isDefaultAssistant: Boolean,
         oldPreferences: Map<String, Preference>,
     ) {
-        if (isDefaultAssistant || viewModel.isDefaultAssistantBannerDismissed()) {
+        if (
+            !isVisibleForAssistant ||
+                isDefaultAssistant ||
+                viewModel.isDefaultAssistantBannerDismissed()
+        ) {
             return
         }
 
@@ -419,6 +434,7 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets: List<AppInteractionPackageInfo> = emptyList(),
         val askEveryTimeTargets: List<AppInteractionPackageInfo> = emptyList(),
         val notAllowedTargets: List<AppInteractionPackageInfo> = emptyList(),
+        val isVisibleForAssistant: Boolean,
         val isDefaultAssistant: Boolean,
     )
 

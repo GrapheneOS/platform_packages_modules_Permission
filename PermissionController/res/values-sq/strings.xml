@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Paneli i privatësisë"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Lejet e aplikacionit"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktiviteti i asistentit me IA"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Evidencat e të dhënave"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Shkarko evidencat dhe përmbledhjet e të dhënave"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Asnjë asistent IA i instaluar"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nuk ka pasur qasje në 24 orët e fundit"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nuk ka pasur qasje në 7 ditët e fundit"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacionet e asistentëve dixhitalë mund të ndërveprojnë me aplikacionet që ti lejon për të të ndihmuar të përfundosh detyrat"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikacion i lejuar}other{# aplikacione të lejuara}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizimi"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Për të të ndihmuar të përfundosh detyrat, <xliff:g id="APP_NAME">%1$s</xliff:g> mund të lidhet, të shikojë dhe të ndërveprojë me përmbajtjet e ekranit të aplikacioneve që ke lejuar"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Cakto <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> si asistentin tënd për të përdorur automatizimin e ekranit"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Disa lloje automat. funksionojnë vetëm me apl. që është caktuar si asist. dixhital i parazgjedh."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Cilësimet e \"Asistentit\""</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistemi"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacionet"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizimi"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aplikacionet e asistentit mund të ndërveprojnë me përmbajtjet e ekranit të <xliff:g id="APP_NAME">%1$s</xliff:g> për të të ndihmuar të përfundosh detyrat"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Disa lloje automatizimi mund të jenë të kufizuara për asistentin tënd dixhital të parazgjedhur."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Lejohet"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Pyet çdo herë"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dhe asistentët e tjerë dixhitalë mund të jenë në gjendje të automatizojnë detyrat duke përdorur <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> në mënyra të tjera që nuk shfaqen këtu"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Cilësimet e pajisjes"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizimi"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nuk lejohet asnjë asistent dixhital}=1{1 asistent dixhital i lejuar}other{# asistentë dixhitalë të lejuar}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Të lejohet që &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; të automatizojë &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> do të mund të përdorë të dhënat e <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> dhe të shikojë e të ndërveprojë me përmbajtjet e ekranit të tij për të të ndihmuar të përfundosh detyrat, edhe kur <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> është në sfond"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Lejo"</string>

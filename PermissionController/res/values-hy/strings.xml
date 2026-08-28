@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Հասանելիության կառավարման վահանակ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Հավելվածների թույլտվություններ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"ԱԲ օգնականների պատմություն"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Տվյալների մատյաններ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Ներբեռնել տվյալների մատյաններն ու ամփոփագրերը"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ԱԲ օգնականներ տեղադրված չեն"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Վերջին 24 ժամում չի օգտագործվել"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Վերջին 7 օրում չի օգտագործվել"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Թվային օգնականների հավելվածները կարող են փոխազդել ձեր թույլատրած հավելվածների հետ՝ օգնելու ձեզ առաջադրանքներ կատարել"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Թույլատրված է 1 հավելվածի}one{Թույլատրված է # հավելվածի}other{Թույլատրված է # հավելվածի}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Ավտոմատացում"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Ձեզ առաջադրանքներ կատարելու հարցում օգնելու համար <xliff:g id="APP_NAME">%1$s</xliff:g> հավելվածը կարող է միանալ ձեր թույլատրած հավելվածներին, տեսնել դրանց էկրանի բովանդակությունը և փոխազդել այդ բովանդակության հետ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Էկրանի ավտոմատացման համար սահմանեք <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը որպես ձեր օգնական"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Ավտոմատացման որոշ տեսակներ աշխատում են միայն այն հավելվածի հետ, որը նշված է որպես ձեր կանխադրված թվային օգնական"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Օգնականի կարգավորումներ"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Համակարգ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Հավելվածներ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Ավտոմատացում"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Օգնական հավելվածները կարող են փոխազդել <xliff:g id="APP_NAME">%1$s</xliff:g> հավելվածի՝ էկրանին ցուցադրվող բովանդակության հետ, որպեսզի օգնեն ձեզ առաջադրանքներ կատարել"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Ավտոմատացման որոշ տեսակներ կարող են սահմանափակված լինել ձեր կանխադրված թվային օգնականի համար։"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Թույլատրված է"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Ամեն անգամ հարցնել"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը և այլ թվային օգնականներ կարող են ավտոմատացնել առաջադրանքները <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի օգնությամբ այլ եղանակներով, որոնք այստեղ ցուցադրված չեն"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Սարքի կարգավորումներ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Ավտոմատացում"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Թվային օգնականներ չեն թույլատրվում}=1{Թույլատրված է 1 թվային օգնական}one{Թույլատրված է # թվային օգնական}other{Թույլատրված է # թվային օգնական}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Թույլատրե՞լ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; հավելվածին ավտոմատացնել &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; հավելվածը"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> հավելվածը կկարողանա օգտագործել <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-ի տվյալները և տեսնել ու փոխազդել դրա՝ էկրանին ցուցադրվող բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել, նույնիսկ երբ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>-ն աշխատում է ֆոնային ռեժիմում"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Թույլատրել"</string>

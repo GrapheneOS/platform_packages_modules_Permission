@@ -16,88 +16,26 @@
 
 package com.android.permissioncontroller.permission.ui.wear
 
-import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.android.modules.utils.build.SdkLevel
 import com.android.permissioncontroller.R
-import com.android.permissioncontroller.permission.model.livedatatypes.PermGroupPackagesUiInfo
-import com.android.permissioncontroller.permission.ui.model.ManageStandardPermissionsViewModel
-import com.android.permissioncontroller.permission.utils.KotlinUtils.getPermGroupIcon
-import com.android.permissioncontroller.permission.utils.KotlinUtils.getPermGroupLabel
 import com.android.permissioncontroller.permission.utils.StringUtils
-import com.android.permissioncontroller.permission.utils.Utils
 import com.android.permissioncontroller.wear.permission.components.ScrollableScreen
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButton
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionIconBuilder
-import java.text.Collator
 
 @Composable
-fun WearManageStandardPermissionScreen(
-    viewModel: ManageStandardPermissionsViewModel,
-    onPermGroupClick: (String) -> Unit,
-    onCustomPermissionsClick: () -> Unit,
-    onAutoRevokedClick: () -> Unit,
-) {
-    val permissionGroups = viewModel.uiDataLiveData.observeAsState(emptyMap())
-    val numCustomPermGroups = viewModel.numCustomPermGroups.observeAsState(0)
-    val numAutoRevoked = viewModel.numAutoRevoked.observeAsState(0)
-    var isLoading by remember { mutableStateOf(true) }
-
+fun WearManageStandardPermissionScreen(helper: WearManageStandardPermissionsHelper) {
     WearManageStandardPermissionContent(
-        isLoading,
-        getPermGroupChipParams(permissionGroups.value),
-        numCustomPermGroups.value,
-        numAutoRevoked.value,
-        onPermGroupClick,
-        onCustomPermissionsClick,
-        onAutoRevokedClick,
+        isLoading = helper.isLoading,
+        permGroupChipParams = helper.permGroupChipParams,
+        numCustomPermGroups = helper.numCustomPermGroups,
+        numAutoRevoked = helper.numAutoRevoked,
+        onPermGroupClick = helper.onPermGroupClick,
+        onCustomPermissionsClick = helper.onCustomPermissionsClick,
+        onAutoRevokedClick = helper.onAutoRevokedClick,
     )
-
-    if (isLoading && permissionGroups.value.isNotEmpty()) {
-        isLoading = false
-    }
-}
-
-@Composable
-internal fun getPermGroupChipParams(
-    permissionGroups: Map<String, PermGroupPackagesUiInfo?>
-): List<PermGroupChipParam> {
-    val context = LocalContext.current
-    val collator = Collator.getInstance(context.resources.getConfiguration().getLocales().get(0))
-    val summary =
-        if (context.resources.getBoolean(R.bool.config_useAlternativePermGroupSummary)) {
-            R.string.app_permissions_group_summary2
-        } else {
-            R.string.app_permissions_group_summary
-        }
-    return permissionGroups
-        // Removing Health Connect from the list of permissions to fix b/331260850
-        .let {
-            if (SdkLevel.isAtLeastB()) {
-                it
-            } else {
-                it.filterNot { Utils.isHealthPermissionGroup(it.key) }
-            }
-        }
-        .mapNotNull {
-            val uiInfo = it.value ?: return@mapNotNull null
-            PermGroupChipParam(
-                permGroupName = it.key,
-                label = getPermGroupLabel(context, it.key).toString(),
-                icon = getPermGroupIcon(context, it.key),
-                secondaryLabel =
-                    stringResource(summary, uiInfo.nonSystemGranted, uiInfo.nonSystemTotal),
-            )
-        }
-        .sortedWith { lhs, rhs -> collator.compare(lhs.label, rhs.label) }
-        .toList()
 }
 
 @Composable
@@ -159,10 +97,3 @@ internal fun WearManageStandardPermissionContent(
         }
     }
 }
-
-internal data class PermGroupChipParam(
-    val permGroupName: String,
-    val label: String,
-    val icon: Drawable?,
-    val secondaryLabel: String,
-)

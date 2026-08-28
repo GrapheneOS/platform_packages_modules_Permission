@@ -35,6 +35,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import com.android.permissioncontroller.R
+import com.android.permissioncontroller.appinteraction.data.repository.AppInteractionRepository
 import com.android.permissioncontroller.appinteraction.domain.model.v31.AppInteractionPackageInfo
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ALLOWED
 import com.android.permissioncontroller.appinteraction.domain.usecase.GetAccessStateUseCase.Companion.ACCESS_STATE_ASK_EVERY_TIME
@@ -74,18 +75,16 @@ class TargetAccessChildFragment<PF>() : Fragment(), Preference.OnPreferenceClick
         targetPackageName = arguments!!.getString(Intent.EXTRA_PACKAGE_NAME)!!
         user = arguments!!.getParcelable(Intent.EXTRA_USER, UserHandle::class.java)!!
 
-        val factory =
-            TargetAccessViewModelFactory(requireActivity().application, targetPackageName, user)
+        val application = requireActivity().application
+        val factory = TargetAccessViewModelFactory(application, targetPackageName, user)
         viewModel = ViewModelProvider(this, factory).get(TargetAccessViewModel::class.java)
 
-        val packageRepository = PackageRepository.createInstance(requireContext())
+        val appInteractionRepository = AppInteractionRepository.getInstance(application)
+        val packageRepository = PackageRepository.createInstance(application)
         getAppInteractionPackageInfoUseCase =
-            GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+            GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
 
-        val collator =
-            Collator.getInstance(
-                requireActivity().application.resources.configuration.getLocales().get(0)
-            )
+        val collator = Collator.getInstance(resources.configuration.getLocales().get(0))
         fun getSortedPackageInfos(context: Context, interactorPackageNames: Map<String, Int>) =
             interactorPackageNames
                 .mapNotNull { (packageName, accessState) ->

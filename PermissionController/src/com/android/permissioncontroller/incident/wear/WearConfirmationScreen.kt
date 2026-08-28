@@ -32,12 +32,10 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.wear.compose.material.CircularProgressIndicator
 import com.android.permissioncontroller.wear.permission.components.material3.DialogButtonContent
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionConfirmationDialog
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
 import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionTheme
 
 @Composable
 fun WearConfirmationScreen(viewModel: WearConfirmationActivityViewModel) {
-    val materialUIVersion = ResourceHelper.materialUIVersionInSettings
     // Wear screen doesn't show incident/bug report's optional reasons and images.
     val showDialog = viewModel.showDialogLiveData.observeAsState(false)
     val showDenyReport = viewModel.showDenyReportLiveData.observeAsState(false)
@@ -51,7 +49,6 @@ fun WearConfirmationScreen(viewModel: WearConfirmationActivityViewModel) {
             contentArgs.value?.apply {
                 if (showDenyReport.value) {
                     WearPermissionConfirmationDialog(
-                        materialUIVersion = materialUIVersion,
                         show = showDialog.value,
                         title = title,
                         message = message,
@@ -59,7 +56,6 @@ fun WearConfirmationScreen(viewModel: WearConfirmationActivityViewModel) {
                     )
                 } else {
                     WearPermissionConfirmationDialog(
-                        materialUIVersion = materialUIVersion,
                         show = showDialog.value,
                         title = title,
                         message = message,

@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ផ្ទាំងគ្រប់គ្រង​ឯកជនភាព"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ការអនុញ្ញាតកម្មវិធី"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"សកម្មភាពជំនួយការ AI"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"កំណត់ហេតុទិន្នន័យ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ទាញយកសេចក្ដីសង្ខេប និងកំណត់ហេតុទិន្នន័យ"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"មិនបានដំឡើងជំនួយការ AI ទេ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"គ្មានការចូលប្រើរយៈពេល 24 ម៉ោងចុងក្រោយ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"គ្មានការចូលប្រើរយៈពេល 7 ថ្ងៃចុងក្រោយ"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"កម្មវិធីជំនួយការឌីជីថលអាចធ្វើអន្តរកម្មជាមួយកម្មវិធីដែលអ្នកអនុញ្ញាត ដើម្បីជួយអ្នកបំពេញកិច្ចការ"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{បាន​អនុញ្ញាត​កម្មវិធី 1}other{បានអនុញ្ញាត​កម្មវិធី #}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ស្វ័យប្រវត្តិកម្ម"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ដើម្បីជួយអ្នកបំពេញកិច្ចការ <xliff:g id="APP_NAME">%1$s</xliff:g> អាចភ្ជាប់ មើល និងធ្វើអន្តរកម្មជាមួយខ្លឹមសារលើអេក្រង់របស់កម្មវិធីដែលអ្នកបានអនុញ្ញាត"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"កំណត់ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ជាជំនួយការរបស់អ្នក ដើម្បីប្រើស្វ័យប្រវត្តិកម្មអេក្រង់"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ប្រភេទស្វ័យប្រវត្តិកម្មខ្លះដំណើរការតែជាមួយកម្មវិធីដែលត្រូវបានកំណត់ជាជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"ការកំណត់ Google Assistant"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ប្រព័ន្ធ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"កម្មវិធី"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ស្វ័យប្រវត្តិកម្ម"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"កម្មវិធីជំនួយការអាចធ្វើអន្តរកម្មជាមួយខ្លឹមសារអេក្រង់របស់ <xliff:g id="APP_NAME">%1$s</xliff:g> ដើម្បីជួយអ្នកបំពេញកិច្ចការនានា"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"ប្រភេទស្វ័យប្រវត្តិកម្មមួយចំនួនអាចត្រូវបានដាក់កំហិតលើជំនួយការឌីជីថលលំនាំដើមរបស់អ្នក។"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"បាន​អនុញ្ញាត"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"សួរគ្រប់ពេល"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> និងជំនួយការឌីជីថលផ្សេងទៀតប្រហែលអាចធ្វើស្វ័យប្រវត្តិកម្មកិច្ចការដោយប្រើ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> តាមវិធីផ្សេងទៀតដែលមិនបង្ហាញនៅទីនេះ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ការកំណត់​ឧបករណ៍"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ស្វ័យប្រវត្តិកម្ម"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{មិនអនុញ្ញាតជំនួយការឌីជីថលទេ}=1{បានអនុញ្ញាតជំនួយការឌីជីថល 1}other{បានអនុញ្ញាតជំនួយការឌីជីថល #}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"អនុញ្ញាតឱ្យ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ធ្វើស្វ័យប្រវត្តិកម្មលើ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ឬ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> នឹងអាចប្រើទិន្នន័យ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> និងមើលឃើញ ព្រមទាំងធ្វើអន្តរកម្មជាមួយខ្លឹមសារលើអេក្រង់របស់វា ដើម្បីជួយអ្នកបំពេញកិច្ចការនានា សូម្បីនៅពេល <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ស្ថិតនៅផ្ទៃខាងក្រោយ"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"អនុញ្ញាត"</string>

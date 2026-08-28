@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Maxfiylik boshqaruvi"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Ilova uchun ruxsatlar"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI yordamchi faoliyati"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Axborot qaydlari"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Axborot qaydlari va xulosalarini yuklab olish"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI yordamchilar oʻrnatilmagan"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Oxirgi 24 soat ichida ruxsat berilmagan"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Oxirgi 7 kunda ruxsat berilmagan"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Raqamli assistent ilovalari vazifalarni bajarishda yordam berishi uchun ruxsat etilgan ilovalar bilan ishlashi mumkin"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Ruxsat berilgan ilovalar: 1}other{Ruxsat berilgan ilovalar: #}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Avtomatlashtirish"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Vazifalarni bajarishda sizga koʻmaklashish uchun <xliff:g id="APP_NAME">%1$s</xliff:g> oʻzingiz ruxsat bergan ilovalar ekranidagi kontentga ulanishi, uni koʻrishi va u bilan oʻzaro aloqa qilishi mumkin"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ekran avtomatizatsiyasi uchun <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ilovasini yordamchi sifatida sozlang"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Ayrimlari faqat birlamchi raqamli assistent ilova bilan ishlaydi"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Google Assistent sozlamalari"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Tizim"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Ilovalar"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Avtomatlashtirish"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Vazifalaringizni osonroq bajarishingiz uchun yordamchi ilovalar <xliff:g id="APP_NAME">%1$s</xliff:g> ekranidagi kontentdan foydalanishi mumkin"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Ayrim turdagi avtomatizatsiyalar faqat birlamchi raqamli assistentingiz bilan ishlashi mumkin."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Ruxsat berilgan"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Har safar soʻralsin"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> va boshqa raqamli yordamchilar <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> yordamida bu yerda koʻrsatilmagan boshqa usullarda vazifalarni avtomatlashtirishi mumkin"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Qurilma sozlamalari"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Avtomatlashtirish"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Raqamli assistentlarga ruxsat berilmagan}=1{1 ta raqamli assistentga ruxsat berilgan}other{# ta raqamli assistentga ruxsat berilgan}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; uchun &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; avtomatlashtirish ruxsati berilsinmi?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> vazifalarni bajarishda yordam berish uchun <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> maʼlumotlaridan foydalanishi, hatto <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> fonda boʻlganda ham ekran kontenti bilan ishlashi mumkin"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Ruxsat berish"</string>

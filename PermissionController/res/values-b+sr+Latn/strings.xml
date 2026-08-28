@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Kontrolna tabla za privatnost"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Dozvole za aplikacije"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivnosti AI pomoćnika"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Evidencije podataka"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Privatno računsko jezgro"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Preuzmi evidencije podataka i rezimee"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nije instaliran nijedan AI pomoćnik"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nema pristupa u protekla 24 sata"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nema pristupa u proteklih 7 dana"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacije digitalnog pomoćnika mogu da ostvaruju interakciju sa aplikacijama kojima dozvolite da vam pomažu u obavljanju zadataka"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Dozvoljena je 1 aplikacija}one{Dozvoljena je # aplikacija}few{Dozvoljene su # aplikacije}other{Dozvoljeno je # aplikacija}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizacija"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Da bi vam pomogla da obavljate zadatke, aplikacija <xliff:g id="APP_NAME">%1$s</xliff:g> može da se poveže sa sadržajem ekrana aplikacija koje ste dozvolili, da ga vidi i ostvaruje interakciju sa njim"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Podesite <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kao pomoćnik da biste koristili automatizaciju ekrana"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Neki tipovi automatizacije rade samo sa aplikacijom koju ste podesili kao podrazumevani digitalni pomoćnik"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Podešavanja Pomoćnika"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacije"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizacija"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aplikacije pomoćnika mogu da ostvaruju interakciju sa sadržajem ekrana aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g> kako bi vam pomogle da obavljate zadatke"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Neki tipovi automatizacije mogu da budu ograničeni na podrazumevani digitalni pomoćnik."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Dozvoljen"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Uvek pitaj"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> i drugi digitalni pomoćnici mogu da automatizuju zadatke pomoću aplikacije <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> na druge načine koji ovde nisu prikazani"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Podešavanja uređaja"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizacija"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nije dozvoljen nijedan digitalni pomoćnik}=1{Dozvoljen je 1 digitalni pomoćnik}one{Dozvoljen je # digitalni pomoćnik}few{Dozvoljena su # digitalna pomoćnika}other{Dozvoljeno je # digitalnih pomoćnika}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Dozv. da &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizuje &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> će koristiti podatke apl.<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, videti sadržaj ekrana i imati interakciju sa njim da biste lakše obavljali zadatke, čak i uz <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> u pozadini"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Dozvoli"</string>

@@ -62,17 +62,18 @@ class WearManageStandardPermissionsFragment : Fragment() {
             viewModel.showAutoRevoke(this, WearUnusedAppsFragment.createArgs(sessionId))
         }
 
+        val helper =
+            WearManageStandardPermissionsHelper(
+                context = requireContext(),
+                viewModel = viewModel,
+                onPermGroupClick = onPermGroupClick,
+                onCustomPermissionsClick = onCustomPermGroupClick,
+                onAutoRevokedClick = onAutoRevokeClick,
+                lifecycleOwner = viewLifecycleOwner,
+            )
+
         return ComposeView(activity).apply {
-            setContent {
-                WearPermissionTheme {
-                    WearManageStandardPermissionScreen(
-                        viewModel,
-                        onPermGroupClick,
-                        onCustomPermGroupClick,
-                        onAutoRevokeClick,
-                    )
-                }
-            }
+            setContent { WearPermissionTheme { WearManageStandardPermissionScreen(helper) } }
         }
     }
 }

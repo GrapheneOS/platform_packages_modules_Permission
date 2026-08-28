@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Nadzorna plošča za zasebnost"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Dovoljenja za aplikacije"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Dejavnost v pomočniku z umetno inteligenco"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Podatkovni dnevniki"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Zasebno računsko jedro"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Prenos podatkovnih dnevnikov in povzetkov"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Ni nameščenih pomočnikov z umetno inteligenco"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Ni bilo dostopov v zadnjih 24 urah"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Ni bilo dostopov v zadnjih 7 dneh"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacije digitalnih pomočnikov lahko komunicirajo z aplikacijami, ki jih dovolite, da vam pomagajo dokončati opravila"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Ena dovoljena aplikacija}one{# dovoljena aplikacija}two{# dovoljeni aplikaciji}few{# dovoljene aplikacije}other{# dovoljenih aplikacij}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Avtomatizacija"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Aplikacija <xliff:g id="APP_NAME">%1$s</xliff:g> se lahko poveže z vsebino na zaslonu dovoljenih aplikacij, si jo ogleda in komunicira z njo, da vam pomaga dokončati opravila"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Nastavite aplikacijo <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kot pomočnika, če želite uporabljati avtomatizacijo zaslona"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Nekatere vrste avtomatizacije delujejo samo z aplikacijo, ki je nastavljena kot privzeti digitalni pomočnik"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Nastavitve Pomočnika"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacije"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Avtomatizacija"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aplikacije pomočnikov lahko komunicirajo z vsebino aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g> na zaslonu, da vam pomagajo dokončati opravila"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Nekatere vrste avtomatizacije so morda omejene na privzetega digitalnega pomočnika."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Dovoljeno"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vedno vprašaj"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> in drugi digitalni pomočniki bodo morda lahko avtomatizirali opravila z aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> na druge načine, ki niso prikazani tukaj"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Nastavitve naprave"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Avtomatizacija"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Dovoljen ni noben digitalni pomočnik}=1{Dovoljen je 1 digitalni pomočnik}one{Dovoljen je # digitalni pomočnik}two{Dovoljena sta # digitalna pomočnika}few{Dovoljeni so # digitalni pomočniki}other{Dovoljenih je # digitalnih pomočnikov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Ali aplikaciji &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; dovolite avtomatizacijo aplikacije &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikacija <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bo lahko uporabljala podatke aplikacije <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ter si ogledala njeno vsebino zaslona in komunicirala z njo, da vam bo pomagala dokončati opravila, tudi ko je aplikacija <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> v ozadju"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Dovoli"</string>

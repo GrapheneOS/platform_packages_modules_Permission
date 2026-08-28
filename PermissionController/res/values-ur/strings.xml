@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"پرائیویسی ڈیش بورڈ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ایپ کی اجازتیں"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"‏‫AI اسسٹنٹ کی سرگرمی"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ڈیٹا لاگز"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"پرائیویٹ کمپیوٹ کور"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ڈیٹا لاگز اور خلاصے ڈاؤن لوڈ کریں"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"‏کوئی AI اسسٹنٹ انسٹال نہیں ہے"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"گزشتہ 24 گھنٹوں میں کوئی رسائی نہیں"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"پچھلے 7 دنوں میں کوئی رسائی نہیں"</string>
@@ -750,20 +747,15 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ڈیجیٹل اسسٹنٹ ایپس ان ایپس کے ساتھ تعامل کر سکتی ہیں جنہیں آپ ٹاسکس مکمل کرنے میں اپنی مدد کرنے کی اجازت دیتے ہیں"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{‫1 ایپ کو اجازت دی گئی}other{‫# ایپس کی اجازت ہے}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"آٹومیشن"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="APP_NAME">%1$s</xliff:g> آپ کی اجازت یافتہ ایپس کی اسکرین کے مواد سے منسلک ہو سکتی ہے، اسے دیکھ سکتی ہے اور اس کے ساتھ تعامل کر سکتی ہے"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"اسکرین آٹومیشن استعمال کرنے کے لیے <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کو اپنی اسسٹنٹ کے طور پر سیٹ کریں"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"کچھ قسم کی آٹومیشن صرف اس ایپ کے ساتھ کام کرتی ہے جو آپ کے ڈیفالٹ ڈیجیٹل اسسٹنٹ کے طور پر سیٹ ہے"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"اسسٹنٹ کی ترتیبات"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"‫<xliff:g id="APP_NAME">%1$s</xliff:g> تک رسائی کے لیے کوئی ایپ دستیاب نہیں ہے"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"سسٹم"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ایپس"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"آٹومیشن"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"اسسٹنٹ ایپس ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے <xliff:g id="APP_NAME">%1$s</xliff:g> کی اسکرین کے مواد کے ساتھ تعامل کر سکتی ہیں"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"کچھ قسم کی آٹومیشن آپ کے ڈیفالٹ ڈیجیٹل اسسٹنٹ تک محدود ہو سکتی ہے۔"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"اجازت یافتہ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ہر بار پوچھیں"</string>
@@ -773,42 +765,25 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ڈیجیٹل اسسٹنٹس"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"کسی ایپ کو اجازت نہیں ہے"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ایپ تک رسائی"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"آٹومیشن"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"‫<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> پر آٹومیشن کا استعمال کرنا"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ڈیٹا استعمال کر سکتی ہے اور اس کی اسکرین کے مواد کو دیکھ سکتی ہے اور اس کے ساتھ تعامل کر سکتی ہے"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"اسکرین آٹومیشن استعمال کرنے کے لیے <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> کو اپنی اسسٹنٹ کے طور پر سیٹ کریں"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"یہ ترتیبات اس وقت لاگو ہوں گی جب <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> آپ کی ڈیفالٹ ڈیجیٹل اسسٹنٹ ہوگی"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"اسسٹنٹ تبدیل کریں"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"اجازت دیں"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ہر بار پوچھیں"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"اجازت نہ دیں"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"یہ کیسے کام کرتا ہے"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"ٹاسکس مکمل کرنے میں آپ کی مدد کرنے کے لیے، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> درج ذیل کا استعمال کر کے <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کو خودکار کر سکتی ہے:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"اسکرین آٹومیشن"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"کسی مخصوص ٹاسک میں مدد کرنے کے لیے، <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ایپ کو دیکھ سکتی ہے اور اس کے ساتھ تعامل کر سکتی ہے جیسے آپ خود کر رہے ہوں۔ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> اسکرین کے مواد کا اشتراک صرف <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> کے ساتھ کیا جاتا ہے۔"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"‏ایپ کنکشن (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"‫<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> کے پاس کارروائیوں کا ایک پہلے سے طے شدہ سیٹ ہے جو یہ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> کو <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ایپ میں انجام دینے کی اجازت دیتا ہے۔ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> کے ساتھ اسکرین کے کسی مواد کا اشتراک نہیں کیا جاتا ہے۔"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> اور دیگر ڈیجیٹل اسسٹنٹس <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کا استعمال کر کے ٹاسکس کو دوسرے طریقوں سے خودکار کر سکتی ہیں جو یہاں نہیں دکھائے گئے ہیں"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"آلہ کی ترتیبات"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"آٹومیشن"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{کسی ڈیجیٹل اسسٹنٹ کی اجازت نہیں ہے}=1{‫1 ڈیجیٹل اسسٹنٹ کی اجازت ہے}other{‫# ڈیجیٹل اسسٹنٹس کی اجازت ہے}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"‏‫&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; کو &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; کو خودکار بنانے کی اجازت دیں؟"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"‫<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ڈیٹا استعمال کر سکے گی اور آپ کو ٹاسکس مکمل کرنے میں مدد کرنے کے لیے اس کی اسکرین کے مواد کو دیکھ سکے گی اور اس کے ساتھ تعامل کر سکے گی، چاہے <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> پس منظر میں ہو"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"اجازت دیں"</string>

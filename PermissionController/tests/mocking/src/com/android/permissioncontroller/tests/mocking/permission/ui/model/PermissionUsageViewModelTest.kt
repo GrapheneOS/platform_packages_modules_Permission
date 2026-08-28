@@ -465,8 +465,9 @@ class PermissionUsageViewModelTest {
     }
 
     private fun getAppFunctionPackageInfoUseCase(): GetAppInteractionPackageInfoUseCase {
+        val appInteractionRepository = FakeAppInteractionRepository()
         val packageRepository = FakePackageRepository(packageInfos)
-        return GetAppInteractionPackageInfoUseCaseImpl(packageRepository)
+        return GetAppInteractionPackageInfoUseCaseImpl(appInteractionRepository, packageRepository)
     }
 
     private fun getPackageInfoModel(

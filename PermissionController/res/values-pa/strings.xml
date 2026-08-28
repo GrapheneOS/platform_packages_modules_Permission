@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"ਪਰਦੇਦਾਰੀ ਸੰਬੰਧੀ ਡੈਸ਼ਬੋਰਡ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ਐਪ ਇਜਾਜ਼ਤਾਂ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI ਅਸਿਸਟੈਂਟ ਸੰਬੰਧੀ ਸਰਗਰਮੀ"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ਡਾਟਾ ਲੌਗ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ਡਾਟਾ ਲੌਗ ਅਤੇ ਸਾਰਾਂਸ਼ ਡਾਊਨਲੋਡ ਕਰੋ"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ਕੋਈ AI ਅਸਿਸਟੈਂਟ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ਪਿਛਲੇ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਕੋਈ ਪਹੁੰਚ ਨਹੀਂ"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਪਹੁੰਚ ਨਹੀਂ"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਐਪਾਂ ਤੁਹਾਡੇ ਕਾਰਜਾਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ ਤੁਹਾਡੇ ਵੱਲੋਂ ਆਗਿਆ ਦਿੱਤੀਆਂ ਐਪਾਂ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕਦੀਆਂ ਹਨ"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ਐਪ ਦੀ ਆਗਿਆ ਹੈ}one{# ਐਪ ਦੀ ਆਗਿਆ ਹੈ}other{# ਐਪਾਂ ਦੀ ਆਗਿਆ ਹੈ}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ਆਟੋਮੇਸ਼ਨ"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ਕਾਰਜ ਪੂਰੇ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ, <xliff:g id="APP_NAME">%1$s</xliff:g> ਉਨ੍ਹਾਂ ਐਪਾਂ ਦੀ ਸਕ੍ਰੀਨ ਸਮੱਗਰੀ ਨਾਲ ਕਨੈਕਟ ਕਰ ਸਕਦੀ ਹੈ, ਉਸਨੂੰ ਦੇਖ ਸਕਦੀ ਹੈ ਅਤੇ ਉਸ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕਦੀ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਆਗਿਆ ਦਿੱਤੀ ਹੈ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"ਸਕ੍ਰੀਨ ਆਟੋਮੇਸ਼ਨ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ਨੂੰ ਆਪਣੇ ਅਸਿਸਟੈਂਟ ਵਜੋਂ ਸੈੱਟ ਕਰੋ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ਕੁਝ ਕਿਸਮਾਂ ਦੇ ਆਟੋਮੇਸ਼ਨ ਸਿਰਫ਼ ਉਸ ਐਪ ਨਾਲ ਕੰਮ ਕਰਦੇ ਹਨ, ਜੋ ਤੁਹਾਡੀ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਵਜੋਂ ਸੈੱਟ ਕੀਤੀ ਗਈ ਹੈ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistant ਸੈਟਿੰਗਾਂ"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ਸਿਸਟਮ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ਐਪਾਂ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ਆਟੋਮੇਸ਼ਨ"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"ਅਸਿਸਟੈਂਟ ਐਪਾਂ ਕਾਰਜਾਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ <xliff:g id="APP_NAME">%1$s</xliff:g> ਦੀ ਸਕ੍ਰੀਨ ਸਮੱਗਰੀ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕਦੀਆਂ ਹਨ"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"ਕੁਝ ਕਿਸਮਾਂ ਦੇ ਆਟੋਮੇਸ਼ਨ ਤੁਹਾਡੇ ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਤੱਕ ਸੀਮਤ ਹੋ ਸਕਦੇ ਹਨ।"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ਆਗਿਆ ਹੈ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ਹਰ ਵਾਰ ਪੁੱਛੋ"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ਅਤੇ ਹੋਰ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਇੱਥੇ ਨਾ ਦਿਖਾਏ ਗਏ ਹੋਰ ਤਰੀਕਿਆਂ ਨਾਲ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਕਾਰਜਾਂ ਨੂੰ ਆਟੋਮੇਟ ਕਰ ਸਕਦੇ ਹਨ"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ਡੀਵਾਈਸ ਸੈਟਿੰਗਾਂ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ਆਟੋਮੇਸ਼ਨ"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ਕਿਸੇ ਵੀ ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਦੀ ਆਗਿਆ ਨਹੀਂ ਹੈ}=1{1 ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟ ਦੀ ਆਗਿਆ ਹੈ}other{# ਡਿਜੀਟਲ ਅਸਿਸਟੈਂਟਾਂ ਦੀ ਆਗਿਆ ਹੈ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"ਕੀ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ਨੂੰ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ਨੂੰ ਸਵੈਚਲਿਤ ਕਰਨ ਦੀ ਆਗਿਆ ਦੇਣੀ ਹੈ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ਕਾਰਜਾਂ ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਨ ਲਈ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ਡਾਟੇ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੇਗੀ ਅਤੇ ਇਸਦੀ ਸਕ੍ਰੀਨ ਸਮੱਗਰੀ ਨੂੰ ਦੇਖ ਸਕੇਗੀ ਅਤੇ ਉਸ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਕਰ ਸਕੇਗੀ, ਭਾਵੇਂ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਹੋਵੇ"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ਆਗਿਆ ਦਿਓ"</string>

@@ -20,7 +20,6 @@ import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFA
 import static com.android.permissioncontroller.PermissionControllerStatsLog.DEFAULT_ASSISTANT_SETTINGS_READ_SCREEN_CONTEXT_TOGGLE_ACTION_REPORTED;
 import static com.android.permissioncontroller.PermissionControllerStatsLog.ROLE_SETTINGS_FRAGMENT_ACTION_REPORTED;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.role.RoleManager;
 import android.content.ComponentName;
@@ -46,7 +45,6 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
-import androidx.preference.SwitchPreferenceCompat;
 import androidx.preference.TwoStatePreference;
 
 import com.android.modules.utils.build.SdkLevel;
@@ -92,10 +90,10 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             + ".preference.DESCRIPTION";
     private static final String PREFERENCE_KEY_OTHER_NFC_SERVICES =
             DefaultAppChildFragment.class.getName() + ".preference.OTHER_NFC_SERVICES";
-    private static final String PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING =
-            DefaultAppChildFragment.class.getName() + ".preference.READ_SCREEN_CONTEXT_SETTING";
-    private static final String PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING =
-            DefaultAppChildFragment.class.getName() + ".preference.ALLOW_PERSONAL_CONTEXT_SETTING";
+    private static final String PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED =
+            DefaultAppChildFragment.class.getName() + ".preference.READ_SCREEN_CONTEXT_ENABLED";
+    private static final String PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED =
+            DefaultAppChildFragment.class.getName() + ".preference.PERSONAL_CONTEXT_ENABLED";
     private static final String PREFERENCE_EXTRA_PACKAGE_NAME =
             DefaultAppChildFragment.class.getName() + ".extra.PACKAGE_NAME";
     private static final String PREFERENCE_EXTRA_UID = DefaultAppChildFragment.class.getName()
@@ -542,13 +540,13 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         }
         preferenceScreen.addPreference(preferenceCategory);
 
-        addReadScreenContextSettingPreference(preferenceCategory, holderApplicationItem,
+        addReadScreenContextEnabledPreference(preferenceCategory, holderApplicationItem,
                 oldPreferences, context);
-        addAllowPersonalContextSettingPreference(preferenceCategory, holderApplicationItem,
+        addPersonalContextEnabledPreference(preferenceCategory, holderApplicationItem,
                 oldPreferences, context);
     }
 
-    private void addReadScreenContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
+    private void addReadScreenContextEnabledPreference(@NonNull PreferenceGroup preferenceGroup,
             @Nullable RoleApplicationItem holderApplicationItem,
             @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
         if (!(SdkLevel.isAtLeastC()
@@ -556,12 +554,12 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             return;
         }
 
-        SwitchPreferenceCompat preference =
-                (SwitchPreferenceCompat) oldPreferences
-                        .get(PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING);
+        TwoStatePreference preference =
+                (TwoStatePreference) oldPreferences
+                        .get(PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED);
         if (preference == null) {
-            preference = new SwitchPreferenceCompat(context);
-            preference.setKey(PREFERENCE_KEY_READ_SCREEN_CONTEXT_SETTING);
+            preference = requirePreferenceFragment().createTwoStatePreference();
+            preference.setKey(PREFERENCE_KEY_READ_SCREEN_CONTEXT_ENABLED);
             preference.setTitle(context.getString(
                     R.string.read_screen_context_setting_title));
             preference.setPersistent(false);
@@ -583,8 +581,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
                 if (!SdkLevel.isAtLeastC()) {
                     return true;
                 }
-                SwitchPreferenceCompat switchPreference = (SwitchPreferenceCompat) preference2;
-                boolean isChecked = switchPreference.isChecked();
+                TwoStatePreference twoStatePreference = (TwoStatePreference) preference2;
+                boolean isChecked = twoStatePreference.isChecked();
                 mViewModel.setReadScreenContextSettingEnabled(holderApplicationItem,
                         isChecked);
 
@@ -601,23 +599,23 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         preferenceGroup.addPreference(preference);
     }
 
-    @SuppressLint("NewApi")
-    private void addAllowPersonalContextSettingPreference(@NonNull PreferenceGroup preferenceGroup,
+    private void addPersonalContextEnabledPreference(@NonNull PreferenceGroup preferenceGroup,
             @Nullable RoleApplicationItem holderApplicationItem,
             @NonNull ArrayMap<String, Preference> oldPreferences, @NonNull Context context) {
-        // TODO(b/534541167): Update to CINNAMON_BUN_2 when SDK is finalized
-        if (!(BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_1
+        if (!(BuildCompat.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
                 && Flags.allowUnderstanderRegistration()
-                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT))) {
+                && Objects.equals(mRoleName, RoleManager.ROLE_ASSISTANT)
+                && context.getResources().getBoolean(
+                        R.bool.config_showAssistantPersonalContextSettings))) {
             return;
         }
 
-        SwitchPreferenceCompat preference =
-                (SwitchPreferenceCompat) oldPreferences
-                        .get(PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING);
+        TwoStatePreference preference =
+                (TwoStatePreference) oldPreferences
+                        .get(PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED);
         if (preference == null) {
-            preference = new SwitchPreferenceCompat(context);
-            preference.setKey(PREFERENCE_KEY_ALLOW_PERSONAL_CONTEXT_SETTING);
+            preference = requirePreferenceFragment().createTwoStatePreference();
+            preference.setKey(PREFERENCE_KEY_PERSONAL_CONTEXT_ENABLED);
             preference.setTitle(context.getString(
                     R.string.allow_personal_context_setting_title));
             preference.setPersistent(false);
@@ -635,6 +633,11 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preference.setChecked(holderApplicationItem.isUnderstanderComponentEnabled());
 
             preference.setOnPreferenceChangeListener((pref, newValue) -> {
+                // Java annotations can't be applied to expressions, so we can't easily use
+                // @RequiresApi or even @SuppressLint for this.
+                if (BuildCompat.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+                    return false;
+                }
                 boolean enabled = (Boolean) newValue;
                 if (enabled) {
                     mViewModel.requestPersonalContextUnderstanderEnabled(understanderComponent);
@@ -707,6 +710,14 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
          */
         @NonNull
         Preference createDescriptionPreference(boolean isFooter);
+
+        /**
+         * Create a new two-state preference.
+         *
+         * @return a new two-state preference
+         */
+        @NonNull
+        TwoStatePreference createTwoStatePreference();
 
         /**
          * Callback when changes have been made to the {@link PreferenceScreen} of the parent

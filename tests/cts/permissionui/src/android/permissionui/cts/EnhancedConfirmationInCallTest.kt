@@ -253,6 +253,7 @@ class EnhancedConfirmationInCallTest : BaseUsePermissionTest() {
     @Test
     @AsbSecurityTest(cveBugId = [524541248])
     fun testInstallUnknownApps_duringUnknownCall_showsRestrictedDialog() {
+        Assume.assumeFalse("Skipping test: not supported on watch", isWatch)
         Assume.assumeTrue(
             "Skipping test: requires platform Settings fix from 26Q4 or later",
             hasSettingsInCallProtectionFix()
@@ -302,6 +303,7 @@ class EnhancedConfirmationInCallTest : BaseUsePermissionTest() {
     @Test
     @AsbSecurityTest(cveBugId = [524541248])
     fun testInstallUnknownApps_duringUnknownCall_allowsTurnOff_blocksTurnOn() {
+        Assume.assumeFalse("Skipping test: not supported on watch", isWatch)
         Assume.assumeTrue(
             "Skipping test: requires platform Settings fix from 26Q4 or later",
             hasSettingsInCallProtectionFix()

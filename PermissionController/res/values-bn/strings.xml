@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"প্রাইভেসি ড্যাশবোর্ড"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"অ্যাপকে দেওয়া অনুমতি"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI অ্যাসিস্ট্যান্ট অ্যাক্টিভিটি"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ডেটা লগ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ডেটা লগ ও সারাংশ ডাউনলোড করুন"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI অ্যাসিস্ট্যান্ট ইনস্টল নেই"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"গত ২৪ ঘণ্টায় অ্যাক্সেস করা হয়নি"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"গত ৭ দিনে অ্যাক্সেস করা হয়নি"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"আপনাকে টাস্ক সম্পূর্ণ করার ক্ষেত্রে সাহায্য করার জন্য আপনি অনুমতি দিয়েছেন এমন অ্যাপের সাথে ডিজিটাল অ্যাসিস্ট্যান্ট অ্যাপ ইন্টার‍্যাক্ট করতে পারে"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{১টি অ্যাপকে অনুমতি দেওয়া হয়েছে}one{#টি অ্যাপকে অনুমতি দেওয়া হয়েছে}other{#টি অ্যাপকে অনুমতি দেওয়া হয়েছে}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"অটোমেশন"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"আপনাকে টাস্ক সম্পূর্ণ করতে সাহায্য করার জন্য, <xliff:g id="APP_NAME">%1$s</xliff:g> আপনার অনুমতি দেওয়া অ্যাপের স্ক্রিন কন্টেন্টের সাথে কানেক্ট করতে, দেখতে ও ইন্টার‍্যাক্ট করতে পারবে"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"\'স্ক্রিন অটোমেশন\' ব্যবহার করতে, আপনার অ্যাসিস্ট্যান্ট হিসেবে <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> সেট করুন"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"কিছু ধরনের অটোমেশন শুধু আপনার ডিফল্ট ডিজিটাল অ্যাসিস্ট্যান্ট হিসেবে সেট করা অ্যাপের সাথে কাজ করে"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"অ্যাসিস্ট্যান্ট সেটিংস"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"সিস্টেম"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"অ্যাপ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"অটোমেশন"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"আপনাকে টাস্ক সম্পূর্ণ করতে সাহায্য করার জন্য, <xliff:g id="APP_NAME">%1$s</xliff:g>-এর স্ক্রিন কন্টেন্টের সাথে অ্যাসিস্ট্যান্ট অ্যাপ ইন্টার‍্যাক্ট করতে পারবে"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"কিছু ধরনের অটোমেশন শুধু আপনার ডিফল্ট ডিজিটাল অ্যাসিস্ট্যান্টের ক্ষেত্রেই সীমিত থাকতে পারে।"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"অনুমোদিত"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"প্রত্যেকবার জিজ্ঞাসা করা"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> এবং অন্যান্য ডিজিটাল অ্যাসিস্ট্যান্ট অন্যান্য উপায়ে <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ব্যবহার করে টাস্ক অটোমেট করতে পারে, যা এখানে দেখানো হয়নি"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ডিভাইস সেটিংস"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"অটোমেশন"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{কোনও ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়নি}=1{১টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}one{#টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}other{#টি ডিজিটাল অ্যাসিস্ট্যান্টকে অনুমতি দেওয়া হয়েছে}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; অ্যাপকে অটোমেট করার অনুমতি &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; অ্যাপকে দেবেন?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>, <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ডেটা ব্যবহার করতে পারবে এবং আপনাকে টাস্ক সম্পূর্ণ করতে সাহায্য করার জন্য এটির স্ক্রিনে দেখানো কন্টেন্ট দেখতে ও সেটির সাথে ইন্টার‍্যাক্ট করতে পারবে, এমনকি <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ব্যাকগ্রাউন্ডে থাকলেও"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"অনুমতি দিন"</string>

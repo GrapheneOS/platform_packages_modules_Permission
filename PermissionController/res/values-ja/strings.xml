@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"プライバシー ダ⁠ッ⁠シ⁠ュ⁠ボ⁠ー⁠ド"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"アプリの権限"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI アシスタントのアクティビティ"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"データログ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"データログと概要をダウンロードする"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI アシスタントが未インストール"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"過去 24 時間にアクセスなし"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"過去 7 日間にアクセスなし"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"デジタル アシスタント アプリは、ユーザーが許可したアプリを操作してタスクの完了をサポートできます"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 個のアプリが許可されています}other{# 個のアプリが許可されています}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ユーザーの作業をサポートするため、<xliff:g id="APP_NAME">%1$s</xliff:g> は、ユーザーが許可したアプリの画面内容への接続、参照、操作を行うことができます"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"一部の種類の自動化は、デフォルトのデジタル アシスタントとして設定されているアプリでのみ機能します"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"アシスタントの設定"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自動化"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"アシスタント アプリは、<xliff:g id="APP_NAME">%1$s</xliff:g> の画面上のコンテンツを操作して、タスクの完了をサポートできます"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"一部の種類の自動化は、デフォルトのデジタル アシスタントに制限される場合があります。"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"許可されたアプリ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"毎回確認"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> などのデジタル アシスタントは、ここにない他の方法で <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を使ってタスクを自動化できることがあります。"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"デバイスの設定"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{許可されているデジタル アシスタントはありません}=1{許可されているデジタル アシスタント: 1 個}other{許可されているデジタル アシスタント: # 個}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; の自動化を許可しますか？"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> は、<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> のデータを使用し、その画面上のコンテンツを参照および操作して、タスクを完了できるようになります（<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> がバックグラウンドで動作している場合でも同様です）"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"許可"</string>

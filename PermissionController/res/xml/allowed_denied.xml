@@ -15,11 +15,13 @@
 -->
 
 <PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
         android:key="automation"
-        android:title="@string/app_interaction_automation_permission_title" />
+        android:title="@string/app_interaction_automation_permission_title"
+        app:isPreferenceVisible="false" />
 
     <com.android.permissioncontroller.permission.ui.handheld.PermissionPreferenceCategory
         android:key="allowed"

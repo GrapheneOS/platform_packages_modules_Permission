@@ -17,8 +17,6 @@ package com.android.permissioncontroller.appinteraction.ui.viewmodel
 
 import android.app.Application
 import android.app.OnAppInteractionAccessChangedListener
-import android.app.role.OnRoleHoldersChangedListener
-import android.app.role.RoleManager
 import android.os.UserHandle
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -56,11 +54,7 @@ class InteractorAccessViewModel(
     private val coroutineScope = scope ?: viewModelScope
 
     private val accessChangedListener = OnAppInteractionAccessChangedListener { refresh() }
-    private val roleHoldersChangedListener = OnRoleHoldersChangedListener { roleName, _ ->
-        if (roleName == RoleManager.ROLE_ASSISTANT) {
-            refresh()
-        }
-    }
+    private val defaultAssistantChangedListener = { refresh() }
     private val packageChangeListener = PackageChangeListener(::refresh)
 
     // Backing property to avoid state updates from other classes
@@ -73,9 +67,9 @@ class InteractorAccessViewModel(
             ContextCompat.getMainExecutor(application.applicationContext),
             accessChangedListener,
         )
-        defaultAssistantRepository.addOnRoleHoldersChangedListener(
+        defaultAssistantRepository.addOnDefaultAssistantChangedListener(
             ContextCompat.getMainExecutor(application.applicationContext),
-            roleHoldersChangedListener,
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.register()
@@ -84,8 +78,8 @@ class InteractorAccessViewModel(
 
     override fun onCleared() {
         appInteractionRepository.removeAccessChangedListener(accessChangedListener)
-        defaultAssistantRepository.removeOnRoleHoldersChangedListener(
-            roleHoldersChangedListener,
+        defaultAssistantRepository.removeOnDefaultAssistantChangedListener(
+            defaultAssistantChangedListener,
             user,
         )
         packageChangeListener.unregister()
@@ -95,10 +89,20 @@ class InteractorAccessViewModel(
         coroutineScope.launch(dispatcher) {
             try {
                 val accessStates = getAccessStateUseCase.forInteractor(interactorPackageName)
+                val isVisibleForAssistant =
+                    defaultAssistantRepository.isVisibleForAssistant(
+                        interactorPackageName,
+                        user,
+                    )
                 val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 _uiStateFlow.value =
                     Stateful.Success(
-                        createUiState(interactorPackageName, accessStates, defaultAssistant)
+                        createUiState(
+                            interactorPackageName,
+                            accessStates,
+                            isVisibleForAssistant,
+                            defaultAssistant,
+                        )
                     )
             } catch (e: Exception) {
                 _uiStateFlow.value = Stateful.Failure(throwable = e)
@@ -109,6 +113,7 @@ class InteractorAccessViewModel(
     private fun createUiState(
         interactorPackageName: String,
         accessStates: Map<String, Int> = emptyMap(),
+        isVisibleForAssistant: Boolean,
         defaultAssistant: String?,
     ): InteractorAccessUiState {
         val allowedTargets = mutableListOf<String>()
@@ -127,6 +132,7 @@ class InteractorAccessViewModel(
             allowedTargets,
             askEveryTimeTargets,
             notAllowedTargets,
+            isVisibleForAssistant,
             interactorPackageName == defaultAssistant,
             state[KEY_DEFAULT_ASSISTANT_BANNER_DISMISSED] ?: false,
         )
@@ -151,6 +157,7 @@ data class InteractorAccessUiState(
     val allowedTargetPackageNames: List<String> = emptyList(),
     val askEveryTimeTargetPackageNames: List<String> = emptyList(),
     val notAllowedTargetPackageNames: List<String> = emptyList(),
+    val isVisibleForAssistant: Boolean,
     val isDefaultAssistant: Boolean,
     val isDefaultAssistantBannerDismissed: Boolean,
 )

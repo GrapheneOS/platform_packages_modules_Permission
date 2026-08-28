@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"מרכז הבקרה להגדרות הפרטיות"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"הרשאות שניתנות לאפליקציה"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"‏הפעילות בעוזר מבוסס ה-AI"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"יומני נתונים"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"הורדת יומני נתונים וסיכומים"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"‏לא הותקן עוזר אישי מבוסס-AI"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"לא נרשמה גישה ב-24 השעות האחרונות"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"לא נרשמה גישה ב-7 הימים האחרונים"</string>
@@ -289,8 +286,8 @@
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"‫<xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g> ב-<xliff:g id="DEVICE_NAME">%2$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"לצפייה באפליקציות נוספות שיכולות לגשת לכל הקבצים"</string>
     <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"לרשימה של עוד אפליקציות שיכולות לנהל את אנשי הקשר"</string>
-    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"‏&lt;b&gt;יש הרשאה להמשיך להפעיל את האפליקציה&lt;/b&gt;&lt;br&gt;&lt;br&gt;כדי שאפליקציה תמשיך לפעול, יכול להיות שתהיה לה הרשאת גישה לרשת המקומית שלך והיא תתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא יכולה להתחבר למכשירים באמצעות Bluetooth וטכנולוגיות אחרות, אלא אם נותנים לה הרשאה לאתר את כל המכשירים בקרבת מקום ולהתחבר אליהם."</string>
-    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"‏&lt;b&gt;אפליקציות שממשיכות לפעול&lt;/b&gt;&lt;br&gt;&lt;br&gt;אפליקציה כזו תוכל לגשת לרשת המקומית ולהתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא תוכל להתחבר למכשירים ב-Bluetooth וטכנולוגיות אחרות, אלא אם תהיה לה הרשאה לאתר את כל המכשירים בקרבת מקום ולהתחבר אליהם."</string>
+    <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"‏&lt;b&gt;יש הרשאה להמשיך להפעיל את האפליקציה&lt;/b&gt;&lt;br&gt;&lt;br&gt;כדי שאפליקציה תמשיך לפעול, יכול להיות שתהיה לה הרשאת גישה לרשת המקומית שלך והיא תתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא יכולה להתחבר למכשירים באמצעות Bluetooth וטכנולוגיות אחרות, אלא אם נותנים לה הרשאה לאתר את כל המכשירים קרובים ולהתחבר אליהם."</string>
+    <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"‏&lt;b&gt;אפליקציות שממשיכות לפעול&lt;/b&gt;&lt;br&gt;&lt;br&gt;אפליקציה כזו תוכל לגשת לרשת המקומית ולהתחבר למכשירים ברשת הזו בלבד.&lt;br&gt;&lt;br&gt;האפליקציה לא תוכל להתחבר למכשירים ב-Bluetooth וטכנולוגיות אחרות, אלא אם תהיה לה הרשאה לאתר את כל המכשירים קרובים ולהתחבר אליהם."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{יום אחד}one{# ימים}two{יומיים}other{# ימים}}"</string>
     <string name="hours" msgid="7302866489666950038">"{count,plural, =1{שעה}one{# שעות}two{שעתיים}other{# שעות}}"</string>
     <string name="minutes" msgid="4868414855445375753">"{count,plural, =1{דקה אחת}one{# דקות}two{# דקות}other{# דקות}}"</string>
@@ -719,11 +716,11 @@
     <string name="allow_restricted_settings" msgid="8073000189478396881">"הרשאה להגדרות מוגבלות"</string>
     <string name="enhanced_confirmation_dialog_title" msgid="7562437438040966351">"הגדרה מוגבלת"</string>
     <string name="enhanced_confirmation_dialog_desc" msgid="5921240234843839219">"מטעמי אבטחה, ההגדרה הזו לא זמינה כרגע."</string>
-    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"זאת פעולה שאי אפשר לעשות בזמן שיחה"</string>
+    <string name="enhanced_confirmation_phone_state_dialog_title" msgid="5054064107559019689">"אי אפשר לעשות את הפעולה הזו בזמן שיחה"</string>
     <string name="enhanced_confirmation_phone_state_dialog_desc" msgid="3803423079498712549">"ההגדרה הזו חסומה כדי להגן על המכשיר ועל הנתונים שלך.<xliff:g id="SCAM_USE_SETTING_DESCRIPTION">%1$s</xliff:g>"</string>
     <string name="enhanced_confirmation_phone_state_dialog_install_desc" msgid="6400007048943674066">"<xliff:g id="EMPTY_LINE">
 
-</xliff:g> בקשה להתקין אפליקציה לא מוכרת ממקום חדש יכולה להיות ניסיון של רמאים לגרום לך להתקין תוכנה מזיקה."</string>
+</xliff:g>בקשה להתקין אפליקציה לא מוכרת ממקור חדש יכולה להיות ניסיון של רמאים לגרום לך להתקין תוכנה מזיקה."</string>
     <string name="enhanced_confirmation_phone_state_dialog_a11y_desc" msgid="6567523001053288057">"<xliff:g id="EMPTY_LINE">
 
 </xliff:g>רמאים שירצו להשתלט על המכשיר שלך יבקשו ממך לתת לאפליקציה גישה לשירות הנגישות."</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"אפליקציות של עוזרים אישיים יכולות לקיים אינטראקציה עם אפליקציות שאישרת כדי לעזור לך להשלים משימות"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{אפליקציה אחת קיבלה הרשאה}one{‫# אפליקציות קיבלו הרשאה}two{‫# אפליקציות קיבלו הרשאה}other{‫# אפליקציות קיבלו הרשאה}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"אוטומציה"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"כדי לעזור לך להשלים משימות, האפליקציה <xliff:g id="APP_NAME">%1$s</xliff:g> יכולה להתחבר לאפליקציות שאישרת, לראות את התוכן במסך שלהן ולבצע בהן פעולות"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"כדי לעשות משימות אוטומטיות במסך, צריך להגדיר את <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> בתור העוזר האישי"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"סוגים מסוימים של פעולות אוטומטיות פועלים רק עם האפליקציה שמוגדרת בתור העוזר האישי כברירת מחדל"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"‏ההגדרות של ה-Assistant"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"מערכת"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"אפליקציות"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"אוטומציה"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"כדי לעזור לך להשלים משימות, אפליקציות של עוזרים אישיים יכולות לקיים אינטראקציה עם תוכן המסך של <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"יכול להיות שסוגים מסוימים של פעולות אוטומטיות מוגבלים לעוזר האישי שמוגדר כברירת מחדל."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"יש גישה"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"אני רוצה לבחור בכל פעם"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"יכול להיות ש-<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ועוזרים אישיים אחרים יוכלו להפוך משימות לאוטומטיות באמצעות <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> בדרכים אחרות שלא מוצגות כאן"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"הגדרות המכשיר"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"אוטומציה"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{אין הרשאה לעוזרים אישיים}=1{יש הרשאה לעוזר אישי אחד}one{יש הרשאה ל-# עוזרים אישיים}two{מותר להשתמש בעוזרים אישיים #}other{מותר להשתמש בעוזרים אישיים #}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"‏לאפשר לאפליקציה &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; לבצע אוטומציה באפליקציה &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"אפליקציית <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> תוכל להשתמש בנתוני האפליקציה <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, לראות את תוכן המסך שלה ולעזור לך במשימות, גם כשהאפליקציה <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> פועלת ברקע"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"אישור"</string>

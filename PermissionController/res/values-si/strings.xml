@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"පෞද්ගලිකත්ව උපකරණ පුවරුව"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"යෙදුම් අවසර"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI සහායක ක්‍රියාකාරකම්"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"දත්ත ලොග"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"දත්ත ලොග සහ සාරාංශ බාගන්න"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI සහායකයින් ස්ථාපනය කර නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"පසුගිය පැය 24 තුළ ප්‍රවේශ නැත"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"පසුගිය දින 7 තුළ ප්‍රවේශ නැත"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ඩිජිටල් සහයක යෙදුම්වලට කාර්යයන් සම්පූර්ණ කිරීමට ඔබට උදවු කරන යෙදුම් සමග අන්තර් ක්‍රියා කළ හැක"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1ක් යෙදුමකට ඉඩ දෙන ලදි}one{යෙදුම් #කට ඉඩ දී ඇත}other{යෙදුම් #කට ඉඩ දී ඇත}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ස්වයංකරණය"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ඔබට කාර්යයන් සම්පූර්ණ කිරීමට උදවු කිරීමට, <xliff:g id="APP_NAME">%1$s</xliff:g> හට ඔබ ඉඩ දී ඇති යෙදුම්වල තිර අන්තර්ගතයට සම්බන්ධ වීමට, බැලීමට, සහ අන්තර් ක්‍රියා කිරීමට හැක"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"තිර ස්වයංකරණය භාවිතා කිරීමට <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ඔබේ සහායක ලෙස සකසන්න"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"සමහර ස්වයංකරණ වර්ග ක්‍රියා කරන්නේ ඔබේ පෙරනිමි ඩිජිටල් සහායක ලෙස සකසා ඇති යෙදුම සමග පමණි"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"සහායක සැකසීම්"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"පද්ධතිය"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"යෙදුම්"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ස්වයංකරණය"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"කාර්යයන් සම්පූර්ණ කිරීමට ඔබට උදවු කිරීම සඳහා සහය යෙදුම්වලට <xliff:g id="APP_NAME">%1$s</xliff:g>හි තිර අන්තර්ගතය සමග අන්තර් ක්‍රියා කළ හැක"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"සමහර ස්වයංක්‍රීයකරණ වර්ග ඔබේ පෙරනිමි ඩිජිටල් සහයකට සීමා විය හැක."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ඉඩ දී ඇත"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"සෑම වේලාවේම අසන්න"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> සහ අනෙකුත් ඩිජිටල් සහායකයින්ට, මෙහි පෙන්වා නොමැති වෙනත් ක්‍රම මඟින් <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> භාවිතා කරමින් කාර්යයන් ස්වයංක්‍රීය කිරීමට හැකියාව තිබිය හැක"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"උපාංග සැකසුම්"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ස්වයංකරණය"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ඩිජිටල් සහයකයින්ට ඉඩ නැත}=1{1 ඩිජිටල් සහයකයෙකුට ඉඩ ඇත}one{ඩිජිටල් සහයකයින් #කට ඉඩ ඇත}other{ඩිජිටල් සහයකයින් #කට ඉඩ ඇත}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; හට &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ස්වයංකරණය කිරීමට ඉඩ දෙන්න ද?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> පසුබිමේ ඇති විට පවා, ඔබට කාර්යයන් සම්පූර්ණ කිරීමට උදවු කිරීමට <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> හට <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> දත්ත භාවිතා කිරීමට සහ එහි තිර අන්තර්ගතය බැලීමට සහ අන්තර් ක්‍රියා කිරීමට හැකි වනු ඇත"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ඉඩ දෙන්න"</string>

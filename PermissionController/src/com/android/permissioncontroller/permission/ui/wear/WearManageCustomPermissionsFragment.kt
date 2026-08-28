@@ -52,12 +52,16 @@ class WearManageCustomPermissionsFragment : Fragment() {
             )
         }
 
+        val helper =
+            WearManageCustomPermissionsHelper(
+                context = requireContext(),
+                viewModel = viewModel,
+                onPermGroupClick = onPermGroupClick,
+                lifecycleOwner = viewLifecycleOwner,
+            )
+
         return ComposeView(activity).apply {
-            setContent {
-                WearPermissionTheme {
-                    WearManageCustomPermissionScreen(viewModel, onPermGroupClick)
-                }
-            }
+            setContent { WearPermissionTheme { WearManageCustomPermissionScreen(helper) } }
         }
     }
 }

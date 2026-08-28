@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"സ്വകാര്യതാ ഡാഷ്ബോർഡ്"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ആപ്പ് അനുമതികൾ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI അസിസ്‌റ്റന്റ് ആക്റ്റിവിറ്റി"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ഡാറ്റാ ലോഗുകൾ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ഡാറ്റാ ലോഗുകളും സംഗ്രഹങ്ങളും ഡൗൺലോഡ് ചെയ്യുക"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI അസിസ്‌റ്റന്റുകളൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"കഴിഞ്ഞ 24 മണിക്കൂറിൽ ആക്സസ് ഒന്നുമില്ല"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"കഴിഞ്ഞ 7 ദിവസത്തിൽ ആക്സസ് ഇല്ല"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ടാസ്‌ക്കുകൾ പൂർത്തിയാക്കാൻ നിങ്ങളെ സഹായിക്കുന്നതിന് ഡിജിറ്റൽ അസിസ്റ്റന്റ് ആപ്പുകൾക്ക് നിങ്ങൾ അനുവദിക്കുന്ന ആപ്പുകളുമായി ഇടപഴകാനാകും"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{ഒരു ആപ്പിന് അനുമതി നൽകി}other{# ആപ്പുകൾക്ക് അനുമതി നൽകി}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ഓട്ടോമേഷൻ"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ടാസ്‌ക്കുകൾ പൂർത്തിയാക്കാൻ നിങ്ങളെ സഹായിക്കുന്നതിന്, നിങ്ങൾ അനുവദിച്ചിട്ടുള്ള ആപ്പുകളുടെ സ്ക്രീൻ ഉള്ളടക്കത്തിലേക്ക് കണക്റ്റ് ചെയ്യാനും അവ കാണാനും അവയുമായി ഇടപഴകാനും <xliff:g id="APP_NAME">%1$s</xliff:g> എന്നതിന് കഴിയും"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"സ്ക്രീൻ ഓട്ടോമേഷൻ ഉപയോഗിക്കാൻ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> നിങ്ങളുടെ അസിസ്റ്റന്റായി സജ്ജീകരിക്കുക"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ഡിഫോൾട്ട് ഡിജിറ്റൽ അസിസ്റ്റന്റായി സജ്ജീകരിച്ച ആപ്പിൽ മാത്രമേ ചില തരം ഓട്ടോമേഷൻ പ്രവർത്തിക്കൂ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistant ക്രമീകരണം"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"സിസ്റ്റം"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ആപ്പുകൾ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ഓട്ടോമേഷൻ"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"ടാസ്‌ക്കുകൾ പൂർത്തിയാക്കാൻ നിങ്ങളെ സഹായിക്കുന്നതിന് അസിസ്റ്റന്റ് ആപ്പുകൾക്ക് <xliff:g id="APP_NAME">%1$s</xliff:g> എന്നതിന്റെ സ്ക്രീൻ ഉള്ളടക്കവുമായി ഇടപഴകാനാകും"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"ചില തരത്തിലുള്ള ഓട്ടോമേഷനുകൾ നിങ്ങളുടെ ഡിഫോൾട്ട് ഡിജിറ്റൽ അസിസ്റ്റന്റിൽ മാത്രമായി പരിമിതപ്പെടുത്തിയേക്കാം."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"അനുവാദം ലഭിച്ചു"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"എല്ലായ്‌പ്പോഴും ചോദിക്കുക"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ആപ്പിനും മറ്റ് ഡിജിറ്റൽ അസിസ്റ്റന്റുകൾക്കും ഇവിടെ ഇല്ലാത്ത മറ്റ് മാർഗ്ഗങ്ങളിലൂടെ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ഉപയോഗിച്ച് ടാസ്ക്കുകൾ ഓട്ടോമേറ്റ് ചെയ്യാനായേക്കും"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ഉപകരണ ക്രമീകരണം"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ഓട്ടോമേഷൻ"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ഡിജിറ്റൽ അസിസ്‌റ്റന്റുകളൊന്നും അനുവദനീയമല്ല}=1{ഒരു ഡിജിറ്റൽ അസിസ്‌റ്റന്റ് അനുവദനീയമാണ്}other{# ഡിജിറ്റൽ അസിസ്റ്റന്റുകൾ അനുവദനീയമാണ്}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ഓട്ടോമേറ്റ് ചെയ്യാൻ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; എന്നതിനെ അനുവദിക്കണോ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> പശ്ചാത്തലത്തിലാണെങ്കിലും, ടാസ്‌ക്കുകൾ പൂർത്തിയാക്കാൻ സഹായിക്കുന്നതിന് <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> എന്നതിന് <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ഡാറ്റ ഉപയോഗിക്കാനും അതിന്റെ സ്ക്രീൻ ഉള്ളടക്കം കാണാനും അവയുമായി ഇടപഴകാനും കഴിയും"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"അനുവദിക്കുക"</string>
