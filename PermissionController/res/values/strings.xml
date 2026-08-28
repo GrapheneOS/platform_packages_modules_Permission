@@ -2284,9 +2284,6 @@
     <string name="app_interaction_manage_access_app_function_summary"><xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> has a pre-determined set of actions that it allows <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> to perform in the <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> app. No screen content is shared with <xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g>.</string>
     <!-- Footer for App Interaction Manage Access Settings page. [CHAR LIMIT=70]  -->
     <string name="app_interaction_manage_access_footer"><xliff:g id="agent_app_name" example="Example Agent App">%1$s</xliff:g> and other digital assistants may be able to automate tasks using <xliff:g id="target_app_name" example="Example Target App">%2$s</xliff:g> in other ways not shown here</string>
-
-    <!-- Device settings target title [CHAR LIMIT=30] -->
-    <string name="app_interaction_device_settings_target_title" description="Target app title used for Device Settings">Device Settings</string>
     <!-- Title for the Automation global settings page [CHAR LIMIT=60] -->
     <string name="app_interaction_automation_permission_title" description="Title for the Automation global settings page">Automation</string>
 
