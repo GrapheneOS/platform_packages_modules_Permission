@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Панель керування дозволами"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Дозволи для додатків"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Дії помічників на основі ШІ"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Журнали даних"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Завантажити журнали даних і підсумки"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Помічників на основі ШІ немає"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Без спроб доступу за останні 24 год"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Без спроб доступу за останні 7 дн."</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Цифрові помічники можуть взаємодіяти з іншими додатками, яким ви надали дозвіл допомагати вам виконувати завдання"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 дозволений додаток}one{# дозволений додаток}few{# дозволені додатки}many{# дозволених додатків}other{# дозволеного додатка}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматизація"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Щоб допомагати вам виконувати завдання, <xliff:g id="APP_NAME">%1$s</xliff:g> може підключатися до вмісту екрана в інших дозволених додатках, переглядати його й взаємодіяти з ним"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Щоб використовувати автоматичні ді, зробіть додаток <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> своїм помічником"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Деякі типи програм автоматизації працюють лише з додатком, який ви вибрали як цифрового помічника за умовчанням"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Налаштування Асистента"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Система"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Додатки"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Автоматизація"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Помічники можуть взаємодіяти з вмістом екрана в додатку <xliff:g id="APP_NAME">%1$s</xliff:g>, щоб допомагати вам виконувати завдання"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Деякі типи програм автоматизації можуть бути доступні лише для цифрового помічника за умовчанням."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Дозволено"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Запитувати щоразу"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> і інші цифрові помічники можуть автоматизувати завдання за допомогою додатка <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> іншими способами, які тут не показано"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Налаштування пристрою"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматизація"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Немає дозволених цифрових помічників}=1{Дозволено 1 цифрового помічника}one{Дозволено # цифрового помічника}few{Дозволено # цифрових помічників}many{Дозволено # цифрових помічників}other{Дозволено # цифрового помічника}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Дозволити додатку &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; автоматизувати роботу додатка &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Додаток <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> зможе використовувати дані додатка <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, а також переглядати контент на екрані й взаємодіяти з ним, щоб допомагати вам виконувати завдання, навіть коли додаток <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> працює у фоновому режимі"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Дозволити"</string>

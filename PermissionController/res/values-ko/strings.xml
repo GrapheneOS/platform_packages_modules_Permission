@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"개인 정보 대시보드"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"앱 권한"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI 어시스턴트 활동"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"데이터 로그"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"프라이빗 컴퓨트 코어"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"데이터 로그 및 요약 다운로드"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"설치된 AI 어시스턴트 없음"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"지난 24시간 동안 액세스 없음"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"지난 7일 동안 액세스 없음"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"디지털 어시스턴트 앱은 사용자가 작업을 완료할 수 있도록 돕기 위해 사용자가 허용한 앱과 상호작용할 수 있습니다."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{앱 1개 허용됨}other{앱 #개 허용됨}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"자동화"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"사용자가 작업을 완료하도록 돕기 위해 <xliff:g id="APP_NAME">%1$s</xliff:g>에서 사용자가 허용한 앱의 화면 콘텐츠에 연결하고, 이를 보고, 상호작용할 수 있습니다."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"화면 자동화를 사용하려면 <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 앱을 어시스턴트로 설정하세요"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"일부 자동화 유형은 기본 디지털 어시스턴트로 설정된 앱에서만 작동합니다."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"어시스턴트 설정"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"시스템"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"앱"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"자동화"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"어시스턴트 앱은 <xliff:g id="APP_NAME">%1$s</xliff:g>의 화면 콘텐츠와 상호작용하여 사용자가 작업을 완료할 수 있도록 지원합니다."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"일부 자동화 유형은 기본 디지털 어시스턴트로 제한될 수 있습니다."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"허용됨"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"항상 확인"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> 및 기타 디지털 어시스턴트는 다른 방법으로 <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> 앱을 통해 작업을 자동화할 수 있습니다."</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"기기 설정"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"자동화"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{디지털 어시스턴트 허용 안함}=1{디지털 어시스턴트 1개 허용됨}other{디지털 어시스턴트 #개 허용됨}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; 앱이 &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; 앱을 자동화하도록 허용하시겠습니까?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>에서 <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> 데이터를 사용할 수 있고, <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> 앱이 백그라운드에 있는 경우에도 사용자가 작업을 완료할 수 있도록 앱의 화면 콘텐츠를 보고 상호작용할 수 있습니다."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"허용"</string>

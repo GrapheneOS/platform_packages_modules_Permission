@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Konfidenc. panelis"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Lietotņu atļaujas"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"MI asistenta darbības"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Datu žurnāli"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Lejupielādēt datu žurnālus un kopsavilkumus"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nav instalēts neviens MI asistents"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Pēdējo 24 stundu laikā nav bijusi neviena piekļuve"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Pēdējo 7 dienu laikā nav bijusi neviena piekļuve"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitālo asistentu lietotnes var mijiedarboties ar jūsu atļautajām lietotnēm, lai palīdzētu jums izpildīt uzdevumus."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Atļauta 1 lietotne}zero{Atļautas # lietotnes}one{Atļauta # lietotne}other{Atļautas # lietotnes}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizācija"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Lai palīdzētu jums izpildīt uzdevumus, <xliff:g id="APP_NAME">%1$s</xliff:g> var izveidot savienojumu ar jūsu atļauto lietotņu ekrāna saturu, skatīt to un mijiedarboties ar to"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Lai izmantotu ekrāna automatizāciju, iestatiet lietotni <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kā savu asistentu"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Daži automatizācijas veidi darbojas tikai ar lietotni, kas ir iestatīta kā noklusējuma digitālais asistents"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asistenta iestatījumi"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistēma"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Lietotnes"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizācija"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Palīga lietotnes var mijiedarboties ar lietotnes <xliff:g id="APP_NAME">%1$s</xliff:g> ekrāna saturu, lai palīdzētu jums izpildīt uzdevumus."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Dažiem automatizācijas veidiem var tikt izmantots tikai jūsu noklusējuma digitālais asistents."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Atļauta"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vaicāt katru reizi"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> un citi digitālie asistenti var automatizēt uzdevumus, izmantojot lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> citos veidos, kas šeit nav norādīti"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Ierīces iestatījumi"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizācija"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nav atļauts neviens digitālais asistents}=1{Atļauts 1 digitālais asistents}zero{Atļauti # digitālo asistentu}one{Atļauts # digitālais asistents}other{Atļauti # digitālie asistenti}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> varēs izmantot lietotnes <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> datus, kā arī skatīt tās ekrāna saturu un mijiedarboties ar to, lai palīdzētu jums veikt uzdevumus, pat ja lietotne <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> darbojas fonā."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Atļaut"</string>

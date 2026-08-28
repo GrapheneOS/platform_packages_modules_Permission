@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Panel ochrany súkromia"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Povolenia aplikácií"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivita asistenta s umelou inteligenciou"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Denníky údajov"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Stiahnutie denníkov a súhrnov údajov"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nie sú nainštalovaní žiadni asistenti s umelou inteligenciou"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Žiadne prístupy za 24 hodín"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Žiadne prístupy za 7 dní"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitálni asistenti môžu interagovať s aplikáciami, ktorým povolíte pomáhať vám dokončovať úlohy"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Bola povolená 1 aplikácia}few{Boli povolené # aplikácie}many{# apps allowed}other{Bolo povolených # aplikácií}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizácia"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Aplikácia <xliff:g id="APP_NAME">%1$s</xliff:g> sa môže pripájať k obsahu obrazovky aplikácií, ktoré ste povolili, čítať ho a interagovať s ním, aby vám pomáhala dokončovať úlohy"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ak chcete používať automatizáciu obrazovky, nastavte aplikáciu <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ako svojho asistenta"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Niektoré typy automatizácie fungujú iba s aplikáciou, ktorú ste nastavili ako predvoleného digitálneho asistenta"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Nastavenia Asistenta"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Systém"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikácie"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizácia"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Asistenti môžu interagovať s obsahom obrazovky aplikácie <xliff:g id="APP_NAME">%1$s</xliff:g>, aby vám pomohli dokončovať úlohy"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Niektoré typy automatizácie môžu byť obmedzené na vášho predvoleného digitálneho asistenta."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Povolené"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vždy sa opýtať"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> a ďalší digitálni asistenti môžu automatizovať úlohy pomocou aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aj inými spôsobmi, ktoré tu nie sú uvedené"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Nastavenia zariadenia"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizácia"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nie sú povolení žiadni digitálni asistenti}=1{Bol povolený 1 digitálny asistent}few{Boli povolení # digitálni asistenti}many{# digital assistants allowed}other{Bolo povolených # digitálnych asistentov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Chcete povoliť aplikácii &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizovať aplikáciu &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikácia <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bude môcť používať dáta aplikácie <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, čítať obsah jej obrazovky a interagovať s ním, aby vám pomáhala dokončovať úlohy, a to aj vtedy, keď bude aplikácia <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> spustená na pozadí"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Povoliť"</string>

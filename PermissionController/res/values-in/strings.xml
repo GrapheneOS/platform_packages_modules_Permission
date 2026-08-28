@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Dasbor privasi"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Izin aplikasi"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Aktivitas asisten AI"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Log data"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Download log dan ringkasan data"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Tidak ada asisten AI terinstal"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Tak ada akses 24 jam terakhir"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Tak ada akses 7 hari terakhir"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikasi asisten digital dapat berinteraksi dengan aplikasi yang Anda izinkan untuk membantu Anda menyelesaikan tugas"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 aplikasi diizinkan}other{# aplikasi diizinkan}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Otomatisasi"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Untuk membantu Anda menyelesaikan tugas, <xliff:g id="APP_NAME">%1$s</xliff:g> dapat terhubung ke, melihat, dan berinteraksi dengan konten di layar aplikasi yang telah Anda izinkan"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Setel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sebagai asisten Anda untuk menggunakan otomatisasi layar"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Otomatisasi tertentu hanya berfungsi dengan apl yang disetel sebagai asisten digital default"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Setelan Asisten"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikasi"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Otomatisasi"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aplikasi asisten dapat berinteraksi dengan konten layar <xliff:g id="APP_NAME">%1$s</xliff:g> untuk membantu Anda menyelesaikan tugas"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Beberapa jenis otomatisasi mungkin dibatasi untuk asisten digital default Anda."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Diizinkan"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Selalu tanya"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> dan asisten digital lain dapat mengotomatiskan tugas dengan <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> dengan cara lain"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Setelan Perangkat"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Otomatisasi"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Tidak ada asisten digital yang diizinkan}=1{1 asisten digital diizinkan}other{# asisten digital diizinkan}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Izinkan &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; mengotomatiskan &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> akan dapat menggunakan data <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, serta melihat dan berinteraksi dengan konten layarnya untuk membantu Anda menyelesaikan tugas, termasuk saat <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> sedang berjalan di latar belakang"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Izinkan"</string>

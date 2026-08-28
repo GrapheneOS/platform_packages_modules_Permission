@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"গোপনীয়তাৰ ডেশ্বব’ৰ্ড"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"এপৰ অনুমতি"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI সহায়কৰ কাৰ্যকলাপ"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ডেটাৰ লগ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ডেটা লগ আৰু সাৰাংশ ডাউনল’ড কৰক"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"কোনো AI সহায়ক ইনষ্টল কৰা হোৱা নাই"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"যোৱা ২৪ ঘণ্টাত কোনো এক্সেছ নাই"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"যোৱা ৭ দিনত কোনো এক্সেছ নাই"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ডিজিটেল সহায়ক এপ্‌সমূহে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{১ টা এপৰ অনুমতি আছে}one{# টা এপৰ অনুমতি আছে}other{# টা এপৰ অনুমতি আছে}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"অট’মেশ্বন"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="APP_NAME">%1$s</xliff:g>এ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমলৰ সৈতে সংযোগ কৰিব, সেয়া চাব আৰু তাৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক হিচাপে ছেট কৰক"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"কিছুমান ধৰণৰ অট’মেশ্বনে কেৱল আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা এপ্‌টোৰ সৈতেহে কাম কৰে"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistantৰ ছেটিং"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ছিষ্টেম"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"এপ্‌"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"অট’মেশ্বন"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"সহায়ক এপ্‌সমূহে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ <xliff:g id="APP_NAME">%1$s</xliff:g>ৰ স্ক্ৰীনত থকা সমলৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"কিছুমান অট’মেশ্বন আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়কত প্ৰতিবন্ধিত হ’ব পাৰে।"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"অনুমতি দিয়া হৈছে"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"প্ৰতিবাৰতে সোধক"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আৰু অন্য ডিজিটেল সহায়কে ইয়াত নেদেখুওৱা অন্য উপায়েৰে <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ব্যৱহাৰ কৰি কাৰ্যসমূহ স্বয়ংক্ৰিয় কৰিব পাৰে"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ডিভাইচৰ ছেটিং"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"অট’মেশ্বন"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{কোনো ডিজিটেল সহায়কৰ অনুমতি নাই}=1{১ টা ডিজিটেল সহায়কৰ অনুমতি আছে}one{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}other{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Allow &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; স্বয়ংক্ৰিয় কৰিবলৈ দিবনে?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ৰ ডেটা ব্যৱহাৰ কৰিব আৰু আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ ইয়াৰ স্ক্ৰীনত থকা সমল চাব আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰিব, আনকি <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> নেপথ্যত থকাৰ সময়তো"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"অনুমতি দিয়ক"</string>

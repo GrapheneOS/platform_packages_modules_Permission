@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Privaatheidkontroleskerm"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Apptoestemmings"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"KI-assistentaktiwiteit"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Dataloglêers"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Laai dataloglêers en -opsommings af"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Geen KI-assistente geïnstalleer nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Geen toegang die afgelope 24 uur nie"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Geen toegang die laaste 7 dae nie"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitaleassistentapps kan interaksie hê met apps wat jy toelaat om jou te help om take te voltooi"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app toegelaat}other{# apps toegelaat}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Outomatisering"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Om jou te help om take te voltooi, kan <xliff:g id="APP_NAME">%1$s</xliff:g> koppel aan die skerminhoud van apps wat jy toegelaat het, dit sien en daarmee interaksie hê"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Stel <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> as jou assistent om skermoutomatisering te gebruik"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sommige soorte outomatisering werk net met die app wat as jou verstek- digitale assistent gestel is"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistent-instellings"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Stelsel"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Outomatisering"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Assistentapps kan interaksie hê met <xliff:g id="APP_NAME">%1$s</xliff:g> se skerminhoud om jou te help om take te voltooi"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Sommige soorte outomatisering kan tot jou verstek- digitale assistent beperk word."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Toegelaat"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vra elke keer"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> en ander digitale assistente kan take outomatiseer deur <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> te gebruik op maniere wat nie hier gewys word nie"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Toestelinstellings"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Outomatisering"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Geen digitale assistente word toegelaat nie}=1{1 digitale assistent word toegelaat}other{# digitale assistente word toegelaat}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Laat &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toe om &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;? te outomatiseer"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> sal <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-data kan gebruik, die skerminhoud daarvan kan sien en daarmee interaksie kan hê om jou te help om take te voltooi, selfs wanneer <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> op die agtergrond is"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Laat toe"</string>

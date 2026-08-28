@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"የግላዊነት ዳሽቦርድ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"የመተግበሪያ ፈቃዶች"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"የሰው ሠራሽ አስተውሎት ረዳት እንቅስቃሴ"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"የውሂብ ምዝግብ ማስታወሻዎች"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"የግል ኮምፒውተር ኮር"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"የውሂብ ምዝግብ ማስታወሻዎችን እና ማጠቃለያዎችን ያውርዱ"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ምንም ሰው ሠራሽ አስተውሎት ረዳቶች አልተጫኑም"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"ባለፉት 24 ሰዓታት ውስጥ ምንም መዳረሻዎች የሉም"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"ባለፉት 7 ቀናት ውስጥ ምንም መዳረሻዎች የሉም"</string>
@@ -750,20 +747,15 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"የዲጂታል ረዳት መተግበሪያዎች እርስዎ ተግባራትን እንዲያጠናቅቁ ለማገዝ ከሚፈቅዷቸው መተግበሪያዎች ጋር መስተጋብር መፍጠር ይችላሉ"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 መተግበሪያ ተፈቅዷል}one{# መተግበሪያ ተፈቅዷል}other{# መተግበሪያዎች ተፈቅደዋል}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"አውቶሜሽን"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_title (1772504851601529473) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_summary (6851725350628856093) -->
-    <skip />
-    <!-- no translation found for app_interaction_interactor_access_non_default_assistant_button (4474221752879586690) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ተግባሮችን እንዲያጠናቅቁ ለማገዝ <xliff:g id="APP_NAME">%1$s</xliff:g> ከፈቀዷቸው መተግበሪያዎች ጋር መገናኘት፣ ማየት እና ከማያ ገጽ ይዘታቸው ጋር መስተጋብር መፍጠር ይችላል"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"የማያ ገጽ አውቶሜሽንን ለመጠቀም <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ን እንደ ረዳትዎ ያቀናብሩ"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"አንዳንድ የአውቶሜሽን ዓይነቶች የሚሠሩት እንደ ነባሪ ዲጂታል ረዳትዎ በተቀናበረው መተግበሪያ ብቻ ነው"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"የረዳት ቅንብሮች"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ለ<xliff:g id="APP_NAME">%1$s</xliff:g> መዳረሻ ምንም መተግበሪያዎች የሉም"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ሥርዓት"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"መተግበሪያዎች"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"አውቶሜሽን"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"የረዳት መተግበሪያዎች እርስዎ ተግባራትን እንዲያጠናቅቁ ለማገዝ ከ<xliff:g id="APP_NAME">%1$s</xliff:g> ማያ ገጽ ይዘት ጋር መስተጋብር መፍጠር ይችላሉ"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"አንዳንድ የአውቶሜሽን ዓይነቶች በእርስዎ ነባሪ ዲጂታል ረዳት ሊገደቡ ይችላሉ።"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ይፈቀዳል"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ሁልጊዜ ጠይቅ"</string>
@@ -773,42 +765,25 @@
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"ዲጂታል ረዳቶች"</string>
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"ምንም መተግበሪያዎች አልተፈቀዱም"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ለመተግበሪያ መዳረሻ"</string>
-    <!-- no translation found for app_interaction_manage_access_title (8129953820089629395) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_header_summary (2896540379078879844) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_top_intro (4617374925819996833) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_title (5507598121358510598) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_summary (6236500239503273797) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_non_default_assistant_button (2479871381831509875) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_allow (1146786277371858903) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_ask_every_time (4212834869570445605) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_dont_allow (5133729890022244740) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works (8961776118401156072) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_how_it_works_category (1105766036075791758) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_title (6246964891939060414) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_computer_control_summary (8962748829087727389) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_title (5687475050574894050) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_app_function_summary (5501549158272806654) -->
-    <skip />
-    <!-- no translation found for app_interaction_manage_access_footer (1269654110427651387) -->
-    <skip />
+    <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"አውቶሜሽን"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> ላይ አውቶሜሽን በመጠቀም ላይ"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ተግባሮችን እንዲያጠናቅቁ ለማገዝ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ውሂብን መጠቀም እና የማያ ገጽ ይዘቱን ማየት እና ከእሱ ጋር መስተጋብር መፍጠር ይችላል"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"የማያ ገጽ አውቶሜሽንን ለመጠቀም <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ን እንደ ረዳትዎ ያቀናብሩ"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> የእርስዎ ነባሪ ዲጂታል ረዳት ሲሆን እነዚህ ቅንብሮች ይተገበራሉ"</string>
+    <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"ረዳትን ቀይር"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"ፍቀድ"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ሁልጊዜ ጠይቅ"</string>
+    <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"አትፍቀድ"</string>
+    <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"እንዴት እንደሚሠራ"</string>
+    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"ተግባሮችን እንዲያጠናቅቁ ለማገዝ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> የሚከተሉትን በመጠቀም <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ን በራስ-ሰር ማከናወን ይችላል፦"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"የማያ ገጽ አውቶሜሽን"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"በተወሰነ ተግባር ላይ ለማገዝ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> እርስዎ ራስዎ እየሰሩት እንዳለ ያህል የ<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> መተግበሪያን ማየት እና መስተጋብር መፍጠር ይችላል። ከ<xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> ጋር የሚጋራው የ<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ማያ ገጽ ይዘት ብቻ ነው።"</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"የመተግበሪያ ግንኙነት (Android MCP)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> በ<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> መተግበሪያ ውስጥ እንዲያከናውን የሚፈቅድለት አስቀድሞ የተወሰነ የእርምጃዎች ስብስብ አለው። ምንም የማያ ገጽ ይዘት ለ<xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> አይጋራም።"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> እና ሌሎች ዲጂታል ረዳቶች <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ን በመጠቀም እዚህ ባልታዩ ሌሎች መንገዶች ተግባራትን በራስ-ሰር ማከናወን ይችሉ ይሆናል"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"የመሣሪያ ቅንብሮች"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"አውቶሜሽን"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ምንም ዲጂታል ረዳቶች አልተፈቀዱም}=1{1 ዲጂታል ረዳት ተፈቅዷል}one{# ዲጂታል ረዳት ተፈቅዷል}other{# ዲጂታል ረዳቶች ተፈቅደዋል}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>’s&lt;/b&gt;ን አውቶሜት እንዲያደርግ ይፈቀድ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ውሂብን መጠቀም እና <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> በዳራ ውስጥ ቢሆንም እንኳን እርስዎ ተግባሮችን እንዲያጠናቅቁ ለማገዝ የማያ ገጽ ይዘቱን ማየት እና ከእሱ ጋር መስተጋብር መፍጠር ይችላል"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ፍቀድ"</string>

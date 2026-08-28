@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Панель управления разрешениями"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Разрешения для приложений"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"История ИИ-помощников"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Журналы данных"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Скачивать журналы и сводки данных"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"ИИ-помощники не установлены"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"За 24 ч. доступ не получался"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"За 7 дн. доступ не получался"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Цифровые помощники могут взаимодействовать с приложениями, которым вы разрешили помогать вам выполнять задачи."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Разрешено в 1 приложении}one{Разрешено в # приложении}few{Разрешено в # приложениях}many{Разрешено в # приложениях}other{Разрешено в # приложения}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматизация"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Чтобы помогать вам выполнять задачи, <xliff:g id="APP_NAME">%1$s</xliff:g> может подключаться к приложениям, к которым вы предоставили доступ, взаимодействовать с ними и просматривать их контент на экране."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Сделайте приложение \"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>\" своим помощником"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Некоторые типы автоматизации доступны только приложению, выбранному в качестве помощника по умолчанию."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Настройки помощника"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Системные"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Приложения"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Автоматизация"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Помощники могут взаимодействовать с контентом на экране приложения \"<xliff:g id="APP_NAME">%1$s</xliff:g>\", чтобы помогать вам выполнять задачи."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Некоторые типы автоматизации могут быть доступны только цифровому помощнику по умолчанию."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Доступ разрешен"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Спрашивать каждый раз"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Перечислены не все способы, которыми <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> и другие цифровые помощники могут автоматизировать задачи с помощью приложения \"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>\"."</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Настройки устройства"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматизация"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Доступ не разрешен ни одному цифровому помощнику}=1{Доступ разрешен 1 цифровому помощнику}one{Доступ разрешен # цифровому помощнику}few{Доступ разрешен # цифровым помощникам}many{Доступ разрешен # цифровым помощникам}other{Доступ разрешен # цифрового помощника}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Разрешить приложению &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; доступ к приложению &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> сможет использовать данные приложения \"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>\", а также просматривать его интерфейс и взаимодействовать с ним. Это поможет вам выполнять задачи, даже когда приложение \"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>\" работает в фоновом режиме."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Разрешить"</string>

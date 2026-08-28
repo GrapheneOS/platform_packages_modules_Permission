@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"પ્રાઇવસી ડૅશબોર્ડ"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ઍપ પરવાનગીઓ"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI આસિસ્ટન્ટની ઍક્ટિવિટી"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"ડેટા લૉગ"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"ડેટા લૉગ અને સારાંશો ડાઉનલોડ કરો"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"કોઈ AI આસિસ્ટન્ટ ઇન્સ્ટૉલ નથી"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"છેલ્લા 24 કલાકમાં કોઈ ઍક્સેસ નથી"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"છેલ્લા 7 દિવસમાં કોઈ ઍક્સેસ નથી"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, ડિજિટલ આસિસ્ટન્ટ ઍપ તમે મંજૂરી આપેલી ઍપ સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ઍપને મંજૂરી છે}one{# ઍપને મંજૂરી છે}other{# ઍપને મંજૂરી છે}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ઑટોમેશન"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ટાસ્ક પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, <xliff:g id="APP_NAME">%1$s</xliff:g> તમે મંજૂરી આપેલી ઍપની સ્ક્રીન પરના કન્ટેન્ટ સાથે કનેક્ટ થઈ શકે છે, તેને જોઈ શકે છે અને તેની સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"સ્ક્રીન ઑટોમેશન વાપરવા <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ને તમારા આસિસ્ટન્ટ તરીકે સેટ કરો"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"અમુક પ્રકારના ઑટોમેશન માત્ર તમારી ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ તરીકે સેટ કરેલી ઍપ સાથે જ કામ કરે છે"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"આસિસ્ટન્ટ સેટિંગ"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"સિસ્ટમ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ઍપ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ઑટોમેશન"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે, Assistant ઍપ <xliff:g id="APP_NAME">%1$s</xliff:g>ની સ્ક્રીન પરના કન્ટેન્ટ સાથે ક્રિયાપ્રતિક્રિયા કરી શકે છે"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"અમુક પ્રકારના ઑટોમેશન તમારા ડિફૉલ્ટ ડિજિટલ આસિસ્ટન્ટ સુધી મર્યાદિત હોઈ શકે છે."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"મંજૂરી છે"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"દર વખતે પૂછો"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> અને અન્ય ડિજિટલ આસિસ્ટન્ટ અહીં બતાવવામાં ન આવી હોય તેવી અન્ય રીતોએ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>નો ઉપયોગ કરીને ટાસ્કને ઑટોમૅટ કરી શકે છે"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ડિવાઇસના સેટિંગ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ઑટોમેશન"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{કોઈ ડિજિટલ આસિસ્ટન્ટને મંજૂરી નથી}=1{1 ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}one{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}other{# ડિજિટલ આસિસ્ટન્ટને મંજૂરી છે}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ને &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ઑટોમૅટ કરવાની મંજૂરી આપીએ?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"જ્યારે <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> બૅકગ્રાઉન્ડમાં હોય ત્યારે પણ, કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ના ડેટાનો ઉપયોગ કરી શકશે અને તેની સ્ક્રીન પરનું કન્ટેન્ટ જોઈ શકશે તેમજ તેની સાથે ક્રિયાપ્રતિક્રિયા કરી શકશે"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"મંજૂરી આપો"</string>

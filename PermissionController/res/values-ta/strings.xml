@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"தனியுரிமை டாஷ்போர்டு"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"ஆப்ஸ் அனுமதிகள்"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"AI அசிஸ்டண்ட் செயல்பாடு"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"தரவுப் பதிவுகள்"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"தரவுப் பதிவுகள் &amp; சுருக்கங்களைப் பதிவிறக்கலாம்"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"AI அசிஸ்டண்ட்டுகள் நிறுவவில்லை"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"24 மணிநேரமாக அணுகல்கள் இல்லை"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"7 நாட்களாக அணுகல்கள் இல்லை"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதிக்கும் ஆப்ஸுடன் டிஜிட்டல் அசிஸ்டண்ட் ஆப்ஸால் இணைந்து செயல்பட முடியும்"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ஆப்ஸ் அனுமதிக்கப்பட்டுள்ளது}other{# ஆப்ஸ் அனுமதிக்கப்பட்டுள்ளன}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ஆட்டோமேஷன்"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, நீங்கள் அனுமதித்துள்ள ஆப்ஸுடன் <xliff:g id="APP_NAME">%1$s</xliff:g> ஆப்ஸால் இணைய முடியும், அவற்றின் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"திரை ஆட்டோமேஷனைப் பயன்படுத்த <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ஆப்ஸை அசிஸ்டண்ட்டாக அமையுங்கள்"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"சில ஆட்டோமேஷன் இயல்பு டிஜிட்டல் அசிஸ்டண்ட் ஆப்ஸில் மட்டுமே செயல்படும்"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"அசிஸ்டண்ட் அமைப்புகள்"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"சிஸ்டம்"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ஆப்ஸ்"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ஆட்டோமேஷன்"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, <xliff:g id="APP_NAME">%1$s</xliff:g> ஆப்ஸின் திரை உள்ளடக்கத்தை அசிஸ்டண்ட் ஆப்ஸால் அணுகவும் முடியும்"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"சில வகையான ஆட்டோமேஷன்கள் உங்கள் இயல்பு டிஜிட்டல் அசிஸ்டண்ட்டுக்குக் கட்டுப்படுத்தப்படலாம்."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"அனுமதிக்கப்பட்டது"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ஒவ்வொரு முறையும் கேள்"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> மற்றும் பிற டிஜிட்டல் அசிஸ்டண்ட்டுகள், இங்கே காட்டப்படாத பிற வழிகளில் <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ஆப்ஸைப் பயன்படுத்திப் பணிகளை ஆட்டோமேட் செய்யக்கூடும்"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"சாதன அமைப்புகள்"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ஆட்டோமேஷன்"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{டிஜிட்டல் அசிஸ்டண்ட்டுகள் எதுவும் அனுமதிக்கப்படவில்லை}=1{1 டிஜிட்டல் அசிஸ்டண்ட் அனுமதிக்கப்பட்டுள்ளது}other{# டிஜிட்டல் அசிஸ்டண்ட்டுகள் அனுமதிக்கப்பட்டுள்ளன}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ஐ ஆட்டோமேட் செய்ய &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ஐ அனுமதிக்கவா?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ஆப்ஸ் பின்னணியில் இயங்கும்போதுகூட பணிகளை நிறைவுசெய்ய உங்களுக்கு உதவ, <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ஆப்ஸால் <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> தரவைப் பயன்படுத்தவும் அதன் திரை உள்ளடக்கத்தைப் பார்க்கவும் அணுகவும் முடியும்"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"அனுமதி"</string>

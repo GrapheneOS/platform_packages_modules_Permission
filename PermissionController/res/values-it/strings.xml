@@ -129,12 +129,9 @@
     <string name="permission_usage_title" msgid="1568233336351734538">"Dashboard della privacy"</string>
     <string name="permission_usage_app_permissions_title" msgid="7238764049615371525">"Autorizzazioni app"</string>
     <string name="permission_usage_agent_activity_title" msgid="1638779122738460526">"Attività dell\'assistente AI"</string>
-    <!-- no translation found for permission_usage_pcc_category_title (3744855459281131797) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_title (1446622256152818125) -->
-    <skip />
-    <!-- no translation found for permission_usage_pcc_dashboard_summary (8144733661951204179) -->
-    <skip />
+    <string name="permission_usage_pcc_category_title" msgid="3744855459281131797">"Log di dati"</string>
+    <string name="permission_usage_pcc_dashboard_title" msgid="1446622256152818125">"Private Compute Core"</string>
+    <string name="permission_usage_pcc_dashboard_summary" msgid="8144733661951204179">"Scarica i log e i riepiloghi dei dati"</string>
     <string name="empty_agent_activity_preference_title" msgid="8561407829155181686">"Nessun assistente AI installato"</string>
     <string name="agent_activity_preference_summary_no_accesses_24h" msgid="7194072619746100487">"Nessun accesso nelle ultime 24 ore"</string>
     <string name="agent_activity_preference_summary_no_accesses_7d" msgid="8023811607582607766">"Nessun accesso negli ultimi 7 giorni"</string>
@@ -750,8 +747,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Le app di assistenza digitale possono interagire con le app che autorizzi per aiutarti a completare le attività"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app consentita}many{# di app consentite}other{# app consentite}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automazione"</string>
-    <!-- no translation found for app_interaction_interactor_access_top_intro (2307475829436680911) -->
-    <skip />
+    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Per aiutarti a completare le attività, <xliff:g id="APP_NAME">%1$s</xliff:g> può connettersi, vedere e interagire con i contenuti dello schermo delle app che hai autorizzato"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Imposta <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> come assistente per l\'automazione dello schermo"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Alcune automazioni funzionano solo con app come assistente digitale predefinito"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Impostazioni assistente"</string>
@@ -759,8 +755,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"App"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automazione"</string>
-    <!-- no translation found for app_interaction_target_access_top_intro (7636890392173391142) -->
-    <skip />
+    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Le app di assistenza possono interagire con i contenuti dello schermo di <xliff:g id="APP_NAME">%1$s</xliff:g> per aiutarti a completare le attività"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Alcuni tipi di automazione potrebbero essere limitati all\'assistente digitale predefinito."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Consentito"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Chiedi ogni volta"</string>
@@ -788,8 +783,7 @@
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e altri assistenti digitali possono riuscire ad automatizzare attività utilizzando <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> in altri modi non mostrati qui"</string>
     <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Impostazioni del dispositivo"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automazione"</string>
-    <!-- no translation found for app_interaction_automation_permission_subtitle (3330853067646478765) -->
-    <skip />
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nessun assistente digitale consentito}=1{1 assistente digitale consentito}many{# di assistenti digitali consentiti}other{# assistenti digitali consentiti}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Consentire a &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; di automatizzare &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> potrà usare i dati di <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, nonché vedere e interagire con i contenuti dello schermo per aiutarti a completare le attività, anche quando <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> è in background"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Consenti"</string>
