@@ -35,13 +35,10 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControl
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlStyle
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlType
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 @Composable
 fun WearRequestRoleScreen(helper: WearRequestRoleHelper) {
     WearRequestRoleContent(
-        materialUIVersion = ResourceHelper.materialUIVersionInApp,
         uiState = helper.uiState,
         onCheckedChanged = helper::onCheckedChanged,
         onDontAskAgainCheckedChanged = helper::onDontAskAgainCheckedChanged,
@@ -53,7 +50,6 @@ fun WearRequestRoleScreen(helper: WearRequestRoleHelper) {
 
 @Composable
 private fun WearRequestRoleContent(
-    materialUIVersion: WearPermissionMaterialUIVersion,
     uiState: WearRequestRoleHelper.RequestRoleUiState,
     onCheckedChanged: (Boolean, UserPackage?) -> Unit,
     onDontAskAgainCheckedChanged: (Boolean) -> Unit,
@@ -62,7 +58,6 @@ private fun WearRequestRoleContent(
     onRestrictionIntentClick: (android.content.Intent) -> Unit,
 ) {
     ScrollableScreen(
-        materialUIVersion = materialUIVersion,
         imageBuilder = remember(uiState.icon) { WearPermissionIconBuilder.builder(uiState.icon) },
         title = uiState.title,
         showTimeText = false,
@@ -71,7 +66,6 @@ private fun WearRequestRoleContent(
         uiState.nonePreference?.let { pref ->
             item {
                 WearPermissionToggleControl(
-                    materialUIVersion = materialUIVersion,
                     label = pref.label,
                     iconBuilder =
                         remember(pref.icon) {
@@ -86,10 +80,7 @@ private fun WearRequestRoleContent(
             }
             pref.subTitle?.let { subTitle ->
                 item {
-                    WearPermissionListFooter(
-                        materialUIVersion = materialUIVersion,
-                        label = WearPermissionTextProvider.Plain(subTitle),
-                    )
+                    WearPermissionListFooter(label = WearPermissionTextProvider.Plain(subTitle))
                 }
             }
         }
@@ -97,7 +88,6 @@ private fun WearRequestRoleContent(
         for (pref in uiState.preferences) {
             item {
                 WearPermissionToggleControl(
-                    materialUIVersion = materialUIVersion,
                     label = pref.label,
                     iconBuilder =
                         remember(pref.icon) {
@@ -117,10 +107,7 @@ private fun WearRequestRoleContent(
             }
             pref.subTitle?.let { subTitle ->
                 item {
-                    WearPermissionListFooter(
-                        materialUIVersion = materialUIVersion,
-                        label = WearPermissionTextProvider.Plain(subTitle),
-                    )
+                    WearPermissionListFooter(label = WearPermissionTextProvider.Plain(subTitle))
                 }
             }
         }
@@ -128,7 +115,6 @@ private fun WearRequestRoleContent(
         if (uiState.showDontAsk) {
             item {
                 WearPermissionToggleControl(
-                    materialUIVersion = materialUIVersion,
                     checked = uiState.dontAskAgain,
                     enabled = uiState.enabled,
                     onCheckedChanged = { checked -> run { onDontAskAgainCheckedChanged(checked) } },
@@ -145,7 +131,6 @@ private fun WearRequestRoleContent(
 
         item {
             WearPermissionButton(
-                materialUIVersion = materialUIVersion,
                 label = stringResource(R.string.request_role_set_as_default),
                 style = WearPermissionButtonStyle.Primary,
                 enabled = uiState.isSetAsDefaultEnabled,
@@ -155,7 +140,6 @@ private fun WearRequestRoleContent(
         }
         item {
             WearPermissionButton(
-                materialUIVersion = materialUIVersion,
                 label = stringResource(R.string.cancel),
                 enabled = uiState.enabled,
                 onClick = { onCanceled() },

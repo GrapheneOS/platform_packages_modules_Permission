@@ -24,12 +24,6 @@ import androidx.compose.ui.graphics.Color
 
 object ResourceHelper {
 
-    val materialUIVersionInApp: WearPermissionMaterialUIVersion =
-        WearPermissionMaterialUIVersion.MATERIAL3
-
-    val materialUIVersionInSettings: WearPermissionMaterialUIVersion =
-        WearPermissionMaterialUIVersion.MATERIAL3
-
     @DoNotInline
     fun getColor(context: Context, @ColorRes id: Int): Color? {
         return try {

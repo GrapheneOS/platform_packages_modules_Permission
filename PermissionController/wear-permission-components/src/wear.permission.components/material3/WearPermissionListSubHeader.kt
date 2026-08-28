@@ -16,24 +16,18 @@
 package com.android.permissioncontroller.wear.permission.components.material3
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.ListSubHeader
-import com.android.permissioncontroller.wear.permission.components.material2.ListSubheader
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 /*
 This component is simplified wrapper over ListSubHeader with quick padding adjustments
  */
 @Composable
 fun WearPermissionListSubHeader(
-    wearPermissionMaterialUIVersion: WearPermissionMaterialUIVersion =
-        ResourceHelper.materialUIVersionInSettings,
     isFirstItemInAList: Boolean,
     label: @Composable RowScope.() -> Unit,
 ) {
@@ -43,13 +37,9 @@ fun WearPermissionListSubHeader(
             paddingDefaults.subHeaderPaddingValues(needsLargePadding = !isFirstItemInAList)
         }
 
-    if (wearPermissionMaterialUIVersion == WearPermissionMaterialUIVersion.MATERIAL3) {
-        ListSubHeader(
-            modifier = Modifier.requiredHeightIn(1.dp), // We do not want default min height
-            contentPadding = subtitlePaddingDefaults,
-            label = label,
-        )
-    } else {
-        ListSubheader(modifier = Modifier.padding(subtitlePaddingDefaults), label = label)
-    }
+    ListSubHeader(
+        modifier = Modifier.requiredHeightIn(1.dp), // We do not want default min height
+        contentPadding = subtitlePaddingDefaults,
+        label = label,
+    )
 }

@@ -46,7 +46,6 @@ import com.android.permissioncontroller.wear.permission.components.material3.Wea
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionIconBuilder
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControl
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionToggleControlType
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
 
 @Composable
 fun WearGrantPermissionsScreen(
@@ -60,7 +59,6 @@ fun WearGrantPermissionsScreen(
     val locationVisibilities = viewModel.locationVisibilitiesLiveData.observeAsState(emptyList())
     val preciseLocationChecked = viewModel.preciseLocationCheckedLiveData.observeAsState(false)
     val buttonVisibilities = viewModel.buttonVisibilitiesLiveData.observeAsState(emptyList())
-    val materialUIVersion = ResourceHelper.materialUIVersionInApp
     val tintColor = LocalContentColor.current
     val imageBuilder =
         remember(icon.value, tintColor) {
@@ -68,7 +66,6 @@ fun WearGrantPermissionsScreen(
         }
 
     ScrollableScreen(
-        materialUIVersion = materialUIVersion,
         asScalingList = true,
         showTimeText = false,
         imageBuilder = imageBuilder,
@@ -89,7 +86,6 @@ fun WearGrantPermissionsScreen(
                     toggleControl = WearPermissionToggleControlType.Switch,
                     modifier = Modifier.fillMaxWidth(),
                     labelMaxLines = Integer.MAX_VALUE,
-                    materialUIVersion = materialUIVersion,
                 )
             }
         }
@@ -111,7 +107,6 @@ fun WearGrantPermissionsScreen(
                         onClick = { onButtonClicked(BUTTON_RES_ID_TO_NUM.keyAt(i)) },
                         modifier = Modifier.fillMaxWidth(),
                         labelMaxLines = Integer.MAX_VALUE,
-                        materialUIVersion = materialUIVersion,
                     )
                 }
             }

@@ -26,13 +26,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material3.AlertDialog as Material3AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.Text
-import com.android.permissioncontroller.wear.permission.components.material2.AlertDialog
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
 
 data class DialogButtonContent(
     val icon: WearPermissionIconBuilder? = null,
@@ -41,7 +37,6 @@ data class DialogButtonContent(
 
 @Composable
 fun WearPermissionConfirmationDialog(
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     show: Boolean,
     iconRes: WearPermissionIconBuilder? = null,
     title: String? = null,
@@ -49,46 +44,31 @@ fun WearPermissionConfirmationDialog(
     positiveButtonContent: DialogButtonContent? = null,
     negativeButtonContent: DialogButtonContent? = null,
 ) {
-
-    if (materialUIVersion == WearPermissionMaterialUIVersion.MATERIAL3) {
-        val scrollPaddingDefaults = rememberPaddingDefaults()
-        val dialogPaddingDefaults =
-            remember(iconRes) {
-                scrollPaddingDefaults.scrollContentPaddingForDialogs(iconRes == null)
-            }
-        if (
-            (positiveButtonContent == null && negativeButtonContent != null) ||
-                (positiveButtonContent != null && negativeButtonContent == null)
-        ) {
-            val edgeButtonContent = (positiveButtonContent ?: negativeButtonContent)!!
-            WearPermissionConfirmationDialogInternal(
-                show = show,
-                edgeButtonContent = edgeButtonContent,
-                iconRes = iconRes,
-                title = title,
-                message = message,
-                contentPadding = dialogPaddingDefaults,
-            )
-        } else {
-            WearPermissionConfirmationDialogInternal(
-                show = show,
-                positiveButtonContent = positiveButtonContent,
-                negativeButtonContent = negativeButtonContent,
-                iconRes = iconRes,
-                title = title,
-                message = message,
-                contentPadding = dialogPaddingDefaults,
-            )
-        }
-    } else {
-        AlertDialog(
-            title = title,
+    val scrollPaddingDefaults = rememberPaddingDefaults()
+    val dialogPaddingDefaults =
+        remember(iconRes) { scrollPaddingDefaults.scrollContentPaddingForDialogs(iconRes == null) }
+    if (
+        (positiveButtonContent == null && negativeButtonContent != null) ||
+            (positiveButtonContent != null && negativeButtonContent == null)
+    ) {
+        val edgeButtonContent = (positiveButtonContent ?: negativeButtonContent)!!
+        WearPermissionConfirmationDialogInternal(
+            show = show,
+            edgeButtonContent = edgeButtonContent,
             iconRes = iconRes,
-            message = message ?: "",
+            title = title,
+            message = message,
+            contentPadding = dialogPaddingDefaults,
+        )
+    } else {
+        WearPermissionConfirmationDialogInternal(
+            show = show,
             positiveButtonContent = positiveButtonContent,
             negativeButtonContent = negativeButtonContent,
-            showDialog = show,
-            scalingLazyListState = rememberScalingLazyListState(),
+            iconRes = iconRes,
+            title = title,
+            message = message,
+            contentPadding = dialogPaddingDefaults,
         )
     }
 }
@@ -139,45 +119,35 @@ private fun WearPermissionConfirmationDialogInternal(
     val positiveButtonDescription = stringResource(android.R.string.ok)
     val negativeButtonDescription = stringResource(android.R.string.cancel)
 
-    val positiveButton: (@Composable RowScope.() -> Unit)? =
-        positiveButtonContent?.let {
-            {
-                val positiveIcon: @Composable RowScope.() -> Unit =
-                    positiveButtonContent.icon?.let {
-                        {
-                            it.modifier(Modifier.size(36.dp).align(Alignment.CenterVertically))
-                                .build()
-                        }
-                    } ?: AlertDialogDefaults.ConfirmIcon
+    val positiveButton: (@Composable RowScope.() -> Unit)? = positiveButtonContent?.let {
+        {
+            val positiveIcon: @Composable RowScope.() -> Unit =
+                positiveButtonContent.icon?.let {
+                    { it.modifier(Modifier.size(36.dp).align(Alignment.CenterVertically)).build() }
+                } ?: AlertDialogDefaults.ConfirmIcon
 
-                AlertDialogDefaults.ConfirmButton(
-                    modifier =
-                        Modifier.semantics { contentDescription = positiveButtonDescription },
-                    onClick = positiveButtonContent.onClick,
-                    content = positiveIcon,
-                )
-            }
+            AlertDialogDefaults.ConfirmButton(
+                modifier = Modifier.semantics { contentDescription = positiveButtonDescription },
+                onClick = positiveButtonContent.onClick,
+                content = positiveIcon,
+            )
         }
+    }
 
-    val negativeButton: (@Composable RowScope.() -> Unit)? =
-        negativeButtonContent?.let {
-            {
-                val negativeIcon: @Composable RowScope.() -> Unit =
-                    negativeButtonContent.icon?.let {
-                        {
-                            it.modifier(Modifier.size(36.dp).align(Alignment.CenterVertically))
-                                .build()
-                        }
-                    } ?: AlertDialogDefaults.DismissIcon
+    val negativeButton: (@Composable RowScope.() -> Unit)? = negativeButtonContent?.let {
+        {
+            val negativeIcon: @Composable RowScope.() -> Unit =
+                negativeButtonContent.icon?.let {
+                    { it.modifier(Modifier.size(36.dp).align(Alignment.CenterVertically)).build() }
+                } ?: AlertDialogDefaults.DismissIcon
 
-                AlertDialogDefaults.DismissButton(
-                    modifier =
-                        Modifier.semantics { contentDescription = negativeButtonDescription },
-                    onClick = negativeButtonContent.onClick,
-                    content = negativeIcon,
-                )
-            }
+            AlertDialogDefaults.DismissButton(
+                modifier = Modifier.semantics { contentDescription = negativeButtonDescription },
+                onClick = negativeButtonContent.onClick,
+                content = negativeIcon,
+            )
         }
+    }
 
     Material3AlertDialog(
         visible = show,

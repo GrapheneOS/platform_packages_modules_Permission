@@ -17,12 +17,8 @@ package com.android.permissioncontroller.wear.permission.components.material3
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.wear.compose.material.ChipColors
-import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material3.ButtonColors
 import androidx.wear.compose.material3.ButtonDefaults
-import com.android.permissioncontroller.wear.permission.components.material2.chipDefaultColors
-import com.android.permissioncontroller.wear.permission.components.material2.chipDisabledColors
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButtonStyle.DisabledLike
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButtonStyle.Primary
 import com.android.permissioncontroller.wear.permission.components.material3.WearPermissionButtonStyle.Secondary
@@ -39,21 +35,6 @@ enum class WearPermissionButtonStyle {
     Transparent,
     DisabledLike,
     Warning,
-}
-
-@Composable
-internal fun WearPermissionButtonStyle.material2ChipColors(): ChipColors {
-    return when (this) {
-        Primary -> chipDefaultColors()
-        Secondary -> ChipDefaults.secondaryChipColors()
-        Transparent -> ChipDefaults.childChipColors()
-        DisabledLike -> chipDisabledColors()
-        Warning ->
-            ChipDefaults.secondaryChipColors(
-                backgroundColor =
-                    Color(red = 65, green = 14, blue = 11, alpha = (0.8f * 255).toInt())
-            )
-    }
 }
 
 @Composable

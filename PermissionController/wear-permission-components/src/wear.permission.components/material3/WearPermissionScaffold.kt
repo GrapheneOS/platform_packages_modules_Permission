@@ -63,11 +63,7 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import com.android.permissioncontroller.wear.permission.components.AnnotatedText
 import com.android.permissioncontroller.wear.permission.components.ListScopeWrapper
-import com.android.permissioncontroller.wear.permission.components.material2.Wear2Scaffold
 import com.android.permissioncontroller.wear.permission.components.theme.LocalCustomDimensions
-import com.android.permissioncontroller.wear.permission.components.theme.ResourceHelper
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion
-import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionMaterialUIVersion.MATERIAL2_5
 import com.android.permissioncontroller.wear.permission.components.theme.WearPermissionTheme
 
 private class TransformingScopeConverter(private val scope: TransformingLazyColumnScope) :
@@ -142,7 +138,6 @@ private class ScalingScopeConverter(private val scope: ScalingLazyListScope) : L
  */
 @Composable
 fun WearPermissionScaffold(
-    materialUIVersion: WearPermissionMaterialUIVersion = ResourceHelper.materialUIVersionInSettings,
     asScalingList: Boolean = true,
     showTimeText: Boolean,
     title: String?,
@@ -153,30 +148,17 @@ fun WearPermissionScaffold(
     titleTestTag: String? = null,
     subtitleTestTag: String? = null,
 ) {
-    if (materialUIVersion == MATERIAL2_5) {
-        Wear2Scaffold(
-            showTimeText,
-            title,
-            subtitle,
-            imageBuilder,
-            isLoading,
-            { content.invoke(ScalingScopeConverter(this)) },
-            titleTestTag,
-            subtitleTestTag,
-        )
-    } else {
-        WearPermissionScaffoldInternal(
-            asScalingList = asScalingList,
-            showTimeText = showTimeText,
-            title = title,
-            subtitle = subtitle,
-            imageBuilder = imageBuilder,
-            isLoading = isLoading,
-            content = content,
-            titleTestTag = titleTestTag,
-            subtitleTestTag = subtitleTestTag,
-        )
-    }
+    WearPermissionScaffoldInternal(
+        asScalingList = asScalingList,
+        showTimeText = showTimeText,
+        title = title,
+        subtitle = subtitle,
+        imageBuilder = imageBuilder,
+        isLoading = isLoading,
+        content = content,
+        titleTestTag = titleTestTag,
+        subtitleTestTag = subtitleTestTag,
+    )
 }
 
 @Composable
@@ -216,7 +198,7 @@ private fun WearPermissionScaffoldInternal(
         if (asScalingList) wearPermissionScrollIndicator(!isLoading, scalingListState)
         else wearPermissionScrollIndicator(!isLoading, transformingLazyColumnState)
 
-    WearPermissionTheme(version = WearPermissionMaterialUIVersion.MATERIAL3) {
+    WearPermissionTheme {
         AppScaffold(timeText = wearPermissionTimeText(showTimeText && !isLoading)) {
             ScreenScaffold(
                 scrollInfoProvider = scrollInfoProvider,
