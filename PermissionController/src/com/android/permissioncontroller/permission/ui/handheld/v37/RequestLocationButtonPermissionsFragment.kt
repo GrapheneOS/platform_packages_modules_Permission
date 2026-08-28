@@ -26,6 +26,7 @@ import android.os.RemoteCallback
 import android.text.Html
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.RadioButton
@@ -105,7 +106,12 @@ class RequestLocationButtonPermissionsFragment : DialogFragment() {
                         activity.finish()
                     }
                 }
-        return Dialog(activity).apply { setContentView(view) }
+        return Dialog(activity).apply {
+            window?.addSystemFlags(
+                WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS
+            )
+            setContentView(view)
+        }
     }
 
     private fun getLayerDrawableForLocationAccuracy(
