@@ -1443,6 +1443,9 @@
     <!-- Label when there are no apps available for a default app [CHAR LIMIT=30] -->
     <string name="default_app_no_apps">No apps</string>
 
+    <!-- Message shown when there are no apps installed for a default app [CHAR LIMIT=NONE] -->
+    <string name="default_app_no_apps_installed">No apps installed for this function</string>
+
     <!-- Dialog positive button text for warning about implications of changing a default app, displayed when the user selects an app as default. [CHAR LIMIT=20] [SCREENSHOT=screen/4wJyeY6r53KvJfz] -->
     <string name="default_app_confirmation_positive_button">Change</string>
 

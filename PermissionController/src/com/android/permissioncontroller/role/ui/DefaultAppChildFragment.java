@@ -76,6 +76,8 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         implements DefaultAppConfirmationDialogFragment.Listener,
         Preference.OnPreferenceClickListener {
 
+    private static final String PREFERENCE_KEY_EMPTY = DefaultAppChildFragment.class.getName()
+            + ".preference.EMPTY";
     private static final String PREFERENCE_KEY_RECOMMENDED_CATEGORY =
             DefaultAppChildFragment.class.getName() + ".preference.RECOMMENDED_CATEGORY";
     private static final String PREFERENCE_KEY_RECOMMENDED_DESCRIPTION =
@@ -243,39 +245,46 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             clearPreferences(preferenceScreen, oldPreferences);
         }
 
-        if (!recommendedApplicationItems.isEmpty()) {
-            addApplicationPreferenceCategory(oldRecommendedPreferenceCategory, true,
-                    preferenceScreen, false, recommendedApplicationItems, oldPreferences, context);
-            if (mRole.shouldShowNone() || !otherApplicationItems.isEmpty()) {
-                boolean noneChecked = !(hasHolderApplication(recommendedApplicationItems)
-                        || hasHolderApplication(otherApplicationItems));
-                addApplicationPreferenceCategory(oldOthersPreferenceCategory, false,
-                        preferenceScreen, noneChecked, otherApplicationItems, oldPreferences,
-                        context);
-            }
+        if (recommendedApplicationItems.isEmpty() && otherApplicationItems.isEmpty()) {
+            addEmptyPreference(preferenceScreen, oldPreferences);
         } else {
-            boolean noneChecked = !hasHolderApplication(otherApplicationItems);
-            if (!SdkLevel.isAtLeastC()) {
-                addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
+            if (!recommendedApplicationItems.isEmpty()) {
+                addApplicationPreferenceCategory(oldRecommendedPreferenceCategory, true,
+                        preferenceScreen, false, recommendedApplicationItems, oldPreferences,
+                        context);
+                if (mRole.shouldShowNone() || !otherApplicationItems.isEmpty()) {
+                    boolean noneChecked = !(hasHolderApplication(recommendedApplicationItems)
+                            || hasHolderApplication(otherApplicationItems));
+                    addApplicationPreferenceCategory(oldOthersPreferenceCategory, false,
+                            preferenceScreen, noneChecked, otherApplicationItems, oldPreferences,
+                            context);
+                }
+            } else {
+                boolean noneChecked = !hasHolderApplication(otherApplicationItems);
+                if (!SdkLevel.isAtLeastC()) {
+                    addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences,
+                            context);
+                }
+                addApplicationPreferences(preferenceScreen, otherApplicationItems, oldPreferences,
+                        context);
+                if (SdkLevel.isAtLeastC()) {
+                    addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences,
+                            context);
+                }
             }
-            addApplicationPreferences(preferenceScreen, otherApplicationItems, oldPreferences,
-                    context);
-            if (SdkLevel.isAtLeastC()) {
-                addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
-            }
-        }
 
-        addNonPaymentNfcServicesPreference(preferenceScreen, oldPreferences, context);
-        if (SdkLevel.isAtLeastC()) {
-            RoleApplicationItem holderApplicationItem =
-                    getHolderApplication(recommendedApplicationItems);
-            if (holderApplicationItem == null) {
-                holderApplicationItem = getHolderApplication(otherApplicationItems);
+            addNonPaymentNfcServicesPreference(preferenceScreen, oldPreferences, context);
+            if (SdkLevel.isAtLeastC()) {
+                RoleApplicationItem holderApplicationItem =
+                        getHolderApplication(recommendedApplicationItems);
+                if (holderApplicationItem == null) {
+                    holderApplicationItem = getHolderApplication(otherApplicationItems);
+                }
+                addSettingsPreferenceCategory(oldSettingsPreferenceCategory, preferenceScreen,
+                        holderApplicationItem, oldPreferences, context);
             }
-            addSettingsPreferenceCategory(oldSettingsPreferenceCategory, preferenceScreen,
-                    holderApplicationItem, oldPreferences, context);
+            addDescriptionPreference(preferenceScreen, oldPreferences);
         }
-        addDescriptionPreference(preferenceScreen, oldPreferences);
 
         preferenceFragment.onPreferenceScreenChanged();
     }
@@ -299,6 +308,19 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
             preference.setOrder(Preference.DEFAULT_ORDER);
             oldPreferences.put(preference.getKey(), preference);
         }
+    }
+
+    private void addEmptyPreference(@NonNull PreferenceScreen preferenceScreen,
+            @NonNull ArrayMap<String, Preference> oldPreferences) {
+        Preference preference = oldPreferences.get(PREFERENCE_KEY_EMPTY);
+        if (preference == null) {
+            preference = requirePreferenceFragment().createEmptyPreference();
+            preference.setKey(PREFERENCE_KEY_EMPTY);
+            preference.setTitle(R.string.default_app_no_apps_installed);
+            preference.setPersistent(false);
+        }
+
+        preferenceScreen.addPreference(preference);
     }
 
     private void addApplicationPreferenceCategory(
@@ -693,6 +715,14 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
          * @param title the title of the current settings page
          */
         void setTitle(@NonNull CharSequence title);
+
+        /**
+         * Create a new preference for the empty state.
+         *
+         * @return a new preference for the empty state
+         */
+        @NonNull
+        Preference createEmptyPreference();
 
         /**
          * Create a new preference for an application.

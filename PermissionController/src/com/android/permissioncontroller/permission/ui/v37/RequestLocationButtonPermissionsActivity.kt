@@ -23,6 +23,7 @@ import android.os.Bundle
 import android.os.RemoteCallback
 import android.permission.flags.Flags
 import android.util.Log
+import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.commit
@@ -42,11 +43,16 @@ import com.android.permissioncontroller.permission.ui.model.v37.LocationButtonVi
 class RequestLocationButtonPermissionsActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         if (!Flags.locationButtonEnabled()) {
             Log.i(LOG_TAG, "Location button flag is not enabled.")
             finish()
             return
         }
+
+        window.addSystemFlags(
+            WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS
+        )
 
         val sessionId = intent.getLongExtra(EXTRA_SESSION_ID, INVALID_SESSION_ID)
         val packageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
