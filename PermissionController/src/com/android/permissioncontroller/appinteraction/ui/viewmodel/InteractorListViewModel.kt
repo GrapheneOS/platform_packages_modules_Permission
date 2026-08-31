@@ -38,7 +38,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class InteractorListViewModel(
-    application: Application,
+    private val application: Application,
     private val user: UserHandle,
     private val appInteractionRepository: AppInteractionRepository,
     private val defaultAssistantRepository: DefaultAssistantRepository,
@@ -84,11 +84,25 @@ class InteractorListViewModel(
             try {
                 val defaultAssistant = defaultAssistantRepository.getDefaultAssistant(user)
                 val interactorPackageNames = appInteractionRepository.getInteractorPackageNames()
+                val deviceAssistancePackageNames =
+                    appInteractionRepository.getDeviceAssistancePackageNames(application).toSet()
                 val allowedTargetCount =
                     interactorPackageNames.associateWith { interactorPackageName ->
-                        getAccessStateUseCase.forInteractor(interactorPackageName).values.count {
-                            it == ACCESS_STATE_ALLOWED
-                        }
+                        getAccessStateUseCase
+                            .forInteractor(interactorPackageName)
+                            .filterValues { it == ACCESS_STATE_ALLOWED }
+                            .keys
+                            .distinctBy {
+                                if (
+                                    it == AppInteractionRepository.DEVICE_ASSISTANCE_PACKAGE_NAME ||
+                                        it in deviceAssistancePackageNames
+                                ) {
+                                    AppInteractionRepository.DEVICE_ASSISTANCE_PACKAGE_NAME
+                                } else {
+                                    it
+                                }
+                            }
+                            .size
                     }
                 _uiStateFlow.value =
                     Stateful.Success(createUiState(defaultAssistant, allowedTargetCount))
