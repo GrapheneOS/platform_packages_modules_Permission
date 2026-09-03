@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Nav"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Sistēmas noklusējums)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nav lietotņu"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Mainīt"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Paturēt pašreizējo"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Citi NFC pakalpojumi"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Lietotnes savienojums (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"Lietotnei <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ir iepriekš noteikts darbību kopums, ko tā atļauj <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> veikt lietotnē <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Ekrāna saturs netiek kopīgots ar <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> un citi digitālie asistenti var automatizēt uzdevumus, izmantojot lietotni <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> citos veidos, kas šeit nav norādīti"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Ierīces iestatījumi"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizācija"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nav atļauts neviens digitālais asistents}=1{Atļauts 1 digitālais asistents}zero{Atļauti # digitālo asistentu}one{Atļauts # digitālais asistents}other{Atļauti # digitālie asistenti}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Ekrāna un lietotnes datu izmantošana"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Atļaujiet Asistentam piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Atļaujiet lietotnei <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> piekļūt informācijai un saturam no lietotnes, kas ir atvērta jūsu ekrānā."</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Izmantot funkciju Proaktīva palīdzība"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Asistents var izmantot proaktīvu palīdzību, lai parādītu jums personalizētus ieteikumus īstajā laikā."</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> var izmantot proaktīvu palīdzību, lai parādītu jums personalizētus ieteikumus īstajā laikā."</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Atļaut"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Neatļaut"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vai atļaut lietotnei &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; piekļūt precīzai atrašanās vietai, kad izvēlaties to kopīgot?"</string>

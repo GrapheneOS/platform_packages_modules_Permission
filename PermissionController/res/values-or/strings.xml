@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"କିଛି ନାହିଁ"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ସିଷ୍ଟମ୍ ଡିଫଲ୍ଟ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"କୌଣସି ଆପ୍‌ ନାହିଁ"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"ବଦଳାନ୍ତୁ"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"ରହିବାକୁ ଦିଅନ୍ତୁ"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"ଅନ୍ୟ NFC ସେବା"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ଆପ କନେକ୍ସନ (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ର କାର୍ଯ୍ୟର ଏକ ପୂର୍ବ-ନିର୍ଦ୍ଧାରିତ ସେଟ ଅଛି ଯାହା ଏହା <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ଆପରେ ପରଫର୍ମ କରିବାକୁ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>କୁ ଅନୁମତି ଦିଏ। କୌଣସି ସ୍କ୍ରିନ ବିଷୟବସ୍ତୁ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> ସହ ସେୟାର କରାଯାଏ ନାହିଁ।"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ଓ ଅନ୍ୟ ଡିଜିଟାଲ ଆସିଷ୍ଟାଣ୍ଟ ଏଠାରେ ଦେଖାଯାଇନଥିବା ଅନ୍ୟ ଉପାୟରେ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>କୁ ବ୍ୟବହାର କରି ଟାସ୍କକୁ ସ୍ୱତଃ କରିବାକୁ ସକ୍ଷମ ହୋଇପାରେ"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"ଡିଭାଇସ ସେଟିଂସ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ଅଟୋମେସନ"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{କୌଣସି ଡିଜିଟାଲ ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଆଯାଇନାହିଁ}=1{1 ଡିଜିଟାଲ ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଆଯାଇଛି}other{# ଡିଜିଟାଲ ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଆଯାଇଛି}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;କୁ ସ୍ୱତଃ କରିବାକୁ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;କୁ ଅନୁମତି ଦେବେ?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"ସ୍କ୍ରିନ ଏବଂ ଆପ ଡାଟା ବ୍ୟବହାର କରନ୍ତୁ"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବା ପାଇଁ ଆସିଷ୍ଟାଣ୍ଟକୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"ଆପଣଙ୍କ ସ୍କ୍ରିନରେ ଖୋଲା ଥିବା ଆପରୁ ସୂଚନା ଏବଂ ବିଷୟବସ୍ତୁକୁ ଆକ୍ସେସ କରିବା ପାଇଁ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>କୁ ଅନୁମତି ଦିଅନ୍ତୁ"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"ପ୍ରୋଆକ୍ଟିଭ ସହାୟତାକୁ ବ୍ୟବହାର କରନ୍ତୁ"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"ଆପଣଙ୍କୁ ସଠିକ ସମୟରେ ପର୍ସନାଲାଇଜ୍ଡ ପରାମର୍ଶଗୁଡ଼ିକ ଦେଖାଇବା ପାଇଁ ଆପଣଙ୍କ ଆସିଷ୍ଟାଣ୍ଟ ପ୍ରୋଆକ୍ଟିଭ ସହାୟତାର ବ୍ୟବହାର କରିପାରିବ।"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"ସଠିକ ସମୟରେ ଆପଣଙ୍କୁ ପର୍ସନାଲାଇଜ୍ଡ ପରାମର୍ଶଗୁଡ଼ିକ ଦେଖାଇବା ପାଇଁ <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ପ୍ରୋଆକ୍ଟିଭ ସହାୟତାକୁ ବ୍ୟବହାର କରିପାରିବ"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"ଅନୁମତି ଦିଅନ୍ତୁ"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"ଅନୁମତି ଦିଅନ୍ତୁ ନାହିଁ"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"ଆପଣ ସଠିକ ଲୋକେସନକୁ ସେୟାର କରିବା ପାଇଁ ବାଛିଲେ ଏହାକୁ ଆକ୍ସେସ କରିବା ପାଇଁ &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;କୁ ଅନୁମତି ଦେବେ?"</string>

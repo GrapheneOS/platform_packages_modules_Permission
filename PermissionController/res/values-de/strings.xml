@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Keine"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(System-Stan­dard­einstellung)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Keine Apps"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Ändern"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Aktuelle App behalten"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andere NFC‑Dienste"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"App-Verbindung (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> hat vordefinierte Aktionen, die <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> in der <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> App ausführen darf. Bildschirminhalte werden nicht mit <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> geteilt."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> und andere digitale Assistenten können mit <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> eventuell Aufgaben auf andere Weise automatisieren"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Geräteeinstellungen"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisierung"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Keine digitalen Assistenten zulässig}=1{1 digitaler Assistent zulässig}other{# digitale Assistenten zulässig}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; Zugriff auf &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; gewähren?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Bildschirm- und App-Daten verwenden"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Dem Assistenten erlauben, auf Informationen und Inhalte der App zuzugreifen, die auf deinem Bildschirm geöffnet ist"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> erlauben, auf Informationen und Inhalte der App zuzugreifen, die auf deinem Bildschirm geöffnet ist"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Proaktive Unterstützung verwenden"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Dein Assistent kann dir mit proaktiver Unterstützung zur richtigen Zeit personalisierte Vorschläge anzeigen"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kann dir mit der proaktiven Unterstützung zur richtigen Zeit personalisierte Vorschläge anzeigen"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Erlauben"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Nicht erlauben"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; erlauben, auf deinen genauen Standort zuzugreifen, wenn du ihn teilst?"</string>

@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Brez"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(privzeta v sistemu)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ni aplikacij"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Spremeni"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Ohrani trenutnega"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Druge storitve NFC"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Povezava aplikacije (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ima vnaprej določen nabor dejanj, ki jih aplikaciji <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> dovoljuje izvajati v aplikaciji <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Vsebina zaslona se ne deli z aplikacijo <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> in drugi digitalni pomočniki bodo morda lahko avtomatizirali opravila z aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> na druge načine, ki niso prikazani tukaj"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Nastavitve naprave"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Avtomatizacija"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Dovoljen ni noben digitalni pomočnik}=1{Dovoljen je 1 digitalni pomočnik}one{Dovoljen je # digitalni pomočnik}two{Dovoljena sta # digitalna pomočnika}few{Dovoljeni so # digitalni pomočniki}other{Dovoljenih je # digitalnih pomočnikov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Ali aplikaciji &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; dovolite avtomatizacijo aplikacije &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Uporaba podatkov na zaslonu in podatkov aplikacije"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Pomočniku dovolite dostop do podatkov in vsebine iz aplikacije, ki je odprta na zaslonu"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Aplikaciji <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> dovolite dostop do informacij in vsebine iz aplikacije, ki je odprta na zaslonu"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Uporaba proaktivne pomoči"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Pomočnik lahko uporabi proaktivno pomoč, da vam ob pravem času prikaže osebno prilagojene predloge"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"Aplikacija <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> lahko uporabi proaktivno pomoč, da vam ob pravem času prikaže osebno prilagojene predloge"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Dovoli"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ne dovoli"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Želite aplikaciji &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; dovoliti dostop do natančne lokacije, ko jo želite deliti?"</string>

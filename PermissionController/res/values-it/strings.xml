@@ -382,7 +382,7 @@
     <string name="accessibility_service_dialog_title_multiple" msgid="5527879210683548175">"<xliff:g id="NUM_SERVICES">%s</xliff:g> app di accessibilità hanno accesso completo al tuo dispositivo"</string>
     <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"<xliff:g id="SERVICE_NAME">%s</xliff:g> può vedere il tuo schermo, le tue azioni e i tuoi inserimenti, compiere azioni e controllare il display."</string>
     <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"Queste app possono vedere il tuo schermo, le tue azioni e i tuoi inserimenti, compiere azioni e controllare il display."</string>
-    <string name="role_assistant_label" msgid="4727586018198208128">"App assistente digitale predefinita"</string>
+    <string name="role_assistant_label" msgid="4727586018198208128">"Assistente digitale predefinito"</string>
     <string name="role_assistant_short_label" msgid="3369003713187703399">"App assistente digitale"</string>
     <string name="role_assistant_description" msgid="6622458130459922952">"Le app di assistenza possono aiutarti in base alle informazioni visualizzate nella schermata attiva. Alcune app supportano sia Avvio app sia servizi di input vocale per offrirti assistenza integrata."</string>
     <string name="role_assistant_recommended_title" msgid="2093873159106905257">"App consigliate da <xliff:g id="OEM_NAME">%s</xliff:g>"</string>
@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Nessuna"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Predefinita)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nessuna app"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Cambia"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Mantieni"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Altri servizi NFC"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Connessione app (MCP Android)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ha un insieme predefinito di azioni che può far svolgere a <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> nell\'app <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Nessun contenuto di schermo è condiviso con <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e altri assistenti digitali possono riuscire ad automatizzare attività utilizzando <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> in altri modi non mostrati qui"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Impostazioni del dispositivo"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automazione"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nessun assistente digitale consentito}=1{1 assistente digitale consentito}many{# di assistenti digitali consentiti}other{# assistenti digitali consentiti}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Consentire a &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; di automatizzare &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usa i dati di app e schermo"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Consenti all\'assistente di accedere a informazioni e contenuti dell\'app aperta sullo schermo"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Consenti all\'app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> di accedere a informazioni e contenuti dell\'app aperta sullo schermo"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Usa Assistenza Proattiva"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"L\'assistente può usare Assistenza Proattiva per mostrarti suggerimenti personalizzati al momento giusto"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> può usare Assistenza Proattiva per mostrarti suggerimenti personalizzati al momento giusto"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Consenti"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Non consentire"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Consentire a &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; di accedere alla tua posizione esatta quando scegli di condividerla?"</string>
