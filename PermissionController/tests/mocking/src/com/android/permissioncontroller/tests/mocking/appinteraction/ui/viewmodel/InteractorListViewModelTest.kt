@@ -126,10 +126,10 @@ class InteractorListViewModelTest {
                     mapOf(
                         (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to
                             ACCESS_FLAG_USER_GRANTED,
-                        (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME2) to
+                        (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME_2) to
                             ACCESS_FLAG_USER_GRANTED,
-                        (INTERACTOR_PACKAGE_NAME2 to TARGET_PACKAGE_NAME) to ACCESS_FLAG_ONE_TIME,
-                        (INTERACTOR_PACKAGE_NAME3 to TARGET_PACKAGE_NAME) to
+                        (INTERACTOR_PACKAGE_NAME_2 to TARGET_PACKAGE_NAME) to ACCESS_FLAG_ONE_TIME,
+                        (INTERACTOR_PACKAGE_NAME_3 to TARGET_PACKAGE_NAME) to
                             ACCESS_FLAG_USER_REVOKED,
                     )
             )
@@ -140,8 +140,8 @@ class InteractorListViewModelTest {
             .containsExactlyEntriesIn(
                 mapOf(
                     INTERACTOR_PACKAGE_NAME to 2,
-                    INTERACTOR_PACKAGE_NAME2 to 0,
-                    INTERACTOR_PACKAGE_NAME3 to 0,
+                    INTERACTOR_PACKAGE_NAME_2 to 0,
+                    INTERACTOR_PACKAGE_NAME_3 to 0,
                 )
             )
     }
@@ -155,11 +155,11 @@ class InteractorListViewModelTest {
                     mapOf(
                         (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to
                             ACCESS_FLAG_USER_GRANTED,
-                        (INTERACTOR_PACKAGE_NAME2 to TARGET_PACKAGE_NAME) to
+                        (INTERACTOR_PACKAGE_NAME_2 to TARGET_PACKAGE_NAME) to
                             ACCESS_FLAG_USER_GRANTED,
-                        (INTERACTOR_PACKAGE_NAME2 to TARGET_PACKAGE_NAME2) to
+                        (INTERACTOR_PACKAGE_NAME_2 to TARGET_PACKAGE_NAME_2) to
                             ACCESS_FLAG_USER_GRANTED,
-                        (INTERACTOR_PACKAGE_NAME3 to TARGET_PACKAGE_NAME) to
+                        (INTERACTOR_PACKAGE_NAME_3 to TARGET_PACKAGE_NAME) to
                             ACCESS_FLAG_USER_REVOKED,
                     ),
             )
@@ -169,7 +169,7 @@ class InteractorListViewModelTest {
             .containsExactly(INTERACTOR_PACKAGE_NAME, 1)
         assertThat(uiState.value!!.nonDefaultInteractorsAllowedTargetCount)
             .containsExactlyEntriesIn(
-                mapOf(INTERACTOR_PACKAGE_NAME2 to 2, INTERACTOR_PACKAGE_NAME3 to 0)
+                mapOf(INTERACTOR_PACKAGE_NAME_2 to 2, INTERACTOR_PACKAGE_NAME_3 to 0)
             )
     }
 
@@ -187,10 +187,57 @@ class InteractorListViewModelTest {
             .containsExactly(INTERACTOR_PACKAGE_NAME, 0)
     }
 
+    @Test
+    fun testInteractorList_deviceAssistanceTargetsAreGrouped() = runTest {
+        val uiState =
+            getUiState(
+                interactors = listOf(INTERACTOR_PACKAGE_NAME),
+                accessFlags =
+                    mapOf(
+                        (INTERACTOR_PACKAGE_NAME to TARGET_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED,
+                        (INTERACTOR_PACKAGE_NAME to DEVICE_ASSISTANCE_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED,
+                        (INTERACTOR_PACKAGE_NAME to DEVICE_ASSISTANCE_PACKAGE_NAME_2) to
+                            ACCESS_FLAG_USER_GRANTED,
+                    ),
+                deviceAssistancePackageNames =
+                    listOf(DEVICE_ASSISTANCE_PACKAGE_NAME, DEVICE_ASSISTANCE_PACKAGE_NAME_2),
+            )
+
+        assertTrue(uiState is Stateful.Success)
+        assertThat(uiState.value!!.defaultInteractorsAllowedTargetCount).isEmpty()
+        assertThat(uiState.value!!.nonDefaultInteractorsAllowedTargetCount)
+            .containsExactly(INTERACTOR_PACKAGE_NAME, 2)
+    }
+
+    @Test
+    fun testInteractorList_deviceAssistanceDefaultPackageIsGrouped() = runTest {
+        val uiState =
+            getUiState(
+                interactors = listOf(INTERACTOR_PACKAGE_NAME),
+                accessFlags =
+                    mapOf(
+                        (INTERACTOR_PACKAGE_NAME to
+                            AppInteractionRepository.DEVICE_ASSISTANCE_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED,
+                        (INTERACTOR_PACKAGE_NAME to DEVICE_ASSISTANCE_PACKAGE_NAME) to
+                            ACCESS_FLAG_USER_GRANTED,
+                    ),
+                deviceAssistancePackageNames = listOf(DEVICE_ASSISTANCE_PACKAGE_NAME),
+            )
+
+        assertTrue(uiState is Stateful.Success)
+        assertThat(uiState.value!!.defaultInteractorsAllowedTargetCount).isEmpty()
+        assertThat(uiState.value!!.nonDefaultInteractorsAllowedTargetCount)
+            .containsExactly(INTERACTOR_PACKAGE_NAME, 1)
+    }
+
     private fun TestScope.getUiState(
         interactors: List<String> = interactorPackageNames,
         defaultAssistant: String? = null,
         accessFlags: Map<Pair<String, String>, Int> = emptyMap(),
+        deviceAssistancePackageNames: List<String> = emptyList(),
     ): Stateful<InteractorListUiState> {
         defaultAssistantRepository =
             FakeDefaultAssistantRepository(defaultAssistant = defaultAssistant)
@@ -199,6 +246,7 @@ class InteractorListViewModelTest {
                 interactors = interactors,
                 targets = targetPackageNames,
                 accessFlags = accessFlags,
+                deviceAssistancePackageNames = deviceAssistancePackageNames,
             )
         val viewModel = getViewModel()
         return getInteractorListUiState(viewModel)
@@ -230,12 +278,14 @@ class InteractorListViewModelTest {
             "com.android.permissioncontroller.jarjar.android.permission.flags.app_interaction_access_control_enabled"
 
         private const val INTERACTOR_PACKAGE_NAME = "test.interactor.package"
-        private const val INTERACTOR_PACKAGE_NAME2 = "test.interactor.package2"
-        private const val INTERACTOR_PACKAGE_NAME3 = "test.interactor.package3"
+        private const val INTERACTOR_PACKAGE_NAME_2 = "test.interactor.package2"
+        private const val INTERACTOR_PACKAGE_NAME_3 = "test.interactor.package3"
         private const val TARGET_PACKAGE_NAME = "test.target.package"
-        private const val TARGET_PACKAGE_NAME2 = "test.target.package2"
+        private const val TARGET_PACKAGE_NAME_2 = "test.target.package2"
+        private const val DEVICE_ASSISTANCE_PACKAGE_NAME = "test.device.assistance.package"
+        private const val DEVICE_ASSISTANCE_PACKAGE_NAME_2 = "test.device.assistance.package2"
         private val interactorPackageNames =
-            listOf(INTERACTOR_PACKAGE_NAME, INTERACTOR_PACKAGE_NAME2, INTERACTOR_PACKAGE_NAME3)
-        private val targetPackageNames = listOf(TARGET_PACKAGE_NAME, TARGET_PACKAGE_NAME2)
+            listOf(INTERACTOR_PACKAGE_NAME, INTERACTOR_PACKAGE_NAME_2, INTERACTOR_PACKAGE_NAME_3)
+        private val targetPackageNames = listOf(TARGET_PACKAGE_NAME, TARGET_PACKAGE_NAME_2)
     }
 }
