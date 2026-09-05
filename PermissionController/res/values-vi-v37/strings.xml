@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="role_assistant_description" msgid="837264444214300299">"Trợ lý là những ứng dụng có thể phản hồi lệnh thoại để giúp bạn hoàn thành công việc."</string>
+    <string name="role_assistant_description" msgid="837264444214300299">"Trợ lý là những ứng dụng có thể đáp lại lệnh thoại để giúp bạn hoàn thành công việc."</string>
 </resources>

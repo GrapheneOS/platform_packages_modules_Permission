@@ -345,7 +345,7 @@ public class DefaultAppChildFragment<PF extends PreferenceFragmentCompat
         }
         addApplicationPreferences(preferenceCategory, applicationItems, oldPreferences, context);
         if (!isRecommended && SdkLevel.isAtLeastC()) {
-            addNonePreferenceIfNeeded(preferenceScreen, noneChecked, oldPreferences, context);
+            addNonePreferenceIfNeeded(preferenceCategory, noneChecked, oldPreferences, context);
         }
     }
 

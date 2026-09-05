@@ -285,8 +285,7 @@
     <string name="denied_header" msgid="903209608358177654">"Зөвшөөрөөгүй"</string>
     <string name="permission_group_name_with_device_name" msgid="8798741850536024820">"<xliff:g id="DEVICE_NAME">%2$s</xliff:g> дээрх <xliff:g id="PERM_GROUP_NAME">%1$s</xliff:g>"</string>
     <string name="storage_footer_hyperlink_text" msgid="8873343987957834810">"Бүх файлд хандах боломжтой бусад аппыг харах"</string>
-    <!-- no translation found for contacts_footer_hyperlink_text (6191361302015861546) -->
-    <skip />
+    <string name="contacts_footer_hyperlink_text" msgid="6191361302015861546">"Харилцагчдыг удирдах боломжтой бусад аппыг харах"</string>
     <string name="allow_for_compatibility_nearby_devices_footer" msgid="4788336711372843546">"&lt;b&gt;Аппыг ажиллуулсан хэвээр байхыг зөвшөөрөх&lt;/b&gt;&lt;br&gt;&lt;br&gt;Аппыг ажиллуулсан хэвээр байлгахын тулд тухайн аппад таны дотоод сүлжээнд хандаж, зөвхөн энэ сүлжээн дээрх төхөөрөмжүүдтэй холбогдохыг зөвшөөрсөн байж магадгүй.&lt;br&gt;&lt;br&gt;Таныг ойролцоох бүх төхөөрөмжийг олж, холбогдохыг зөвшөөрөөгүй тохиолдолд тухайн апп Bluetooth болон бусад технологийг ашиглан төхөөрөмжүүдтэй холбогдох боломжгүй."</string>
     <string name="allowed_for_compatibility_nearby_devices_footer" msgid="75018894064754943">"&lt;b&gt;Аппыг ажиллуулсан хэвээр байхыг зөвшөөрсөн&lt;/b&gt;&lt;br&gt;&lt;br&gt;Аппыг ажиллуулсан хэвээр байлгахын тулд тухайн аппад таны дотоод сүлжээнд хандаж, зөвхөн энэ сүлжээн дээрх төхөөрөмжүүдтэй холбогдохыг зөвшөөрсөн байж магадгүй.&lt;br&gt;&lt;br&gt;Таныг ойролцоох бүх төхөөрөмжийг олж, холбогдохыг зөвшөөрөөгүй тохиолдолд тухайн апп Bluetooth болон бусад технологийг ашиглан төхөөрөмжүүдтэй холбогдох боломжгүй."</string>
     <string name="days" msgid="609563020985571393">"{count,plural, =1{1 өдөр}other{# өдөр}}"</string>
@@ -477,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Тохируулсан апп алга"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Системийн өгөгдмөл)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Апп алга"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Өөрчлөх"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Одоогийнхыг хадгалах"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Бусад NFC үйлчилгээ"</string>
@@ -782,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Аппын холболт (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-д <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-г <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> аппад тодорхой үйлдлүүд гүйцэтгэхийг зөвшөөрдөг урьдчилан тохируулсан багц үйлдлүүд байдаг. Дэлгэцийн ямар ч контентыг <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>-тай хуваалцдаггүй."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> болон бусад дижитал туслах <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-г ашиглан энд харуулаагүй бусад аргаар даалгаврыг автоматжуулах боломжтой байж магадгүй"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Төхөөрөмжийн тохиргоо"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматжуулалт"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ямар ч дижитал туслахыг зөвшөөрөөгүй}=1{1 дижитал туслахыг зөвшөөрсөн}other{# дижитал туслахыг зөвшөөрсөн}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;-г &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;-г автоматжуулахыг зөвшөөрөх үү?"</string>
@@ -797,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Дэлгэц, аппын өгөгдлийг ашиглах"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Туслахад таны дэлгэц дээрх нээлттэй аппын мэдээлэл, контентод хандахыг зөвшөөрөх"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>-д таны дэлгэц дээрх нээлттэй аппын мэдээлэл, контентод хандахыг зөвшөөрөх"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Proactive Assistance-г ашиглах"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Таны туслах танд хувийн болгосон зөвлөмжүүдийг зөв цагт харуулахын тулд Proactive Assistance-г ашиглах боломжтой"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> Proactive Assistance-г ашиглан танд хэрэгтэй үед тань хувийн болгосон зөвлөмж харуулах боломжтой"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Зөвшөөрөх"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Зөвшөөрөхгүй"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Та нарийвчилсан байршлаа хуваалцахаар сонгоход &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt;-д нарийвчилсан байршилд хандахыг зөвшөөрөх үү?"</string>

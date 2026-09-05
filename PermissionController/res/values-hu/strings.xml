@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Nincs"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Alapértelmezett)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Nincs alkalmazás"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Módosítás"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Jelenlegi megtartása"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Egyéb NFC-szolgáltatások"</string>
@@ -749,7 +751,7 @@
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizálás"</string>
     <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"A(z) <xliff:g id="APP_NAME">%1$s</xliff:g> csatlakozhat az Ön által engedélyezett alkalmazásokhoz, valamint láthatja és használhatja a képernyőjük tartalmát, hogy segítsen Önnek feladatok elvégzésében."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"A képernyő-automatizáláshoz állítsa be a(z) <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> appot asszisztensként."</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Bizonyos típusú automatizálások csak azzal az alkalmazással működnek, amely az Ön alapértelmezett digitális asszisztense."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Bizonyos típusú automatizálások csak az alapértelmezett digitális asszisztenssel működnek"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Asszisztens beállításai"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Nincsenek alkalmazások a(z) <xliff:g id="APP_NAME">%1$s</xliff:g> apphoz való hozzáféréshez"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Rendszer"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Appkapcsolat (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"A(z) <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> előre meghatározott műveletekkel rendelkezik, amelyeket engedélyez a(z) <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> számára a(z) <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> alkalmazásban. A képernyőtartalom nincs megosztva a következővel: <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"A(z) <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> és más digitális asszisztensek az itt nem látható egyéb módokon is képesek lehetnek feladatok automatizálására a(z) <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> használatával"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Eszközbeállítások"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizálás"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nincs engedélyezve digitális asszisztens}=1{1 digitális asszisztens van engedélyezve}other{# digitális asszisztens van engedélyezve}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Engedélyezi a(z) &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; számára, hogy automatizálja a következőt: &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>’s&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Képernyő- és alkalmazásadatok használata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Engedélyezi az asszisztens számára a képernyőn megnyitott alkalmazás információihoz és tartalmához való hozzáférést"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Engedélyezi a(z) <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> számára a képernyőn megnyitott alkalmazás információihoz és tartalmához való hozzáférést"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"A proaktív segítség használata"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Asszisztense a proaktív segítség funkcióval személyre szabott javaslatokat jeleníthet meg Önnek a megfelelő időben."</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"A(z) <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> a proaktív segítség funkcióval személyre szabott javaslatokat jeleníthet meg Önnek a megfelelő időben."</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Engedélyezés"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Tiltás"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Engedélyezi a(z) &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; számára, hogy hozzáférjen az eszköz pontos helyéhez, amikor Ön ennek megosztása mellett dönt?"</string>

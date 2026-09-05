@@ -382,7 +382,7 @@
     <string name="accessibility_service_dialog_title_multiple" msgid="5527879210683548175">"<xliff:g id="NUM_SERVICES">%s</xliff:g> toegankelijkheidsapps hebben volledige toegang tot je apparaat"</string>
     <string name="accessibility_service_dialog_bottom_text_single" msgid="1128666197822205958">"<xliff:g id="SERVICE_NAME">%s</xliff:g> kan je scherm, acties en invoer bekijken, acties uitvoeren en de weergave beheren."</string>
     <string name="accessibility_service_dialog_bottom_text_multiple" msgid="7009848932395519852">"Deze apps kunnen je scherm, acties en invoer bekijken, acties uitvoeren en de weergave beheren."</string>
-    <string name="role_assistant_label" msgid="4727586018198208128">"Standaard digitale-assistent-app"</string>
+    <string name="role_assistant_label" msgid="4727586018198208128">"Standaard digitale-assistent"</string>
     <string name="role_assistant_short_label" msgid="3369003713187703399">"Digitale-assistent-app"</string>
     <string name="role_assistant_description" msgid="6622458130459922952">"Apps voor assistentie kunnen je helpen op basis van de informatie op het scherm dat je bekijkt. Bepaalde apps ondersteunen launcher- en spraakinvoerservices voor geïntegreerde ondersteuning."</string>
     <string name="role_assistant_recommended_title" msgid="2093873159106905257">"Aanbevolen door <xliff:g id="OEM_NAME">%s</xliff:g>"</string>
@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Geen"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Systeem­stan­daard)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Geen apps"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Wijzigen"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Huidige behouden"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andere NFC-services"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"App-verbinding (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> heeft een vooraf bepaalde set acties die <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> mag uitvoeren in de app <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Er wordt geen schermcontent gedeeld met <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> en andere digitale assistenten kunnen misschien taken automatiseren met <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> op andere manieren die hier niet worden getoond"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Apparaatinstellingen"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Geen digitale assistenten toegestaan}=1{1 digitale assistent toegestaan}other{# digitale assistenten toegestaan}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; toestaan om &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; te automatiseren?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Scherm- en app-gegevens gebruiken"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"De assistent toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Proactieve ondersteuning gebruiken"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Je assistent kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Toestaan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Niet toestaan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"&lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; toegang geven tot je exacte locatie als je ervoor kiest deze te delen?"</string>

@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Wala"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Default ng system)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Walang app"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Palitan"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Panatilihin"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Iba pang serbisyo ng NFC"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Koneksyon ng app (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"May nakatakdang hanay ng mga aksyon ang <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> na pinapayagan nitong gawin ng <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> app. Walang screen content na sine-share sa <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Posibleng ma-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> at iba pang digital assistant ang mga gawain gamit ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> sa iba pang paraang hindi ipinapakita rito"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Mga Setting ng Device"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automation"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Hindi pinapayagan ang mga digital na assistant}=1{Pinapayagan ang 1 digital na assistant}one{Pinapayagan ang # digital na assistant}other{Pinapayagan ang # na digital na assistant}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Payagan ang &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-automate ang &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Gamitin ang data ng screen at app"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Payagan ang assistant na i-access ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Payagan ang <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> na i-access ang impormasyon at content mula sa app na nakabukas sa iyong screen"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Gamitin ang Proactive na Tulong"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Puwedeng gamitin ng iyong assistant ang Proactive na Tulong para magpakita sa iyo ng mga naka-personalize na suhestyon sa tamang oras"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"Magagamit ng <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ang Proactive na Tulong para ipakita sa iyo ang mga naka-personalize na suhestyon sa tamang oras"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Payagan"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Huwag payagan"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Payagan ang &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-access ang eksaktong lokasyon kapag pinili mo itong i-share?"</string>

@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="role_assistant_description" msgid="837264444214300299">"數碼助理是可回應語音指令的應用程式，可助你完成工作。"</string>
+    <string name="role_assistant_description" msgid="837264444214300299">"數碼助理可回應語音指令，助你完成工作。"</string>
 </resources>

@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ingen"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(system­standard)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ingen apper"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Bytt"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Behold nåværende"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andre NFC-tjenester"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Apptilkobling (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> har et forhåndsbestemt sett med handlinger som den lar <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> utføre i <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>-appen. Skjerminnhold deles ikke med <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og andre digitale assistenter kan muligens automatisere oppgaver med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på måter som ikke vises her"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"Enhetsinnstillinger"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ingen digitale assistenter er tillatt}=1{1 digital assistent er tillatt}other{# digitale assistenter er tillatt}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"La &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatisere &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Bruk skjerm- og appdata"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Gi assistenten tilgang til informasjon og innhold fra appen som er åpen på skjermen"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Gi <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> tilgang til informasjon og innhold fra appen som er åpen på skjermen"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Bruk proaktiv hjelp"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Assistenten kan bruke proaktiv hjelp til å vise deg personlig tilpassede forslag til rett tid"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kan bruke proaktiv hjelp til å vise deg personlig tilpassede forslag til rett tid"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Tillat"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Ikke tillat"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Vil du la &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; få tilgang til nøyaktig posisjon når du velger å dele den?"</string>

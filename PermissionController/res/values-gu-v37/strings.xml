@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="role_assistant_description" msgid="837264444214300299">"Assistants એવી ઍપ છે જે કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે વૉઇસ આદેશોનો જવાબ આપી શકે છે."</string>
+    <string name="role_assistant_description" msgid="837264444214300299">"આસિસ્ટન્ટ એવી ઍપ છે જે કાર્યો પૂર્ણ કરવામાં તમારી મદદ કરવા માટે વૉઇસ આદેશોનો જવાબ આપી શકે છે."</string>
 </resources>

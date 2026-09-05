@@ -476,6 +476,8 @@
     <string name="default_app_none" msgid="9084592086808194457">"कुनै पनि होइन"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(सिस्टम डिफल्ट)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"कुनै पनि एप छैन"</string>
+    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
+    <skip />
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"परिवर्तन गर्नुहोस्"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"हालको एप राख्नुहोस्"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"NFC का अन्य सेवाहरू"</string>
@@ -781,7 +783,6 @@
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"एप कनेक्सन (Android MCP)"</string>
     <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> सँग कारबाहीहरूको पूर्व निर्धारित सेट छ। यसले <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> लाई <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> एपमा ती कारबाहीहरू गर्न दिन्छ। स्क्रिनमा देखाइएको कुनै पनि कन्टेन्ट <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> सँग सेयर गरिँदैन।"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> र अन्य डिजिटल एसिस्टेन्टहरूले यहाँ नदेखाइएका अन्य तरिका प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> प्रयोग गरेर कार्यहरू अटोमेट गर्न सक्ने छन्"</string>
-    <string name="app_interaction_device_settings_target_title" msgid="2582844613131360086">"डिभाइसका सेटिङ"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"अटोमेसन"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{कुनै पनि डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छैन}=1{एउटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}other{# वटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; अटोमेट गर्ने अनुमति दिने हो?"</string>
@@ -796,12 +797,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"स्क्रिन तथा एपसम्बन्धी डेटा प्रयोग गर्नुहोस्"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"एसिस्टेन्टलाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> लाई तपाईंको स्क्रिनमा खोलिएको एपमा भएको जानकारी र कन्टेन्ट एक्सेस गर्ने अनुमति दिनुहोस्"</string>
-    <!-- no translation found for allow_personal_context_setting_title (3933280480392744934) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_default_description (5432848844538984265) -->
-    <skip />
-    <!-- no translation found for allow_personal_context_setting_description (3370450541939702134) -->
-    <skip />
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्नुहोस्"</string>
+    <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"तपाईंको एसिस्टेन्टले तपाईंलाई सही समयमा पर्सनलाइज गरिएका सुझावहरू देखाउन प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्न सक्छ"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> ले तपाईंलाई सही समयमा पर्सनलाइज गरिएका सुझावहरू देखाउन प्रोएक्टिभ एसिस्टेन्स प्रयोग गर्न सक्छ"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"अनुमति दिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"अनुमति नदिनुहोस्"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"तपाईंले सटीक लोकेसन सेयर गर्ने विकल्प छनौट गर्दा &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई सटीक लोकेसन एक्सेस गर्ने अनुमति दिने हो?"</string>
