@@ -556,7 +556,7 @@ class EnhancedConfirmationInCallTest : BaseUsePermissionTest() {
      * the entire preference group.
      */
     private fun findRestrictionOverlayButton(): UiObject2? {
-        val titleText = getSettingsString("install_other_apps") ?: return null
+        val titleText = getSettingsString("install_apps") ?: return null
         val titleNode = uiDevice.findObject(By.text(titleText)) ?: return null
         val titleBottom = titleNode.visibleBounds.bottom
 
