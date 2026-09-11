@@ -194,7 +194,7 @@ class TargetAccessTest : BaseUsePermissionTest() {
     companion object {
         private const val APP_INTERACTION_TARGET_ACCESS_TITLE = "Automation"
         private const val APP_INTERACTION_TARGET_ACCESS_SUMMARY =
-            "Assistant apps can interact with CtsTargetApp\u2019s screen content to help you complete tasks"
+            "Assistant apps can interact with CtsTargetApp to help you complete tasks."
         private const val APP_INTERACTION_TARGET_ACCESS_FOOTER =
             "Some types of automation may be restricted to your default digital assistant."
 

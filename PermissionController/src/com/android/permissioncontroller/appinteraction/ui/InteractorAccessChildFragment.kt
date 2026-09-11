@@ -203,18 +203,9 @@ class InteractorAccessChildFragment<PF> : Fragment(), Preference.OnPreferenceCli
         val allowedTargets = uiState.value?.allowedTargets ?: emptyList()
         val askEveryTimeTargets = uiState.value?.askEveryTimeTargets ?: emptyList()
         val notAllowedTargets = uiState.value?.notAllowedTargets ?: emptyList()
-        val isVisibleForAssistant = uiState.value?.isVisibleForAssistant ?: false
-        val isDefaultAssistant = uiState.value?.isDefaultAssistant ?: false
 
         addHeaderPreference(preferenceScreen, interactorLabel, interactorIcon, oldPreferences)
         addTopIntroPreference(preferenceScreen, interactorLabel, oldPreferences)
-        addDefaultAssistantBannerPreference(
-            preferenceScreen,
-            interactorLabel,
-            isVisibleForAssistant,
-            isDefaultAssistant,
-            oldPreferences,
-        )
         addTargetPreferenceCategory(
             context,
             allowedTargets,
