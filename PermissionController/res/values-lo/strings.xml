@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"ບໍ່ມີ"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"ບໍ່ມີແອັບ"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"ບໍ່ມີແອັບທີ່ຕິດຕັ້ງໄວ້ສຳລັບຟັງຊັນນີ້"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"ປ່ຽນ"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"ໃຊ້ຜູ້ຊ່ວຍປັດຈຸບັນ"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"ບໍລິການ NFC ອື່ນໆ"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ແອັບຜູ້ຊ່ວຍດິຈິຕອນສາມາດໂຕ້ຕອບກັບແອັບທີ່ທ່ານອະນຸຍາດເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກຕ່າງໆໃຫ້ສຳເລັດໄດ້"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{ອະນຸຍາດ 1 ແອັບ}other{ອະນຸຍາດ # ແອັບ}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ການເຮັດວຽກອັດຕະໂນມັດ"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກຕ່າງໆໃຫ້ສຳເລັດ, <xliff:g id="APP_NAME">%1$s</xliff:g> ສາມາດເຊື່ອມຕໍ່, ເບິ່ງ ແລະ ໂຕ້ຕອບກັບເນື້ອຫາຢູ່ໜ້າຈໍຂອງແອັບທີ່ທ່ານອະນຸຍາດໄດ້"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="APP_NAME">%1$s</xliff:g> ສາມາດໂຕ້ຕອບກັບແອັບທີ່ທ່ານອະນຸຍາດໄວ້ໄດ້, ເຖິງແມ່ນວ່າຈະເຮັດວຽກຢູ່ໃນພື້ນຫຼັງກໍຕາມ."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"ຕັ້ງ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ເປັນຜູ້ຊ່ວຍຂອງທ່ານເພື່ອໃຊ້ລະບົບອັດຕະໂນມັດຢູ່ໜ້າຈໍ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"ລະບົບອັດຕະໂນມັດບາງປະເພດຈະເຮັດວຽກກັບແອັບທີ່ຕັ້ງເປັນຜູ້ຊ່ວຍດິຈິຕອນເລີ່ມຕົ້ນຂອງທ່ານເທົ່ານັ້ນ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"ການຕັ້ງຄ່າຜູ້ຊ່ວຍ"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ລະບົບ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ແອັບ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ລະບົບອັດຕະໂນມັດ"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"ແອັບຜູ້ຊ່ວຍສາມາດໂຕ້ຕອບກັບເນື້ອຫາຢູ່ໜ້າຈໍຂອງ <xliff:g id="APP_NAME">%1$s</xliff:g> ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກຕ່າງໆໃຫ້ສຳເລັດໄດ້"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"ແອັບຜູ້ຊ່ວຍສາມາດໂຕ້ຕອບກັບ <xliff:g id="APP_NAME">%1$s</xliff:g> ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກຕ່າງໆໃຫ້ສຳເລັດໄດ້."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"ລະບົບອັດຕະໂນມັດບາງປະເພດອາດຈຳກັດໄວ້ສຳລັບຜູ້ຊ່ວຍດິຈິຕອນເລີ່ມຕົ້ນຂອງທ່ານ."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"ອະນຸຍາດ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ຖາມທຸກເທື່ອ"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ສິດເຂົ້າເຖິງແອັບ"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ລະບົບອັດຕະໂນມັດ"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"ກຳລັງໃຊ້ລະບົບອັດຕະໂນມັດຢູ່ <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ສາມາດໃຊ້ຂໍ້ມູນ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, ຮວມທັງເບິ່ງ ແລະ ໂຕ້ຕອບກັບເນື້ອຫາຢູ່ໜ້າຈໍໄດ້"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ສາມາດໂຕ້ຕອບກັບ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ໄດ້, ເຖິງແມ່ນວ່າຈະເຮັດວຽກຢູ່ໃນພື້ນຫຼັງກໍຕາມ."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"ຕັ້ງ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ເປັນຜູ້ຊ່ວຍຂອງທ່ານເພື່ອໃຊ້ລະບົບອັດຕະໂນມັດຢູ່ໜ້າຈໍ"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"ການຕັ້ງຄ່າເຫຼົ່ານີ້ຈະມີຜົນເມື່ອ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ເປັນຜູ້ຊ່ວຍດິຈິຕອນເລີ່ມຕົ້ນຂອງທ່ານ"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"ປ່ຽນຜູ້ຊ່ວຍ"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ຖາມທຸກເທື່ອ"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"ບໍ່ອະນຸຍາດ"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"ວິທີການເຮັດວຽກ"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ສາມາດຕັ້ງຄ່າໃຫ້ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ເປັນລະບົບອັດຕະໂນມັດໂດຍໃຊ້:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ສາມາດຕັ້ງຄ່າໃຫ້ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ເປັນລະບົບອັດຕະໂນມັດໂດຍໃຊ້:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"ລະບົບອັດຕະໂນມັດຢູ່ໜ້າຈໍ"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"ເພື່ອຊ່ວຍໃນໜ້າວຽກສະເພາະ, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ສາມາດເບິ່ງ ແລະ ໂຕ້ຕອບກັບແອັບ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ໄດ້ຄືກັບວ່າທ່ານເຮັດດ້ວຍຕົວເອງ. ລະບົບຈະແບ່ງປັນສະເພາະເນື້ອຫາຢູ່ໜ້າຈໍຂອງ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ກັບ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"ເມື່ອ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ເປັນຜູ້ຊ່ວຍເລີ່ມຕົ້ນຂອງທ່ານ, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ສາມາດເບິ່ງ ແລະ ໂຕ້ຕອບກັບ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ໄດ້ຄືກັບວ່າທ່ານເຮັດດ້ວຍຕົວເອງ. ລະບົບຈະແບ່ງປັນສະເພາະເນື້ອຫາຢູ່ໜ້າຈໍຂອງ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> ກັບ <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ການເຊື່ອມຕໍ່ແອັບ (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ມີຊຸດການດຳເນີນການທີ່ກຳນົດໄວ້ລ່ວງໜ້າເຊິ່ງອະນຸຍາດໃຫ້ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ດຳເນີນການໃນແອັບ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. ໂດຍບໍ່ມີການແບ່ງປັນເນື້ອຫາໜ້າຈໍກັບ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ມີຊຸດການດຳເນີນການທີ່ອະນຸຍາດໃຫ້ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ດຳເນີນການໃນແອັບຂອງຕົນ. ໂດຍບໍ່ມີການແບ່ງປັນເນື້ອຫາຢູ່ໜ້າຈໍກັບ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ແລະ ຜູ້ຊ່ວຍດິຈິຕອນອື່ນໆອາດສາມາດເຮັດໜ້າວຽກອັດຕະໂນມັດໂດຍໃຊ້ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ໃນຮູບແບບອື່ນໆທີ່ບໍ່ໄດ້ສະແດງບ່ອນນີ້"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ການເຮັດວຽກອັດຕະໂນມັດ"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ບໍ່ອະນຸຍາດໃຫ້ໃຊ້ຜູ້ຊ່ວຍດິຈິຕອນ}=1{ອະນຸຍາດໃຫ້ໃຊ້ຜູ້ຊ່ວຍດິຈິຕອນ 1 ລາຍການ}other{ອະນຸຍາດໃຫ້ໃຊ້ຜູ້ຊ່ວຍດິຈິຕອນ # ລາຍການ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"ອະນຸຍາດໃຫ້ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ເຮັດວຽກກັບ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ໂດຍອັດຕະໂນມັດບໍ?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ຈະສາມາດໃຊ້ຂໍ້ມູນ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, ຮວມທັງເບິ່ງ ແລະ ໂຕ້ຕອບກັບເນື້ອຫາຢູ່ໜ້າຈໍເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກຕ່າງໆໃຫ້ສຳເລັດໄດ້, ເຖິງແມ່ນວ່າ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ຈະເຮັດວຽກຢູ່ໃນພື້ນຫຼັງກໍຕາມ"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"ເພື່ອຊ່ວຍທ່ານເຮັດໜ້າວຽກໃຫ້ສຳເລັດ, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> ສາມາດໂຕ້ຕອບກັບ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ໄດ້, ເຖິງແມ່ນວ່າຈະເຮັດວຽກຢູ່ໃນພື້ນຫຼັງກໍຕາມ.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ອາດສາມາດຕັ້ງຄ່າໃຫ້ແອັບເປັນລະບົບອັດຕະໂນມັດໃນຮູບແບບທີ່ບໍ່ໄດ້ຄວບຄຸມໂດຍການອະນຸຍາດນີ້."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"ອະນຸຍາດ"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"ສະເພາະເທື່ອນີ້"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ບໍ່ອະນຸຍາດ"</string>

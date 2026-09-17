@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ingen"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Systemstandard)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ingen apps"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Der er ikke installeret nogen apps til denne funktion"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Skift"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Behold den nuværende"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Andre NFC-tjenester"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digital assistent-apps kan interagere med de apps, du tillader, for at hjælpe dig med at udføre opgaver"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app er tilladt}one{# app er tilladt}other{# apps er tilladt}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatisering"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"For at hjælpe dig med at udføre opgaver kan <xliff:g id="APP_NAME">%1$s</xliff:g> oprette forbindelse til, se og interagere med skærmindholdet i de apps, du har givet tilladelse til"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"For at hjælpe dig med at udføre opgaver kan <xliff:g id="APP_NAME">%1$s</xliff:g> interagere med de apps, du har givet tilladelse til, selv i baggrunden."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Angiv <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som din assistent for at bruge skærmautomatisering"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Nogle typer automatisering fungerer kun med den app, der er angivet som din standardassistent"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Indstillinger for Assistent"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatisering"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Assistanceapps kan interagere med skærmindholdet i <xliff:g id="APP_NAME">%1$s</xliff:g> for at hjælpe dig med at udføre opgaver"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Assistentapps kan interagere med <xliff:g id="APP_NAME">%1$s</xliff:g> for at hjælpe dig med at udføre opgaver."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Nogle typer automatisering er muligvis begrænset til din primære digitale assistent."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Tilladt"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Spørg hver gang"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Adgang til appen"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatisering"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Bruger automatisering i <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"For at hjælpe dig med opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bruge <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-data og se og interagere med appens skærmindhold"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"For at hjælpe dig med at udføre opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> interagere med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, selv i baggrunden."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Angiv <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> som din assistent for at bruge skærmautomatisering"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Disse indstillinger anvendes, når <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> er din primære digitale assistent"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Skift assistent"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Spørg hver gang"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Tillad ikke"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Sådan fungerer det"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"For at hjælpe dig med opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> automatisere <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ved hjælp af:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"For at hjælpe dig med opgaver kan <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> automatisere <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ved hjælp af:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Skærmautomatisering"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> kan hjælpe med opgaver ved at se og interagere med appen <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>, som om du selv gjorde det. Kun skærmindhold fra <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> deles med <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Når <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> er din standardassistent, kan <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> se og interagere med <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>, som om du selv gjorde det. Kun skærmindhold fra <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> deles med <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Apptilknytning (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> har bestemte handlinger, som <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> må udføre i appen <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Der deles ikke skærmindhold med <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> har bestemte handlinger, som <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> må udføre i appen. Der deles ikke skærmindhold med <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og andre digitale assistenter kan muligvis automatisere opgaver med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> på måder, der ikke vises her"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisering"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ingen digitale assistenter er tilladt}=1{1 digital assistent er tilladt}one{# digital assistent er tilladt}other{# digitale assistenter er tilladt}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Ingen digitale assistenter har tilladelse}=1{1 digital assistent har tilladelse}one{# digital assistent har tilladelse}other{# digitale assistenter har tilladelse}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Vil du give &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; tilladelse til at automatisere &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> kan bruge <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-data og se og interagere med appens skærmindhold for at hjælpe dig med at udføre opgaver, selv når <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> kører i baggrunden"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"For at hjælpe dig med at udføre opgaver kan <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> interagere med <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, selv i baggrunden.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> kan muligvis automatisere apps på måder, der ikke styres af denne tilladelse."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Tillad"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Kun denne gang"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Tillad ikke"</string>

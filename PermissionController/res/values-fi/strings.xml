@@ -370,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"Käytetty viimeksi <xliff:g id="TIME_DATE_0">%1$s</xliff:g> klo <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Kaikki tiedostot"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"Käytetty 24 viime tunnin aikana • Kaikki tiedostot"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"Käytetty 7 viime päivän aikana • Kaikki tiedostot"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"Käyttöoikeuksia ei ole myönnetty"</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"Lupia ei ole myönnetty"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"Ei myöntämättömiä lupia"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"Ei sovelluksia"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"Ei sovelluksia, joilla on käyttöoikeudet kaikille tiedostoille"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ei mitään"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Järjestelmän oletusarvo)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ei sovelluksia"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Tälle toiminnolle ei ole asennettu sovelluksia"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Muuta"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Säilytä nykyinen"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Muut NFC-palvelut"</string>
@@ -749,15 +748,15 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digiavustajasovellukset voivat käyttää sallimiasi sovelluksia auttaakseen sinua tehtävissä"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 sovellus sallittu}other{# sovellusta sallittu}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automaatio"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"<xliff:g id="APP_NAME">%1$s</xliff:g> voi auttaa sinua suorittamaan tehtäviä yhdistämällä sallimiesi sovellusten näytön sisältöön, näkemällä sen ja käyttämällä sitä"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Valitse <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ja käytä näytön automaatiota"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g> voi auttaa sinua suorittamaan tehtäviä käyttämällä sallimiasi sovelluksia, myös taustalla."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Aseta <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> avustajaksi näytön automaatiota varten"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Jotkin automaatiot voivat toimia vain oletusdigiavustajasovelluksella"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistantin asetukset"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Avustaja-asetukset"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Ei sovelluksia, joihin <xliff:g id="APP_NAME">%1$s</xliff:g> voi saada pääsyn"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Järjestelmä"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Sovellukset"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automaatio"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Avustajasovellukset voivat käyttää näytön sisältöä sovelluksesta (<xliff:g id="APP_NAME">%1$s</xliff:g>) auttaakseen sinua tehtävissä"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Avustajasovellukset voivat käyttää sovellusta (<xliff:g id="APP_NAME">%1$s</xliff:g>) auttaakseen sinua tehtävissä."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Tietyntyyppiset automaatiot voivat olla sallittuja vain oletusdigiavustajalle."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Sallittu"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Kysy aina"</string>
@@ -769,24 +768,24 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Pääsy sovellukseen"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automaatio"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> käyttää automaatiota"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> suorittaa tehtäviä käyttämällä dataa (<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>), näkemällä näytön sisällön ja käyttämällä sitä"</string>
-    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Valitse <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ja käytä näytön automaatiota"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> auttaa tehtävien kanssa käyttämällä sovellusta (<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>), myös taustalla."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Aseta <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> avustajaksi näytön automaatiota varten"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Sovelletaan, kun <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> on oletusdigiavustajasi"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Vaihda avustajaa"</string>
     <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Salli"</string>
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Kysy aina"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Älä salli"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Näin se toimii"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> voi auttaa sinua tehtävien hoitamisessa automatisoimalla (<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>) näillä:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> voi auttaa tehtävien hoitamisessa automatisoimalla (<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>) näillä:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Näytön automaatio"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> voi auttaa tietyssä tehtävässä näkemällä sovelluksen (<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>) ja käyttämällä sitä puolestasi. Vain <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> näytön sisältö jaetaan käyttäjälle <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kun <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> on oletusavustajasi, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> voi käyttää tätä: <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Sisältö (<xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>) jaetaan: <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Sovellusyhteys (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> on määrittänyt toiminnot, joita <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> voi suorittaa sovelluksessa (<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>). Näytön sisältöä ei jaeta sovellukselle <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> asettaa toiminnot, joita <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> voi tehdä sovelluksessa. <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ei näe sisältöä."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ja muut voivat ehkä automatisoida tehtäviä sovelluksella <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> eri tavoilla, jotka eivät näy tässä"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automaatio"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Digiavustajia ei sallita}=1{1 digiavustaja sallittu}other{# digiavustajaa sallittu}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Saako &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatisoida sovelluksen (&lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;)?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> voi käyttää dataa (<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>) sekä nähdä näytön sisällön ja käyttää sitä auttaakseen sinua suorittamaan tehtäviä, vaikka <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> olisi taustalla"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> voi auttaa tehtävien kanssa käyttämällä sovellusta (<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>), myös taustalla.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> voi automatisoida sovelluksia muilla kuin tämän luvan myöntämillä tavoilla."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Salli"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Vain tämän kerran"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Älä salli"</string>

@@ -75,7 +75,7 @@
     <string name="app_disable_dlg_positive" msgid="7418444149981904940">"I-disable ang app"</string>
     <string name="app_disable_dlg_text" msgid="3126943217146120240">"Kung idi-disable mo ang app na ito, baka hindi na gumana ang Android at iba pang app gaya ng inaasahan. Tandaan, hindi mo made-delete ang app na ito dahil naka-preinstall ito sa iyong device. Sa pamamagitan ng pag-disable nito, io-off mo ang app na ito at itatago mo ito sa iyong device."</string>
     <string name="app_permission_manager" msgid="3903811137630909550">"Manager ng pahintulot"</string>
-    <string name="never_ask_again" msgid="4728762438198560329">"Huwag nang itanong muli"</string>
+    <string name="never_ask_again" msgid="4728762438198560329">"Huwag nang itanong ulit"</string>
     <string name="no_permissions" msgid="3881676756371148563">"Walang pahintulot"</string>
     <string name="additional_permissions" msgid="5801285469338873430">"Mga karagdagang pahintulot"</string>
     <string name="app_permissions_info_button_label" msgid="7633312050729974623">"Buksan ang impormasyon ng app"</string>
@@ -84,7 +84,7 @@
     <string name="storage_supergroup_warning_allow" msgid="103093462784523190">"Idinisenyo ang app na ito para sa mas lumang bersyon ng Android. Kung ibibigay mo ang pahintulot na ito, papayagan ang pag-access sa lahat ng storage (kabilang ang mga larawan, video, musika, audio, at iba pang file)."</string>
     <string name="storage_supergroup_warning_deny" msgid="6420765672683284347">"Idinisenyo ang app na ito para sa mas lumang bersyon ng Android. Kung hindi mo ibibigay ang pahintulot na ito, hindi papayagan ang pag-access sa lahat ng storage (kabilang ang mga larawan, video, musika, audio, at iba pang file)."</string>
     <string name="default_permission_description" msgid="4624464917726285203">"magsagawa ng hindi kilalang pagkilos"</string>
-    <string name="app_permissions_group_summary" msgid="8788419008958284002">"Pinapayagan ang <xliff:g id="COUNT_0">%1$d</xliff:g> sa <xliff:g id="COUNT_1">%2$d</xliff:g> (na) app"</string>
+    <string name="app_permissions_group_summary" msgid="8788419008958284002">"<xliff:g id="COUNT_0">%1$d</xliff:g> sa <xliff:g id="COUNT_1">%2$d</xliff:g> (na) app ang pinapayagan"</string>
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"<xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g> app ang pinayagan"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"Ipakita ang system"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"Itago ang system"</string>
@@ -370,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"Huling na-access noong <xliff:g id="TIME_DATE_0">%1$s</xliff:g> nang <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Lahat ng File"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"Na-access sa nakalipas na 24 na oras • Lahat ng File"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"Na-access sa nakalipas na 7 araw • Lahat ng File"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"Walang pinayagang pahintulot"</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"Walang pinapayagang pahintulot"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"Walang tinanggihang pahintulot"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"Walang pinayagang app"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"Walang pinapayagang app para sa lahat ng file"</string>
@@ -446,7 +446,7 @@
     <string name="role_wallet_request_title" msgid="4770217108262737093">"Itakda ang <xliff:g id="APP_NAME">%1$s</xliff:g> bilang default mong wallet app?"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"Walang kailangang pahintulot"</string>
     <string name="request_role_current_default" msgid="738722892438247184">"Kasalukuyang default"</string>
-    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Huwag nang itanong muli"</string>
+    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"Huwag nang itanong ulit"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"Itakdang default"</string>
     <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"Hindi ngayon"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"Ginagamit ang Mikropono sa &lt;b&gt;tawag sa telepono&lt;/b&gt;"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Wala"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Default ng system)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Walang app"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Walang naka-install na app para sa function na ito"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Palitan"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Panatilihin"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Iba pang serbisyo ng NFC"</string>
@@ -749,19 +748,19 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Puwedeng makipag-interact ang mga digital assistant app sa mga app na pinapayagan mong tulungan kang kumumpleto ng mga gawain"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app ang pinapayagan}one{# app ang pinapayagan}other{# na app ang pinapayagan}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automation"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Para tulungan kang kumumpleto ng mga gawain, magagawa ng <xliff:g id="APP_NAME">%1$s</xliff:g> na kumonekta sa, makita ang, at makipag-interact sa content ng screen ng mga app na pinayagan mo"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="APP_NAME">%1$s</xliff:g> sa mga app na pinayagan mo, kahit sa background."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Itakda ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bilang assistant mo para magamit ang screen automation"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sa app na nakatakda bilang default digital assistant lang gumagana ang ilang uri ng automation"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sa app na default digital assistant lang gumagana ang ilang automation"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Mga setting ng Assistant"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Walang available na app para sa access ng <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"System"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Mga App"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automation"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Puwedeng makipag-interact ang mga assistant app sa content ng screen ng <xliff:g id="APP_NAME">%1$s</xliff:g> para tulungan kang kumumpleto ng mga gawain"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Puwedeng makipag-interact ang mga assistant app sa <xliff:g id="APP_NAME">%1$s</xliff:g> para matulungan kang kumumpleto ng mga gawain."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Posibleng pinaghihigpitan sa iyong default na digital na assistant ang ilang uri ng automation."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Pinapayagan"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Tanungin palagi"</string>
-    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Hindi pinapahintulutan"</string>
+    <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Hindi pinapayagan"</string>
     <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Default na digital na assistant"</string>
     <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"Iba pang digital na assistant"</string>
     <string name="app_interaction_access_interactors_header" msgid="5744419538695788561">"Mga digital na assistant"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Access sa app"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automation"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Paggamit ng automation sa <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Para tulungan ka sa gawain, magagamit ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> data, at makikita at makaka-interact nito ang screen content nito"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, kahit sa background."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Itakda ang <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bilang assistant mo para magamit ang screen automation"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Ilalapat ang mga setting na ito kapag <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang default digital assistant"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Baguhin ang assistant"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Tanungin palagi"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Huwag payagan"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Paano ito"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Para matulungan ka sa mga gawain, mao-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> gamit ang:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Para matulungan kang kumumpleto ng mga gawain, mao-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> gamit ang:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Screen automation"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Para tumulong sa isang partikular na gawain, makikita at makaka-interact ng <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> app na para bang ikaw ang gumagawa nito. Ang screen content ng <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> lang ang sine-share sa <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Kapag <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ang default assistant mo, makikita at makaka-interact ng <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ang <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> na parang ikaw ang gumagawa nito. Ang content ng screen ng <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> lang ang sine-share sa <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Koneksyon ng app (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"May nakatakdang hanay ng mga aksyon ang <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> na pinapayagan nitong gawin ng <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> app. Walang screen content na sine-share sa <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
-    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Posibleng ma-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> at iba pang digital assistant ang mga gawain gamit ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> sa iba pang paraang hindi ipinapakita rito"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"Nagbibigay ang <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ng hanay ng mga aksyon na pinapayagan nitong gawin ng <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> sa app nito. Walang sine-share na content ng screen sa <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"Sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, mao-automate ng <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> at digital assistants ang gawain sa ibang paraan"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automation"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Hindi pinapayagan ang mga digital na assistant}=1{Pinapayagan ang 1 digital na assistant}one{Pinapayagan ang # digital na assistant}other{Pinapayagan ang # na digital na assistant}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Hindi pinapayagan ang mga digital na assistant}=1{1 digital na assistant ang pinapayagan}one{# digital na assistant ang pinapayagan}other{# na digital na assistant ang pinapayagan}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Payagan ang &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; na i-automate ang &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Magagamit ng <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ang data ng <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, at makikita at makakapag-interact ito sa content ng screen nito para tulungan kang kumumpleto ng mga gawain, kahit na nasa background ang <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Para matulungan kang kumumpleto ng mga gawain, puwedeng makipag-interact ang <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> sa <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, kahit sa background.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>Posibleng makapag-automate ang <xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ng mga app sa mga paraang hindi kinokontrol ng pahintulot na ito."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Payagan"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Sa pagkakataong ito lang"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Huwag payagan"</string>

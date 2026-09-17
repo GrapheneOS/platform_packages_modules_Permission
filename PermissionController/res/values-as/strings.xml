@@ -75,7 +75,7 @@
     <string name="app_disable_dlg_positive" msgid="7418444149981904940">"এপ্ অক্ষম কৰক"</string>
     <string name="app_disable_dlg_text" msgid="3126943217146120240">"আপুনি যদি এই এপ্‌টো অক্ষম কৰে, Android আৰু অন্য এপ্‌সমূহে বিচৰাৰ দৰে আৰু কাম নকৰিব পাৰে। মনত ৰাখিব, এই এপ্‌টো আপোনাৰ ডিভাইচটোত আগৰেপৰা ইনষ্টল কৰি থোৱা আছে বাবে আপুনি ইয়াক মচিব নোৱাৰে। অক্ষম কৰি আপুনি এই এপ্‌টো অফ কৰে আৰু ইয়াক আপোনাৰ ডিভাইচৰ পৰা লুকুৱায়।"</string>
     <string name="app_permission_manager" msgid="3903811137630909550">"অনুমতি পৰিচালক"</string>
-    <string name="never_ask_again" msgid="4728762438198560329">"পুনৰাই নুসুধিব"</string>
+    <string name="never_ask_again" msgid="4728762438198560329">"পুনৰ নুসুধিব"</string>
     <string name="no_permissions" msgid="3881676756371148563">"কোনো অনুমতি নাই"</string>
     <string name="additional_permissions" msgid="5801285469338873430">"অতিৰিক্ত অনুমতি"</string>
     <string name="app_permissions_info_button_label" msgid="7633312050729974623">"এপৰ তথ্য খোলক"</string>
@@ -446,7 +446,7 @@
     <string name="role_wallet_request_title" msgid="4770217108262737093">"<xliff:g id="APP_NAME">%1$s</xliff:g>ক আপোনাৰ ডিফ’ল্ট Wallet এপ্‌ হিচাপে ছেট কৰিবনে?"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"কোনো অনুমতিৰ প্ৰয়োজন নাই"</string>
     <string name="request_role_current_default" msgid="738722892438247184">"বৰ্তমানৰ ডিফ’ল্ট"</string>
-    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"পুনৰায় নুসুধিব"</string>
+    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"পুনৰ নুসুধিব"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"ডিফ’ল্ট ৰূপে ছেট কৰক"</string>
     <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"এতিয়া নহয়"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"&lt;b&gt;ফ’ন কল&lt;/b&gt;ত মাইক্ৰ’ফ’ন ব্যৱহাৰ কৰা হৈছে"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"নাই"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ছিষ্টেম ডিফ\'ল্ট)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"কোনো এপ্‌ নাই"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"এই কাৰ্যটো সম্পাদন কৰিবৰ বাবে কোনো এপ্‌ ইনষ্টল কৰা হোৱা নাই"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"সলনি কৰক"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"বৰ্তমানৰ এপ্‌টো ৰাখক"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"অন্য NFC সেৱা"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"ডিজিটেল সহায়ক এপ্‌সমূহে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{১ টা এপৰ অনুমতি আছে}one{# টা এপৰ অনুমতি আছে}other{# টা এপৰ অনুমতি আছে}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"অট’মেশ্বন"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="APP_NAME">%1$s</xliff:g>এ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ স্ক্ৰীনত থকা সমলৰ সৈতে সংযোগ কৰিব, সেয়া চাব আৰু তাৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="APP_NAME">%1$s</xliff:g>এ আপুনি অনুমতি দিয়া এপ্‌সমূহৰ সৈতে নেপথ্যতো ভাব-বিনিময় কৰিব পাৰে।"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক হিচাপে ছেট কৰক"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"কিছুমান ধৰণৰ অট’মেশ্বনে কেৱল আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হিচাপে ছেট কৰা এপ্‌টোৰ সৈতেহে কাম কৰে"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Assistantৰ ছেটিং"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ছিষ্টেম"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"এপ্‌"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"অট’মেশ্বন"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"সহায়ক এপ্‌সমূহে আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ <xliff:g id="APP_NAME">%1$s</xliff:g>ৰ স্ক্ৰীনত থকা সমলৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ সহায়ক এপ্‌সমূহে <xliff:g id="APP_NAME">%1$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"কিছুমান অট’মেশ্বন আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়কত প্ৰতিবন্ধিত হ’ব পাৰে।"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"অনুমতি দিয়া হৈছে"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"প্ৰতিবাৰতে সোধক"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"এপৰ এক্সেছ"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"অট’মেশ্বন"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>ত অট’মেশ্বন ব্যৱহাৰ কৰি থকা হৈছে"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ ডেটা ব্যৱহাৰ কৰিব আৰু ইয়াৰ স্ক্ৰীনত থকা সমল চাব তথা সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰে"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ আনকি নেপথ্যতো <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।"</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"স্ক্ৰীন অট’মেশ্বন ব্যৱহাৰ কৰিবলৈ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>ক আপোনাৰ সহায়ক হিচাপে ছেট কৰক"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আপোনাৰ ডিফ’ল্ট ডিজিটেল সহায়ক হ’লে এই ছেটিংসমূহ প্ৰযোজ্য হ’ব"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"সহায়ক সলনি কৰক"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"প্ৰতিবাৰতে সোধক"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"অনুমতি নিদিব"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"এইটোৱে কেনেকৈ কাম কৰে"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ এইসমূহ ব্যৱহাৰ কৰি <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> স্বয়ংক্ৰিয় কৰিব পাৰে:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>এ এইসমূহ ব্যৱহাৰ কৰি <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> স্বয়ংক্ৰিয় কৰিব পাৰে:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"স্ক্ৰীন অট’মেশ্বন"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"কোনো নিৰ্দিষ্ট কাৰ্যৰ ক্ষেত্ৰত সহায় কৰিবলৈ, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> এপ্‌টো চাব তথা তাৰ সৈতে ভাব-বিনিময় কৰিব পাৰে, আপুনি নিজেই সেয়া কৰি থকাৰ দৰেই। কেৱল <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>ৰ স্ক্ৰীনৰ সমল <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>ৰ সৈতে শ্বেয়াৰ কৰা হয়।"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> আপোনাৰ ডিফ’ল্ট সহায়ক হ’লে, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> চাব আৰু তাৰ সৈতে ভাব-বিনিময় কৰিব পাৰে, যেন আপুনি নিজেই সেয়া কৰি আছে। কেৱল <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>ৰ স্ক্ৰীনৰ সমল <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>ৰ সৈতে শ্বেয়াৰ কৰা হয়।"</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"এপৰ সংযোগ (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ৰ ওচৰত পূৰ্ব-নিৰ্ধাৰিত কাৰ্যৰ এটা ছেট আছে, যিটোৱে <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>ক <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> এপ্‌টোত কাৰ্য কৰিবলৈ অনুমতি দিয়ে। <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>ৰ সৈতে কোনো স্ক্ৰীনৰ সমল শ্বেয়াৰ কৰা নহয়।"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>এ এটা কাৰ্যৰ ছেট প্ৰদান কৰে, যিয়ে <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>ক ইয়াৰ এপত কাৰ্য কৰিবলৈ অনুমতি দিয়ে। <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>ৰ সৈতে কোনো স্ক্ৰীনৰ সমল শ্বেয়াৰ কৰা নহয়।"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> আৰু অন্য ডিজিটেল সহায়কে ইয়াত নেদেখুওৱা অন্য উপায়েৰে <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ব্যৱহাৰ কৰি কাৰ্যসমূহ স্বয়ংক্ৰিয় কৰিব পাৰে"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"অট’মেশ্বন"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{কোনো ডিজিটেল সহায়কৰ অনুমতি নাই}=1{১ টা ডিজিটেল সহায়কৰ অনুমতি আছে}one{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}other{# টা ডিজিটেল সহায়কৰ অনুমতি আছে}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Allow &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt;ক &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; স্বয়ংক্ৰিয় কৰিবলৈ দিবনে?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>এ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>ৰ ডেটা ব্যৱহাৰ কৰিব আৰু আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ ইয়াৰ স্ক্ৰীনত থকা সমল চাব আৰু সেইসমূহৰ সৈতে ভাব-বিনিময় কৰিব পাৰিব, আনকি <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> নেপথ্যত থকাৰ সময়তো"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"আপোনাক কাৰ্যসমূহ সম্পূৰ্ণ কৰাত সহায় কৰিবলৈ, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>এ আনকি নেপথ্যতো <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>ৰ সৈতে ভাব-বিনিময় কৰিব পাৰে।<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>এ এই অনুমতিটোৰ দ্বাৰা নিয়ন্ত্ৰিত নোহোৱা ধৰণে এপ্‌সমূহ স্বয়ংক্ৰিয় কৰিব পাৰিব পাৰে।"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"অনুমতি দিয়ক"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"কেৱল এইবাৰৰ বাবে"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"অনুমতি নিদিব"</string>

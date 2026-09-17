@@ -370,7 +370,7 @@
     <string name="app_perms_7d_access_all_files" msgid="8246193786397635824">"Último acesso a <xliff:g id="TIME_DATE_0">%1$s</xliff:g> à(s) <xliff:g id="TIME_DATE_1">%2$s</xliff:g> • Todos os ficheiros"</string>
     <string name="app_perms_content_provider_24h_all_files" msgid="573104317727770850">"Acesso nas últimas 24 horas • Todos os ficheiros"</string>
     <string name="app_perms_content_provider_7d_all_files" msgid="7962416229708835558">"Acesso nos últimos 7 dias • Todos os ficheiros"</string>
-    <string name="no_permissions_allowed" msgid="6081976856354669209">"Nenhuma autorização permitida."</string>
+    <string name="no_permissions_allowed" msgid="6081976856354669209">"Nenhuma autorização permitida"</string>
     <string name="no_permissions_denied" msgid="8159923922804043282">"Nenhuma autorização recusada"</string>
     <string name="no_apps_allowed" msgid="7718822655254468631">"Nenhuma app permitida"</string>
     <string name="no_apps_allowed_full" msgid="8011716991498934104">"Nenhuma app permitida para todos os ficheiros."</string>
@@ -748,17 +748,17 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"As apps de assistente digital podem interagir com as apps que permite para ajudar a concluir tarefas"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 app permitida}many{# apps permitidas}other{# apps permitidas}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatização"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Para ajudar a concluir tarefas, a app <xliff:g id="APP_NAME">%1$s</xliff:g> pode estabelecer ligação, ver e interagir com o conteúdo do ecrã das apps que autorizou"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Para ajudar a concluir tarefas, a app <xliff:g id="APP_NAME">%1$s</xliff:g> pode interagir com as apps que autorizou, mesmo em segundo plano."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Defina a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como o seu assistente para usar a automatização do ecrã"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Alguns tipos de automatização só funcionam c/ a app definida como assis. digital predefinido"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Alguns tipos de automatização só funcionam com a app definida como o assistente predefinido"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Definições do assistente"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Não existem apps disponíveis para o acesso à app <xliff:g id="APP_NAME">%1$s</xliff:g>"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistema"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Apps"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatização"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"As apps de assistente podem interagir com o conteúdo do ecrã da app <xliff:g id="APP_NAME">%1$s</xliff:g> para ajudar a concluir tarefas"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"As apps de assistente podem interagir com a app <xliff:g id="APP_NAME">%1$s</xliff:g> para ajudar a concluir tarefas."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Alguns tipos de automatização podem ser restritos ao seu assistente digital predefinido."</string>
-    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Permitido"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Permitidas"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Perguntar sempre"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Não permitido"</string>
     <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"Assistente digital predefinido"</string>
@@ -768,24 +768,24 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Acesso à app"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatização"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"A usar a automatização na app <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Para ajudar a concluir tarefas, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode usar os dados de <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, e ver/interagir com o conteúdo"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Para ajudar a concluir tarefas, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode interagir c/ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, mesmo em 2.º plano."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Defina a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> como o seu assistente para usar a automatização do ecrã"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Estas def. vão ser aplicadas quando a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> for o assist. digital pred."</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Alterar assistente"</string>
     <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Permitir"</string>
-    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Perg. sempre"</string>
+    <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Perguntar"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Não permitir"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Como funciona"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Para ajudar a concluir tarefas, o agente <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode automatizar a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> com:"</string>
-    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automat. do ecrã"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Para ajudar com uma tarefa, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> pode ver e interagir com a app <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> como se fosse feito por si. Apenas o conteúdo do ecrã de <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> é partilhado com <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
-    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Lig. da app (MCP do Android)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> tem um conjunto de ações que permite que o agente <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> execute na app <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Nenhum conteúdo do ecrã é partilhado com <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
-    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e outros assistentes digitais podem conseguir automatizar tarefas com a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de outras formas"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Para ajudar a concluir tarefas, a app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> pode automatizar a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> com:"</string>
+    <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automatização do ecrã"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Quando <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> é o seu assistente predefinido, a app <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> pode ver e interagir c/ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> em seu nome. Apenas o conteúdo do ecrã de <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> é partilhado c/ <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Ligação da app (MCP do Android)"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> tem um conj. de ações que permite que <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> seja exec. na resp. app. Não é partilhado cont. do ecrã c/ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"A app <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> e outros assistentes digitais podem conseguir automatizar tarefas com a app <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> de outras formas"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatização"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nenhum assistente digital permitido}=1{1 assistente digital permitido}many{# assistentes digitais permitidos}other{# assistentes digitais permitidos}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nenhum assistente digital autorizado}=1{1 assistente digital autorizado}many{# assistentes digitais autorizados}other{# assistentes digitais autorizados}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Permitir que &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatize &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> vai poder usar os dados de <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> e ver e interagir com o conteúdo do ecrã para concluir tarefas, mesmo quando <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> está em segundo plano"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Para ajudar a concluir tarefas, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> pode interagir c/ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, mesmo em 2.º plano.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> pode conseguir automat. apps de formas não controladas por esta autorização."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Permitir"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Apenas esta vez"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Não permitir"</string>

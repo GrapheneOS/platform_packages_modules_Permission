@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Չկա"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Համակարգի կանխադրված հավելված)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Հավելվածներ չկան"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Այս գործառույթի համար տեղադրված հավելվածներ չկան"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Փոխել"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Թողնել ընթացիկը"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Այլ NFC ծառայություններ"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Թվային օգնականների հավելվածները կարող են փոխազդել ձեր թույլատրած հավելվածների հետ՝ օգնելու ձեզ առաջադրանքներ կատարել"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Թույլատրված է 1 հավելվածի}one{Թույլատրված է # հավելվածի}other{Թույլատրված է # հավելվածի}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Ավտոմատացում"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Ձեզ առաջադրանքներ կատարելու հարցում օգնելու համար <xliff:g id="APP_NAME">%1$s</xliff:g> հավելվածը կարող է միանալ ձեր թույլատրած հավելվածներին, տեսնել դրանց էկրանի բովանդակությունը և փոխազդել այդ բովանդակության հետ"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Ձեզ առաջադրանքներ կատարելու հարցում օգնելու համար <xliff:g id="APP_NAME">%1$s</xliff:g>-ը կարող է փոխազդել հավելվածների հետ, որոնք թույլատրել եք, նույնիսկ ֆոնային ռեժիմում։"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Էկրանի ավտոմատացման համար սահմանեք <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը որպես ձեր օգնական"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Ավտոմատացման որոշ տեսակներ աշխատում են միայն այն հավելվածի հետ, որը նշված է որպես ձեր կանխադրված թվային օգնական"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Օգնականի կարգավորումներ"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Համակարգ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Հավելվածներ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Ավտոմատացում"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Օգնական հավելվածները կարող են փոխազդել <xliff:g id="APP_NAME">%1$s</xliff:g> հավելվածի՝ էկրանին ցուցադրվող բովանդակության հետ, որպեսզի օգնեն ձեզ առաջադրանքներ կատարել"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Օգնական հավելվածները կարող են փոխազդել <xliff:g id="APP_NAME">%1$s</xliff:g>-ի հետ, որպեսզի օգնեն ձեզ առաջադրանքներ կատարել։"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Ավտոմատացման որոշ տեսակներ կարող են սահմանափակված լինել ձեր կանխադրված թվային օգնականի համար։"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Թույլատրված է"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Ամեն անգամ հարցնել"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Հավելվածի հասանելիություն"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Ավտոմատացում"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Ավտոմատացման օգտագործում <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> հավելվածում"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Առաջադրանքների հետ օգնելու համար <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը կօգտագործի <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի տվյալները և կտեսնի ու կփոխազդի էկրանին ցուցադրվող բովանդակության հետ"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Առաջադրանքների հարցում օգնելու համար <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ը կարող է փոխազդել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ի հետ նույնիսկ ֆոնային ռեժիմում։"</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Էկրանի ավտոմատացման համար սահմանեք <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը որպես ձեր օգնական"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Կարգավորումները կգործեն, երբ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը դառնա կանխադր․ թվային օգնականը"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Փոխել օգնականը"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Միշտ հարցնել"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Չթույլատրել"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Ինչպես է գործում"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Առաջադրանքների հետ օգնելու համար <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը կավտոմատացնի <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածը՝"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Առաջադրանքների հարցում օգնելու համար <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>-ն ավտոմատացնում է <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ն այս կերպ՝"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Էկրանի ավտոմատացում"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Որոշակի առաջադրանք կատարելու համար <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> հավելվածը կարող է տեսնել <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> հավելվածը և փոխազդել դրա հետ, ինչպես որ դուք ինքներդ կանեիք։ Միայն <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> հավելվածի էկրանի բովանդակությունն է փոխանցվում <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> հավելվածին։"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Երբ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>-ը ձեր կանխադրված օգնականն է, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-ը կարող է տեսնել <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>-ը և փոխազդել դրա հետ, ինչպես որ դուք ինքներդ կանեիք։ Միայն <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>-ի էկրանի բովանդակությունն է փոխանցվում <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>-ին։"</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Հավելվածի միացում (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> հավելվածն ունի գործողությունների կանխորոշված հավաքածու, որոնք թույլ են տալիս <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> հավելվածին գործողություններ կատարել <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> հավելվածում։ Էկրանի բովանդակությունը չի փոխանցվում <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> հավելվածին։"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ը տրամադրում է գործողությունների հավաքածու, որոնք թույլ են տալիս <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g>-ին գործողություններ կատարել իր հավելվածում։ Էկրանի բովանդակությունը չի փոխանցվում <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>-ին։"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> հավելվածը և այլ թվային օգնականներ կարող են ավտոմատացնել առաջադրանքները <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> հավելվածի օգնությամբ այլ եղանակներով, որոնք այստեղ ցուցադրված չեն"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Ավտոմատացում"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Թվային օգնականներ չեն թույլատրվում}=1{Թույլատրված է 1 թվային օգնական}one{Թույլատրված է # թվային օգնական}other{Թույլատրված է # թվային օգնական}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Թույլատրե՞լ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; հավելվածին ավտոմատացնել &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; հավելվածը"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> հավելվածը կկարողանա օգտագործել <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>-ի տվյալները և տեսնել ու փոխազդել դրա՝ էկրանին ցուցադրվող բովանդակության հետ՝ օգնելու ձեզ առաջադրանքներ կատարել, նույնիսկ երբ <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>-ն աշխատում է ֆոնային ռեժիմում"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Ձեզ առաջադրանքներ կատարելու հարցում օգնելու համար <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>-ը կարող է փոխազդել <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-ի հետ նույնիսկ ֆոնային ռեժիմում։<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>-ը հնարավոր է, որ կարողանա ավտոմատացնել հավելվածներն այնպիսի եղանակներով, որոնք չեն վերահսկվում այս թույլտվությամբ։"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Թույլատրել"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Միայն այս անգամ"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Չթույլատրել"</string>

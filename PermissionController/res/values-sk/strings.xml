@@ -84,7 +84,7 @@
     <string name="storage_supergroup_warning_allow" msgid="103093462784523190">"Táto aplikácia bola navrhnutá pre staršiu verziu Androidu. Ak zapnete toto povolenie, povolíte prístup k celému svojmu ukladaciemu priestoru (vrátane fotiek, videí, hudby, zvuku a ďalších súborov)."</string>
     <string name="storage_supergroup_warning_deny" msgid="6420765672683284347">"Táto aplikácia bola navrhnutá pre staršiu verziu Androidu. Ak toto povolenie odmietnete, zakážete prístup k celému svojmu ukladaciemu priestoru (vrátane fotiek, videí, hudby, zvuku a ďalších súborov)."</string>
     <string name="default_permission_description" msgid="4624464917726285203">"umožňuje vykonať neznámu akciu"</string>
-    <string name="app_permissions_group_summary" msgid="8788419008958284002">"Povolené pri <xliff:g id="COUNT_0">%1$d</xliff:g> z <xliff:g id="COUNT_1">%2$d</xliff:g> aplik."</string>
+    <string name="app_permissions_group_summary" msgid="8788419008958284002">"Povolené pri <xliff:g id="COUNT_0">%1$d</xliff:g> z <xliff:g id="COUNT_1">%2$d</xliff:g> aplikácií"</string>
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"Počet povolených aplikácií: <xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g>"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"Zobraziť systémové aplikácie"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"Skryť systémové aplikácie"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Žiadna aplikácia"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Predvolené systémom)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Žiadne aplikácie"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Pre túto funkciu nie sú nainštalované žiadne aplikácie"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Zmeniť"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Ponechať aktuálnu"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Ďalšie služby NFC"</string>
@@ -746,10 +745,10 @@
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"S telefónom sa nepodarilo spojiť"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Chcete to skúsiť znova?"</string>
     <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Automatizácia"</string>
-    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitálni asistenti môžu interagovať s aplikáciami, ktorým povolíte pomáhať vám dokončovať úlohy"</string>
-    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Bola povolená 1 aplikácia}few{Boli povolené # aplikácie}many{# apps allowed}other{Bolo povolených # aplikácií}}"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Digitálni asistenti môžu interagovať s aplikáciami, ktoré povolíte, aby vám tak pomáhali dokončovať úlohy"</string>
+    <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Je povolená 1 aplikácia}few{Sú povolené # aplikácie}many{# apps allowed}other{Je povolených # aplikácií}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Automatizácia"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Aplikácia <xliff:g id="APP_NAME">%1$s</xliff:g> sa môže pripájať k obsahu obrazovky aplikácií, ktoré ste povolili, čítať ho a interagovať s ním, aby vám pomáhala dokončovať úlohy"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Aplikácia <xliff:g id="APP_NAME">%1$s</xliff:g> môže interagovať s aplikáciami, ktoré ste povolili, a to aj na pozadí, aby vám pomohla dokončovať úlohy."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Ak chcete používať automatizáciu obrazovky, nastavte aplikáciu <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ako svojho asistenta"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Niektoré typy automatizácie fungujú iba s aplikáciou, ktorú ste nastavili ako predvoleného digitálneho asistenta"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Nastavenia Asistenta"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Systém"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikácie"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Automatizácia"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Asistenti môžu interagovať s obsahom obrazovky aplikácie <xliff:g id="APP_NAME">%1$s</xliff:g>, aby vám pomohli dokončovať úlohy"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Asistenti môžu interagovať s aplikáciou <xliff:g id="APP_NAME">%1$s</xliff:g>, aby vám pomohli dokončovať úlohy."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Niektoré typy automatizácie môžu byť obmedzené na vášho predvoleného digitálneho asistenta."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Povolené"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vždy sa opýtať"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Prístup k aplikácii"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Automatizácia"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Používa sa automatizácia v aplikácii <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> môže používať dáta aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, čítať obsah jej obrazovky a interagovať s ním, aby vám pomáhala dokončovať úlohy"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> môže interagovať s aplikáciou <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, a to aj na pozadí, aby vám pomohla dokončovať úlohy."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Ak chcete používať automatizáciu obrazovky, nastavte aplikáciu <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ako svojho asistenta"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Tieto nastavenia sa použijú, keď aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> bude vaším predvoleným digitálnym asistentom"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Zmeniť asistenta"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Vždy sa opýtať"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Nepovoliť"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Ako to funguje"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> môže automatizovať aplikáciu <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, aby vám pomohla s úlohami, pomocou:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Aplikácia <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> môže automatizovať aplikáciu <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, aby vám pomohla s úlohami, pomocou funkcie:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Automatizácia obrazovky"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Aplikácia <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> môže čítať obsah aplikácie <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> a interagovať s ním, ako keby ste to robili vy, aby vám pomohla s konkrétnou úlohou. S aplikáciou <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> sa zdieľa iba obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Keď je <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> vaším predvoleným asistentom, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> môže čítať obsah aplikácie <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> a interagovať s ním, akoby ste to robili vy. S aplikáciou <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> sa zdieľa iba obsah obrazovky aplikácie <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Pripojenie aplikácie (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> má vopred určenú skupinu akcií, ktoré umožňuje službe <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> vykonávať v aplikácii <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. S aplikáciou <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> sa nezdieľa žiadny obsah obrazovky."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> poskytuje skupinu akcií, ktoré umožňuje aplikácii <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> vykonávať vo svojom rozhraní. S aplikáciou <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> sa nezdieľa žiadny obsah obrazovky."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> a ďalší digitálni asistenti môžu automatizovať úlohy pomocou aplikácie <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> aj inými spôsobmi, ktoré tu nie sú uvedené"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatizácia"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Nie sú povolení žiadni digitálni asistenti}=1{Bol povolený 1 digitálny asistent}few{Boli povolení # digitálni asistenti}many{# digital assistants allowed}other{Bolo povolených # digitálnych asistentov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Chcete povoliť aplikácii &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; automatizovať aplikáciu &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikácia <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bude môcť používať dáta aplikácie <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, čítať obsah jej obrazovky a interagovať s ním, aby vám pomáhala dokončovať úlohy, a to aj vtedy, keď bude aplikácia <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> spustená na pozadí"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Aplikácia <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> môže interagovať s aplikáciou <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, a to aj na pozadí, aby vám pomohla dokončovať úlohy.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> môže automatizovať aplikácie spôsobmi, ktoré toto povolenie neovláda."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Povoliť"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Iba tentokrát"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Nepovoliť"</string>

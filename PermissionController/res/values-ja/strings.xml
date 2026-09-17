@@ -145,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"アクセスなし"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"この AI アシスタントは、これらのアプリにアクセスして、情報の取得や操作を行いました。これは <xliff:g id="APP_NAME">%1$s</xliff:g> の設定でいつでも変更できます。"</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"プライバシー ダッシュボードは、AI アシスタント向けの Android 機能を使用してアプリにアクセスした場合にのみ表示されます。"</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"デバイス アシスタンス"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"デバイス アシスタト"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"権限を最近使用したアプリを表示します"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g>の使用状況"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"他の権限を表示"</string>
@@ -389,7 +389,7 @@
     <string name="role_browser_label" msgid="2877796144554070207">"デフォルトのブラウザアプリ"</string>
     <string name="role_browser_short_label" msgid="6745009127123292296">"ブラウザアプリ"</string>
     <string name="role_browser_description" msgid="3465253637499842671">"インターネットにアクセスするためのアプリです。タップしたリンクは、このアプリで開きます。"</string>
-    <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> をデフォルトのブラウザアプリとして設定しますか？"</string>
+    <string name="role_browser_request_title" msgid="2895200507835937192">"<xliff:g id="APP_NAME">%1$s</xliff:g> をデフォルトのブラウザアプリにしますか？"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"必要な権限がありません"</string>
     <string name="role_search_engine_label" msgid="3852691125846848783">"デフォルトの検索エンジンアプリ"</string>
     <string name="role_search_engine_short_label" msgid="2255662272375936775">"検索エンジンアプリ"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"なし"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"（システムのデ⁠フ⁠ォ⁠ル⁠ト⁠）"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"アプリなし"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"この機能に対応するアプリがインストールされていません"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"変更"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"現在の設定を保持"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"その他の NFC サービス"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"デジタル アシスタント アプリは、ユーザーが許可したアプリを操作してタスクの完了をサポートできます"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 個のアプリが許可されています}other{# 個のアプリが許可されています}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"自動化"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"ユーザーの作業をサポートするため、<xliff:g id="APP_NAME">%1$s</xliff:g> は、ユーザーが許可したアプリの画面内容への接続、参照、操作を行うことができます"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"タスクの完了をサポートするため、<xliff:g id="APP_NAME">%1$s</xliff:g> は、ユーザーに許可されたアプリを操作できます（バックグラウンドで動作している場合でも同様です）。"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"一部の種類の自動化は、デフォルトのデジタル アシスタントとして設定されているアプリでのみ機能します"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"アシスタントの設定"</string>
@@ -757,10 +756,10 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"システム"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"アプリ"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"自動化"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"アシスタント アプリは、<xliff:g id="APP_NAME">%1$s</xliff:g> の画面上のコンテンツを操作して、タスクの完了をサポートできます"</string>
-    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"一部の種類の自動化は、デフォルトのデジタル アシスタントに制限される場合があります。"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"アシスタント アプリは、タスクの完了をサポートするために <xliff:g id="APP_NAME">%1$s</xliff:g> を操作できます。"</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"一部の自動化機能は、デフォルトのデジタル アシスタントでのみ利用できる場合があります。"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"許可されたアプリ"</string>
-    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"毎回確認"</string>
+    <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"毎回確認するアプリ"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"許可されていないアプリ"</string>
     <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"デフォルトのデジタル アシスタント"</string>
     <string name="app_interaction_access_non_default_interactors_header" msgid="2130502847452574826">"他のデジタル アシスタント"</string>
@@ -768,8 +767,8 @@
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"許可されているアプリはありません"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"アプリへのアクセス"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"自動化"</string>
-    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> で自動化を使用する"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"タスクを完了するため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は、<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> のデータの使用およびその画面コンテンツの参照、操作が可能です"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> での自動化"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"タスクの完了をサポートするため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を操作できます（バックグラウンドで動作している場合でも同様です）。"</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"スクリーン オートメーションを使用するには、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をアシスタントに設定してください"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> をデフォルトのデジタル アシスタントにすると、これらの設定が適用されます"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"アシスタントを変更"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"毎回確認"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"許可しない"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"仕組み"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"タスクを完了するため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は以下を使用して <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を自動できます。"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"タスクの完了をサポートするため、<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> は以下を使用して <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> での処理を自動化できます。"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"スクリーン オートメーション"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"特定のタスクを実行するため、<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> は、ユーザーと同じように <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> アプリを参照、操作できます。<xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> の画面コンテンツのみが <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> と共有されます。"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> がデフォルトのアシスタントに設定されている場合、<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> はユーザーと同様に <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> を参照、操作できます。<xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> の画面コンテンツのみが <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> と共有されます。"</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"アプリの接続（Android MCP）"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> には、<xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> が <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> アプリで実行できるアクションが事前に定義されています。画面コンテンツが <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> と共有されることはありません。"</string>
-    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> などのデジタル アシスタントは、ここにない他の方法で <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を使ってタスクを自動化できることがあります。"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> には、<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> がアプリで実行できるアクションが用意されています。画面上のコンテンツが <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> と共有されることはありません。"</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> やその他のデジタル アシスタントは、ここに示されていない方法で <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> でのタスクを自動化できる場合があります。"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"自動化"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{許可されているデジタル アシスタントはありません}=1{許可されているデジタル アシスタント: 1 個}other{許可されているデジタル アシスタント: # 個}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{許可されているデジタル アシスタントはありません}=1{1 個のデジタル アシスタントを許可}other{# 個のデジタル アシスタントを許可}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; に &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; の自動化を許可しますか？"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> は、<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> のデータを使用し、その画面上のコンテンツを参照および操作して、タスクを完了できるようになります（<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> がバックグラウンドで動作している場合でも同様です）"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"タスクの完了をサポートするため、<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> は <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> を操作できます（バックグラウンドで動作している場合でも同様です）。<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> は、この権限で制御されていない方法でアプリを自動化できる可能性があります。"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"許可"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"今回のみ"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"許可しない"</string>
