@@ -182,13 +182,6 @@ class ManageAccessChildFragment<PF> : Fragment()
                     targetLabel,
                     oldPreferences,
                 )
-                addDefaultAssistantBannerPreference(
-                    preferenceScreen,
-                    interactorLabel,
-                    uiState.value.isVisibleForAssistant,
-                    uiState.value.isDefaultAssistant,
-                    oldPreferences,
-                )
                 addAccessStateCategory(
                     oldAccessStateCategory,
                     preferenceScreen,
@@ -416,7 +409,7 @@ class ManageAccessChildFragment<PF> : Fragment()
         howItWorksTopIntroPreference.apply {
             title =
                 getString(
-                    R.string.app_interaction_manage_access_how_it_works_category,
+                    R.string.app_interaction_manage_access_how_it_works_top_intro,
                     interactorLabel,
                     targetLabel,
                 )
