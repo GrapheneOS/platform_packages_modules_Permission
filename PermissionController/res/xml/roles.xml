@@ -2296,5 +2296,6 @@
         label="@string/role_search_engine_label"
         requestDescription="@string/role_search_engine_request_description"
         requestTitle="@string/role_search_engine_request_title"
-        shortLabel="@string/role_search_engine_short_label" />
+        shortLabel="@string/role_search_engine_short_label"
+        uiBehavior="v37r2.SearchEngineRoleUiBehavior" />
 </roles>
