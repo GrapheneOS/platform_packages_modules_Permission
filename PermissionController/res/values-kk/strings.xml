@@ -145,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"Кірмеген"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"AI көмекшісі сізге көмектесу үшін осы қолданбаларға кірді. Рұқсатты <xliff:g id="APP_NAME">%1$s</xliff:g> параметрлері арқылы кез келген уақытта өзгерте аласыз."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"Құпиялық тақтасы қолданбалар AI көмекшісі функцияларымен ашылғанда ғана көрсетіледі."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"Құрылғыға арналған көмек"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"Құрылғы көмекшісі"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"Қандай қолданбалар рұқсаттарды пайдаланғанын көріңіз."</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> рұқсатының пайдаланылуы"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"Басқа рұқсаттарды көру"</string>
@@ -748,15 +748,15 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Цифрлық көмекші қолданбалары тапсырмаларды орындауға көмектесу үшін сіз рұқсат берген қолданбалармен өзара әрекеттесе алады."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 қолданбаға рұқсат берілген}other{# қолданбаға рұқсат берілген}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматтандырылған әрекеттер"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> рұқсат етілген қолданбалардың экран контентіне қосыла алады, оны көре алады және онымен әрекеттесе алады."</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> сіз рұқсат берген қолданбалармен фондық режимде де әрекеттесе алады."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Экранды автоматтандыру үшін <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасын көмекші етіп орнатыңыз"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Кейбір авто-әрекеттер әдепкі етіп орнатылған көмекшімен ғана істейді."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Кейбір автоматты әрекеттер әдепкі етіп орнатылған көмекшімен ғана істейді."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Көмекші параметрлері"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> пайдалану рұқсаты бар ешқандай қолданба жоқ"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Жүйе"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Қолданбалар"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Автоматтандырылған әрекеттер"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Көмекші қолданбалар тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> экранындағы контентпен әрекеттесе алады."</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Көмекші қолданбалар тапсырмаларды орындауға көмектесу үшін <xliff:g id="APP_NAME">%1$s</xliff:g> қолданбасымен әрекеттесе алады."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Автоматтандырылған әрекеттердің кейбір түрлері әдепкі цифрлық көмекшіңізбен шектелуі мүмкін."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Рұқсат етілген"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Әрдайым сұрау"</string>
@@ -768,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Қолданбаны пайдалану"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Автоматтандырылған әрекеттер"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> қолданбасында автоматтандырылған әрекеттерді пайдалану"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> деректерін пайдаланады және оның экран контентін көріп, әрекеттеседі"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Тапсырмаларды орындау үшін <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>-мен фондық режимде де әрекеттесе алады."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Экранды автоматтандыру үшін <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> қолданбасын көмекші етіп орнатыңыз"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Әдепкі цифрлық көмекші <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> болғанда ғана осы параметрлер қолданылады."</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Көмекшіні өзгерту"</string>
@@ -776,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Әрдайым сұрау"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Рұқсат бермеу"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Жұмыс тәсілі"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> мыналарды пайдаланып, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасын автоматтандыра алады:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> мыналарды пайдаланып, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасын автоматтандыра алады:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Экранды автоматтандыру"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Тапсырманы орындауға көмектесу үшін <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> қызметі <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> қолданбасын сіздің орныңызға пайдалана алады. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> қызметіне тек <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> экран контенті жіберіледі."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> әдепкі көмекші болса, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> мазмұнын көріп, әрекеттеседі. <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> тек <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> экраны көрінеді."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Қолданба байланыстыру (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> қызметі <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> қолданбасына <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ішінде кейбір әрекеттерді орындауға рұқсат берген. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> экрандағы контентті пайдаланбайды."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қызметі <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> үшін кей әрекеттерге рұқсат етеді. <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> экранды көре алмайды."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> және басқа цифрлық көмекшілер <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасын мұнда көрсетілмеген басқа жолдармен пайдалануы мүмкін."</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Автоматтандырылған әрекеттер"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Цифрлық көмекшілерге рұқсат берілмеген.}=1{1 цифрлық көмекшіге рұқсат берілген.}other{# цифрлық көмекшіге рұқсат берілген.}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; қолданбасына &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; қолданбасын автоматтандыруға рұқсат беру керек пе?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> тапсырма орындау үшін <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> деректерін пайдалана алады және <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> фондық режимде болған кезде, оның экран контентін көріп, әрекеттесе алады."</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Тапсырмаларды орындауға көмектесу үшін <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> қолданбасы <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> қолданбасымен фондық режимде де әрекеттесе алады.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> қолданбаларды осы рұқсатпен басқарылмайтын жолдармен автоматтандыра алады."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Рұқсат беру"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Тек осы жолы"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Рұқсат бермеу"</string>

@@ -84,7 +84,7 @@
     <string name="storage_supergroup_warning_allow" msgid="103093462784523190">"यह ऐप्लिकेशन, Android के पुराने वर्शन के लिए बनाया गया था. यह अनुमति देने पर, ऐप्लिकेशन को आपके डिवाइस में मौजूद सभी फ़ाइलों का ऐक्सेस मिल जाएगा. इसमें फ़ोटो, वीडियो, संगीत, ऑडियो, और दूसरी फ़ाइलें शामिल हैं."</string>
     <string name="storage_supergroup_warning_deny" msgid="6420765672683284347">"यह ऐप्लिकेशन, Android के पुराने वर्शन के लिए बनाया गया था. यह अनुमति न देने पर, ऐप्लिकेशन को आपके डिवाइस में मौजूद किसी भी फ़ाइल का ऐक्सेस नहीं मिलेगा. इसमें फ़ोटो, वीडियो, संगीत, ऑडियो, और दूसरी फ़ाइलें शामिल हैं."</string>
     <string name="default_permission_description" msgid="4624464917726285203">"ऐसी कार्रवाई करें जिसकी जानकारी नहीं है"</string>
-    <string name="app_permissions_group_summary" msgid="8788419008958284002">"<xliff:g id="COUNT_1">%2$d</xliff:g> में से <xliff:g id="COUNT_0">%1$d</xliff:g> ऐप्लिकेशन को अनुमति मिली है"</string>
+    <string name="app_permissions_group_summary" msgid="8788419008958284002">"<xliff:g id="COUNT_1">%2$d</xliff:g> में से <xliff:g id="COUNT_0">%1$d</xliff:g> ऐप्लिकेशन को अनुमति दी गई है"</string>
     <string name="app_permissions_group_summary2" msgid="4329922444840521150">"<xliff:g id="COUNT_0">%1$d</xliff:g>/<xliff:g id="COUNT_1">%2$d</xliff:g> ऐप्लिकेशन को अनुमति दी गई है"</string>
     <string name="menu_show_system" msgid="4254021607027872504">"सिस्टम के ऐप्लिकेशन दिखाएं"</string>
     <string name="menu_hide_system" msgid="3855390843744028465">"सिस्टम के ऐप्लिकेशन छिपाएं"</string>
@@ -145,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"कोई ऐक्सेस नहीं दिया गया है"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"इस एआई असिस्टेंट ने जानकारी हासिल करने या आपकी तरफ़ से कार्रवाइयां करने के लिए, ये ऐप्लिकेशन ऐक्सेस किए. <xliff:g id="APP_NAME">%1$s</xliff:g> की सेटिंग में जाकर, ऐक्सेस की इस अनुमति को कभी भी बदला जा सकता है."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"प्राइवसी डैशबोर्ड सिर्फ़ तब दिखता है, जब Android की सुविधाएं इस्तेमाल करके एआई असिस्टेंट के लिए ऐप्लिकेशन ऐक्सेस किए जाते हैं."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"डिवाइस से जुड़ी सहायता वाले ऐप"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"डिवाइस असिस्टेंस"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"देखें कि हाल ही में, किन ऐप ने अनुमतियों का इस्तेमाल किया है"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"<xliff:g id="PERMGROUP">%1$s</xliff:g> का इस्तेमाल"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"अन्य अनुमतियां देखें"</string>
@@ -394,7 +394,7 @@
     <string name="role_search_engine_label" msgid="3852691125846848783">"डिफ़ॉल्ट सर्च इंजन ऐप्लिकेशन"</string>
     <string name="role_search_engine_short_label" msgid="2255662272375936775">"सर्च इंजन ऐप्लिकेशन"</string>
     <string name="role_search_engine_description" msgid="3508864455558890206">"सूची में दिए गए ऐप्लिकेशन की मदद से, होम स्क्रीन पर मौजूद डिफ़ॉल्ट खोज बार से वेब पर खोज की जा सकती है.\n\nहालांकि, आपके अन्य ऐप्लिकेशन किसी दूसरे सर्च इंजन का इस्तेमाल कर सकते हैं."</string>
-    <string name="role_search_engine_request_title" msgid="5151875469302280640">"क्या आपको अपनी होम स्क्रीन पर मौजूद डिफ़ॉल्ट खोज बार के लिए<xliff:g id="APP_NAME">%1$s</xliff:g> का इस्तेमाल करना है?"</string>
+    <string name="role_search_engine_request_title" msgid="5151875469302280640">"क्या आपको अपनी होम स्क्रीन पर मौजूद डिफ़ॉल्ट खोज बार के लिए, <xliff:g id="APP_NAME">%1$s</xliff:g> का इस्तेमाल करना है?"</string>
     <string name="role_search_engine_request_description" msgid="3112118923361005920">"इस ऐप्लिकेशन का इस्तेमाल, आपकी होम स्क्रीन पर मौजूद डिफ़ॉल्ट खोज बार में खोज करने के लिए किया जाएगा"</string>
     <string name="role_dialer_label" msgid="1100224146343237968">"डिफ़ॉल्ट फ़ोन ऐप्लिकेशन"</string>
     <string name="role_dialer_short_label" msgid="7186888549465352489">"फ़ोन ऐप्लिकेशन"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"कोई नहीं"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(सिस्टम डिफ़ॉल्ट)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"कोई ऐप्लिकेशन नहीं"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"इस फ़ंक्शन के लिए कोई ऐप्लिकेशन इंस्टॉल नहीं किया गया है"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"बदलें"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"रहने दें"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"अन्य एनएफ़सी सेवाएं"</string>
@@ -749,15 +748,15 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"डिजिटल असिस्टेंट ऐप्लिकेशन, आपके कामों में मदद करने के लिए उन ऐप्लिकेशन से इंटरैक्ट कर सकते हैं जिन्हें आपने अनुमति दी है"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ऐप्लिकेशन को अनुमति दी गई है}one{# ऐप्लिकेशन को अनुमति दी गई है}other{# ऐप्लिकेशन को अनुमति दी गई है}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"ऑटोमेशन"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"टास्क पूरे करने में आपकी मदद करने के लिए, <xliff:g id="APP_NAME">%1$s</xliff:g> उन ऐप्लिकेशन से कनेक्ट कर सकता है जिन्हें आपने अनुमति दी है. साथ ही, यह उनकी स्क्रीन पर मौजूद कॉन्टेंट देख सकता है और उससे इंटरैक्ट कर सकता है"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"स्क्रीन ऑटोमेशन इस्तेमाल करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g>, टास्क पूरे करने में आपकी मदद करने के लिए उन ऐप्लिकेशन के साथ इंटरैक्ट कर सकता है जिन्हें आपने अनुमति दी है. ऐसा यह बैकग्राउंड में भी कर सकता है."</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"स्क्रीन ऑटोमेशन के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"कुछ ऑटोमेशन सिर्फ़ डिफ़ॉल्ट डिजिटल असिस्टेंट ऐप के साथ काम करते हैं"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"असिस्टेंट की सेटिंग"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"<xliff:g id="APP_NAME">%1$s</xliff:g> को ऐक्सेस करने के लिए, कोई ऐप्लिकेशन उपलब्ध नहीं है"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टम"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"ऐप्लिकेशन"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"ऑटोमेशन"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"सहायक ऐप्लिकेशन, <xliff:g id="APP_NAME">%1$s</xliff:g> की स्क्रीन पर दिखने वाले कॉन्टेंट से इंटरैक्ट करके, टास्क पूरे करने में आपकी मदद कर सकते हैं"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"असिस्टेंट ऐप्लिकेशन, टास्क पूरे करने में आपकी मदद करने के लिए <xliff:g id="APP_NAME">%1$s</xliff:g> के साथ इंटरैक्ट कर सकते हैं."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"ऐसा हो सकता है कि कुछ तरह के ऑटोमेशन सिर्फ़ आपके डिफ़ॉल्ट डिजिटल असिस्टेंट के साथ काम करें."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति है"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"हर बार पूछें"</string>
@@ -769,24 +768,24 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"ऐप्लिकेशन का ऐक्सेस"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"ऑटोमेशन"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> पर ऑटोमेशन का इस्तेमाल किया जा रहा है"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> टास्क पूरे करने के लिए, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का डेटा ऐक्सेस कर सकता है. साथ ही, उसकी स्क्रीन के कॉन्टेंट को देख और उससे इंटरैक्ट कर सकता है"</string>
-    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"स्क्रीन ऑटोमेशन इस्तेमाल करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>, टास्क पूरे करने में आपकी मदद के करने के लिए <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> के साथ इंटरैक्ट (बैकग्राउंड में भी) कर सकता है."</string>
+    <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"स्क्रीन ऑटोमेशन के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को असिस्टेंट के तौर पर सेट करें"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> को डिफ़ॉल्ट असिस्टेंट के तौर पर सेट करने से ये सेटिंग लागू होंगी"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"असिस्टेंट बदलें"</string>
     <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"अनुमति दें"</string>
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"हर बार पूछें"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"अनुमति न दें"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"यह कैसे काम करता है"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"टास्क पूरे करने में मदद करने के लिए, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> इनसे <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऑटोमेट कर सकता है:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g>, टास्क पूरे करने में आपकी मदद करने के लिए इनसे <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को ऑटोमेट कर सकता है:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"स्क्रीन ऑटोमेशन"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> किसी टास्क में मदद करने के लिए, <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ऐप को ऐक्सेस और उससे इंटरैक्ट कर सकता है, ठीक वैसा ही जैसे आपने खुद किया हो. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> के साथ सिर्फ़ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> की स्क्रीन का कॉन्टेंट शेयर किया जाता है."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> को डिफ़ॉल्ट असिस्टेंट के तौर पर सेट करने पर <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>, <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> के मौजूदा कॉन्टेंट को ऐक्सेस कर सकता है और आपकी तरह ही उसके साथ इंटरैक्ट कर सकता है. सिर्फ़ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> की स्क्रीन पर मौजूद कॉन्टेंट <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> के साथ शेयर किया जाता है."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"ऐप कनेक्शन (Android एमसीपी)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> में पहले से तय की गई कार्रवाइयों का एक सेट है. यह ऐप्लिकेशन <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> को <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ऐप में, तय की गई कार्रवाइयां करने की अनुमति देता है. <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> के साथ स्क्रीन पर मौजूद कोई भी कॉन्टेंट शेयर नहीं किया जाता."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ऐसी कार्रवाइयों का एक सेट उपलब्ध कराता है जिन्हें वह <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> को अपने ऐप में करने की अनुमति देता है. <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> के साथ स्क्रीन पर मौजूद कॉन्टेंट शेयर नहीं किया जाता."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> और अन्य डिजिटल असिस्टेंट, <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> का इस्तेमाल करके ऐसे अन्य तरीकों से टास्क अपने-आप पूरे कर सकते हैं जो यहां नहीं दिखाए गए हैं"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"ऑटोमेशन"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{किसी भी डिजिटल असिस्टेंट को अनुमति नहीं दी गई है}=1{1 डिजिटल असिस्टेंट को अनुमति दी गई है}one{# डिजिटल असिस्टेंट को अनुमति दी गई है}other{# डिजिटल असिस्टेंट को अनुमति दी गई है}}"</string>
-    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"क्या &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; को &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; को ऑटोमेट करने की अनुमति देनी है?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>, <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> का डेटा इस्तेमाल कर सकेगा. साथ ही, वह इसकी स्क्रीन पर मौजूद कॉन्टेंट को देख पाएगा और उससे इंटरैक्ट कर पाएगा, ताकि आपको टास्क पूरे करने में मदद मिल सके. ऐसा तब भी होगा, जब <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> बैकग्राउंड में चल रहा हो"</string>
+    <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"क्या &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; को &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; के लिए ऑटोमेशन की अनुमति देनी है?"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g>, टास्क पूरे करने में आपकी मदद करने के लिए <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> के साथ इंटरैक्ट (बैकग्राउंड में भी) कर सकता है.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g>, ऐसे तरीकों से ऐप्लिकेशन ऑटोमेट कर सकता है जो इस अनुमति के दायरे में नहीं आते."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"अनुमति दें"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"सिर्फ़ इस बार अनुमति दें"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"अनुमति न दें"</string>

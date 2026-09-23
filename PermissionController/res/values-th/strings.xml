@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"ไม่มี"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(ค่าเริ่มต้นของระบบ)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"ไม่มีแอป"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"ไม่มีแอปที่ติดตั้งไว้สำหรับฟังก์ชันนี้"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"เปลี่ยน"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"ใช้ผู้ช่วยปัจจุบัน"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"บริการ NFC อื่นๆ"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"แอปผู้ช่วยดิจิทัลสามารถโต้ตอบกับแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{อนุญาต 1 แอป}other{อนุญาต # แอป}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"การทำงานอัตโนมัติ"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"<xliff:g id="APP_NAME">%1$s</xliff:g> สามารถเชื่อมต่อ ดู และโต้ตอบกับเนื้อหาบนหน้าจอของแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g> สามารถโต้ตอบกับแอปที่คุณอนุญาตเพื่อช่วยคุณทำงานให้เสร็จ แม้ว่าแอปจะทำงานอยู่เบื้องหลังก็ตาม"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"ตั้ง <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยเพื่อใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"การทำงานอัตโนมัติบางประเภทจะทำงานกับแอปที่ตั้งเป็นผู้ช่วยดิจิทัลเริ่มต้นเท่านั้น"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"การตั้งค่าผู้ช่วย"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"ระบบ"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"แอป"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"การทำงานอัตโนมัติ"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"แอปผู้ช่วยสามารถโต้ตอบกับเนื้อหาบนหน้าจอของ <xliff:g id="APP_NAME">%1$s</xliff:g> เพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"แอปผู้ช่วยสามารถโต้ตอบกับ <xliff:g id="APP_NAME">%1$s</xliff:g> เพื่อช่วยคุณทำงานให้เสร็จ"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"การทำงานอัตโนมัติบางประเภทอาจจำกัดไว้สำหรับผู้ช่วยดิจิทัลเริ่มต้นของคุณ"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"อนุญาต"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"ถามทุกครั้ง"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"สิทธิ์เข้าถึงแอป"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"การทำงานอัตโนมัติ"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"กำลังใช้การทำงานอัตโนมัติใน <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถใช้ข้อมูลของ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> รวมถึงดูและโต้ตอบกับเนื้อหาบนหน้าจอเพื่อช่วยคุณทำงานให้เสร็จ"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถโต้ตอบกับ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ได้แม้ในเบื้องหลังเพื่อช่วยคุณทำงานให้เสร็จ"</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"ตั้ง <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยเพื่อใช้การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"การตั้งค่าเหล่านี้จะมีผลเมื่อ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> เป็นผู้ช่วยดิจิทัลเริ่มต้น"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"เปลี่ยนผู้ช่วย"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"ถามทุกครั้ง"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"ไม่อนุญาต"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"วิธีการทำงาน"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"เพื่อช่วยคุณทำงานให้เสร็จ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถตั้งค่าให้ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ทำงานอัตโนมัติโดยใช้สิ่งต่อไปนี้"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"เพื่อช่วยคุณทำงานให้เสร็จ <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> สามารถตั้งค่าให้ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ทำงานอัตโนมัติโดยใช้สิ่งต่อไปนี้"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"การโต้ตอบกับเนื้อหาบนหน้าจอโดยอัตโนมัติ"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"<xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> สามารถดูและโต้ตอบกับแอป <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> เพื่อช่วยคุณทำงานบางอย่างได้ราวกับว่าคุณทำด้วยตัวเอง ระบบจะแชร์เฉพาะเนื้อหาบนหน้าจอของ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> กับ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"เมื่อ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> เป็นผู้ช่วยเริ่มต้น <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> จะสามารถดูและโต้ตอบกับ <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> ได้ราวกับว่าคุณทำด้วยตัวเอง ระบบจะแชร์เฉพาะเนื้อหาบนหน้าจอของ <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> กับ <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"การเชื่อมต่อแอป (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> มีชุดการดำเนินการที่กำหนดไว้ล่วงหน้าซึ่งอนุญาตให้ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ดำเนินการในแอป <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> โดยไม่มีการแชร์เนื้อหาบนหน้าจอกับ <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> มีชุดดำเนินการที่อนุญาตให้ <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ทำงานในแอป โดยไม่แชร์เนื้อหาบนหน้าจอกับ <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> และผู้ช่วยดิจิทัลอื่นๆ อาจสามารถทำงานอัตโนมัติโดยใช้ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ในรูปแบบอื่นๆ ที่ไม่ได้แสดงที่นี่"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"การทำงานอัตโนมัติ"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{ไม่อนุญาตให้ใช้ผู้ช่วยดิจิทัล}=1{อนุญาตให้ใช้ผู้ช่วยดิจิทัล 1 รายการ}other{อนุญาตให้ใช้ผู้ช่วยดิจิทัล # รายการ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"อนุญาตให้ &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; ทำงานอัตโนมัติกับ &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; ไหม"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> จะสามารถใช้ข้อมูลของ <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> รวมถึงดูและโต้ตอบกับเนื้อหาบนหน้าจอเพื่อช่วยคุณทำงานให้เสร็จ แม้ว่า <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> จะทำงานอยู่ในเบื้องหลังก็ตาม"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"<xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> สามารถโต้ตอบกับ <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ได้แม้ในเบื้องหลังเพื่อช่วยคุณทำงานให้เสร็จ<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> อาจทำให้แอปทำงานอัตโนมัติในรูปแบบที่ไม่ได้ควบคุมโดยสิทธิ์นี้"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"อนุญาต"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"เฉพาะครั้งนี้"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"ไม่อนุญาต"</string>

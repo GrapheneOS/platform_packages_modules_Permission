@@ -60,7 +60,7 @@
     <string name="grant_dialog_button_allow_all_files" msgid="4955436994954829894">"Cho phép quản lý tất cả các tệp"</string>
     <string name="grant_dialog_button_allow_media_only" msgid="4832877658422573832">"Cho phép truy cập vào tệp nội dung nghe nhìn"</string>
     <string name="app_permissions_breadcrumb" msgid="5136969550489411650">"Ứng dụng"</string>
-    <string name="app_permissions" msgid="3369917736607944781">"Quyền ứng dụng"</string>
+    <string name="app_permissions" msgid="3369917736607944781">"Quyền cho ứng dụng"</string>
     <string name="unused_apps" msgid="2058057455175955094">"Ứng dụng không dùng đến"</string>
     <string name="edit_photos_description" msgid="5540108003480078892">"Chỉnh sửa các ảnh đã chọn cho ứng dụng này"</string>
     <string name="no_unused_apps" msgid="12809387670415295">"Không có ứng dụng không dùng đến"</string>
@@ -112,7 +112,7 @@
     <!-- no translation found for background_access_chooser_dialog_choices:1 (9127301153688725448) -->
     <!-- no translation found for background_access_chooser_dialog_choices:2 (4305536986042401191) -->
     <string name="permission_access_always" msgid="1474641821883823446">"Luôn cho phép"</string>
-    <string name="permission_access_only_foreground" msgid="7801170728159326195">"Chỉ cho phép khi dùng ứng dụng"</string>
+    <string name="permission_access_only_foreground" msgid="7801170728159326195">"Chỉ cho phép khi dùng ứng dụng này"</string>
     <string name="permission_access_never" msgid="4647014230217936900">"Không cho phép"</string>
     <string name="loading" msgid="4789365003890741082">"Đang tải…"</string>
     <string name="all_permissions" msgid="6911125611996872522">"Tất cả các quyền"</string>
@@ -209,7 +209,7 @@
     <string name="app_permission_button_allow_all_files" msgid="1792232272599018825">"Cho phép quản lý tất cả các tệp"</string>
     <string name="app_permission_button_allow_media_only" msgid="2834282724426046154">"Chỉ cho phép truy cập vào nội dung nghe nhìn"</string>
     <string name="app_permission_button_allow_always" msgid="4573292371734011171">"Luôn cho phép"</string>
-    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Chỉ cho phép khi dùng ứng dụng"</string>
+    <string name="app_permission_button_allow_foreground" msgid="1991570451498943207">"Chỉ cho phép khi dùng ứng dụng này"</string>
     <string name="app_permission_button_allow_for_compatibility" msgid="3337157819467626432">"Cho phép để ứng dụng tiếp tục hoạt động"</string>
     <string name="app_permission_button_always_allow_all" msgid="4905699259378428855">"Luôn cho phép tất cả"</string>
     <string name="app_permission_button_ask" msgid="3342950658789427">"Luôn hỏi"</string>
@@ -391,7 +391,7 @@
     <string name="role_browser_description" msgid="3465253637499842671">"Các ứng dụng giúp bạn truy cập vào Internet và hiển thị đường liên kết để bạn nhấn vào"</string>
     <string name="role_browser_request_title" msgid="2895200507835937192">"Bạn muốn đặt <xliff:g id="APP_NAME">%1$s</xliff:g> làm ứng dụng trình duyệt mặc định?"</string>
     <string name="role_browser_request_description" msgid="5888803407905985941">"Không cần quyền"</string>
-    <string name="role_search_engine_label" msgid="3852691125846848783">"Công cụ tìm kiếm mặc định"</string>
+    <string name="role_search_engine_label" msgid="3852691125846848783">"Ứng dụng công cụ tìm kiếm mặc định"</string>
     <string name="role_search_engine_short_label" msgid="2255662272375936775">"Ứng dụng công cụ tìm kiếm"</string>
     <string name="role_search_engine_description" msgid="3508864455558890206">"Các ứng dụng được liệt kê cho phép bạn tìm kiếm trên web thông qua thanh tìm kiếm mặc định ở màn hình chính.\n\nCác ứng dụng khác có thể dùng một công cụ tìm kiếm khác."</string>
     <string name="role_search_engine_request_title" msgid="5151875469302280640">"Bạn muốn dùng <xliff:g id="APP_NAME">%1$s</xliff:g> trên màn hình chính?"</string>
@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Không có"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Ứng dụng mặc định của hệ thống)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Không có ứng dụng nào"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Chưa cài đặt ứng dụng nào cho chức năng này"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Thay đổi"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Giữ như hiện tại"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Dịch vụ NFC khác"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Các ứng dụng trợ lý kỹ thuật số có thể tương tác với những ứng dụng mà bạn cho phép để giúp bạn hoàn thành công việc"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 ứng dụng được cho phép}other{# ứng dụng được cho phép}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Tự động hoá"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Để giúp bạn hoàn thành công việc, <xliff:g id="APP_NAME">%1$s</xliff:g> có thể kết nối, xem và tương tác với nội dung trên màn hình của những ứng dụng mà bạn cho phép"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Để giúp bạn hoàn thành công việc, <xliff:g id="APP_NAME">%1$s</xliff:g> có thể tương tác với những ứng dụng mà bạn đã cho phép, ngay cả khi chạy trong nền."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Đặt <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> làm trợ lý để dùng tính năng tự động thao tác trên màn hình"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Một số loại quy trình tự động hoá chỉ hỗ trợ ứng dụng được đặt làm trợ lý kỹ thuật số mặc định"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Cài đặt Trợ lý"</string>
@@ -757,8 +756,8 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Hệ thống"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Ứng dụng"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Tự động hoá"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Các ứng dụng trợ lý có thể tương tác với nội dung trên màn hình của <xliff:g id="APP_NAME">%1$s</xliff:g> để giúp bạn hoàn thành công việc"</string>
-    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Một số loại quy trình tự động hoá có thể bị giới hạn đối với trợ lý kỹ thuật số mặc định của bạn."</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Các ứng dụng trợ lý có thể tương tác với <xliff:g id="APP_NAME">%1$s</xliff:g> để giúp bạn hoàn thành công việc."</string>
+    <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Một số loại quy trình tự động hoá có thể chỉ hoạt động với trợ lý kỹ thuật số mặc định của bạn."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Được phép"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Luôn hỏi"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"Không được phép"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Quyền truy cập vào ứng dụng"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Tự động hoá"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Đang dùng quy trình tự động hoá trên <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Để giúp bạn hoàn thành công việc, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> có thể dùng dữ liệu của <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, cũng như xem và tương tác với nội dung trên màn hình của ứng dụng đó"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Để giúp bạn hoàn thành công việc, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> có thể tương tác với <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> cả khi chạy trong nền."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Đặt <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> làm trợ lý để dùng tính năng tự động thao tác trên màn hình"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Các chế độ cài đặt này sẽ áp dụng khi <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> là trợ lý kỹ thuật số mặc định"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Thay đổi trợ lý"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Luôn hỏi"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Không cho phép"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Cách hoạt động"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Để giúp bạn hoàn thành công việc, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> có thể tự động hoá <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> bằng cách sử dụng:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Để giúp bạn hoàn thành công việc, <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> có thể tự động hoá <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> thông qua:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Tự động thao tác trên màn hình"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Để giúp bạn thực hiện một công việc cụ thể, <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> có thể xem và tương tác với <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> như thể là bạn tự làm. Chỉ nội dung trên màn hình của <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> mới được chia sẻ với <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Khi <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> là trợ lý mặc định, <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> có thể xem và tương tác với <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> hệt như khi bạn tự làm. Chỉ nội dung trên màn hình của <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> mới được chia sẻ với <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Kết nối ứng dụng (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> có một nhóm hành động được xác định trước mà ứng dụng này cho phép <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> thực hiện trong ứng dụng <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Không có nội dung nào trên màn hình được chia sẻ với <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
-    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> và các trợ lý kỹ thuật số khác có thể tự động hoá các công việc bằng <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> theo những cách khác không được nêu ở đây"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> cung cấp nhóm hành động mà <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> được phép thực hiện trong ứng dụng. Không nội dung nào trên màn hình được chia sẻ với <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> và các trợ lý kỹ thuật số khác có thể tự động hoá công việc bằng <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> theo những cách khác không được nêu ở đây"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Tự động hoá"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Chưa được phép dùng trợ lý kỹ thuật số nào}=1{Được phép dùng 1 trợ lý kỹ thuật số}other{Được phép dùng # trợ lý kỹ thuật số}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Chưa cho phép trợ lý kỹ thuật số}=1{Đã cho phép 1 trợ lý kỹ thuật số}other{Đã cho phép # trợ lý kỹ thuật số}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Cho phép &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; tự động hoá &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> sẽ có thể dùng dữ liệu của <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>, cũng như xem và tương tác với nội dung trên màn hình của ứng dụng đó để giúp bạn hoàn thành công việc, ngay cả khi <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> đang chạy ở chế độ nền"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Để giúp bạn hoàn thành công việc, <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> có thể tương tác với <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> cả khi chạy trong nền.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> có thể tự động hoá các ứng dụng theo những cách không chịu sự kiểm soát của quyền này."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Cho phép"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Chỉ lần này"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Không cho phép"</string>

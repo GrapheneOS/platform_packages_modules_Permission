@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"कुनै पनि होइन"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(सिस्टम डिफल्ट)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"कुनै पनि एप छैन"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"यो फङ्सनका लागि कुनै पनि एप इन्स्टल गरिएको छैन"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"परिवर्तन गर्नुहोस्"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"हालको एप राख्नुहोस्"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"NFC का अन्य सेवाहरू"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"डिजिटल एसिस्टेन्ट एपहरूले तपाईंलाई कार्यहरू पूरा गर्न सघाउन तपाईंले अनुमति दिनुभएका एपहरूसँग अन्तर्क्रिया गर्न सक्छन्"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{एउटा एपलाई अनुमति दिइएको छ}other{# वटा एपलाई अनुमति दिइएको छ}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"अटोमेसन"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> ले तपाईंले अनुमति दिनुभएका एपहरूको स्क्रिनमा भएको कन्टेन्ट हेर्न र उक्त कन्टेन्टसँग अन्तर्क्रिया गर्न सक्छ"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> ले तपाईंले अनुमति दिनुभएका एपहरू ब्याकग्राउन्डमा चलिरहेका बेला पनि ती एपहरूसँग अन्तर्क्रिया गर्न सक्छ।"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"स्क्रिन अटोमेसन प्रयोग गर्न <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई आफ्नो एसिस्टेन्ट बनाउनुहोस्"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"केही प्रकारका अटोमेसन तपाईंको डिफल्ट डिजिटल एसिस्टेन्टका रूपमा सेट गरिएको एपमा मात्र प्रयोग गर्न मिल्छ"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"एसिस्टेन्टसम्बन्धी सेटिङ"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"सिस्टम"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"एपहरू"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"अटोमेसन"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"एसिस्टेन्ट एपहरूले तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> को स्क्रिनमा भएको कन्टेन्टसँग अन्तर्क्रिया गर्न सक्छन्"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"एसिस्टेन्ट एपहरूले तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="APP_NAME">%1$s</xliff:g> सँग अन्तर्क्रिया गर्न सक्छन्।"</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"केही प्रकारका अटोमेसन तपाईंको डिफल्ट डिजिटल एसिस्टेन्टमा मात्र प्रयोग गर्न मिल्ने बनाइएको हुन सक्छ।"</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"अनुमति दिइएको छ"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"हरेक पटक सोध्नुहोस्"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"एपको एक्सेस"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"अटोमेसन"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g> मा अटोमेसनको प्रयोग"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> को जानकारी प्रयोग गर्न र यसको स्क्रिनमा भएको कन्टेन्ट हेर्न र त्यससँग अन्तर्क्रिया गर्न सक्छ"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ब्याकग्राउन्डमा चलिरहेका बेला पनि यससँग अन्तर्क्रिया गर्न सक्छ।"</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"स्क्रिन अटोमेसन प्रयोग गर्न <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> लाई आफ्नो एसिस्टेन्ट बनाउनुहोस्"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> तपाईंको डिफल्ट डिजिटल एसिस्टेन्ट भएका बेला यी सेटिङ लागू हुने छन्"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"एसिस्टेन्ट बदल्नुहोस्"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"हरेक पटक सोध्नुहोस्"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"अनुमति नदिनुहोस्"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"यसले कसरी काम गर्छ"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले निम्न कुरा प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> स्वतः गर्न सक्छ:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> ले निम्न कुरा प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> अटोमेट गर्न सक्छ:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"स्क्रिन अटोमेसन"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"कुनै निश्चित कार्य गर्न मद्दत गर्न <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ले तपाईंले आफैले गरे जस्तै गरी <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> एप हेर्न र उक्त एपसँग अन्तर्क्रिया गर्न सक्छ। <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> को स्क्रिनमा भएको कन्टेन्ट मात्र <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> सँग सेयर गरिन्छ।"</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"तपाईंले <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> लाई आफ्नो डिफल्ट एसिस्टेन्ट बनाउनुभएका बेला <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> ले तपाईंले आफैले गरे जस्तै गरी <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> हेर्न र उक्त एपसँग अन्तर्क्रिया गर्न सक्छ। <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> को स्क्रिनमा भएको कन्टेन्ट मात्र <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> सँग सेयर गरिन्छ।"</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"एप कनेक्सन (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> सँग कारबाहीहरूको पूर्व निर्धारित सेट छ। यसले <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> लाई <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> एपमा ती कारबाहीहरू गर्न दिन्छ। स्क्रिनमा देखाइएको कुनै पनि कन्टेन्ट <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> सँग सेयर गरिँदैन।"</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ले कारबाहीहरूको सेट उपलब्ध गराउँछ। यसले <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> लाई आफ्नो एपमा ती कारबाहीहरू गर्न दिन्छ। स्क्रिनमा देखाइएको कुनै पनि कन्टेन्ट <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> सँग सेयर गरिँदैन।"</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> र अन्य डिजिटल एसिस्टेन्टहरूले यहाँ नदेखाइएका अन्य तरिका प्रयोग गरी <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> प्रयोग गरेर कार्यहरू अटोमेट गर्न सक्ने छन्"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"अटोमेसन"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{कुनै पनि डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छैन}=1{एउटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}other{# वटा डिजिटल एसिस्टेन्टलाई अनुमति दिइएको छ}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; लाई &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; अटोमेट गर्ने अनुमति दिने हो?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> ले तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> ब्याकग्राउन्डमा चलिरहेका बेला पनि <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> को जानकारी प्रयोग गर्न र यसको स्क्रिनमा भएको कन्टेन्ट हेर्न र त्यससँग अन्तर्क्रिया गर्न सक्ने छ"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"तपाईंलाई कार्यहरू पूरा गर्न सघाउन <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> ले ब्याकग्राउन्डमा पनि <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> सँग अन्तर्क्रिया गर्न सक्छ।<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ले यो अनुमतिले नियन्त्रण नगर्ने तरिकाहरू प्रयोग गरी एपहरू अटोमेट गर्न सक्ने सम्भावना हुन्छ।"</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"अनुमति दिनुहोस्"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"यस पटक मात्र"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"अनुमति नदिनुहोस्"</string>

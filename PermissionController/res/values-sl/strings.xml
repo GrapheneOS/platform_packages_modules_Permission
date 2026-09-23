@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Brez"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(privzeta v sistemu)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Ni aplikacij"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Za to funkcijo ni nameščena nobena aplikacija"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Spremeni"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Ohrani trenutnega"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Druge storitve NFC"</string>
@@ -746,18 +745,18 @@
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Telefona ni bilo mogoče doseči"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Ali želite poskusiti znova?"</string>
     <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Avtomatizacija"</string>
-    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacije digitalnih pomočnikov lahko komunicirajo z aplikacijami, ki jih dovolite, da vam pomagajo dokončati opravila"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Aplikacije digitalnih pomočnikov lahko komunicirajo z aplikacijami, ki ste jim dali dovoljenja, da vam pomagajo dokončati opravila"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Ena dovoljena aplikacija}one{# dovoljena aplikacija}two{# dovoljeni aplikaciji}few{# dovoljene aplikacije}other{# dovoljenih aplikacij}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Avtomatizacija"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Aplikacija <xliff:g id="APP_NAME">%1$s</xliff:g> se lahko poveže z vsebino na zaslonu dovoljenih aplikacij, si jo ogleda in komunicira z njo, da vam pomaga dokončati opravila"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"<xliff:g id="APP_NAME">%1$s</xliff:g> lahko komunicira z aplikacijami (tudi v ozadju), ki ste jih dovolili, da vam pomaga dokončati opravila."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Nastavite aplikacijo <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kot pomočnika, če želite uporabljati avtomatizacijo zaslona"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Nekatere vrste avtomatizacije delujejo samo z aplikacijo, ki je nastavljena kot privzeti digitalni pomočnik"</string>
-    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Nastavitve Pomočnika"</string>
+    <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Nastavitve pomočnika"</string>
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"Za dostop do aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g> ni na voljo nobena aplikacija"</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Sistem"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Aplikacije"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Avtomatizacija"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aplikacije pomočnikov lahko komunicirajo z vsebino aplikacije <xliff:g id="APP_NAME">%1$s</xliff:g> na zaslonu, da vam pomagajo dokončati opravila"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Aplikacije pomočnikov lahko komunicirajo z aplikacijo <xliff:g id="APP_NAME">%1$s</xliff:g>, da vam pomagajo dokončati opravila."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Nekatere vrste avtomatizacije so morda omejene na privzetega digitalnega pomočnika."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Dovoljeno"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Vedno vprašaj"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Dostop do aplikacije"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Avtomatizacija"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Uporaba avtomatizacije v aplikaciji <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> lahko uporablja podatke aplikacije <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ter si ogleda njeno vsebino na zaslonu in komunicira z njo, da vam pomaga dokončati opravila"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> lahko komunicira z aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> (tudi v ozadju), da vam pomaga dokončati opravila."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Nastavite aplikacijo <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> kot pomočnika, če želite uporabljati avtomatizacijo zaslona"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Te nastavitve bodo uporabljene, ko bo <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> vaš privzeti digitalni pomočnik"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Spremeni pomočnika"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Vedno vprašaj"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ne dovoli"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Kako deluje"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Za pomoč pri dokončanju opravil lahko <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> avtomatizira aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> z uporabo tega:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Za pomoč pri dokončanju opravil lahko <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> avtomatizira aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> z uporabo tega:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Avtomatizacija zaslona"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Za pomoč pri določenem opravilu si lahko <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> ogleda vsebino v aplikaciji <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> in komunicira z njo, kot da bi to počeli sami. Z aplikacijo <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> se deli samo vsebina zaslona aplikacije <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Ko je <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> vaš privzeti pomočnik, si <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> lahko ogleda vsebino v aplikaciji <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> in komunicira z njo, kot da bi to počeli sami. Z aplikacijo <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> se deli samo vsebina zaslona aplikacije <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Povezava aplikacije (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ima vnaprej določen nabor dejanj, ki jih aplikaciji <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> dovoljuje izvajati v aplikaciji <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Vsebina zaslona se ne deli z aplikacijo <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> ima določen nabor dejanj, ki jih aplikaciji <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> dovoljuje izvajati v svoji aplikaciji. Vsebina zaslona se ne deli z aplikacijo <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> in drugi digitalni pomočniki bodo morda lahko avtomatizirali opravila z aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> na druge načine, ki niso prikazani tukaj"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Avtomatizacija"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Dovoljen ni noben digitalni pomočnik}=1{Dovoljen je 1 digitalni pomočnik}one{Dovoljen je # digitalni pomočnik}two{Dovoljena sta # digitalna pomočnika}few{Dovoljeni so # digitalni pomočniki}other{Dovoljenih je # digitalnih pomočnikov}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Ali aplikaciji &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; dovolite avtomatizacijo aplikacije &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt;?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"Aplikacija <xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> bo lahko uporabljala podatke aplikacije <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> ter si ogledala njeno vsebino zaslona in komunicirala z njo, da vam bo pomagala dokončati opravila, tudi ko je aplikacija <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> v ozadju"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Za pomoč pri dokončanju opravil lahko <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> komunicira z aplikacijo <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> (tudi v ozadju).<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>Aplikacija <xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> bo morda lahko avtomatizirala aplikacije na načine, ki jih to dovoljenje ne nadzira."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Dovoli"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Samo tokrat"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ne dovoli"</string>

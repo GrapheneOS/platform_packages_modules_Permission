@@ -748,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"برنامه‌های دستیار دیجیتال می‌توانند با برنامه‌هایی که اجازه می‌دهید تعامل داشته باشند تا به شما در انجام تکالیف کمک کنند"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{به ۱ برنامه اجازه داده شد}one{به # برنامه اجازه داده شد}other{به # برنامه اجازه داده شد}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"خودکارسازی"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"برای کمک به شما در انجام تکالیف، «<xliff:g id="APP_NAME">%1$s</xliff:g>» می‌تواند به برنامه‌هایی که اجازه داده‌اید متصل شود، محتوای صفحه آن‌ها را ببیند، و با آن‌ها تعامل داشته باشد"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"برای کمک به شما در انجام تکالیف، <xliff:g id="APP_NAME">%1$s</xliff:g> می‌تواند حتی در پس‌زمینه با برنامه‌هایی که اجازه داده‌اید تعامل داشته باشد."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"برای استفاده از «خودکارسازی صفحه»، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> را به‌عنوان دستیار تنظیم کنید"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"برخی انواع خودکارسازی فقط با دستیار دیجیتال پیش‌فرض شما کار می‌کنند."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"تنظیمات دستیار"</string>
@@ -756,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"سیستم"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"برنامه‌ها"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"خودکارسازی"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"برنامه‌های دستیار می‌توانند با محتوای صفحه <xliff:g id="APP_NAME">%1$s</xliff:g> تعامل داشته باشند تا به شما در انجام تکالیف کمک کنند"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"برنامه‌های دستیار می‌توانند با <xliff:g id="APP_NAME">%1$s</xliff:g> تعامل داشته باشند تا به شما در انجام تکالیف کمک کنند."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"برخی از انواع خودکارسازی ممکن است به دستیار دیجیتال پیش‌فرض شما محدود شوند."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"اجازه داشتن"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"هربار پرسیدن"</string>
@@ -767,8 +767,8 @@
     <string name="app_interaction_no_apps_allowed_title" msgid="4044899556929146207">"هیچ برنامه‌ای اجازه ندارد"</string>
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"دست یافتن به برنامه"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"خودکارسازی"</string>
-    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"درحال استفاده از خودکارسازی در «<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>»"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"برای انجام تکالیف، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> می‌تواند از داده <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> استفاده کند، محتوای صفحه آن را ببیند و با آن تعامل داشته باشد"</string>
+    <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"استفاده از خودکارسازی در «<xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>»"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"برای کمک به شما در انجام تکالیف، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> می‌تواند حتی در پس‌زمینه با <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> تعامل داشته باشد."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"برای استفاده از «خودکارسازی صفحه»، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> را به‌عنوان دستیار تنظیم کنید"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"این تنظیمات زمانی اعمال خواهند شد که <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> دستیار دیجیتال پیش‌فرض شما باشد"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"تغییر دستیار"</string>
@@ -776,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"هربار پرسیدن"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"اجازه ندادن"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"روش کار"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"برای کمک به انجام تکالیف، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> می‌تواند «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» را با موارد زیر خودکارسازی کند:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"برای کمک به انجام تکالیف، <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> می‌تواند <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> را با موارد زیر خودکارسازی کند:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"خودکارسازی صفحه"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"برای انجام تکلیف، <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> می‌تواند <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> را ببیند و با آن تعامل داشته باشد، گویی شما درحال انجام این کار هستید. فقط محتوای صفحه <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> با <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> هم‌رسانی می‌شود."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"وقتی که <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> دستیار پیش‌فرض شما باشد، <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> می‌تواند درست مانند خودتان <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> را ببیند و با آن تعامل داشته باشد. فقط محتوای صفحه <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> با <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g> هم‌رسانی می‌شود."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"‏اتصال برنامه (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"‫<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> کنش‌های ازپیش‌تعیین‌شده‌ای دارد که به <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> اجازه می‌دهد آن‌ها را در برنامه <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> انجام دهد. محتوای صفحه با <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g> هم‌رسانی نمی‌شود."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"‫<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> کنش‌هایی ارائه می‌دهد که به <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> اجازه می‌دهد آن‌ها را در برنامه خود اجرا کند. محتوای صفحه با <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> هم‌رسانی نمی‌شود."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"‫<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> و سایر دستیارهای دیجیتال شاید بتوانند با <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>، تکالیف را به سایر روش‌هایی که اینجا نشان داده نشده خودکارسازی کنند"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"خودکارسازی"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{هیچ دستیار دیجیتالی اجازه ندارد}=1{‫۱ دستیار دیجیتال اجازه دارد}one{‫# دستیار دیجیتال اجازه دارد}other{‫# دستیار دیجیتال اجازه دارند}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"به «<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>» اجازه خودکارسازی «<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>» را می‌دهید؟"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"‫«<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>» می‌تواند از داده‌های «<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g>» استفاده کند و محتوای صفحه‌نمایش آن را ببیند و با آن تعامل داشته باشد تا به شما در انجام تکالیف کمک کند، حتی زمانی که «<xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g>» در پس‌زمینه است"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"برای کمک به شما در انجام تکالیف، <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> می‌تواند حتی در پس‌زمینه با <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> تعامل داشته باشد. <xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g>‫<xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> ممکن است قادر باشد برنامه‌ها را به روش‌هایی که با این اجازه کنترل نمی‌شوند خودکارسازی کند."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"اجازه دادن"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"فقط این بار"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"اجازه ندادن"</string>

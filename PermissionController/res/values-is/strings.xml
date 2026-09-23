@@ -476,8 +476,7 @@
     <string name="default_app_none" msgid="9084592086808194457">"Ekkert"</string>
     <string name="default_app_system_default" msgid="6218386768175513760">"(Sjálfgildi kerfis)"</string>
     <string name="default_app_no_apps" msgid="115720991680586885">"Engin forrit"</string>
-    <!-- no translation found for default_app_no_apps_installed (1732814544371454348) -->
-    <skip />
+    <string name="default_app_no_apps_installed" msgid="1732814544371454348">"Engin forrit uppsett fyrir þessa aðgerð"</string>
     <string name="default_app_confirmation_positive_button" msgid="7870227561758833590">"Breyta"</string>
     <string name="default_app_confirmation_negative_button" msgid="2564849389728106051">"Halda núverandi"</string>
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Aðrar NFC-þjónustur"</string>
@@ -749,7 +748,7 @@
     <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Forrit stafrænna hjálpara geta átt samskipti við forrit sem þú leyfir til að hjálpa þér að ljúka verkefnum"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{1 forrit leyft}one{# forrit leyft}other{# forrit leyfð}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Sjálfvirkni"</string>
-    <string name="app_interaction_interactor_access_top_intro" msgid="2307475829436680911">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="APP_NAME">%1$s</xliff:g> tengst, séð og notað skjáefni forrita sem þú hefur heimilað"</string>
+    <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="APP_NAME">%1$s</xliff:g> tengst og notað forritin sem þú hefur heimilað, jafnvel í bakgrunni."</string>
     <string name="app_interaction_interactor_access_non_default_assistant_title" msgid="1772504851601529473">"Stilla <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sem hjálpara til að nota sjálfvirkni á skjá"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_summary" msgid="6851725350628856093">"Sumar gerðir sjálfvirkni virka aðeins með forritinu sem er stillt sem sjálfgefinn stafrænn hjálpari"</string>
     <string name="app_interaction_interactor_access_non_default_assistant_button" msgid="4474221752879586690">"Stillingar hjálpara"</string>
@@ -757,7 +756,7 @@
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"Kerfi"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"Forrit"</string>
     <string name="app_interaction_target_access_title" msgid="4687052568483063479">"Sjálfvirkni"</string>
-    <string name="app_interaction_target_access_top_intro" msgid="7636890392173391142">"Aðstoðarforrit geta notað skjáefni <xliff:g id="APP_NAME">%1$s</xliff:g> til að hjálpa þér að ljúka verkefnum"</string>
+    <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"Hjálparaforrit geta tengst og notað <xliff:g id="APP_NAME">%1$s</xliff:g> til að hjálpa þér að ljúka verkefnum."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"Sumar gerðir sjálfvirkni kunna að vera takmarkaðar við sjálfgefna stafræna hjálparann þinn."</string>
     <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"Leyft"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"Spyrja í hvert skipti"</string>
@@ -769,7 +768,7 @@
     <string name="app_interaction_manage_access_default_title" msgid="3489802487656646864">"Aðgangur að forriti"</string>
     <string name="app_interaction_manage_access_title" msgid="8129953820089629395">"Sjálfvirkni"</string>
     <string name="app_interaction_manage_access_header_summary" msgid="2896540379078879844">"Notar sjálfvirkni í <xliff:g id="TARGET_APP_NAME">%1$s</xliff:g>"</string>
-    <string name="app_interaction_manage_access_top_intro" msgid="4617374925819996833">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> notað gögn <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> og séð og notað skjáefni þess"</string>
+    <string name="app_interaction_manage_access_top_intro" msgid="8635784319601167033">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> átt tengst og notað <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, jafnvel í bakgrunninum."</string>
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"Stilla <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sem hjálpara til að nota sjálfvirkni á skjá"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Þessar stillingar gilda þegar <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> er stillt sem sjálfgefinn stafrænn hjálpari"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Breyta hjálpara"</string>
@@ -777,16 +776,16 @@
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Spyrja í hvert skipti"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Ekki leyfa"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Svona virkar þetta"</string>
-    <string name="app_interaction_manage_access_how_it_works_category" msgid="1105766036075791758">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sjálfvirknivætt <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> með því að nota:"</string>
+    <string name="app_interaction_manage_access_how_it_works_top_intro" msgid="692990568217146871">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> sjálfvirknivætt <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> með því að nota:"</string>
     <string name="app_interaction_manage_access_computer_control_title" msgid="6246964891939060414">"Sjálfvirkni skjás"</string>
-    <string name="app_interaction_manage_access_computer_control_summary" msgid="8962748829087727389">"Til að hjálpa þér að ljúka tilteknu verkefni getur <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> séð og notað <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> forritið eins og þú myndir notað það. Aðeins skjáefni sem <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> er að nota er deilt með <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_computer_control_summary" msgid="7477192736139727623">"Þegar <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> er valið sem sjálfgefinn hjálpari getur <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> séð og notað <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g> eins og þú. Aðeins skjáefni <xliff:g id="TARGET_APP_NAME_3">%2$s</xliff:g> er deilt með <xliff:g id="AGENT_APP_NAME_4">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_app_function_title" msgid="5687475050574894050">"Forritatenging (Android MCP)"</string>
-    <string name="app_interaction_manage_access_app_function_summary" msgid="5501549158272806654">"<xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> er með fyrirfram ákveðið sett aðgerða sem það leyfir <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> að framkvæma í forritinu <xliff:g id="TARGET_APP_NAME_2">%2$s</xliff:g>. Engu skjáefni er deilt með <xliff:g id="AGENT_APP_NAME_3">%1$s</xliff:g>."</string>
+    <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> býður upp á tilteknar aðgerðir sem það veitir <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> heimild til að framkvæma í forritinu sínu. Engu skjáefni er deilt með <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g>."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> og aðrir stafrænir hjálparar geta hugsanlega sjálfvirknivætt verkefni með því að nota <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> á annan hátt sem er ekki sýndur hér"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Sjálfvirkni"</string>
     <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Engir stafrænir hjálparar leyfðir}=1{Einn stafrænn hjálpari leyfður}one{# stafrænn hjálpari leyfður}other{# stafrænir hjálparar leyfðir}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"Viltu leyfa &lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; að gera &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; sjálfvirkt?"</string>
-    <string name="request_app_interaction_access_dialog_description" msgid="5665294245078231">"<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g> mun geta notað gögn frá <xliff:g id="TARGET_APP_NAME_0">%2$s</xliff:g> og séð og notað skjáefni þess til að hjálpa þér að ljúka verkefnum, jafnvel þótt <xliff:g id="TARGET_APP_NAME_1">%2$s</xliff:g> vinni í bakgrunni"</string>
+    <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Til að auðvelda þér að ljúka verkefnum getur <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> tengst og notað <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>, jafnvel í bakgrunni.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> getur hugsanlega sjálfvirknivætt forrit með hætti sem þessi heimild nær ekki til."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Leyfa"</string>
     <string name="request_app_interaction_access_dialog_button_only_this_time" msgid="6506592863308045188">"Aðeins í þetta skipti"</string>
     <string name="request_app_interaction_access_dialog_button_dont_allow" msgid="1049978713255799991">"Ekki leyfa"</string>
