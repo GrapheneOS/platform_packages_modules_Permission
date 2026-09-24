@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="role_assistant_description" msgid="837264444214300299">"असिस्टेंट ऐसे ऐप्लिकेशन होते हैं जो बोले गए निर्देशों का जवाब देकर काम पूरे करने में आपकी मदद करते हैं."</string>
+    <string name="role_assistant_description" msgid="837264444214300299">"असिस्टेंट ऐसे ऐप्लिकेशन होते हैं जो बोले गए निर्देशों के हिसाब से कार्रवाई करके काम पूरे करने में आपकी मदद करते हैं."</string>
 </resources>

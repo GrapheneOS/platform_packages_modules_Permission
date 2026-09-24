@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="role_assistant_description" msgid="837264444214300299">"Օգնականները հավելվածներ են, որոնք կարող են արձագանքել ձայնային հրամաններին՝ օգնելով ձեզ կատարել տարբեր գործողություններ։"</string>
+    <string name="role_assistant_description" msgid="837264444214300299">"Օգնականները հավելվածներ են, որոնք կարող են արձագանքել ձայնային հրահանգներին՝ օգնելով ձեզ կատարել տարբեր գործողություններ։"</string>
 </resources>

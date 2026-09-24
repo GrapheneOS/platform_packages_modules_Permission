@@ -795,7 +795,7 @@
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Niet toestaan"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Scherm- en app-gegevens gebruiken"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"De assistent toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang geven tot informatie en content van de app die op je scherm is geopend"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Geef <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> toegang tot informatie en content van de app die op je scherm is geopend"</string>
     <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Proactieve ondersteuning gebruiken"</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Je assistent kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>
     <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> kan Proactieve ondersteuning gebruiken om je gepersonaliseerde suggesties op het juiste moment te tonen"</string>

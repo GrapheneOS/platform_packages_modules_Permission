@@ -145,7 +145,7 @@
     <string name="empty_agent_activity_timeline_preference_title" msgid="7099292969424621771">"ما مِن عمليات وصول"</string>
     <string name="agent_activity_timeline_top_intro_title" msgid="7546537264364923134">"وصل هذا المساعد المستند إلى الذكاء الاصطناعي إلى هذه التطبيقات للحصول على معلومات أو اتّخاذ إجراءات نيابةً عنك. يمكنك تغيير ذلك متى شئت من إعدادات \"<xliff:g id="APP_NAME">%1$s</xliff:g>\"."</string>
     <string name="agent_activity_timeline_footer_title" msgid="3409102224958679323">"‏لا تظهر \"لوحة بيانات الخصوصية\" إلاّ عند الوصول إلى التطبيقات باستخدام ميزات Android المخصّصة للمساعدين بالذكاء الاصطناعي."</string>
-    <string name="device_assistance_title" msgid="1445976710214822208">"مساعدة بشأن الجهاز"</string>
+    <string name="device_assistance_title" msgid="1445976710214822208">"المساعدة في إجراءات الجهاز"</string>
     <string name="auto_permission_usage_summary" msgid="7335667266743337075">"الاطّلاع على التطبيقات التي استخدمت أذونات مؤخرًا"</string>
     <string name="permission_group_usage_title" msgid="2595013198075285173">"استخدام <xliff:g id="PERMGROUP">%1$s</xliff:g>"</string>
     <string name="perm_usage_adv_info_title" msgid="3357831829538873708">"عرض الأذونات الأخرى"</string>
@@ -446,9 +446,9 @@
     <string name="role_wallet_request_title" msgid="4770217108262737093">"هل تريد ضبط \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" على أنّه تطبيق المحفظة التلقائي؟"</string>
     <string name="role_wallet_request_description" msgid="6305487425777483053">"ما مِن أذونات مطلوبة."</string>
     <string name="request_role_current_default" msgid="738722892438247184">"التطبيق التلقائي الحالي"</string>
-    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"لا تسألني مرة أخرى."</string>
+    <string name="request_role_dont_ask_again" msgid="3556017886029520306">"عدم السؤال مرة أخرى"</string>
     <string name="request_role_set_as_default" msgid="4253949643984172880">"الضبط كتطبيق تلقائي"</string>
-    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"لاحقًا"</string>
+    <string name="request_search_engine_role_not_now" msgid="8110191087549337459">"ليس الآن"</string>
     <string name="phone_call_uses_microphone" msgid="233569591461187177">"‏الميكروفون مستخدم في &lt;b&gt;مكالمة هاتفية&lt;/b&gt;."</string>
     <string name="phone_call_uses_microphone_and_camera" msgid="6291898755681748189">"‏الكاميرا والميكروفون مستخدمان في in &lt;b&gt;مكالمة فيديو&lt;/b&gt;."</string>
     <string name="phone_call_uses_camera" msgid="2048417022147857418">"‏الكاميرا مستخدمة في &lt;b&gt;مكالمة هاتفية&lt;/b&gt;."</string>
@@ -745,7 +745,7 @@
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"تعذَّر الوصول إلى هاتفك"</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"هل تريد إعادة المحاولة؟"</string>
     <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"التشغيل الآلي"</string>
-    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"يمكن لتطبيقات المساعد الرقمي التفاعل مع التطبيقات المسموح لها لمساعدتك في إكمال المهام"</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"يمكن لتطبيقات المساعد الرقمي التفاعل مع التطبيقات المسموح بها لمساعدتك في إكمال المهام"</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{تم السماح بتطبيق واحد}zero{تم السماح بـ # تطبيق}two{تم السماح بتطبيقَين}few{تم السماح بـ # تطبيقات}many{تم السماح بـ # تطبيقًا}other{تم السماح بـ # تطبيق}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"التشغيل الآلي"</string>
     <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"لمساعدتك في إكمال المهام، يمكن أن يتفاعل \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" مع التطبيقات التي سمحت بها، حتى في الخلفية."</string>
@@ -755,10 +755,10 @@
     <string name="app_interaction_agent_access_app_targets_empty_title" msgid="8316263802603280101">"ما مِن تطبيقات متاحة للوصول إلى \"<xliff:g id="APP_NAME">%1$s</xliff:g>\""</string>
     <string name="app_interaction_agent_access_system_targets_category_title" msgid="3447714355869456934">"النظام"</string>
     <string name="app_interaction_agent_access_app_targets_category_title" msgid="6449826627154383186">"التطبيقات"</string>
-    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"التشغيل الآلي"</string>
+    <string name="app_interaction_target_access_title" msgid="4687052568483063479">"الأتمتة"</string>
     <string name="app_interaction_target_access_top_intro" msgid="2891350914074262007">"يمكن لتطبيقات المساعد التفاعل مع \"<xliff:g id="APP_NAME">%1$s</xliff:g>\" لمساعدتك في إكمال المهام."</string>
     <string name="app_interaction_target_access_footer_title" msgid="7433826032389419447">"قد تقتصر بعض أنواع التشغيل الآلي على مساعدك الرقمي التلقائي."</string>
-    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"الوكلاء المسموح لهم"</string>
+    <string name="app_interaction_access_allowed_header" msgid="6156565087346559809">"التطبيقات المسموح بها"</string>
     <string name="app_interaction_access_ask_every_time_header" msgid="6662476717505404579">"السؤال في كل مرّة"</string>
     <string name="app_interaction_access_not_allowed_header" msgid="4474768001231606066">"غير مسموح به"</string>
     <string name="app_interaction_access_default_interactors_header" msgid="2307806484057622503">"المساعد الرقمي التلقائي"</string>
@@ -795,7 +795,7 @@
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"عدم السماح"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"استخدام محتوى الشاشة وبيانات التطبيقات"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"السماح للمساعد بالوصول إلى المعلومات والمحتوى من التطبيق المفتوح على شاشتك"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"السماح لـ \"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>\" بالوصول إلى المعلومات والمحتوى من التطبيق المفتوح على شاشتك"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"سيتم السماح لـ \"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>\" بالوصول إلى المعلومات والمحتوى من التطبيق المفتوح على شاشتك"</string>
     <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"استخدام ميزة \"المساعدة الاستباقية\""</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"يمكن لمساعدك استخدام ميزة \"المساعدة الاستباقية\" لعرض اقتراحات مخصّصة لك في الوقت المناسب"</string>
     <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"بإمكان \"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>\" استخدام ميزة \"المساعدة الاستباقية\" لعرض اقتراحات مخصّصة لك في الوقت المناسب"</string>
