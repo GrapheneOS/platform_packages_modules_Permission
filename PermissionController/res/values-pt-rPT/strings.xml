@@ -482,7 +482,7 @@
     <string name="default_payment_app_other_nfc_services" msgid="5957633798695758917">"Outros serviços NFC"</string>
     <string name="car_default_app_selected" msgid="5416420830430644174">"Selecionada"</string>
     <string name="car_default_app_selected_with_info" msgid="1932204186080593500">"Selecionada – <xliff:g id="ADDITIONAL_INFO">%1$s</xliff:g>"</string>
-    <string name="special_app_access_search_keyword" msgid="8032347212290774210">"acesso especial a apps"</string>
+    <string name="special_app_access_search_keyword" msgid="8032347212290774210">"Acesso especial para apps"</string>
     <string name="special_app_access" msgid="5019319067120213797">"Acesso especial para apps"</string>
     <string name="no_special_app_access" msgid="6950277571805106247">"Sem acesso especial a app"</string>
     <string name="special_app_access_no_apps" msgid="4102911722787886970">"Sem apps"</string>
@@ -795,7 +795,7 @@
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"Não permitir"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usar dados do ecrã e de apps"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permitir que o assistente aceda às informações e ao conteúdo da app aberta no seu ecrã"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permitir que a app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> aceda às informações e ao conteúdo da app aberta no seu ecrã"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permita que a app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> aceda às informações e ao conteúdo da app aberta no seu ecrã"</string>
     <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Usar Assistência proativa"</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"O seu assistente pode usar a Assistência proativa para lhe mostrar sugestões personalizadas no momento certo"</string>
     <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"A app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> pode usar a Assistência proativa para lhe mostrar sugestões personalizadas no momento certo"</string>

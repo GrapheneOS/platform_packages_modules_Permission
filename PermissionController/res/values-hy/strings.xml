@@ -796,7 +796,7 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Էկրանի և հավելվածների տվյալների հասանելիություն"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Թույլատրեք օգնականին օգտագործել ձեր էկրանին բացված հավելվածի տեղեկությունները և բովանդակությունը"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Թույլատրեք <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> հավելվածին օգտագործել ձեր էկրանին բացված հավելվածի տեղեկությունները և բովանդակությունը"</string>
-    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Խելացի օգնություն"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Օգտագործել խելացի օգնությունը"</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Ձեր օգնականը կարող է օգտագործել խելացի օգնությունը՝ ճիշտ ժամանակին ձեզ անհատականացված հուշումներ ցուցադրելու համար"</string>
     <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> հավելվածը կարող է օգտագործել խելացի օգնությունը՝ ճիշտ ժամանակին ձեզ անհատականացված հուշումներ ցուցադրելու համար"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Թույլատրել"</string>

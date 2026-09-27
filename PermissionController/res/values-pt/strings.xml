@@ -353,7 +353,7 @@
     <string name="app_perms_24h_access" msgid="99069906850627181">"Último acesso: <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_perms_24h_access_yest" msgid="5411926024794555022">"Último acesso: ontem às <xliff:g id="TIME_DATE">%1$s</xliff:g>"</string>
     <string name="app_perms_7d_access" msgid="4945055548894683751">"Último acesso: <xliff:g id="TIME_DATE_0">%1$s</xliff:g>, <xliff:g id="TIME_DATE_1">%2$s</xliff:g>"</string>
-    <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Acessado nas últimas 24 horas"</string>
+    <string name="app_perms_content_provider_24h" msgid="1055526027667508972">"Acesso nas últimas 24 horas"</string>
     <string name="app_perms_content_provider_7d" msgid="3215454898257814868">"Acessado nos últimos sete dias"</string>
     <string name="app_perms_24h_access_background" msgid="3413674718969576843">"Último acesso: <xliff:g id="TIME_DATE">%1$s</xliff:g> • Permitido sempre"</string>
     <string name="app_perms_24h_access_yest_background" msgid="9174750810998076725">"Último acesso: ontem, <xliff:g id="TIME_DATE">%1$s</xliff:g> • Permitido sempre"</string>
@@ -796,9 +796,9 @@
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"Usar dados da tela e do app"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"Permitir que o assistente acesse informações e conteúdo do app aberto na tela"</string>
     <string name="read_screen_context_setting_description" msgid="3610476260828196298">"Permitir que o app <xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> acesse informações e conteúdo do app aberto na tela"</string>
-    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Usar a Assistência Proativa"</string>
+    <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"Usar assistência proativa"</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"Seu assistente pode usar a Assistência Proativa para mostrar sugestões personalizadas no momento certo"</string>
-    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> pode usar a Assistência Proativa para mostrar sugestões personalizadas no momento certo"</string>
+    <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g> pode usar a assistência proativa para mostrar sugestões personalizadas no momento certo"</string>
     <string name="request_location_button_permissions_dialog_button_allow" msgid="3422800468376317863">"Permitir"</string>
     <string name="request_location_button_permissions_dialog_button_dont_allow" msgid="3273946372861701473">"Não permitir"</string>
     <string name="request_location_button_permissions_dialog_title" msgid="1305012762950180684">"Permitir que o app &lt;b&gt;<xliff:g id="APP_NAME">%1$s</xliff:g>&lt;/b&gt; acesse o local exato quando você compartilhar essa informação?"</string>

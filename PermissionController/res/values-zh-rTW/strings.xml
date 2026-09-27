@@ -74,7 +74,7 @@
     <string name="days_ago" msgid="6650359081551335629">"{count,plural, =0{今天}=1{1 天前}other{# 天前}}"</string>
     <string name="app_disable_dlg_positive" msgid="7418444149981904940">"停用應用程式"</string>
     <string name="app_disable_dlg_text" msgid="3126943217146120240">"如果停用這個應用程式，Android 和其他應用程式可能無法正常運作。請注意，這是預先安裝在裝置上的應用程式，因此無法刪除。不過，只要停用即可關閉該程式，並在裝置上隱藏。"</string>
-    <string name="app_permission_manager" msgid="3903811137630909550">"權限管理員"</string>
+    <string name="app_permission_manager" msgid="3903811137630909550">"權限管理工具"</string>
     <string name="never_ask_again" msgid="4728762438198560329">"不要再詢問"</string>
     <string name="no_permissions" msgid="3881676756371148563">"沒有權限"</string>
     <string name="additional_permissions" msgid="5801285469338873430">"其他權限"</string>

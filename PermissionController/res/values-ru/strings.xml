@@ -745,7 +745,7 @@
     <string name="wear_phone_connection_error" msgid="8934350845737930783">"Нет связи с телефоном."</string>
     <string name="wear_phone_connection_should_retry" msgid="2835355845567088003">"Повторить попытку?"</string>
     <string name="app_interaction_interactor_list_title" msgid="94017248999838913">"Автоматизация"</string>
-    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Цифровые помощники могут взаимодействовать с приложениями, которым вы разрешили помогать вам выполнять задачи."</string>
+    <string name="app_interaction_interactor_list_summary" msgid="7142913685788913526">"Чтобы помогать вам выполнять задачи, цифровые помощники могут взаимодействовать с приложениями, которые вы разрешили."</string>
     <string name="app_interaction_interactor_list_interactor_summary" msgid="202123262477274647">"{count,plural, =1{Разрешено в 1 приложении}one{Разрешено в # приложении}few{Разрешено в # приложениях}many{Разрешено в # приложениях}other{Разрешено в # приложения}}"</string>
     <string name="app_interaction_interactor_access_title" msgid="8051751682147639927">"Автоматизация"</string>
     <string name="app_interaction_interactor_access_top_intro" msgid="6339848673588231632">"Чтобы помогать вам выполнять задачи, <xliff:g id="APP_NAME">%1$s</xliff:g> может взаимодействовать с приложениями, к которым вы предоставили доступ, даже в фоновом режиме."</string>

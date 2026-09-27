@@ -795,7 +795,7 @@
     <string name="request_read_screen_context_dialog_button_dont_allow" msgid="582852715625937711">"不允许"</string>
     <string name="read_screen_context_setting_title" msgid="5557279099665174872">"使用屏幕和应用数据"</string>
     <string name="read_screen_context_setting_default_description" msgid="4349794650902006368">"允许助理访问屏幕上打开的应用中的信息和内容"</string>
-    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"允许“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”访问屏幕上打开的应用中的信息和内容"</string>
+    <string name="read_screen_context_setting_description" msgid="3610476260828196298">"允许“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”访问当前屏幕上应用的信息和内容"</string>
     <string name="allow_personal_context_setting_title" msgid="3933280480392744934">"使用“主动协助”"</string>
     <string name="allow_personal_context_setting_default_description" msgid="5432848844538984265">"您的助理可以使用“主动协助”适时显示个性化建议"</string>
     <string name="allow_personal_context_setting_description" msgid="3370450541939702134">"“<xliff:g id="ASSISTANT_APP_NAME">%1$s</xliff:g>”可以使用“主动协助”适时显示个性化建议"</string>
