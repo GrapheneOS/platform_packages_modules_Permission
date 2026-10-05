@@ -22,6 +22,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Process
 import com.android.permissioncontroller.role.ui.DefaultAppActivity
+import com.android.permissioncontroller.role.utils.RoleUiBehaviorUtils
+import com.android.role.controller.model.Roles
 
 /** A trampoline activity to open the default app settings screen for search engine role */
 class SearchEngineSettingsActivity : Activity() {
@@ -29,13 +31,16 @@ class SearchEngineSettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         if (android.permission.flags.Flags.searchEngineRoleEnabled()) {
+            val user = Process.myUserHandle()
+            val role = Roles.get(this)[RoleManager.ROLE_SEARCH_ENGINE]!!
+            // Honor the role's manage intent so that this entry point behaves like the default
+            // apps list, in particular for the choice screen blocking experience.
+            val manageIntent = RoleUiBehaviorUtils.getManageIntentAsUser(role, user, this)
+
             val intent =
-                DefaultAppActivity.createIntent(
-                        RoleManager.ROLE_SEARCH_ENGINE,
-                        Process.myUserHandle(),
-                        this,
-                    )
-                    .addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
+                manageIntent
+                    ?: DefaultAppActivity.createIntent(RoleManager.ROLE_SEARCH_ENGINE, user, this)
+            intent.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
             startActivity(intent)
         }
 

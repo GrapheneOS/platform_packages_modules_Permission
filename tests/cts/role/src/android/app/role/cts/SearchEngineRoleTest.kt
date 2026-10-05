@@ -29,11 +29,13 @@ import android.permission.flags.Flags
 import android.platform.test.annotations.AppModeFull
 import android.platform.test.annotations.RequiresFlagsEnabled
 import android.platform.test.flag.junit.DeviceFlagsValueProvider
+import android.provider.Settings
 import android.util.Pair
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Until
 import com.android.bedstead.harrier.BedsteadJUnit4
 import com.android.bedstead.harrier.annotations.RequireFeature
 import com.android.bedstead.harrier.annotations.RequireNotAutomotive
@@ -74,6 +76,7 @@ class SearchEngineRoleTest {
     private var originalRoleHolder: String? = null
     private var originalSetupSearchEngine: String? = null
     private var originalRoleAvailable = false
+    private var originalChoiceScreenBlockEnabled = 0
 
     @get:Rule val checkFlagsRule = DeviceFlagsValueProvider.createCheckFlagsRule()
     @get:Rule val disableAnimationRule = DisableAnimationRule()
@@ -91,6 +94,8 @@ class SearchEngineRoleTest {
             originalRoleAvailable = searchManager.isSearchEngineRoleAvailable
             originalSetupSearchEngine = searchManager.userSetupSearchEngineRoleHolder
             originalRoleHolder = roleManager.getRoleHolders(SEARCH_ENGINE_ROLE).firstOrNull()
+            originalChoiceScreenBlockEnabled =
+                Settings.Secure.getInt(context.contentResolver, CHOICE_SCREEN_BLOCK_ENABLED, 0)
 
             searchManager.isSearchEngineRoleAvailable = true
             eventually { assertThat(roleManager.isRoleAvailable(SEARCH_ENGINE_ROLE)).isTrue() }
@@ -110,6 +115,11 @@ class SearchEngineRoleTest {
         runWithShellPermissionIdentity {
             searchManager.isSearchEngineRoleAvailable = originalRoleAvailable
             searchManager.userSetupSearchEngineRoleHolder = originalSetupSearchEngine
+            Settings.Secure.putInt(
+                context.contentResolver,
+                CHOICE_SCREEN_BLOCK_ENABLED,
+                originalChoiceScreenBlockEnabled,
+            )
             if (originalRoleHolder != null) {
                 runShellCommand(
                     "cmd role add-role-holder --user $userId $SEARCH_ENGINE_ROLE $originalRoleHolder"
@@ -287,6 +297,76 @@ class SearchEngineRoleTest {
         assertThat(autoDeniedResult.first).isEqualTo(Activity.RESULT_CANCELED)
     }
 
+    @Test
+    fun searchEngineSettings_whenChoiceScreenBlockDisabled_showsSearchProviderList() {
+        allowlistApp(APP_PACKAGE_NAME)
+        setChoiceScreenBlockEnabled(false)
+
+        launchSearchEngineSettings()
+
+        UiAutomatorUtils2.waitFindObject(APP_LABEL_SELECTOR)
+    }
+
+    @Test
+    fun searchEngineSettings_whenChoiceScreenBlockEnabledAndNoChoiceScreen_showsSearchProviderList() {
+        // The choice screen is owned by a preinstalled application that is not part of AOSP. If no
+        // choice screen handler exists, we will show the default search engine app screen.
+        assumeTrue(getChoiceScreenHandler() == null)
+        allowlistApp(APP_PACKAGE_NAME)
+        setChoiceScreenBlockEnabled(true)
+
+        launchSearchEngineSettings()
+
+        UiAutomatorUtils2.waitFindObject(APP_LABEL_SELECTOR)
+    }
+
+    @Test
+    fun searchEngineSettings_whenChoiceScreenBlockEnabledAndChoiceScreenPresent_isBlocked() {
+        // Only runs where a preinstalled application declares the choice screen, which is the
+        // configuration the blocking experience exists for.
+        assumeTrue(getChoiceScreenHandler() != null)
+        allowlistApp(APP_PACKAGE_NAME)
+        setChoiceScreenBlockEnabled(true)
+
+        launchSearchEngineSettings()
+
+        // The user should be sent to the choice screen, which doesn't have APP_PACKAGE_NAME in the
+        // list.
+        val providerListShown =
+            UiAutomatorUtils2.getUiDevice()
+                .wait(Until.hasObject(APP_LABEL_SELECTOR), PROVIDER_LIST_TIMEOUT_MILLIS)
+        assertThat(providerListShown).isFalse()
+    }
+
+    private fun setChoiceScreenBlockEnabled(enabled: Boolean) {
+        runWithShellPermissionIdentity {
+            Settings.Secure.putInt(
+                context.contentResolver,
+                CHOICE_SCREEN_BLOCK_ENABLED,
+                if (enabled) 1 else 0,
+            )
+        }
+    }
+
+    /** Returns the preinstalled activity handling the choice screen, or `null` if there is none. */
+    private fun getChoiceScreenHandler(): ComponentName? {
+        val resolveInfos =
+            context.packageManager.queryIntentActivities(
+                Intent(INTENT_ACTION_CHOICE_SCREEN),
+                PackageManager.MATCH_SYSTEM_ONLY,
+            )
+        return resolveInfos.firstOrNull()?.activityInfo?.let {
+            ComponentName(it.packageName, it.name)
+        }
+    }
+
+    private fun launchSearchEngineSettings() {
+        runShellCommandOrThrow(
+            "am start --user $userId -a ${Settings.ACTION_DEFAULT_SEARCH_ENGINE_SETTINGS}"
+        )
+        UiAutomatorUtils2.getUiDevice().waitForIdle()
+    }
+
     private fun allowlistApp(packageName: String) {
         runShellCommandOrThrow(
             "cmd allowlist add-packages-with-metadata ${AllowlistManager.ALLOWLIST_ID_SEARCH_ENGINE} $packageName"
@@ -363,6 +443,10 @@ class SearchEngineRoleTest {
         private const val APP_LABEL = "CtsRoleTestApp"
         private const val APP_REQUEST_ROLE_ACTIVITY_NAME = "$APP_PACKAGE_NAME.RequestRoleActivity"
         private const val SEARCH_ENGINE_ROLE = RoleManager.ROLE_SEARCH_ENGINE
+
+        private const val PROVIDER_LIST_TIMEOUT_MILLIS = 5_000L
+        private const val CHOICE_SCREEN_BLOCK_ENABLED = "search_engine_choice_screen_block_enabled"
+        private const val INTENT_ACTION_CHOICE_SCREEN = "android.search.action.CHOICE_SCREEN"
 
         private val POSITIVE_BUTTON_SELECTOR = By.res("android:id/button1")
         private val NEGATIVE_BUTTON_SELECTOR = By.res("android:id/button2")
