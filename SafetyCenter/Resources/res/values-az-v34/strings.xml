@@ -26,7 +26,7 @@
     <string name="app_data_sharing_updates_search_terms" msgid="8414777373734245398">"Data, Data paylaşımı, Data paylaşımı yenilikləri, Məkan üzrə data paylaşımı, paylaşım"</string>
     <string name="advanced_title" msgid="6259362998269627310">"Digər ayarlar"</string>
     <string name="more_settings_title" msgid="9033454654010697185">"Güvənlik və məxfilik ayarlarının ardı"</string>
-    <string name="more_settings_summary" msgid="7086620830002515710">"Avto doldurma, bildirişlər və s."</string>
+    <string name="more_settings_summary" msgid="7086620830002515710">"Avtodoldurma, bildirişlər və s."</string>
     <string name="more_settings_search_terms" msgid="1371913937610933955"></string>
     <string name="work_policy_title" msgid="915692932391542104">"İş siyasəti məlumatı"</string>
 </resources>

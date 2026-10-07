@@ -17,10 +17,10 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="face_unlock_title" msgid="3991635517593572926">"Rosto"</string>
+    <string name="face_unlock_title" msgid="3991635517593572926">"Cara"</string>
     <string name="face_unlock_title_for_work" msgid="1451170625947022012">"Rosto para trabalho"</string>
     <string name="face_unlock_title_for_private_profile" msgid="2758692637409168420"></string>
-    <string name="face_unlock_search_terms" msgid="2708195853333028283">"Desbloqueio facial, rosto"</string>
+    <string name="face_unlock_search_terms" msgid="2708195853333028283">"Desbloqueio facial, cara"</string>
     <string name="fingerprint_unlock_title" msgid="5579868242026550596">"Impressão digital"</string>
     <string name="fingerprint_unlock_title_for_work" msgid="6343690273672384918">"Impressão digital para trabalho"</string>
     <string name="fingerprint_unlock_title_for_private_profile" msgid="9004513575240235691"></string>
