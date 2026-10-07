@@ -228,7 +228,7 @@
     <string name="app_permission_info_button" msgid="8973692370208562556">"Informatie"</string>
     <string name="app_permission_settings_button" msgid="4582916817451973752">"Instellingen"</string>
     <string name="assistant_mic_label" msgid="1011432357152323896">"Gebruik van Assistent-microfoon tonen"</string>
-    <string name="unused_apps_category_title" msgid="2988455616845243901">"Niet-gebruikte app-instellingen"</string>
+    <string name="unused_apps_category_title" msgid="2988455616845243901">"Instellingen voor niet-gebruikte apps"</string>
     <string name="auto_revoke_label" msgid="5068393642936571656">"Rechten intrekken als app niet wordt gebruikt"</string>
     <string name="unused_apps_label" msgid="2595428768404901064">"Rechten intrekken en ruimte vrijmaken"</string>
     <string name="unused_apps_label_v2" msgid="7058776770056517980">"Onderbreken indien niet gebruikt"</string>

@@ -19,7 +19,7 @@
     <string name="role_dialer_request_description" msgid="6188305064871543419">"Šai lietotnei tiks atļauts sūtīt jums paziņojumus un tiks piešķirta piekļuve jūsu kamerai, kontaktpersonām, mikrofonam, tālrunim un īsziņām"</string>
     <string name="role_sms_request_description" msgid="1506966389698625395">"Šai lietotnei tiks atļauts sūtīt jums paziņojumus un tiks piešķirta piekļuve jūsu kamerai, kontaktpersonām, failiem, mikrofonam, tālrunim un īsziņām"</string>
     <string name="permission_description_summary_storage" msgid="1917071243213043858">"Lietotnes ar šo atļauju var piekļūt visiem failiem šajā ierīcē"</string>
-    <string name="work_policy_title" msgid="832967780713677409">"Informācija par jūsu darba politiku"</string>
+    <string name="work_policy_title" msgid="832967780713677409">"Informācija par jūsu darbavietas politiku"</string>
     <string name="work_policy_summary" msgid="3886113358084963931">"Iestatījumi, ko pārvalda jūsu IT administrators"</string>
     <string name="safety_center_entry_group_expand_action" msgid="5358289574941779652">"Izvērst un rādīt sarakstu"</string>
     <string name="safety_center_entry_group_collapse_action" msgid="1525710152244405656">"Sakļaut sarakstu un paslēpt iestatījumus"</string>

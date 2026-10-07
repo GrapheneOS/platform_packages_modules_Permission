@@ -772,7 +772,7 @@
     <string name="app_interaction_manage_access_non_default_assistant_title" msgid="5507598121358510598">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> als Assistenten festlegen, um Bildschirmautomatisierung zu nutzen"</string>
     <string name="app_interaction_manage_access_non_default_assistant_summary" msgid="6236500239503273797">"Diese Einstellungen gelten, wenn <xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> als standardmäßiger digitaler Assistent festgelegt ist"</string>
     <string name="app_interaction_manage_access_non_default_assistant_button" msgid="2479871381831509875">"Assistenten ändern"</string>
-    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Zulassen"</string>
+    <string name="app_interaction_manage_access_allow" msgid="1146786277371858903">"Erlauben"</string>
     <string name="app_interaction_manage_access_ask_every_time" msgid="4212834869570445605">"Immer fragen"</string>
     <string name="app_interaction_manage_access_dont_allow" msgid="5133729890022244740">"Nicht erlauben"</string>
     <string name="app_interaction_manage_access_how_it_works" msgid="8961776118401156072">"Funktionsweise"</string>
@@ -783,7 +783,7 @@
     <string name="app_interaction_manage_access_app_function_summary" msgid="4097559036947135289">"<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> bietet eine Reihe von Aktionen, die <xliff:g id="AGENT_APP_NAME_0">%1$s</xliff:g> in der App ausführen darf. Bildschirminhalte werden nicht mit <xliff:g id="AGENT_APP_NAME_1">%1$s</xliff:g> geteilt."</string>
     <string name="app_interaction_manage_access_footer" msgid="1269654110427651387">"<xliff:g id="AGENT_APP_NAME">%1$s</xliff:g> und andere digitale Assistenten können mit <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> eventuell Aufgaben auf andere Weise automatisieren"</string>
     <string name="app_interaction_automation_permission_title" msgid="1852241585493145502">"Automatisierung"</string>
-    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Keine digitalen Assistenten zulässig}=1{1 digitaler Assistent zulässig}other{# digitale Assistenten zulässig}}"</string>
+    <string name="app_interaction_automation_permission_subtitle" msgid="3330853067646478765">"{count,plural, =0{Keine digitalen Assistenten erlaubt}=1{1 digitaler Assistent erlaubt}other{# digitale Assistenten erlaubt}}"</string>
     <string name="request_app_interaction_access_dialog_title" msgid="4338316155120398535">"&lt;b&gt;<xliff:g id="INTERACTOR_APP_NAME">%1$s</xliff:g>&lt;/b&gt; Zugriff auf &lt;b&gt;<xliff:g id="TARGET_APP_NAME">%2$s</xliff:g>&lt;/b&gt; gewähren?"</string>
     <string name="request_app_interaction_access_dialog_description" msgid="7325589028128224000">"Um dir beim Erledigen von Aufgaben zu helfen, kann <xliff:g id="INTERACTOR_APP_NAME_0">%1$s</xliff:g> mit <xliff:g id="TARGET_APP_NAME">%2$s</xliff:g> interagieren, auch wenn die App im Hintergrund ausgeführt wird.<xliff:g id="LINE_BREAK">&lt;br&gt;&lt;br&gt;</xliff:g><xliff:g id="INTERACTOR_APP_NAME_1">%1$s</xliff:g> kann möglicherweise Apps auf eine Weise automatisieren, die nicht durch diese Berechtigung gesteuert wird."</string>
     <string name="request_app_interaction_access_dialog_button_allow" msgid="5173236143071214858">"Zulassen"</string>

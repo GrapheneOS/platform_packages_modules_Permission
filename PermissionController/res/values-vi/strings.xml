@@ -19,7 +19,7 @@
     <string name="app_name" msgid="6098036489833144040">"Trình điều khiển quyền"</string>
     <string name="ok" msgid="1936281769725676272">"OK"</string>
     <string name="permission_search_keyword" msgid="1214451577494730543">"quyền"</string>
-    <string name="cancel" msgid="8943320028373963831">"Hủy"</string>
+    <string name="cancel" msgid="8943320028373963831">"Huỷ"</string>
     <string name="back" msgid="6249950659061523680">"Quay lại"</string>
     <string name="dialog_close" msgid="6840699812532384661">"Đóng"</string>
     <string name="available" msgid="6007778121920339498">"Được phép"</string>
