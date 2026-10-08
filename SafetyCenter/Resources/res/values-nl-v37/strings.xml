@@ -17,5 +17,5 @@
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="permission_usage_summary" msgid="5178155152906671751">"App- en AI-assistentactiviteit"</string>
+    <string name="permission_usage_summary" msgid="5178155152906671751">"Activiteit van apps en AI-assistent"</string>
 </resources>

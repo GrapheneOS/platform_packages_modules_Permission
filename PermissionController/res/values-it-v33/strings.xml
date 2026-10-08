@@ -19,7 +19,7 @@
     <string name="role_dialer_request_description" msgid="6188305064871543419">"L\'app sarà autorizzata a inviarti notifiche e ad accedere a Fotocamera, Contatti, Microfono, Telefono e SMS"</string>
     <string name="role_sms_request_description" msgid="1506966389698625395">"L\'app sarà autorizzata a inviarti notifiche e ad accedere a fotocamera, contatti, file, microfono, telefono e SMS"</string>
     <string name="permission_description_summary_storage" msgid="1917071243213043858">"Le app con questa autorizzazione possono accedere a tutti i file su questo dispositivo"</string>
-    <string name="work_policy_title" msgid="832967780713677409">"Informazioni sulle norme di lavoro"</string>
+    <string name="work_policy_title" msgid="832967780713677409">"Informazioni sulla policy di lavoro"</string>
     <string name="work_policy_summary" msgid="3886113358084963931">"Impostazioni gestite dall\'amministratore IT"</string>
     <string name="safety_center_entry_group_expand_action" msgid="5358289574941779652">"Espandi e visualizza elenco"</string>
     <string name="safety_center_entry_group_collapse_action" msgid="1525710152244405656">"Comprimi elenco e nascondi impostazioni"</string>

@@ -19,7 +19,7 @@
     <string name="role_dialer_request_description" msgid="6188305064871543419">"该应用将可以向您发送通知，并获得对摄像头、通讯录、麦克风、电话和短信的访问权限"</string>
     <string name="role_sms_request_description" msgid="1506966389698625395">"该应用将可以向您发送通知，并且能够访问您的摄像头、通讯录、文件、麦克风、电话和短信"</string>
     <string name="permission_description_summary_storage" msgid="1917071243213043858">"具有此权限的应用可以访问此设备上的所有文件"</string>
-    <string name="work_policy_title" msgid="832967780713677409">"您的工作政策信息"</string>
+    <string name="work_policy_title" msgid="832967780713677409">"工作政策信息"</string>
     <string name="work_policy_summary" msgid="3886113358084963931">"由 IT 管理员管理的设置"</string>
     <string name="safety_center_entry_group_expand_action" msgid="5358289574941779652">"展开并显示列表"</string>
     <string name="safety_center_entry_group_collapse_action" msgid="1525710152244405656">"收起列表并隐藏设置"</string>
