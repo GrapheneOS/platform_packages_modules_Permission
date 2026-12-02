@@ -570,6 +570,15 @@ public class AppPermissionFragment extends SettingsWithLargeHeader
         if (!mAllowButton.isEnabled()) {
             mViewModel.handleDisabledAllowButton(this);
         } else {
+            Context ctx = requireContext();
+            var epl = ExtraPermissionLinkKt.getExtraPermissionLink(ctx, mPackageName, mUser,
+                    mPermGroupName);
+            if (epl != null && epl.isAllowPermissionSettingsButtonBlocked(ctx, mPackageName,
+                    mUser)) {
+                epl.onAllowPermissionSettingsButtonClick(ctx);
+                return;
+            }
+
             markSingleButtonAsChecked(ButtonType.ALLOW);
             mViewModel.requestChange(false, this, this, ChangeRequest.GRANT_FOREGROUND,
                     APP_PERMISSION_FRAGMENT_ACTION_REPORTED__BUTTON_PRESSED__ALLOW);
