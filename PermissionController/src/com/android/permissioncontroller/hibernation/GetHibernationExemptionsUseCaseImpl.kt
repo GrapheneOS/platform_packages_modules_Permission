@@ -153,6 +153,10 @@ class GetHibernationExemptionsUseCaseImpl(
         val packageName = pkg.packageName
         val uid = pkg.uid
 
+        if (isHibernationExemptSystemPackage(packageName, pkg.applicationFlags)) {
+            return true
+        }
+
         // 1. Call-related permissions exemption
         if (
             hasCallRelatedPermissions(uid) && exemptionData.phoneAccountPkgs.contains(packageName)
