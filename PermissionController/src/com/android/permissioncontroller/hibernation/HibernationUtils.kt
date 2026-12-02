@@ -17,6 +17,7 @@
 package com.android.permissioncontroller.hibernation
 
 import android.annotation.SuppressLint
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.UserHandle
 import android.util.Log
@@ -29,6 +30,17 @@ import com.android.permissioncontroller.pm.data.repository.v31.PackageRepository
 import com.android.permissioncontroller.user.data.repository.v31.UserRepository
 
 private const val LOG_TAG = "HibernationUtils"
+
+private val HIBERNATION_EXEMPT_SYSTEM_PACKAGES =
+    setOf(
+        "app.attestation.auditor",
+        "app.grapheneos.apps",
+        "app.seamlessupdate.client",
+    )
+
+internal fun isHibernationExemptSystemPackage(packageName: String, applicationFlags: Int): Boolean =
+    applicationFlags and ApplicationInfo.FLAG_SYSTEM != 0 &&
+        packageName in HIBERNATION_EXEMPT_SYSTEM_PACKAGES
 
 /** Shared utility functions for hibernation and unused apps calculations. */
 internal suspend fun isUserExempted(
