@@ -29,6 +29,7 @@ object ContactScopesUtils {
 
     fun revokeContactPermissions(ctx: Context, pkgName: String): Boolean {
         val perms = ScopesUtils.getGroupPerms(PERMISSION_GROUPS)
-        return ScopesUtils.revokePermissions(ctx, pkgName, perms)
+        val opPerms = arrayOf(Manifest.permission.MANAGE_CONTACTS)
+        return ScopesUtils.revokePermissions(ctx, pkgName, perms, opPerms)
     }
 }
