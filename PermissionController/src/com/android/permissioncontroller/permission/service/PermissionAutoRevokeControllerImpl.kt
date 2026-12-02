@@ -135,7 +135,10 @@ class PermissionAutoRevokeControllerImpl : PermissionAutoRevokeController {
         val lightGroups = mutableMapOf<String, LightAppPermGroup>()
 
         for (groupName in pkgPermGroups.keys) {
-            if (groupName !in PermissionMapping.getPlatformPermissionGroups()) {
+            if (
+                groupName !in PermissionMapping.getPlatformPermissionGroups() ||
+                    PermissionMapping.isSpecialRuntimePermissionGroup(groupName)
+            ) {
                 continue
             }
 
