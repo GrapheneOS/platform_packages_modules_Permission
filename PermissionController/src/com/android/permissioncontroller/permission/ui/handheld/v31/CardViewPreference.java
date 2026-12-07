@@ -27,13 +27,14 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.permissioncontroller.R;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
 
 
 /**
  * A Preference representing a banner message represented as a CardView
  */
 @RequiresApi(Build.VERSION_CODES.S)
-public class CardViewPreference extends Preference {
+public class CardViewPreference extends Preference implements GroupSectionDividerMixin {
 
     private String mAction;
 
