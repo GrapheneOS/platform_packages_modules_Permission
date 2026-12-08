@@ -36,7 +36,7 @@ import kotlin.math.max
  *
  * @param appFunctionRepository The repository to use to get the app function interactors.
  */
-@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN)
+@RequiresApi(Build.VERSION_CODES_FULL.CINNAMON_BUN_2)
 class GetInteractorUsageUseCaseImpl(
     private val appInteractionRepository: AppInteractionRepository,
     private val packageRepository: PackageRepository,
@@ -65,8 +65,8 @@ class GetInteractorUsageUseCaseImpl(
 
         profiles.forEach { user ->
             val interactors =
-                packageRepository
-                    .getPackagesHoldingPermissions(INTERACTOR_PERMISSIONS, user)
+                appInteractionRepository
+                    .getInteractorPackageNames()
                     .filter { it !in HIDDEN_WHEN_NO_ACTIVITIES_PACKAGES }
             val accessHistories = appInteractionRepository.getAccessHistory(context, user)
             val userInteractorUsages =
@@ -115,15 +115,6 @@ class GetInteractorUsageUseCaseImpl(
 
     companion object {
         private const val DEVICE_ASSISTANCE_TARGET_PACKAGE_NAME = "DEVICE_ASSISTANCE"
-
-        private val INTERACTOR_PERMISSIONS =
-            listOf(
-                Manifest.permission.EXECUTE_APP_FUNCTIONS,
-                // While this permission should be a @SystemApi, it is actually defined as a @hide
-                // permission. Hence, we can only access this permission via raw string.
-                "android.permission.ACCESS_COMPUTER_CONTROL",
-            )
-
         private val HIDDEN_WHEN_NO_ACTIVITIES_PACKAGES = listOf("com.android.shell")
     }
 }
